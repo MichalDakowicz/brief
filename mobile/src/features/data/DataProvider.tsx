@@ -25,14 +25,14 @@ async function fetchTable(table: Table) {
     rows.push(...data); if (data.length < 500) return rows;
   }
 }
-type Context = { data: Snapshot; userId: string; ready: boolean; syncing: boolean; pending: number; error: string | null; mutate: (table: Table, verb: Mutation['verb'], row: Row, key?: string) => Promise<void>; transact: (changes: Change[]) => Promise<void>; defer: (changes: Change[], text: string) => Promise<void>; refresh: () => Promise<void>; retry: () => void };
-const DataContext = createContext<Context | null>(null);
+type Context = { data: Snapshot; userId: string; ready: boolean; syncing: boolean; pending: number; pendingBriefIds: string[]; syncedAt: number | null; error: string | null; mutate: (table: Table, verb: Mutation['verb'], row: Row, key?: string) => Promise<void>; transact: (changes: Change[]) => Promise<void>; defer: (changes: Change[], text: string) => Promise<void>; refresh: () => Promise<void>; retry: () => void };
+export const DataContext = createContext<Context | null>(null);
 export function DataProvider({ userId, children }: { userId: string; children: ReactNode }) {
   const { toast, clearScope } = useUI();
   const [base, setBase] = useState<Snapshot>(empty);
   const [queue, setQueue] = useState<Mutation[]>([]);
   const [ready, setReady] = useState(false);
-  const [syncing, setSyncing] = useState(false);
+  const [syncing, setSyncing] = useState(false); const [syncedAt, setSyncedAt] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const pending = useRef<Mutation[]>([]);
   const active = useRef(true);
@@ -52,7 +52,7 @@ export function DataProvider({ userId, children }: { userId: string; children: R
     const request = ++generation.current;
     const values = await Promise.all(tables.map(fetchTable));
     const next = Object.fromEntries(tables.map((t, i) => [t, values[i]])) as Snapshot;
-    if (active.current && request === generation.current) { setBase(next); await AsyncStorage.setItem(cacheKey, JSON.stringify(next)); setError(null); }
+    if (active.current && request === generation.current) { setBase(next); await AsyncStorage.setItem(cacheKey, JSON.stringify(next)); const at = Date.now(); await AsyncStorage.setItem(`${cacheKey}:time`, String(at)); setSyncedAt(at); setError(null); }
   }, [cacheKey]);
   const flush = useCallback(async () => {
     if (!active.current) return;
@@ -104,9 +104,9 @@ export function DataProvider({ userId, children }: { userId: string; children: R
     active.current = true;
     void (async () => {
       try {
-        const [cached, stored] = await Promise.all([AsyncStorage.getItem(cacheKey), AsyncStorage.getItem(queueKey)]);
+        const [cached, stored, at] = await Promise.all([AsyncStorage.getItem(cacheKey), AsyncStorage.getItem(queueKey), AsyncStorage.getItem(`${cacheKey}:time`)]);
         if (!active.current) return;
-        if (cached) setBase(JSON.parse(cached));
+        if (cached) setBase(JSON.parse(cached)); if (at) setSyncedAt(Number(at));
         pending.current = stored ? JSON.parse(stored) : []; setQueue(pending.current); setReady(true);
         const held = new Map(pending.current.filter(m => m.held).map(m => [m.batch, m.undoText ?? 'removed']));
         for (const [batch, text] of held) offerUndo(batch, text);
@@ -121,6 +121,6 @@ export function DataProvider({ userId, children }: { userId: string; children: R
     return () => { active.current = false; clearScope(userId); clearInterval(timer); clearTimeout(refreshTimer); subscription.remove(); network.remove(); void supabase.removeChannel(channel); };
   }, [userId, cacheKey, queueKey, flush, refresh, offerUndo, clearScope]);
   const retry = useCallback(() => { void flush(); }, [flush]);
-  return <DataContext.Provider value={{ data: overlay(base, queue), userId, ready, syncing, pending: queue.length, error, mutate, transact, defer, refresh, retry }}>{children}</DataContext.Provider>;
+  return <DataContext.Provider value={{ data: overlay(base, queue), userId, ready, syncing, pending: queue.length, syncedAt, pendingBriefIds: [...new Set(queue.filter(change => !change.held).flatMap(change => change.table === 'briefs' ? [String(change.row.id)] : change.row.brief_id ? [String(change.row.brief_id)] : []))], error, mutate, transact, defer, refresh, retry }}>{children}</DataContext.Provider>;
 }
 export function useData() { const data = useContext(DataContext); if (!data) throw new Error('DataProvider missing'); return data; }

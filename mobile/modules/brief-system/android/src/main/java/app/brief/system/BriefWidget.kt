@@ -10,7 +10,6 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.RemoteViews
-import org.json.JSONArray
 
 class BriefWidget : AppWidgetProvider() {
   override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) { ids.forEach { update(context, manager, it) } }
@@ -26,17 +25,28 @@ class BriefWidget : AppWidgetProvider() {
     }
     fun update(context: Context, manager: AppWidgetManager, id: Int) {
       val prefs = context.getSharedPreferences("brief-system", Context.MODE_PRIVATE)
-      val views = RemoteViews(context.packageName, R.layout.brief_widget)
       val medium = manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT) > 80
-      views.setViewVisibility(R.id.brief_widget_details, if (medium) View.VISIBLE else View.GONE)
-      views.setTextViewText(R.id.brief_widget_counts, "${prefs.getInt("waiting", 0)} needs you · ${prefs.getInt("unfiled", 0)} to brief")
-      val titles = JSONArray(prefs.getString("titles", "[]"))
-      views.setTextViewText(R.id.brief_widget_lately, (0 until minOf(3, titles.length())).joinToString("\n") { titles.optString(it) })
-      val age = (System.currentTimeMillis() - prefs.getLong("syncedAt", 0)) / 60000
-      views.setTextViewText(R.id.brief_widget_age, if (age > 5) "last synced ${age}m ago" else "")
+      val views = RemoteViews(context.packageName, if (medium) R.layout.brief_widget_medium else R.layout.brief_widget)
+      val signedIn = prefs.getBoolean("signedIn", false)
+      val waiting = prefs.getInt("waiting", 0)
+      views.setTextViewText(R.id.brief_widget_prompt, if (signedIn) "what just hit you?" else "sign in to brief")
       views.setOnClickPendingIntent(R.id.brief_widget_capture, open(context, "brief://capture", id))
-      val question = prefs.getString("questionId", "")
-      views.setOnClickPendingIntent(R.id.brief_widget_counts, open(context, if (question.isNullOrEmpty()) "brief://inbox" else "brief://question/$question", id + 100000))
+      if (medium) {
+        views.setTextViewText(R.id.brief_widget_counts, if (!signedIn) "" else if (waiting > 0) "$waiting needs you" else "all clear")
+        views.setTextColor(R.id.brief_widget_counts, if (waiting > 0) 0xFFFBBF24.toInt() else 0xFF9B9FA6.toInt())
+        views.setViewVisibility(R.id.brief_widget_details, if (signedIn && waiting > 0) View.VISIBLE else View.GONE)
+        views.setTextViewText(R.id.brief_widget_question, prefs.getString("questionTitle", ""))
+        views.setTextViewText(R.id.brief_widget_project, prefs.getString("questionProject", ""))
+        views.setTextViewText(R.id.brief_widget_unfiled, if (signedIn) "to brief  ${prefs.getInt("unfiled", 0)}" else "your widget fills in once you're in")
+        val syncedAt = prefs.getLong("syncedAt", 0)
+        val age = (System.currentTimeMillis() - syncedAt) / 60000
+        views.setTextViewText(R.id.brief_widget_age, if (signedIn && syncedAt > 0 && age > 5) "as of ${age}m ago" else "")
+        val question = prefs.getString("questionId", "")
+        val questionLink = open(context, if (question.isNullOrEmpty()) "brief://inbox" else "brief://question/$question", id + 100000)
+        views.setOnClickPendingIntent(R.id.brief_widget_counts, questionLink)
+        views.setOnClickPendingIntent(R.id.brief_widget_details, questionLink)
+        views.setOnClickPendingIntent(R.id.brief_widget_unfiled, open(context, "brief://inbox", id + 200000))
+      }
       manager.updateAppWidget(id, views)
     }
   }

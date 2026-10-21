@@ -11,7 +11,7 @@ import android.service.quicksettings.TileService
 class BriefQuickTile : TileService() {
   override fun onStartListening() {
     val waiting = getSharedPreferences("brief-system", Context.MODE_PRIVATE).getInt("waiting", 0)
-    qsTile?.apply { state = Tile.STATE_ACTIVE; label = "dump · brief"; if (Build.VERSION.SDK_INT >= 29) subtitle = if (waiting > 0) "$waiting needs you" else ""; updateTile() }
+    qsTile?.apply { state = Tile.STATE_ACTIVE; label = "dump"; if (Build.VERSION.SDK_INT >= 29) subtitle = if (waiting > 0) "$waiting needs you" else "brief"; updateTile() }
   }
   override fun onClick() {
     val launch = packageManager.getLaunchIntentForPackage(packageName)!!.apply { action = Intent.ACTION_VIEW; data = Uri.parse("brief://capture"); flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP }

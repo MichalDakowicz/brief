@@ -15,7 +15,7 @@ export type Message = { id: string; chat_id: string; role: 'user' | 'agent' | 't
 export type Approval = { id: string; chat_id: string; command: string; state: 'waiting' | 'allowed' | 'denied'; answered_at: string | null };
 export type Attachment = { id: string; brief_id: string | null; chat_id: string | null; storage_path: string; name: string; mime_type: string; size_bytes: number };
 export type Settings = { user_id: string; selected_pc_id: string | null; default_kind: Kind; kind_order: Kind[]; default_agent: Chat['agent']; default_access: Chat['access']; preferences: Record<string, unknown>; search_order: string };
-export type Route = { screen: 'dump' | 'projects' | 'inbox' | 'chats' | 'desk' } | { screen: 'project'; id: string } | { screen: 'brief'; id: string } | { screen: 'chat'; id: string } | { screen: 'new-chat'; briefIds?: string[] } | { screen: 'settings'; section?: string } | { screen: 'search'; projectId?: string };
+export type Route = { screen: 'dump' | 'projects' | 'inbox' | 'chats' } | { screen: 'desk'; pair?: boolean } | { screen: 'project'; id: string } | { screen: 'brief'; id: string; answer?: boolean } | { screen: 'chat'; id: string } | { screen: 'new-chat'; briefIds?: string[] } | { screen: 'settings'; section?: string } | { screen: 'search'; projectId?: string };
 
 export function age(iso: string) {
   const minutes = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));

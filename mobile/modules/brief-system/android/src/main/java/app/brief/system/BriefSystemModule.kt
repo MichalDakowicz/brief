@@ -38,7 +38,10 @@ class BriefSystemModule : Module() {
         .putInt("waiting", (snapshot["waiting"] as? Number)?.toInt() ?: 0)
         .putString("titles", JSONArray(snapshot["titles"] as? List<*> ?: emptyList<String>()).toString())
         .putString("questionId", snapshot["questionId"] as? String ?: "")
-        .putLong("syncedAt", System.currentTimeMillis()).apply()
+        .putBoolean("signedIn", snapshot["signedIn"] as? Boolean ?: false)
+        .putString("questionTitle", snapshot["questionTitle"] as? String ?: "")
+        .putString("questionProject", snapshot["questionProject"] as? String ?: "")
+        .putLong("syncedAt", (snapshot["syncedAt"] as? Number)?.toLong() ?: 0).apply()
       BriefWidget.updateAll(context)
     }
     AsyncFunction("pinWidget") {

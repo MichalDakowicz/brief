@@ -29,6 +29,8 @@ Current advisor results include the existing Auth warning that leaked-password p
 
 ## Remaining acceptance scope
 
+The current file-by-file design audit and repair ledger is [design/mobile/IMPLEMENTATION-AUDIT.md](../design/mobile/IMPLEMENTATION-AUDIT.md). It supersedes stale visual-gap descriptions below while preserving unfinished acceptance. On 21 October 2026 a freshly bundled standalone APK was installed on the connected phone. Cold-launch video confirms the complete unclipped chevron flight, vertical typing cursor after measured letters, larger 84 px entry shrinking only 8%, and the approved QR login icon. Brief process error logs were empty. These targeted checks do not establish acceptance for the other screens or all auth states.
+
 Follow `R00-index`: shell and undo/confirm; launch and every auth path; durable dump, filing and lately; projects and all list views; inbox and answers; brief properties/thread/history/media; chats/composer/tool boxes; pairing and desk; every settings section; search/filter/ask; share/crash/widget/quick tile; hold menus and their accessible alternatives.
 
 Desk-dependent flows require a working Brief host and trusted transport. MCP server implementation is deferred by user instruction; only the complete agent-facing contract is rewritten now. Never simulate agent work or present mock usage meters, runs, successful pairing or approvals as real.

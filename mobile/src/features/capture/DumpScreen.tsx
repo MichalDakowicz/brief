@@ -1,14 +1,15 @@
-import { View, TextInput, Pressable, StyleSheet, Image } from 'react-native';
+import { View, Pressable, StyleSheet, Image } from 'react-native';
 import { useState } from 'react';
 import * as Crypto from 'expo-crypto';
 import { useData, type Change } from '../data/DataProvider';
 import { useDraft } from '../data/useDraft';
 import { useNavigation } from '../navigation/Navigation';
-import { colors, fonts } from '../../design/tokens';
+import { colors } from '../../design/tokens';
 import { Text } from '../../ui/Text';
 import { IconButton } from '../../ui/IconButton';
 import { Button } from '../../ui/Button';
 import { Page } from '../../ui/Page';
+import { CaptureInput } from './CaptureInput';
 import { FilingChips } from './FilingChips';
 import { BriefRow } from '../briefs/BriefRow';
 import { useBriefActions } from '../briefs/useBriefActions';
@@ -17,9 +18,10 @@ import { parseDump, guessKind } from '../../lib/dump';
 import type { Kind } from '../../lib/model';
 import { pickPicture } from '../briefs/useMedia';
 
-export function DumpScreen({ raw, projectId }: { raw: boolean; projectId?: string }) {
+export function DumpScreen({ raw, projectId, onRawChange }: { raw: boolean; projectId?: string; onRawChange?: (raw: boolean) => void }) {
   const store = useData(); const nav = useNavigation(); const ui = useUI(); const actions = useBriefActions();
   const [draft, setDraft, ready] = useDraft(`dump:${projectId ?? 'home'}`, { text: '', projectIds: projectId ? [projectId] : [] as string[], kind: store.data.user_settings[0]?.default_kind ?? 'idea' as Kind, explicitKind: false, picture: null as { base64: string; mime: string; name: string } | null });
+  const [selection, setSelection] = useState({ start: 0, end: 0 }); const [pasteCount, setPasteCount] = useState(0);
   const [busy, setBusy] = useState(false); const [held, setHeld] = useState<string[]>([]);
   const parsed = parseDump(draft.text, raw);
   const drop = async () => {
@@ -42,15 +44,18 @@ export function DumpScreen({ raw, projectId }: { raw: boolean; projectId?: strin
     } catch (err) { ui.toast({ text: String(err), tone: 'error' }); }
     finally { setBusy(false); }
   };
-  const lately = store.data.briefs.filter(b => !projectId || b.project_id === projectId).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 20);
-  return <Page><View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}><Pressable accessibilityRole="button" accessibilityLabel="you and settings" onPress={() => nav.go({ screen: 'settings' })} style={styles.avatar}><Text size={14}>m</Text></Pressable></View>
-    <TextInput accessibilityLabel="what just hit you?" accessibilityHint={raw ? 'return adds a brief' : 'return adds a note'} placeholder={raw ? 'one thought per line' : 'what just hit you?'} placeholderTextColor={colors.quiet} multiline selectionColor={colors.live} value={draft.text} editable={ready} onChangeText={text => setDraft({ ...draft, text, kind: draft.explicitKind || store.data.user_settings[0]?.preferences.guessKind === false ? draft.kind : guessKind(text) === 'idea' ? store.data.user_settings[0]?.default_kind ?? 'idea' : guessKind(text) })} style={styles.input} />
+  const lately = store.data.briefs.filter(b => !b.archived && (!projectId || b.project_id === projectId)).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 20);
+  const toolbar = held.length ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}><Button label={`send ${held.length}`} onPress={() => nav.go({ screen: 'new-chat', briefIds: held })} tone="live" /><Button label="copy" onPress={() => { void actions.copy(lately.filter(b => held.includes(b.id))); }} /><Button label="drop" onPress={() => { void actions.drop(lately.filter(b => held.includes(b.id))); setHeld([]); }} tone="rose" /><IconButton name="close" label="clear held" onPress={() => setHeld([])} /></View> : undefined;
+  return <Page footer={toolbar}><View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}><Pressable accessibilityRole="button" accessibilityLabel="you and settings" onPress={() => nav.go({ screen: 'settings' })} style={styles.avatar}><Text size={14}>{String(store.data.profiles[0]?.display_name || 'you')[0]?.toLowerCase()}</Text></Pressable></View>
+    {!!pasteCount && !raw && <Text mono size={12} color={colors.live} onPress={() => { onRawChange?.(true); setPasteCount(0); }}>split into {pasteCount} briefs?</Text>}
+    <CaptureInput value={draft.text} raw={raw} editable={ready} onSelection={setSelection} onPasteLines={setPasteCount} onChange={text => setDraft({ ...draft, text, kind: draft.explicitKind || store.data.user_settings[0]?.preferences.guessKind === false ? draft.kind : guessKind(text) === 'idea' ? store.data.user_settings[0]?.default_kind ?? 'idea' : guessKind(text) })} />
     {draft.picture && <Pressable accessibilityRole="button" accessibilityLabel="remove picture from draft" onPress={() => setDraft({ ...draft, picture: null })}><Image source={{ uri: `data:${draft.picture.mime};base64,${draft.picture.base64}` }} style={{ width: 96, height: 96, borderRadius: 16 }} /></Pressable>}
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><IconButton name="picture" label="add picture" onPress={() => { void pickPicture().then(asset => { if (asset?.base64) setDraft({ ...draft, picture: { base64: asset.base64, mime: asset.mimeType ?? 'image/jpeg', name: asset.fileName ?? 'picture.jpg' } }); }).catch(err => ui.toast({ text: String(err), tone: 'error' })); }} style={{ backgroundColor: colors.panel }} /><Text mono muted size={13} style={{ flex: 1 }}>{raw ? 'return · new brief' : 'return · new note'}</Text><Button label={raw && parsed.length > 1 ? `drop ${parsed.length}` : 'drop'} icon="dump" tone="live" disabled={!parsed.length || !ready} busy={busy} onPress={() => { void drop(); }} style={{ minHeight: 44, paddingVertical: 8 }} /></View>
-    <FilingChips projectIds={draft.projectIds} kind={draft.kind} onProjects={projectIds => setDraft({ ...draft, projectIds })} onKind={kind => setDraft({ ...draft, kind, explicitKind: true })} />
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><IconButton name="picture" label="add picture" onPress={() => { void pickPicture().then(asset => { if (asset?.base64) setDraft({ ...draft, picture: { base64: asset.base64, mime: asset.mimeType ?? 'image/jpeg', name: asset.fileName ?? 'picture.jpg' } }); }).catch(err => ui.toast({ text: String(err), tone: 'error' })); }} style={{ backgroundColor: colors.panel }} />{selection.end > selection.start ? <View style={{ flex: 1, flexDirection: 'row', gap: 4 }}>{['**', '*'].map(mark => <Button key={mark} label={mark === '**' ? 'B' : 'I'} onPress={() => { const { start, end } = selection; setDraft({ ...draft, text: draft.text.slice(0, start) + mark + draft.text.slice(start, end) + mark + draft.text.slice(end) }); setSelection({ start: 0, end: 0 }); }} style={{ minHeight: 36, paddingVertical: 4, paddingHorizontal: 12 }} />)}</View> : <Text mono muted size={13} style={{ flex: 1 }}>{raw ? 'return · next brief' : 'return · new note'}</Text>}<Button label={raw && parsed.length > 1 ? `drop ${parsed.length}` : 'drop'} icon="dump" tone="live" disabled={!parsed.length || !ready} busy={busy} onPress={() => { void drop(); }} style={{ minHeight: 44, paddingVertical: 8 }} /></View>
+    <FilingChips guessed={!draft.explicitKind && !!draft.text && store.data.user_settings[0]?.preferences.guessKind !== false} projectIds={draft.projectIds} kind={draft.kind} onProjects={projectIds => setDraft({ ...draft, projectIds })} onKind={kind => setDraft({ ...draft, kind, explicitKind: true })} />
     <Text mono muted size={12} style={{ marginTop: 12 }}>lately</Text>
-    {!lately.length && <Text mono muted size={13}>what hits you lands here</Text>}{lately.map(b => <BriefRow key={b.id} brief={b} lately held={held.includes(b.id)} onHold={() => setHeld(old => old.includes(b.id) ? old.filter(id => id !== b.id) : [...old, b.id])} onMenu={() => actions.menu(b)} />)}
-    {!!held.length && <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}><Button label={`send ${held.length}`} onPress={() => nav.go({ screen: 'new-chat', briefIds: held })} tone="live" /><Button label="copy" onPress={() => { void actions.copy(lately.filter(b => held.includes(b.id))); }} /><Button label="drop" onPress={() => { void actions.drop(lately.filter(b => held.includes(b.id))); setHeld([]); }} tone="rose" /><IconButton name="close" label="clear held" onPress={() => setHeld([])} /></View>}
+    {!lately.length && <View style={{ paddingVertical: 30, gap: 6 }}><Text size={16}>nothing caught yet</Text><Text mono muted size={12}>type above · drop when it&apos;s in</Text></View>}{lately.map(b => <BriefRow key={b.id} brief={b} lately selecting={!!held.length} held={held.includes(b.id)} onHold={() => setHeld(old => old.includes(b.id) ? old.filter(id => id !== b.id) : [...old, b.id])} onMenu={() => actions.menu(b)} />)}
+    {lately.length === 20 && <Text mono muted size={12}>older briefs live in projects and the inbox</Text>}
+
   </Page>;
 }
-const styles = StyleSheet.create({ avatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.plate, alignItems: 'center', justifyContent: 'center' }, input: { minHeight: 190, paddingTop: 28, paddingBottom: 16, fontFamily: fonts.medium, fontSize: 24, lineHeight: 31, color: colors.text, textAlignVertical: 'top' } });
+const styles = StyleSheet.create({ avatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.plate, alignItems: 'center', justifyContent: 'center' } });

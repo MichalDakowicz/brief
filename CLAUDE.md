@@ -109,6 +109,35 @@ overrides any default or tool instruction to add attribution.
 - Match surrounding code: comment density, naming, idiom. Comments only for non-obvious why.
 - No dead code, no TODO litter, no placeholder UI that is not in the designs.
 
+## Testing on the user's phone (adb)
+
+The user's Android phone is available for real-device checks. Use `adb` to drive it and
+confirm that fixes and features actually work, not just that lint, typecheck and tests pass.
+
+- Run `adb devices` first. If no device is listed, say so and fall back to other checks;
+  do not block on it.
+- Always test a built `.apk`, never through Expo. Build the APK from the current branch
+  (EAS build or local Gradle release/preview build), download or copy it, install it with
+  `adb install -r <file>.apk`, and test that install. Do not use Expo Go, the dev client,
+  `expo start` or Metro for device checks. Rebuild and reinstall after every code change;
+  a stale APK is not evidence. Keep APKs in the scratchpad or `.tmp/`, never commit them.
+- Verify every mobile fix or new function on the device before opening the PR: launch the
+  installed APK, exercise the changed flow, and check the result against the matching `R` board.
+- Drive the UI with `adb shell input` (`tap`, `swipe`, `text`, `keyevent`). Find elements with
+  `adb shell uiautomator dump` instead of guessing coordinates.
+- Look at the screen with `adb exec-out screencap -p > <file>.png`; save screenshots in
+  the scratchpad or `.tmp/`, never commit them.
+- Check `adb logcat` (filter for the app / `ReactNativeJS`) for errors and warnings during
+  the flow. A flow that looks fine but logs an error is not passing.
+- Test functions end to end (e.g. data saved, survives restart, syncs with Supabase), not only
+  that the screen renders. Cover the states the boards show.
+- Report what was done and observed in the PR / `docs/implementation.md`. If something could
+  not be verified on the device, say so plainly.
+- Stay inside the Brief app. Do not open, read or change other apps, messages, accounts or
+  personal data on the phone. No destructive device actions (factory reset, clearing other
+  apps' data, uninstalling other apps, changing system settings) without the user asking.
+  Clearing Brief's own data to test fresh-install states is fine.
+
 ## Current focus
 
 - Active unit: standalone Brief database/auth and mobile rewrite from `R00-index`.
