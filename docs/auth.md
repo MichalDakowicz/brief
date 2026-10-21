@@ -31,7 +31,7 @@ Local `supabase/config.toml` records desired auth behavior. Its provider flags s
 
 ## Client behavior
 
-OAuth uses the system browser and PKCE. The callback exchanges a single-use code, never accepts a user ID as a session, and rejects unrelated paths/origins. Cancellation returns to sign-in without an error toast. Native refresh tokens use secure storage; the web preview uses browser storage. Session refresh follows app foreground state. Signing out clears account-local cached data and drafts while preserving server briefs.
+OAuth uses the system browser and PKCE. The callback exchanges a single-use code, never accepts a user ID as a session, and rejects unrelated paths/origins. Cancellation returns to sign-in without an error toast. Native refresh tokens use secure storage; the web preview uses browser storage. Session refresh follows app foreground state. Signing out unmounts the account's live state and clears widget contents while preserving server briefs. Account-separated drafts/cache/outbox remain on the device for that account's next sign-in; another account never loads them.
 
 Email is trimmed and lowercased. Sign-in never silently creates an account. Supabase intentionally returns ambiguous invalid-credentials errors; the app must not claim it can distinguish an unknown email from a wrong password. Create and password recovery follow Supabase's anti-enumeration behavior rather than exposing whether an email exists.
 
