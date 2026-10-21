@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>brief · redesign index</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#F1F2F3}a:hover{color:#A3E635}
+</style>
+</helmet>
+<div style="width: 1280px; height: 640px; box-sizing: border-box; padding: 52px 64px; background: #0E0F11; color: #F1F2F3; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px">
+
+<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #9B9FA6">redesign · index</span>
+<h1 style="margin: 0; font-size: 38px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.12">screen by screen, as deltas.</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #C8CBD0">Each board is one element that was added, changed, removed or moved — drawn in every state it can be in, with exactly where it lives and what it replaces. Components are drawn once and referenced by id from every screen that uses them. <a href="Redesign.dc.html" style="text-underline-offset: 3px">method</a></p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #9B9FA6">working assumptions</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px">
+<span style="background: rgba(163,230,53,.14); color: #A3E635; border-radius: 999px; padding: 4px 11px">phone first · web &amp; desktop after</span>
+<span style="background: #1C1F23; border-radius: 999px; padding: 4px 11px">look · signal</span>
+<span style="background: #1C1F23; border-radius: 999px; padding: 4px 11px; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #A3E635"></span>live colour · lime, until you pick</span>
+<span style="background: #1C1F23; border-radius: 999px; padding: 4px 11px">phone nav · 1–4–1</span>
+<span style="background: #1C1F23; border-radius: 999px; padding: 4px 11px">pc + tablet · rail</span>
+<span style="background: #1C1F23; border-radius: 999px; padding: 4px 11px">Geist + Geist Mono</span>
+<span style="background: #1C1F23; border-radius: 999px; padding: 4px 11px">figures only behind more</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #9B9FA6">change type</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px">
+<span style="background: rgba(163,230,53,.14); color: #A3E635; border-radius: 999px; padding: 3px 10px">added</span>
+<span style="background: #2E3238; border-radius: 999px; padding: 3px 10px">changed</span>
+<span style="background: rgba(251,113,133,.14); color: #FB7185; border-radius: 999px; padding: 3px 10px">removed</span>
+<span style="background: rgba(251,191,36,.14); color: #FBBF24; border-radius: 999px; padding: 3px 10px">moved</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #9B9FA6">status</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px">
+<span style="box-shadow: inset 0 0 0 1px #3A3F46; border-radius: 999px; padding: 3px 10px; color: #9B9FA6">todo</span>
+<span style="background: #2E3238; border-radius: 999px; padding: 3px 10px">drawn</span>
+<span style="background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 3px 10px">approved</span>
+<span style="background: #A3E635; color: #0E0F11; border-radius: 999px; padding: 3px 10px">built</span>
+</div>
+</div>
+</div>
+</div>
+
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 8px">
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; padding: 0 14px 6px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #9B9FA6"><span>#</span><span>screen</span><span>now</span><span>deltas</span><span>status</span></div>
+<div style="display: flex; flex-direction: column; gap: 3px; font-size: 14px">
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">00</span><span>shell · nav, toasts, confirm</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ001 – 003</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">01</span><span>login</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ101 – 103</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">02</span><span>dump · capture home</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ201 – 203</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">03</span><span>projects · project detail</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ301 – 303</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">04</span><span>inbox · needs you + to brief</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ401 – 403</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">05</span><span>brief · was entry</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ501 – 502</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">06</span><span>chat · composer, mcp badge</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ601 – 603</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">07</span><span>chats</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ701 – 702</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">08</span><span>desk · pairing</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ801 – 802</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">09</span><span>you · settings</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ901 – 903</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">10</span><span>search · filters and asking</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ1001 – 1002</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">11</span><span>capture · share sheet</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ1101 – 1103</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+<div style="display: grid; grid-template-columns: 44px 1fr 110px 120px 92px; column-gap: 12px; align-items: center; height: 34px; padding: 0 14px; background: #1C1F23; border-radius: 12px"><span style="font-family: 'Geist Mono', monospace; color: #9B9FA6">12</span><span>menus · long-press</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #C8CBD0">phone</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">δ1201 – 1202</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #F1F2F3; color: #0E0F11; border-radius: 999px; padding: 2px 9px; justify-self: start">approved</span></div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

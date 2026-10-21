@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>brief · motion samples</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#F1F2F3}a:hover{color:#A3E635}
+.spin{animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(251,191,36,.55)}100%{box-shadow:0 0 0 8px rgba(251,191,36,0)}}
+.cr{display:inline-block;width:2px;height:15px;background:#A3E635;border-radius:1px;vertical-align:-3px;margin-left:2px;box-shadow:0 0 8px rgba(163,230,53,.8);animation:crb 1s steps(1) infinite}
+@keyframes crb{0%,55%{opacity:1}56%,100%{opacity:0}}
+.e{animation-duration:5s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+.ba-text{animation-name:baText}
+@keyframes baText{0%,22%{opacity:1;transform:translateY(0)}32%{opacity:0;transform:translateY(-34px)}33%,92%{opacity:0;transform:translateY(0)}100%{opacity:1}}
+.ba-send{animation-name:baSend}
+@keyframes baSend{0%,18%{transform:scale(1)}22%{transform:scale(.88)}28%,100%{transform:scale(1)}}
+.ba-row{animation-name:baRow}
+@keyframes baRow{0%,24%{opacity:0;transform:translateY(46px) scale(.97)}36%{opacity:1;transform:translateY(0) scale(1)}90%{opacity:1}100%{opacity:0}}
+.ba-q{animation-name:baQ}
+@keyframes baQ{0%,36%{opacity:0}40%,60%{opacity:1}64%,100%{opacity:0}}
+.ba-r{animation-name:baR}
+@keyframes baR{0%,62%{opacity:0;transform:scale(.9)}68%,90%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.mb-in{animation-name:mbIn}
+@keyframes mbIn{0%,8%{opacity:0;transform:translateY(8px) scale(.96)}18%,88%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0}}
+.mb-corner{animation-name:mbCorner;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes mbCorner{0%,12%{transform:rotate(-120deg) translate(10px,-30px);stroke:#F1F2F3}22%{stroke:#A3E635}32%{transform:rotate(0) translate(0,0)}70%{stroke:#A3E635}84%,100%{transform:rotate(0) translate(0,0);stroke:#F1F2F3}}
+.mb-wait{animation-name:mbWait}
+@keyframes mbWait{0%,16%{opacity:0}18%,40%{opacity:1}42%,100%{opacity:0}}
+.mb-c1{animation-name:mbC1}
+@keyframes mbC1{0%,42%{opacity:0;transform:translateY(4px)}47%,88%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+.mb-c2{animation-name:mbC2}
+@keyframes mbC2{0%,46%{opacity:0;transform:translateY(4px)}51%,88%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+.ny-a{animation-name:nyA}
+@keyframes nyA{0%,30%{transform:translateY(0)}44%,88%{transform:translateY(54px)}100%{transform:translateY(0)}}
+.ny-c{animation-name:nyC}
+@keyframes nyC{0%,30%{transform:translateY(0)}44%,88%{transform:translateY(-108px)}100%{transform:translateY(0)}}
+.ny-run{animation-name:nyRun}
+@keyframes nyRun{0%,26%{opacity:1}32%,92%{opacity:0}100%{opacity:1}}
+.ny-you{animation-name:nyYou}
+@keyframes nyYou{0%,26%{opacity:0}32%,92%{opacity:1}100%{opacity:0}}
+.db-line{animation-name:dbLine}
+@keyframes dbLine{0%,22%{width:0;opacity:1}40%{width:100%;opacity:1}62%{width:100%;opacity:0}100%{width:0;opacity:0}}
+.db-run{animation-name:dbRun}
+@keyframes dbRun{0%,38%{opacity:1}44%,94%{opacity:0}100%{opacity:1}}
+.db-done{animation-name:dbDone}
+@keyframes dbDone{0%,38%{opacity:0;transform:scale(.9)}46%,94%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.db-sub{animation-name:dbSub}
+@keyframes dbSub{0%,44%{opacity:0;transform:translateY(-8px)}56%,94%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+.nv-plate{animation-name:nvPlate}
+@keyframes nvPlate{0%,30%{transform:translateX(0)}42%,80%{transform:translateX(100%)}92%,100%{transform:translateX(0)}}
+.cm-menu{animation-name:cmMenu;transform-origin:0 0}
+@keyframes cmMenu{0%,12%{opacity:0;transform:scale(.94)}20%,78%{opacity:1;transform:scale(1)}84%,100%{opacity:0;transform:scale(.98)}}
+.cm-i1{animation-name:cmI1}.cm-i2{animation-name:cmI2}.cm-i3{animation-name:cmI3}.cm-i4{animation-name:cmI4}
+@keyframes cmI1{0%,15%{opacity:0;transform:translateY(-3px)}21%,100%{opacity:1;transform:translateY(0)}}
+@keyframes cmI2{0%,17%{opacity:0;transform:translateY(-3px)}23%,100%{opacity:1;transform:translateY(0)}}
+@keyframes cmI3{0%,19%{opacity:0;transform:translateY(-3px)}25%,100%{opacity:1;transform:translateY(0)}}
+@keyframes cmI4{0%,21%{opacity:0;transform:translateY(-3px)}27%,100%{opacity:1;transform:translateY(0)}}
+.cm-hl{animation-name:cmHl}
+@keyframes cmHl{0%,36%{transform:translateY(0)}44%,78%{transform:translateY(36px)}100%{transform:translateY(36px)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 900px; box-sizing: border-box; padding: 56px 64px; background: #0E0F11; color: #F1F2F3; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #9B9FA6">visual guide · motion samples · they loop</span>
+<h1 style="margin: 0; font-size: 38px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15">small moments that make it feel alive.</h1>
+</div>
+<button type="button" onClick="{{replay}}" style="height: 44px; padding: 0 20px; background: #1C1F23; border: 1px solid #33373E; border-radius: 999px; color: #F1F2F3; font-family: 'Geist Mono', monospace; font-size: 13px; cursor: pointer">replay all</button>
+</header>
+
+<sc-if value="{{show}}" hint-placeholder-val="{{true}}">
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; height: 250px; background: #16181B; border-radius: 22px; overflow: hidden">
+<div class="e ba-row" style="position: absolute; left: 16px; right: 16px; top: 34px; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 12px; background: #23262B; border-radius: 14px; font-size: 14px">
+<span style="flex: 1">fix auth redirect loop</span>
+<span style="position: relative; width: 82px; height: 22px">
+<span class="e ba-q" style="position: absolute; right: 0; top: 0; font-family: 'Geist Mono', monospace; font-size: 11px; background: #1F2226; color: #9B9FA6; padding: 3px 9px; border-radius: 999px">queued</span>
+<span class="e ba-r" style="position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: 5px; font-family: 'Geist Mono', monospace; font-size: 11px; background: rgba(163,230,53,.12); color: #A3E635; padding: 3px 9px; border-radius: 999px"><svg class="spin" width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="#2C3036" stroke-width="2.5"></circle><path d="M8 2a6 6 0 0 1 6 6" stroke="#A3E635" stroke-width="2.5" stroke-linecap="round"></path></svg>running</span>
+</span>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 16px; height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 16px; background: #1F2226; border: 1px solid #2C3036; border-radius: 999px; font-size: 14px">
+<span class="e ba-text" style="flex: 1">fix auth redirect loop</span>
+<span class="e ba-send" style="width: 38px; height: 38px; border-radius: 999px; background: #A3E635; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(163,230,53,.35)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#0E0F11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"></path></svg></span>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 16px; font-weight: 600">brief it</b><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #9B9FA6">240 ms lift · word retypes</span></div>
+<span style="font-size: 13px; line-height: 1.5; color: #C8CBD0">The text leaves the composer and lands as a row; its state goes queued, then running when the desk takes it.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; height: 250px; background: #16181B; border-radius: 22px; overflow: hidden; padding: 22px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.5">
+<span style="color: #C8CBD0">Checking whether this was already logged…</span>
+<div class="e mb-in" style="align-self: flex-start; display: flex; flex-direction: column; gap: 9px; background: linear-gradient(#1D2024, #1D2024) padding-box, linear-gradient(120deg, rgba(163,230,53,.7), rgba(163,230,53,.05) 60%) border-box; border: 1px solid transparent; border-radius: 16px; padding: 10px 14px; box-shadow: 0 8px 30px rgba(163,230,53,.12)">
+<span style="display: flex; align-items: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 120 120" fill="none" stroke="#F1F2F3" stroke-width="10" aria-hidden="true" style="overflow: visible"><path d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36" stroke-linejoin="round"></path><path class="e mb-corner" d="M35.03 45.03L52 62L35.03 78.97"></path><path d="M62 79H88"></path></svg><b style="font-family: 'Geist Mono', monospace; font-weight: 500">brief</b><span style="color: #9B9FA6">search</span>"auth redirect"<span class="e mb-wait"><span class="cr"></span></span></span>
+<span style="display: flex; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px"><span class="e mb-c1" style="background: #2A2E34; border-radius: 999px; padding: 3px 10px">fix auth redirect loop</span><span class="e mb-c2" style="background: #2A2E34; border-radius: 999px; padding: 3px 10px">oauth callback 500</span></span>
+</div>
+<span style="color: #6E737B; font-family: 'Geist Mono', monospace; font-size: 12px">github · list_pulls · plain line</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 16px; font-weight: 600">mcp badge</b><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #9B9FA6">160 ms in · 600 ms flip</span></div>
+<span style="font-size: 13px; line-height: 1.5; color: #C8CBD0">brief calling itself gets its mark: the prompt flips in lime, a caret waits, results type in. Other tools stay a plain line.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; height: 250px; background: #16181B; border-radius: 22px; overflow: hidden">
+<div style="position: absolute; left: 16px; right: 16px; top: 22px; height: 162px">
+<div class="e ny-a" style="position: absolute; left: 0; right: 0; top: 0; height: 48px; display: flex; align-items: center; padding: 0 12px; border-radius: 14px; font-size: 14px; color: #C8CBD0">rebuild apk, new icon<span style="flex: 1"></span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; background: #1F2226; color: #9B9FA6; padding: 3px 9px; border-radius: 999px">queued</span></div>
+<div class="e ny-a" style="position: absolute; left: 0; right: 0; top: 54px; height: 48px; display: flex; align-items: center; padding: 0 12px; border-radius: 14px; font-size: 14px; color: #C8CBD0">cosmic colour for the hub</div>
+<div class="e ny-c" style="position: absolute; left: 0; right: 0; top: 108px; height: 48px; display: flex; align-items: center; padding: 0 12px; background: #23262B; border-radius: 14px; font-size: 14px">pick the auth provider<span style="flex: 1"></span>
+<span style="position: relative; width: 92px; height: 22px">
+<span class="e ny-run" style="position: absolute; right: 0; top: 0; font-family: 'Geist Mono', monospace; font-size: 11px; background: rgba(163,230,53,.12); color: #A3E635; padding: 3px 9px; border-radius: 999px">running</span>
+<span class="e ny-you" style="position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 11px; background: rgba(251,191,36,.14); color: #FBBF24; padding: 3px 9px; border-radius: 999px"><span class="ring" style="width: 6px; height: 6px; border-radius: 50%; background: #FBBF24"></span>needs you</span>
+</span>
+</div>
+</div>
+<span style="position: absolute; left: 28px; bottom: 18px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #9B9FA6">+ notification · desk shows 1</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 16px; font-weight: 600">needs you</b><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #9B9FA6">220 ms to the top</span></div>
+<span style="font-size: 13px; line-height: 1.5; color: #C8CBD0">When an agent asks a question, the row rises to the top of the list and its state turns amber with a soft pulse.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; height: 250px; background: #16181B; border-radius: 22px; overflow: hidden">
+<div style="position: absolute; left: 16px; right: 16px; top: 60px; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 14px; background: #1C1F23">
+<div style="display: flex; align-items: center; font-size: 14px">split view divider snaps<span style="flex: 1"></span>
+<span style="position: relative; width: 84px; height: 22px">
+<span class="e db-run" style="position: absolute; right: 0; top: 0; font-family: 'Geist Mono', monospace; font-size: 11px; background: rgba(163,230,53,.12); color: #A3E635; padding: 3px 9px; border-radius: 999px">running</span>
+<span class="e db-done" style="position: absolute; right: 0; top: 0; font-family: 'Geist Mono', monospace; font-size: 11px; background: #2A2E34; color: #E4E6E8; padding: 3px 9px; border-radius: 999px">debriefed</span>
+</span>
+</div>
+<span class="e db-sub" style="display: flex; align-items: center; gap: 8px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #9B9FA6"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#2A2E34"></circle><path d="M5 8.2l2 2 4-4.4" stroke="#F1F2F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>run 1 · michu-pc · 14:02 · build ok</span>
+<span style="position: relative; height: 2px"><span class="e db-line" style="position: absolute; left: 0; top: 0; height: 2px; background: #A3E635; border-radius: 1px; box-shadow: 0 0 10px rgba(163,230,53,.8)"></span></span>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 16px; font-weight: 600">debrief lands</b><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #9B9FA6">300 ms line · drop in</span></div>
+<span style="font-size: 13px; line-height: 1.5; color: #C8CBD0">A lit line runs under the row, the word changes to debriefed, and the result drops into its stack.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; height: 250px; background: #16181B; border-radius: 22px; overflow: hidden; display: flex; align-items: flex-end; padding: 0 16px 20px; box-sizing: border-box; gap: 10px">
+<div style="position: relative; isolation: isolate; flex: 1; display: flex; height: 54px; background: #1C1F23; border: 1px solid #33373E; border-radius: 999px; padding: 5px; box-sizing: border-box">
+<span class="e nv-plate" style="position: absolute; left: 5px; top: 5px; bottom: 5px; width: calc(50% - 5px); background: #F1F2F3; border-radius: 999px"></span>
+<span style="position: relative; flex: 1; display: flex; align-items: center; justify-content: center; color: #FFFFFF; mix-blend-mode: difference; font-size: 15px; font-weight: 600">briefing</span>
+<span style="position: relative; flex: 1; display: flex; align-items: center; justify-content: center; color: #FFFFFF; mix-blend-mode: difference; font-size: 15px; font-weight: 600">desk</span>
+</div>
+<span style="width: 54px; height: 54px; flex: none; border-radius: 999px; background: #A3E635; color: #0E0F11; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; box-shadow: 0 6px 22px rgba(163,230,53,.35)">+</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 16px; font-weight: 600">nav switch</b><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #9B9FA6">180 ms plate</span></div>
+<span style="font-size: 13px; line-height: 1.5; color: #C8CBD0">The plate slides between the halves and the words invert under it; the content cross-fades, no page slide.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; height: 250px; background: #16181B; border-radius: 22px; overflow: hidden">
+<div style="position: absolute; left: 16px; right: 16px; top: 26px; height: 46px; display: flex; align-items: center; padding: 0 12px; background: #1C1F23; border-radius: 14px; font-size: 14px">rebuild apk with the new icon</div>
+<svg width="14" height="20" viewBox="0 0 14 20" aria-hidden="true" style="position: absolute; left: 92px; top: 42px"><path d="M1 1 L1 16 L5 12 L8 19 L10 18 L7 11 L12 11 Z" fill="#F1F2F3" stroke="#0E0F11" stroke-width="1"></path></svg>
+<div class="e cm-menu" style="position: absolute; left: 100px; top: 52px; width: 210px; background: rgba(32,35,40,0.97); border: 1px solid #33373E; border-radius: 16px; box-shadow: 0 22px 50px rgba(0,0,0,.55); padding: 6px; font-size: 13px">
+<span class="e cm-hl" style="position: absolute; left: 6px; right: 6px; top: 6px; height: 34px; background: #33373E; border-radius: 10px"></span>
+<div class="e cm-i1" style="position: relative; height: 34px; display: flex; align-items: center; padding: 0 10px">cancel</div>
+<div class="e cm-i2" style="position: relative; height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px">open<span style="font-family: 'Geist Mono', monospace; font-size: 10px; color: #9B9FA6">enter</span></div>
+<div class="e cm-i3" style="position: relative; height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px">move to project<span style="color: #9B9FA6">›</span></div>
+<div class="e cm-i4" style="position: relative; height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; color: #FB7185">drop<span style="font-family: 'Geist Mono', monospace; font-size: 10px">del</span></div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 16px; font-weight: 600">right-click menu</b><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #9B9FA6">120 ms in · 80 ms out</span></div>
+<span style="font-size: 13px; line-height: 1.5; color: #C8CBD0">Grows from the pointer, items settle in a quick stagger, the highlight glides between them.</span>
+</div>
+
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+componentWillUnmount() { clearTimeout(this.t2); }
+replay() { this.setState({ hidden: true }); clearTimeout(this.t2); this.t2 = setTimeout(() => this.setState({ hidden: false }), 50); }
+renderVals() { const hidden = !!(this.state && this.state.hidden); return { show: !hidden, replay: () => this.replay() }; }
+}
+</script>
+</body>
+</html>

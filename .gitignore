@@ -1,0 +1,26 @@
+# reference clone of the old app
+/cellar/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# deps / builds
+node_modules/
+dist/
+build/
+.expo/
+web-build/
+out/
+*.tsbuildinfo
+
+# local tooling
+.claude/settings.local.json
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

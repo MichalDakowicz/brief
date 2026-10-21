@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>brief · rename checklist</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#171717}a:hover{color:#4D7C0F}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1100px; box-sizing: border-box; padding: 60px 64px; background: #FAFAFA; color: #171717; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #6B6B6B">11 · rename · cellar → brief</span>
+<h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15">store IDs first, everything else after.</h1>
+</div>
+<a href="https://github.com/MichalDakowicz/cellar" style="font-family: 'Geist Mono', monospace; font-size: 13px; text-underline-offset: 4px">github.com/MichalDakowicz/cellar</a>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid #171717; border-bottom: 1px solid #E5E5E5">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px 12px 0; border-right: 1px solid #E5E5E5"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">1</span><b style="font-size: 14px; font-weight: 600">app identity</b></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-right: 1px solid #E5E5E5"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">2</span><b style="font-size: 14px; font-weight: 600">data migration</b></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-right: 1px solid #E5E5E5"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">3</span><b style="font-size: 14px; font-weight: 600">mcp &amp; agents</b></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-right: 1px solid #E5E5E5"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">4</span><b style="font-size: 14px; font-weight: 600">assets</b></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-right: 1px solid #E5E5E5"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">5</span><b style="font-size: 14px; font-weight: 600">code, copy, docs</b></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0 12px 16px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">6</span><b style="font-size: 14px; font-weight: 600">repo</b></div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; row-gap: 36px">
+
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid #171717"><b style="font-size: 16px; font-weight: 600">1 · app identity</b><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6B6B">app.json · before any store build</span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">android package</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">com.michaldakowicz.cellar → .brief</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">name, slug, scheme</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">Cellar · cellar · cellar:// → brief · brief · brief://</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">iOS bundle id, when added</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">none yet → com.michaldakowicz.brief</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">push plugin + google-services</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">withCellarPush → withBriefPush · new Firebase Android app</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">desktop app</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">window title · tray name · autostart entry</span></span></div>
+</div>
+
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid #171717"><b style="font-size: 16px; font-weight: 600">2 · data migration</b><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6B6B">supabase/schema.sql</span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">entries table</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">cellar_entries → briefs</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">desk requests are runs</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">cellar_desk_requests → brief_runs</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">keep old names as views for one release</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">so installed cellar builds keep syncing</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">policies, functions, realtime channels</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">anything that names cellar_*</span></span></div>
+<span style="font-size: 12px; color: #6B6B6B; padding-top: 10px">Table names here are a proposal.</span>
+</div>
+
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid #171717"><b style="font-size: 16px; font-weight: 600">3 · mcp &amp; agents</b><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6B6B">mcp/</span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">server and tool names</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">cellar → brief · the mcp badge keys off this name</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">skill + one-line setup command</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">re-register under the new name</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">agent tokens keep working</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">accept both names for one release</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">tool copy</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">entry → brief in descriptions agents read</span></span></div>
+</div>
+
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid #171717"><b style="font-size: 16px; font-weight: 600">4 · assets</b><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6B6B">assets/ · npm run icons</span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">icon, adaptive, monochrome, favicon, notification</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">ring-and-blip → tucked prompt</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">splash + adaptive background</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">#09090b → #0A0A0A</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">notification colour</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">#64748b cellar slate → decided in the guide</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">bundled fonts</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">Spline Sans + IBM Plex Mono → Geist Mono + the chosen pair</span></span></div>
+</div>
+
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid #171717"><b style="font-size: 16px; font-weight: 600">5 · code, copy, docs</b><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6B6B">src/ · docs/</span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">UI vocabulary</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">entry → brief · shelf → projects · inbox stays inbox</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">everything lowercase</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">titles, buttons, tabs, settings</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">web hosting + page title</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">firebase.json site · manifest · &lt;title&gt;</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">README, UPDATE, CLAUDE.md, docs/desk/canvas</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">rewrite in brief's words</span></span></div>
+</div>
+
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid #171717"><b style="font-size: 16px; font-weight: 600">6 · repo &amp; open calls</b><span style="font-family: 'Geist Mono', monospace; font-size: 11px; padding: 1px 6px; border: 1px dashed #8A8A8A; border-radius: 999px">open</span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">rename the repo last</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">…/cellar → …/brief · GitHub redirects the old URL</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px solid #171717; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">own accounts, no link to ping <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6B6B">decided oct 15</span></span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">drop withPingSiblings · withPingSigning · share-sign-in · sign-in-return · pingApps · accounts move with the db</span></span></div>
+<div style="display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E5E5"><span style="width: 12px; height: 12px; border: 1px dashed #8A8A8A; margin-top: 3px; border-radius: 3px"></span><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">version numbering</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">new package = new listing · 1.0.0 or carry on from 1.16?</span></span></div>
+</div>
+
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

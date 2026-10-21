@@ -1,0 +1,182 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-20T22:28:00Z"
+ },
+ "title": "brief · redesign · desktop",
+ "launch": {
+  "page": "desktop",
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "desktop",
+   "name": "redesign - desktop"
+  }
+ ],
+ "boards": {
+  "D00-index.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1050,
+   "title": "desktop · index",
+   "page": "desktop"
+  },
+  "D001-window.dc.html": {
+   "x": 0,
+   "y": 1650,
+   "w": 1280,
+   "h": 2230,
+   "title": "D001 · desktop · the window",
+   "page": "desktop"
+  },
+  "D002-tray.dc.html": {
+   "x": 1360,
+   "y": 1650,
+   "w": 1280,
+   "h": 2302,
+   "title": "D002 · desktop · the tray",
+   "page": "desktop"
+  },
+  "D101-setup.dc.html": {
+   "x": 0,
+   "y": 4344,
+   "w": 1280,
+   "h": 3042,
+   "title": "D101 · desktop · first run · this pc's setup",
+   "page": "desktop"
+  },
+  "D801-desk-host.dc.html": {
+   "x": 0,
+   "y": 7816,
+   "w": 1280,
+   "h": 3340,
+   "title": "D801 · desktop · desk · the host",
+   "page": "desktop"
+  },
+  "D802-screen-host.dc.html": {
+   "x": 1360,
+   "y": 7816,
+   "w": 1280,
+   "h": 2893,
+   "title": "D802 · desktop · desk · the screen, from the inside",
+   "page": "desktop"
+  },
+  "D901-settings.dc.html": {
+   "x": 0,
+   "y": 11586,
+   "w": 1280,
+   "h": 3055,
+   "title": "D901 · desktop · settings · on this pc",
+   "page": "desktop"
+  },
+  "D1101-capture.dc.html": {
+   "x": 0,
+   "y": 15071,
+   "w": 1280,
+   "h": 3910,
+   "title": "D1101 · desktop · capture · from any app",
+   "page": "desktop"
+  }
+ },
+ "order": [
+  "D00-index.dc.html",
+  "D001-window.dc.html",
+  "D002-tray.dc.html",
+  "D101-setup.dc.html",
+  "D801-desk-host.dc.html",
+  "D802-screen-host.dc.html",
+  "D901-settings.dc.html",
+  "D1101-capture.dc.html"
+ ],
+ "notes": {
+  "d_shell": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "desktop",
+   "text": "00 · shell — the window, the tray · approved",
+   "x": 0,
+   "y": 1350,
+   "w": 240
+  },
+  "d_review_shell": {
+   "fill": "green",
+   "page": "desktop",
+   "x": 2720,
+   "y": 1650,
+   "w": 400,
+   "text": "desktop 00 · shell · approved oct 21\n\nsettled:\n· the window: the web app under a 34 title bar of its own; the hosting pill says hosting, idle, waits on you, paused, no internet or signed out; a click opens desk\n· closing goes to the tray by default, asked once; quit is its own action and says what stops\n· as many windows as you like, one brief behind them\n· the tray icon: the mark and one dot; its panel: quick dump, open brief, waits on you, running, night shift, pause, quit\n· settings → on this pc → the app: start with windows, closing, the tray, updates when idle\n\ndecided:\n· the hotkey from any app is alt shift b, the same as the extension\n· the quick dump opens by the cursor, and snips like windows' own tool: an app's window, one screen, or an area, attached to the brief → drawn in 11 · capture\n· later, in 11: snip an area has its own key, alt shift s, in the tray panel too\n\nnext: 01 · this pc's setup."
+  },
+  "d_setup": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "desktop",
+   "text": "01 · login · this pc's setup · approved",
+   "x": 0,
+   "y": 4044,
+   "w": 240
+  },
+  "d_review_setup": {
+   "fill": "green",
+   "page": "desktop",
+   "x": 1360,
+   "y": 4344,
+   "w": 400,
+   "text": "desktop 01 · this pc's setup · approved oct 21\n\nsettled:\n· google and github in the browser you already use; brief.app hands back by itself, nothing to copy\n· four steps: this pc · folders · agents · your phone; only the name is needed, the rest can wait\n· this pc: windows' name, lowercased; four tiles say what hosting means\n· folders: repos found by .git, matches say so, unticked ones are never read\n· agents: found here and set up from the app, a token each; no terminal line\n· your phone: a code, or ask the phone that's signed in\n· done: dump, one tip on the pill\n\ndecided:\n· folders: dev by default; also looking in documents and the desktop is a switch, off\n· another pc: host here too is the default; just a window is the other choice\n\nnext: 08 · desk as the host."
+  },
+  "d_desk": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "desktop",
+   "text": "08 · desk — the host, and its screen from the inside · approved",
+   "x": 0,
+   "y": 7516,
+   "w": 240
+  },
+  "d_review_desk": {
+   "fill": "green",
+   "page": "desktop",
+   "x": 2720,
+   "y": 7816,
+   "w": 400,
+   "text": "desktop 08 · desk · approved oct 21\n\nsettled:\n· the host's desk is the web's, plus a this pc tag, slots changed here only, folders to edit and open in explorer, a terminal or your editor\n· the aside: who's here with a menu each, local pages by their port, a test phone by usb\n· no internet: it all keeps running here\n· watched: a lime edge round every display, a pill with who and stop; the tray leads with your screen and can pause sharing for an hour\n· control: amber edge and pill, the other pointer named; your mouse or a key takes it back at once\n\ndecided:\n· control asks once per device: the first yes lets it in from then on; the pill says since when; take it back in settings → sharing or the device's menu\n· never shown starts with password apps and private windows, as drawn\n· new local pages share on their own; the toast offers keep it here; only web pages share\n\nnext: 09 · settings."
+  },
+  "d_settings": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "desktop",
+   "text": "09 · settings — on this pc · approved",
+   "x": 0,
+   "y": 11286,
+   "w": 240
+  },
+  "d_review_settings": {
+   "fill": "green",
+   "page": "desktop",
+   "x": 1360,
+   "y": 11586,
+   "w": 400,
+   "text": "desktop 09 · settings · approved oct 21\n\nsettled:\n· on this pc: the app, dump, display, notifications, keyboard, sharing\n· sharing: each device and what it may do with the screen, take back; the edge and pill stay on; never shown; local pages shared on their own, only web pages\n· keyboard: two keys from any app, the quick dump and snip an area (alt shift s, from 11); a taken key says by what\n· pc: devices and pairing leads with this pc; folders; bridge and logs\n· what's set on the host shows read-only on the phone and the web\n\ndecided:\n· a new device asks once to watch and once for control; one let in before comes straight in, even after signing in again\n· pings show inside brief while its window is focused, windows' own otherwise\n\nnext: 11 · capture."
+  },
+  "d_capture": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "desktop",
+   "text": "11 · capture — from any app, and snipping · approved",
+   "x": 0,
+   "y": 14771,
+   "w": 240
+  },
+  "d_review_capture": {
+   "fill": "green",
+   "page": "desktop",
+   "x": 1360,
+   "y": 15071,
+   "w": 400,
+   "text": "desktop 11 · capture · approved oct 21\n\nsettled:\n· alt shift b in any app: the quick dump by the pointer, over what's in front; the project guessed from the app\n· snipping: an area, a window or a screen; tab steps between them; esc goes back with nothing\n· attached: the picture, its size and the app it came from\n· dropped: focus back to the app; a toast by the tray\n· files onto the tray icon open the quick dump with them\n· never shown windows are blanked in snips too\n\ndecided:\n· an area has its own key: alt shift s, from any app; the quick dump follows with the picture (in settings → keyboard and the tray panel too)\n· drawing on a snip: an arrow, a box, a pen, text and blur, four colours; on a copy until enter keeps it\n· the extension keeps its own popup in chrome; there alt shift b is its, the app lets it through\n\nthe desktop is drawn end to end: 00, 01, 08, 09 and 11 have boards; the rest are notes on the index."
+  }
+ },
+ "designSystems": []
+}

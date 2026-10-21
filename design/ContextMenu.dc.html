@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>brief · right-click menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#171717}a:hover{color:#4D7C0F}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1040px; box-sizing: border-box; padding: 60px 64px; background: #FAFAFA; color: #171717; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #6B6B6B">10 · right-click menu · web and desktop</span>
+<h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15">every right-click knows what it landed on.</h1>
+</div>
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; padding: 2px 7px; background: #A3E635; border-radius: 999px">new · item lists are a first pass</span>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px">
+
+<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">on a brief row</span>
+<div style="position: relative; height: 440px; background: #F0F0EE; overflow: hidden; border-radius: 14px">
+<div style="position: absolute; left: 0; right: 0; top: 40px; height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: #FFFFFF; border-top: 1px solid #E5E5E5; border-bottom: 1px solid #E5E5E5; font-size: 14px; border-radius: 10px">
+<span style="flex: 1">fix auth redirect loop</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">brief · glitch</span>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 84px; height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid #E5E5E5; font-size: 14px; color: #555555">
+<span style="flex: 1">split view divider snaps</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A8A8A">brief · idea</span>
+</div>
+<svg width="14" height="20" viewBox="0 0 14 20" aria-hidden="true" style="position: absolute; left: 32px; top: 56px"><path d="M1 1 L1 16 L5 12 L8 19 L10 18 L7 11 L12 11 Z" fill="#171717" stroke="#FFFFFF" stroke-width="1"></path></svg>
+<div style="position: absolute; left: 40px; top: 66px; width: 236px; background: #FFFFFF; border: 1px solid #171717; box-shadow: 0 10px 28px rgba(0,0,0,0.10); padding: 4px 0; font-size: 14px; border-radius: 10px">
+<div style="height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; background: #171717; color: #FAFAFA; border-radius: 10px"><span>brief it</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #BDBDBD">ctrl+enter</span></div>
+<div style="height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px"><span>open</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">enter</span></div>
+<div style="height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px"><span>open beside</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">ctrl+\</span></div>
+<div style="height: 1px; background: #E5E5E5; margin: 4px 0"></div>
+<div style="height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; background: #F0F0EE; border-radius: 10px"><span>move to project</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">›</span></div>
+<div style="height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px"><span>set kind</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">›</span></div>
+<div style="height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px"><span>copy link</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">ctrl+shift+c</span></div>
+<div style="height: 1px; background: #E5E5E5; margin: 4px 0"></div>
+<div style="height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; color: #B42318"><span>drop</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">del</span></div>
+</div>
+<div style="position: absolute; left: 280px; top: 171px; width: 150px; background: #FFFFFF; border: 1px solid #171717; box-shadow: 0 10px 28px rgba(0,0,0,0.10); padding: 4px 0; font-size: 14px; border-radius: 10px">
+<div style="height: 32px; display: flex; align-items: center; padding: 0 12px; gap: 8px"><span style="width: 6px; height: 6px; background: #171717; border-radius: 3px"></span>brief</div>
+<div style="height: 32px; display: flex; align-items: center; padding: 0 12px 0 26px">mathcoachai</div>
+<div style="height: 32px; display: flex; align-items: center; padding: 0 12px 0 26px">solar</div>
+<div style="height: 1px; background: #E5E5E5; margin: 4px 0"></div>
+<div style="height: 32px; display: flex; align-items: center; padding: 0 12px 0 26px; color: #555555">new project…</div>
+</div>
+<div style="position: absolute; left: 20px; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6B6B">disabled, with its reason</span>
+<div style="width: 300px; background: #FFFFFF; border: 1px solid #171717; padding: 4px 0; font-size: 14px; border-radius: 10px">
+<div style="height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px"><span style="color: #8A8A8A">brief it</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #444444">no desk paired · <span style="text-decoration: underline">pair</span></span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">what each target offers · primary first, destructive last</span>
+<div style="display: grid; grid-template-columns: 170px 1fr; border-top: 1px solid #171717; font-size: 14px; line-height: 1.45">
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-weight: 600">brief row</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">brief it · open · open beside · move to › · set kind › · copy link · drop</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-weight: 600">running brief</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">open chat · stop run · open latest debrief · copy link · drop</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-weight: 600"><span style="font-family: 'Geist Mono', monospace; font-weight: 500">needs you</span> brief</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">answer · open chat · stop run</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-weight: 600">debrief</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">open · open preview · copy log · install apk (builds) · brief it again</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-weight: 600">chip / token</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">open · copy · remove</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-weight: 600">selected text</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">copy · new brief from selection · quote in composer</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-weight: 600">text field</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">cut · copy · paste · select all — then insert @ $ / ›</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-weight: 600">empty list area</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">new brief · paste as brief · sort › · filter ›</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-weight: 600">pane header</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">swap sides · link / unlink · show in this pane › · close</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-weight: 600">project</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">new brief here · open beside · rename · archive</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-weight: 600">desk status</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">open desk · pair a desk · disconnect</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-weight: 600">several rows</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">header line says <span style="font-family: 'Geist Mono', monospace">3 briefs</span>; only actions that work on all of them</span>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #171717; padding-top: 12px; font-size: 14px; line-height: 1.5">
+<b style="font-weight: 600">placement</b>
+<span>Opens at the pointer and flips to stay on screen. At most 8 top-level items; submenus go one level deep. Shortcuts sit right-aligned in mono.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #171717; padding-top: 12px; font-size: 14px; line-height: 1.5">
+<b style="font-weight: 600">keyboard</b>
+<span><span style="font-family: 'Geist Mono', monospace">shift+f10</span> or the menu key opens it on the focused row. ↑ ↓ move, → opens a submenu, ← closes it, enter runs, esc closes, typing jumps to the first match.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #171717; padding-top: 12px; font-size: 14px; line-height: 1.5">
+<b style="font-weight: 600">edges · proposal</b>
+<span>Drop runs at once and offers undo. Shift + right-click on web shows the browser's own menu. On phones a long-press opens the same menu, anchored to the row.</span>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

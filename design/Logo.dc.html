@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>brief logo · tucked prompt</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.mk{display:block;overflow:visible}
+.mk path{fill:none;stroke:currentColor}
+.v4 .sheet{stroke-width:9px;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:0}
+.v4 .corner{stroke-width:9px;stroke-linecap:butt;stroke-linejoin:miter;transform-box:view-box;transform-origin:108px 12px;transform:translate(-56px,50px) rotate(45deg)}
+.v4 .cursor{stroke-width:9px;stroke-linecap:butt}
+.v4 .whole{stroke-width:9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:100;stroke-dashoffset:0;opacity:0}
+.v4 .ca{stroke-width:9px;stroke-linecap:butt;stroke-linejoin:miter;transform-box:fill-box;transform-origin:100% 0%;transform:rotate(45deg)}
+.v4 .cx{transform:translateX(-56px)}
+.v4 .cy{transform:translateY(50px)}
+.v4 .cursor{stroke-dasharray:100;stroke-dashoffset:0}
+.anim.v4 .whole{animation:v4whole 3.4s linear both}
+.anim.v4 .sheet{animation:v4swap 3.4s linear both}
+.anim.v4 .cx{animation:v4x 3.4s linear both}
+.anim.v4 .cy{animation:v4y 3.4s linear both}
+.anim.v4 .ca{animation:v4r 3.4s linear both}
+.anim.v4 .cursor{animation:v4cur 3.4s linear both}
+@keyframes v4whole{0%{opacity:1;stroke-dashoffset:100;animation-timing-function:cubic-bezier(.5,0,.3,1)}38%{opacity:1;stroke-dashoffset:0}43.9%{opacity:1;stroke-dashoffset:0}44%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes v4swap{0%,43.9%{opacity:0}44%,100%{opacity:1}}
+@keyframes v4x{0%,43.9%{opacity:0;transform:translateX(0px)}44%{opacity:1;transform:translateX(0px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}54%{transform:translateX(4px);animation-timing-function:cubic-bezier(.45,0,.2,1)}82%,100%{opacity:1;transform:translateX(-56px)}}
+@keyframes v4y{0%,44%{transform:translateY(0px);animation-timing-function:cubic-bezier(.25,.6,.35,1)}62%{transform:translateY(-16px);animation-timing-function:cubic-bezier(.5,0,.75,1)}79%{transform:translateY(51.5px);animation-timing-function:cubic-bezier(.2,.6,.3,1)}86%,100%{transform:translateY(50px)}}
+@keyframes v4r{0%,44%{transform:rotate(0deg);stroke:currentColor}50%{transform:rotate(-6deg);animation-timing-function:cubic-bezier(.45,0,.25,1)}56%{stroke:#A3E635}80%{transform:rotate(50deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}86%{stroke:#A3E635}88%{transform:rotate(45deg)}100%{transform:rotate(45deg);stroke:currentColor}}
+@keyframes v4cur{0%,79.9%{opacity:0;stroke-dashoffset:100;stroke:#A3E635}80%{opacity:1;stroke-dashoffset:100;animation-timing-function:cubic-bezier(.3,0,.2,1)}85%{stroke-dashoffset:0}88%{opacity:1}89.5%{opacity:0}91.5%{opacity:0}93%{opacity:1}94.5%{opacity:0}96%{opacity:1;stroke:#A3E635}100%{opacity:1;stroke-dashoffset:0;stroke:currentColor}}
+.lockup{display:flex;align-items:center;gap:20px;color:#FAFAFA}
+.word{position:relative;display:inline-flex;font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;font-size:84px;line-height:1;letter-spacing:-0.03em;white-space:nowrap}
+.np-l{position:relative;z-index:1;display:inline-block}
+.np-caret{position:absolute;top:6%;bottom:2%;left:0;width:.05em;margin-left:.02em;background:#A3E635;opacity:0}
+.anim-word .np-l{animation:np-in .01s linear both}
+.anim-word .np-caret{animation:np-move 3.12s linear 3.4s both,np-blink 3.12s linear 3.4s forwards}
+@keyframes np-in{from{opacity:0}to{opacity:1}}
+@keyframes np-move{0%,1.5%{left:0%}1.6%,3.1%{left:20%}3.2%,10.5%{left:40%}10.6%,12.1%{left:60%}12.2%,15.6%{left:80%}15.7%,100%{left:100%}}
+@keyframes np-blink{0%,32.6%{opacity:1}32.7%,49.6%{opacity:0}49.7%,66.6%{opacity:1}66.7%,83.6%{opacity:0}83.7%,98.9%{opacity:1}99%,100%{opacity:0}}
+</style>
+</helmet>
+<div style="width: 960px; height: 600px; box-sizing: border-box; padding: 40px; background: #FAFAFA; color: #171717; font-family: 'Geist', system-ui, sans-serif; display: flex; gap: 40px">
+<div style="width: 520px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: baseline; gap: 12px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em">Tucked prompt</h1>
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">05 · logo · done</span>
+</div>
+<div style="height: 470px; background: #0A0A0A; border-radius: 16px; position: relative; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{show}}" hint-placeholder-val="{{true}}">
+<div class="lockup"><svg class="mk v4 anim" width="150" height="150" viewBox="0 0 120 120" role="img" aria-label="Brief mark, tucked prompt" style="color: #FAFAFA"><path class="whole" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V12H84"></path><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><g class="cx"><g class="cy"><path class="ca" d="M84 12H108V36"></path></g></g><path class="cursor" pathLength="100" d="M62 79H88"></path></svg><span class="word anim-word" role="img" aria-label="brief"><span class="np-caret"></span><span class="np-l" style="animation-delay: 3.45s">b</span><span class="np-l" style="animation-delay: 3.5s">r</span><span class="np-l" style="animation-delay: 3.73s">i</span><span class="np-l" style="animation-delay: 3.78s">e</span><span class="np-l" style="animation-delay: 3.89s">f</span></span></div>
+</sc-if>
+<button type="button" onClick="{{replay}}" style="position: absolute; left: 16px; bottom: 16px; height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #262626; background: #0A0A0A; color: #FAFAFA; font-family: 'Geist Mono', monospace; font-size: 13px; cursor: pointer">replay</button>
+<span style="position: absolute; right: 20px; bottom: 30px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A3A3">entry 6.5 s</span>
+</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 20px; padding-top: 46px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">app icon</span>
+<div style="width: 128px; height: 128px; border-radius: 28px; background: #0A0A0A; color: #FAFAFA; display: flex; align-items: center; justify-content: center">
+<svg class="mk v4" width="88" height="88" viewBox="0 0 120 120" aria-hidden="true"><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><path class="corner" d="M84 12H108V36"></path><path class="cursor" d="M62 79H88"></path></svg>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">on paper · 48 32 24 16</span>
+<div style="display: flex; align-items: flex-end; gap: 24px">
+<svg class="mk v4" width="48" height="48" viewBox="0 0 120 120" aria-hidden="true"><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><path class="corner" d="M84 12H108V36"></path><path class="cursor" d="M62 79H88"></path></svg>
+<svg class="mk v4" width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><path class="corner" d="M84 12H108V36"></path><path class="cursor" d="M62 79H88"></path></svg>
+<svg class="mk v4" width="24" height="24" viewBox="0 0 120 120" aria-hidden="true"><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><path class="corner" d="M84 12H108V36"></path><path class="cursor" d="M62 79H88"></path></svg>
+<svg class="mk v4" width="16" height="16" viewBox="0 0 120 120" aria-hidden="true"><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><path class="corner" d="M84 12H108V36"></path><path class="cursor" d="M62 79H88"></path></svg>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">on ink</span>
+<div style="display: flex; align-items: flex-end; gap: 24px; padding: 16px 20px; background: #0A0A0A; color: #FAFAFA; border-radius: 12px; width: fit-content">
+<svg class="mk v4" width="48" height="48" viewBox="0 0 120 120" aria-hidden="true"><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><path class="corner" d="M84 12H108V36"></path><path class="cursor" d="M62 79H88"></path></svg>
+<svg class="mk v4" width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><path class="corner" d="M84 12H108V36"></path><path class="cursor" d="M62 79H88"></path></svg>
+<svg class="mk v4" width="24" height="24" viewBox="0 0 120 120" aria-hidden="true"><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><path class="corner" d="M84 12H108V36"></path><path class="cursor" d="M62 79H88"></path></svg>
+<svg class="mk v4" width="16" height="16" viewBox="0 0 120 120" aria-hidden="true"><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><path class="corner" d="M84 12H108V36"></path><path class="cursor" d="M62 79H88"></path></svg>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">lockup</span>
+<div style="display: flex; align-items: center; gap: 14px">
+<svg class="mk v4" width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><path class="corner" d="M84 12H108V36"></path><path class="cursor" d="M62 79H88"></path></svg>
+<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 40px; letter-spacing: -0.03em; line-height: 1">brief</span>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":600}}'>
+class Component extends DCLogic {
+componentDidMount() { this.timer = setInterval(() => this.replay(), 8000); }
+componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.t2); }
+replay() { this.setState({ hidden: true }); clearTimeout(this.t2); this.t2 = setTimeout(() => this.setState({ hidden: false }), 50); }
+renderVals() { const hidden = !!(this.state && this.state.hidden); return { show: !hidden, replay: () => this.replay() }; }
+}
+</script>
+</body>
+</html>

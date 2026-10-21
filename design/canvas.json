@@ -1,0 +1,299 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Components.dc.html": {
+      "h": 1200,
+      "page": "docs",
+      "title": "component inventory",
+      "w": 1280,
+      "x": 1360,
+      "y": 1420
+    },
+    "Concept.dc.html": {
+      "h": 1040,
+      "page": "docs",
+      "title": "concept & vocabulary",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "ContextMenu.dc.html": {
+      "h": 1040,
+      "page": "docs",
+      "title": "right-click menu",
+      "w": 1280,
+      "x": 2720,
+      "y": 4280
+    },
+    "Entry.dc.html": {
+      "h": 900,
+      "page": "docs",
+      "title": "entry animation & login",
+      "w": 1280,
+      "x": 1040,
+      "y": 3000
+    },
+    "Layout.dc.html": {
+      "h": 1040,
+      "page": "docs",
+      "title": "layout, panes & split view",
+      "w": 1280,
+      "x": 0,
+      "y": 4280
+    },
+    "Lifecycle.dc.html": {
+      "h": 1200,
+      "page": "docs",
+      "title": "brief lifecycle",
+      "w": 1280,
+      "x": 0,
+      "y": 1420
+    },
+    "Logo.dc.html": {
+      "h": 600,
+      "is_interactive": true,
+      "page": "docs",
+      "title": "logo · tucked prompt",
+      "w": 960,
+      "x": 0,
+      "y": 3000
+    },
+    "Main.dc.html": {
+      "h": 1040,
+      "page": "docs",
+      "title": "overview",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Moments.dc.html": {
+      "h": 900,
+      "page": "docs",
+      "title": "motion moments",
+      "w": 1280,
+      "x": 2400,
+      "y": 3000
+    },
+    "Navigation.dc.html": {
+      "h": 1040,
+      "page": "docs",
+      "title": "navigation",
+      "w": 1280,
+      "x": 1360,
+      "y": 4280
+    },
+    "Principles.dc.html": {
+      "h": 1040,
+      "page": "docs",
+      "title": "principles & usability rules",
+      "w": 1280,
+      "x": 2720,
+      "y": 0
+    },
+    "Redesign.dc.html": {
+      "h": 1100,
+      "page": "docs",
+      "title": "redesign method · deltas, not screens",
+      "w": 1280,
+      "x": 1360,
+      "y": 5700
+    },
+    "Rename.dc.html": {
+      "h": 1100,
+      "page": "docs",
+      "title": "rename · cellar → brief",
+      "w": 1280,
+      "x": 0,
+      "y": 5700
+    },
+    "Tabs.dc.html": {
+      "h": 1040,
+      "page": "docs",
+      "title": "page tabs & linked tabs",
+      "w": 1280,
+      "x": 4080,
+      "y": 4280
+    },
+    "Accent.dc.html": {
+      "h": 820,
+      "page": "guide",
+      "title": "live colour",
+      "w": 1280,
+      "x": 0,
+      "y": 1760
+    },
+    "Direction-paper.dc.html": {
+      "h": 1380,
+      "page": "guide",
+      "title": "direction b · paper",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "Direction-signal.dc.html": {
+      "h": 1380,
+      "page": "guide",
+      "title": "direction a · signal",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Direction-volt.dc.html": {
+      "h": 1380,
+      "page": "guide",
+      "title": "direction c · volt",
+      "w": 1280,
+      "x": 2720,
+      "y": 0
+    },
+    "Motion.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "guide",
+      "title": "motion samples",
+      "w": 1280,
+      "x": 2720,
+      "y": 1760
+    },
+    "NavOptions.dc.html": {
+      "h": 1320,
+      "page": "guide",
+      "title": "nav · islands & rail",
+      "w": 1280,
+      "x": 1360,
+      "y": 1760
+    }
+  },
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-20T09:44:30Z"
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "docs",
+    "view": "canvas"
+  },
+  "notes": {
+    "t_brand": {
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "docs",
+      "text": "brand & motion",
+      "w": 240,
+      "x": 0,
+      "y": 2700
+    },
+    "t_layout": {
+      "kind": "title1",
+      "maxW": 5360,
+      "page": "docs",
+      "text": "layout & navigation",
+      "w": 240,
+      "x": 0,
+      "y": 3980
+    },
+    "t_object": {
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "docs",
+      "text": "the brief object",
+      "w": 240,
+      "x": 0,
+      "y": 1120
+    },
+    "t_process": {
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "docs",
+      "text": "process",
+      "w": 240,
+      "x": 0,
+      "y": 5400
+    },
+    "t_start": {
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "docs",
+      "text": "start here",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "g_details": {
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "guide",
+      "text": "then the details",
+      "w": 240,
+      "x": 0,
+      "y": 1460
+    },
+    "g_fixed": {
+      "fill": "green",
+      "page": "guide",
+      "text": "picked oct 15: a · signal for the look.\n\nphone: 1–4–1 islands, chats as the 4th slot, desk alone on the right. the action keeps cellar's job per screen (dump mode, inbox sort); no islands inside a chat; no dot on the selected slot. you & settings at the top of dump.\nno corner flare anywhere: the ground is flat.\nthe logo at rest: only the caret after the wordmark blinks; the mark's cursor stays still. while anything waits the caret blinks twice as fast. no caret after any other text.\npc + tablet: the rail, desk apart at the bottom, + the same size as every slot.\nno stats on the pages; a project's figures sit behind more → figures.\nno drag on the phone: order and the board live on web and desktop.\ndrop means delete; the set-aside state is \"parked\" (was dropped).\nred: rose #FB7185 for failed, drop and stop; a punchier #E0203A with white text for sign out.\n\nstill open: the live colour.\n\nb · paper and c · volt stay here for reference.",
+      "w": 380,
+      "x": 4080,
+      "y": 0
+    },
+    "g_title": {
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "guide",
+      "text": "visual guide · signal picked",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t_desktop": {
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "docs",
+      "text": "desktop app · for later",
+      "w": 240,
+      "x": 0,
+      "y": 7100
+    },
+    "d_hotkey": {
+      "page": "docs",
+      "x": 0,
+      "y": 7400,
+      "w": 420,
+      "text": "desktop app · a hotkey outside the browser\n\nfrom web 11 · capture, oct 20\n\n· one key, from any app, opens the quick dump (W1101) over whatever is in front, as the phone's quick tile does (δ1103)\n· you stay where you were: enter drops, esc closes, the toast says where it went\n· it needs the desktop app: a browser can't listen for keys outside its own window, so on the web it's shift n inside brief and the extension's alt shift b (W1103)\n· the key is yours to set, in settings → keyboard\n\nto decide when the desktop app is drawn: the default key, and whether the dump opens by the cursor or in the middle of the screen"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Concept.dc.html",
+    "Principles.dc.html",
+    "Lifecycle.dc.html",
+    "Components.dc.html",
+    "Logo.dc.html",
+    "Entry.dc.html",
+    "Moments.dc.html",
+    "Layout.dc.html",
+    "Navigation.dc.html",
+    "ContextMenu.dc.html",
+    "Tabs.dc.html",
+    "Rename.dc.html",
+    "Redesign.dc.html",
+    "Direction-signal.dc.html",
+    "Direction-paper.dc.html",
+    "Direction-volt.dc.html",
+    "Accent.dc.html",
+    "NavOptions.dc.html",
+    "Motion.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "docs",
+      "name": "docs"
+    },
+    {
+      "id": "guide",
+      "name": "visual guide"
+    }
+  ],
+  "title": "brief · docs & visual guide"
+}

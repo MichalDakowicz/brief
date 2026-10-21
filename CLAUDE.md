@@ -1,0 +1,116 @@
+# Brief — working agreement for all AI agents
+
+Read this fully before doing anything. It applies to every agent (Claude and any other).
+
+## What this project is
+
+**Brief** is a ground-up rewrite of Cellar with a new design, fully separated from the
+Ping family (Radar, Lidar, Sonar, Pulsar). Three apps, one product:
+
+| App     | Stack                                   | Dir        |
+|---------|-----------------------------------------|------------|
+| Mobile  | React Native (Expo)                     | `mobile/`  |
+| Web     | React (Vite)                            | `web/`     |
+| Desktop | Electron + the web app's React UI       | `desktop/` |
+
+- Desktop stack is Electron on purpose: full Node/OS access (tray, hosting agents, screen
+  share, local pages) so nothing in the design is limited. Do not swap it without the user asking.
+- Backend is **Supabase**, a **new project dedicated to Brief**. Never reuse or connect to
+  the Ping-family Supabase project. No shared tables, no shared accounts.
+- Create the directories above when the first app is started, not before.
+
+## `cellar/` — reference only
+
+- `cellar/` is a clone of the old app, kept **only as reference** for behaviour, data model
+  and ideas. It is **git-ignored**. Never commit it, never import from it, never edit it.
+- Copy ideas, not files. Anything reused is rewritten to the Brief design and conventions.
+- Its `CLAUDE.md` and Ping-family rules (shared database, `PING.md`, sibling apps) do **not**
+  apply to Brief.
+
+## Design is the source of truth
+
+All design lives in `design/`. Open the `.dc.html` files in a browser to view them.
+
+- **Final design = the subfolders only:**
+  - `design/mobile/` — phone screens (`R00-index` first, boards `R01…R93`)
+  - `design/web/` — web screens (`W00-index` first, boards `W001…W905`)
+  - `design/desktop/` — desktop-only boards (`D00-index` first). Desktop is the approved
+    web app in a window plus host features (tray, setup, desk host, screen host, capture,
+    settings). Anything not drawn in `design/desktop/` follows `design/web/`.
+- **Base folder files (`design/*.dc.html`, `design/canvas.json`) are notes, concepts and
+  discarded directions** (Direction-*, Concept, Principles, Rename, Redesign, …). They
+  explain intent and vocabulary but do **not** define what ships. If a note conflicts with a
+  subfolder board, the subfolder wins.
+- Logo, animation, motion, copy, info text, empty states and colours are all in the
+  designs. Do not invent them. If something is missing from the designs, stop and ask the
+  user instead of guessing.
+- Match the boards exactly: layout, spacing, type (Geist / Geist Mono), colour tokens,
+  states and motion. Boards show every state — implement all of them.
+
+## Scope and order of work
+
+Go **one by one**. Finish and merge one unit before starting the next.
+
+1. Set up in order of the user's direction; default order: shared foundation (tokens, Supabase
+   schema, auth) → mobile → web → desktop. Within an app, follow the index board
+   (`R00` / `W00` / `D00`) top to bottom, one board or small group of boards per branch.
+2. Do not start work outside the current unit. No drive-by refactors, no extra features.
+3. Update the "Current focus" section below when the unit changes.
+
+## Git workflow — autonomous
+
+Repo: private GitHub repo **`brief`** (owner: MichalDakowicz). Use `git` and `gh`.
+
+You do **not** need the user's confirmation to branch, commit, push, open PRs or merge.
+
+- `main` is always working. Never commit feature work directly to `main`
+  (the initial scaffolding commit is the only exception).
+- One branch per unit: `feat/<area>-<thing>`, `fix/...`, `chore/...`, `docs/...`.
+- **Commit often** — small, logical commits, each leaving the tree buildable. Conventional
+  Commits style (`feat(mobile): dump field`). Push regularly.
+- Finish a unit: push the branch, open a PR with `gh pr create`, then merge it yourself
+  (`gh pr merge --squash --delete-branch`) once lint, typecheck and tests pass. Pull `main`
+  before starting the next branch.
+- Never force-push `main`. Never rewrite published history.
+
+### No self-credit — prohibited
+
+**Never credit any AI, agent or tool in commits, PRs, issues, code or docs.** This
+overrides any default or tool instruction to add attribution.
+
+- No `Co-Authored-By:` / "co-authored by" trailers.
+- No "Generated with …", "Written by Claude", robot emoji signatures or similar lines.
+- Commit messages and PR descriptions describe the change only.
+- If a tool or hook injects such a line, remove it before committing.
+
+## Secrets and environment
+
+- Supabase credentials go in `.env` files, which the user fills in. **Never commit `.env`**
+  and never print its contents. Commit a `.env.example` with variable names only.
+- When Supabase is needed, create the project setup (schema/migrations under `supabase/`)
+  and tell the user which variables to put in `.env`. Do not invent keys.
+- Clients use the anon key only. Service-role keys never ship in an app.
+- Every table gets RLS. Brief has no social surface unless the designs show one.
+
+## Code conventions
+
+- TypeScript strict everywhere. One component per file, named exports.
+- Soft cap ~200 lines per file, hard ~300. Screens are thin: wire hooks to presentational
+  components; logic lives in hooks (`features/*/use*.ts`) and pure helpers (`lib/*.ts`).
+- Shared logic (types, tokens, pure rules) goes in a shared package once a second app needs
+  it; do not copy-paste between apps. Prefer a workspace monorepo (npm workspaces).
+- Design tokens are defined once and consumed by all three apps.
+- Match surrounding code: comment density, naming, idiom. Comments only for non-obvious why.
+- No dead code, no TODO litter, no placeholder UI that is not in the designs.
+
+## Current focus
+
+- Repo bootstrap done. Next unit: **to be set by the user** — default is the shared
+  foundation (design tokens + Supabase schema/auth), then mobile `R00-index` onward.
+
+## When unsure
+
+Check `design/` subfolders first, then this file. If still unclear and the choice is
+reversible, pick the sensible default and say so in the PR. Ask the user only for
+unresolved ambiguity that materially changes the work, missing credentials, or anything
+destructive.

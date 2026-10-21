@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>brief · redesign method</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#171717}a:hover{color:#4D7C0F}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1100px; box-sizing: border-box; padding: 60px 64px; background: #FAFAFA; color: #171717; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #6B6B6B">12 · redesign method · for later</span>
+<h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15">deltas, not screens.</h1>
+<p style="margin: 0; width: 640px; font-size: 15px; line-height: 1.5; color: #444444">Every state of every page gets drawn, but only as the elements that were added or changed, each with what changed and exactly where it lives.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 13px">
+<span style="border: 1px dashed #8A8A8A; padding: 3px 10px; border-radius: 999px">todo</span><span style="color: #8A8A8A">›</span>
+<span style="border: 1px solid #171717; padding: 3px 10px; border-radius: 999px">drawn</span><span style="color: #8A8A8A">›</span>
+<span style="background: #171717; color: #FAFAFA; padding: 4px 11px; border-radius: 999px">approved</span><span style="color: #8A8A8A">›</span>
+<span style="background: #A3E635; padding: 4px 11px; border-radius: 999px">built</span>
+</div>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px">
+
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 0; border: 1px solid #171717; background: #FFFFFF; border-radius: 10px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #E5E5E5">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B6B6B">delta 001</span>
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; background: #171717; color: #FAFAFA; padding: 2px 8px; border-radius: 999px">changed</span>
+<b style="font-size: 16px; font-weight: 600">nav</b>
+<span style="flex: 1"></span>
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; border: 1px dashed #8A8A8A; padding: 2px 8px; border-radius: 999px">todo</span>
+</div>
+<div style="display: flex; gap: 24px; padding: 10px 16px; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 13px">
+<span><span style="color: #6B6B6B">app </span>mobile</span><span><span style="color: #6B6B6B">screen </span>every screen</span><span><span style="color: #6B6B6B">region </span>bottom edge, above gestures</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #E5E5E5">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-right: 1px solid #E5E5E5">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">before · cellar</span>
+<div style="height: 96px; background: #F0F0EE; display: flex; align-items: flex-end; padding: 10px; box-sizing: border-box; border-radius: 10px">
+<div style="flex: 1; display: flex; justify-content: space-around; border-top: 1px solid #BDBDBD; padding-top: 10px; font-family: 'Geist Mono', monospace; font-size: 10px; color: #555555"><span>[tab]</span><span>[tab]</span><span>[tab]</span><span>stats</span><span>profile</span></div>
+</div>
+<span style="font-size: 13px; line-height: 1.45; color: #444444">bottom tabs on every width, incl. profile and stats</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">after · brief</span>
+<div style="height: 96px; background: #F0F0EE; display: flex; align-items: flex-end; justify-content: center; padding: 12px; box-sizing: border-box; gap: 6px; border-radius: 10px"><span style="width: 26px; height: 26px; border-radius: 999px; background: #A3E635"></span><span style="height: 26px; display: flex; align-items: center; gap: 2px; padding: 0 3px; background: #1C1F23; border-radius: 999px"><span style="width: 20px; height: 20px; border-radius: 999px; background: #3A3F46"></span><span style="width: 20px; height: 20px"></span><span style="width: 20px; height: 20px"></span><span style="width: 20px; height: 20px"></span></span><span style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 999px; background: #1C1F23; border: 1px solid #5A5F66"></span></div>
+<span style="font-size: 13px; line-height: 1.45; color: #444444">1–4–1 islands: action, dump · projects · inbox · chats, desk alone; profile tab gone, stats dropped</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-bottom: 1px solid #E5E5E5">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">states to draw</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px">
+<span style="border: 1px solid #BDBDBD; padding: 2px 8px; border-radius: 999px">dump active</span><span style="border: 1px solid #BDBDBD; padding: 2px 8px; border-radius: 999px">desk active</span><span style="border: 1px solid #BDBDBD; padding: 2px 8px; border-radius: 999px">agent running</span><span style="border: 1px solid #BDBDBD; padding: 2px 8px; border-radius: 999px">needs you · 2</span><span style="border: 1px solid #BDBDBD; padding: 2px 8px; border-radius: 999px">pressed</span><span style="border: 1px solid #BDBDBD; padding: 2px 8px; border-radius: 999px">keyboard focus</span><span style="border: 1px solid #BDBDBD; padding: 2px 8px; border-radius: 999px">large text</span><span style="border: 1px solid #BDBDBD; padding: 2px 8px; border-radius: 999px">offline</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 13px; line-height: 1.45">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-right: 1px solid #E5E5E5"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">why</span><span>principle 04 · nav rules on board 09</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">touches</span><span>nav · segmented · settings (gains account) · useResponsive.ts</span></div>
+</div>
+</div>
+
+<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">every delta carries</span>
+<div style="display: grid; grid-template-columns: 110px 1fr; border-top: 1px solid #171717; font-size: 14px; line-height: 1.45">
+<b style="padding: 10px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">number</b><span style="padding: 10px 0; border-bottom: 1px solid #E5E5E5">stable id, never reused, so comments and commits can point at it</span>
+<b style="padding: 10px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">type</b><span style="padding: 10px 0; border-bottom: 1px solid #E5E5E5">added · changed · removed · moved</span>
+<b style="padding: 10px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">where</b><span style="padding: 10px 0; border-bottom: 1px solid #E5E5E5">app × screen × region, precise enough to find it in the code</span>
+<b style="padding: 10px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">before → after</b><span style="padding: 10px 0; border-bottom: 1px solid #E5E5E5">the element only, cropped from its screen; "before" is empty for added</span>
+<b style="padding: 10px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">states</b><span style="padding: 10px 0; border-bottom: 1px solid #E5E5E5">every state that applies: default, hover, pressed, focus, disabled + reason, loading, empty, error, offline, large text</span>
+<b style="padding: 10px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">why</b><span style="padding: 10px 0; border-bottom: 1px solid #E5E5E5">one line, pointing at a principle or rule</span>
+<b style="padding: 10px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">touches</b><span style="padding: 10px 0; border-bottom: 1px solid #E5E5E5">components and files it changes</span>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #555555">Deltas go on a redesign page per app, grouped by screen. A component's delta is drawn once and referenced from every screen it appears on.</p>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">coverage · screens each app needs deltas for</span>
+<div style="display: grid; grid-template-columns: 100px repeat(12, minmax(0, 1fr)); border-top: 1px solid #171717; font-size: 13px; text-align: center">
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5"></span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 12px">login</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 12px">dump</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 12px">projects</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 12px">inbox</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 12px">brief</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 12px">chat</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 12px">desk</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 12px">pairing</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 12px">settings</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 12px">search</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 12px">capture</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-size: 12px">split</span>
+
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; text-align: left; font-weight: 600">mobile</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">● full</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">● scan</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">● share</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">◐ 600+</span>
+
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; text-align: left; font-weight: 600">web</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">● ctrl+k</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">● ctrl+n</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">● 2–3</span>
+
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; text-align: left; font-weight: 600">desktop</span>
+<span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">●</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">● host</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">● code</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">● host</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">● ctrl+k</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">● tray</span><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">● + phone</span>
+</div>
+<span style="font-size: 12px; color: #6B6B6B">● needs deltas · ◐ only at that width · notes say how the screen differs on that app</span>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "R00-index.dc.html": {
+   "h": 640,
+   "page": "redesign",
+   "title": "redesign · index",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "R01-nav-islands.dc.html": {
+   "h": 1880,
+   "page": "redesign",
+   "title": "δ001 · nav islands · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 1020
+  },
+  "R02-undo-toast.dc.html": {
+   "h": 1520,
+   "page": "redesign",
+   "title": "δ002 · undo bar & toasts · phone",
+   "w": 1280,
+   "x": 1360,
+   "y": 1020
+  },
+  "R03-confirm.dc.html": {
+   "h": 1880,
+   "page": "redesign",
+   "title": "δ003 · confirm sheet · phone",
+   "w": 1280,
+   "x": 2720,
+   "y": 1020
+  },
+  "R101-search.dc.html": {
+   "h": 2194,
+   "page": "redesign",
+   "title": "δ1001 · search · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 32233
+  },
+  "R11-launch.dc.html": {
+   "h": 2200,
+   "is_interactive": true,
+   "page": "redesign",
+   "title": "δ101 · launch & entry · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 3320
+  },
+  "R111-share.dc.html": {
+   "h": 2175,
+   "page": "redesign",
+   "title": "δ1101 · capture · share sheet · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 34857
+  },
+  "R112-crash.dc.html": {
+   "h": 1581,
+   "page": "redesign",
+   "title": "δ1102 · capture · crash report · phone",
+   "w": 1280,
+   "x": 1360,
+   "y": 34857
+  },
+  "R113-widget.dc.html": {
+   "h": 2579,
+   "page": "redesign",
+   "title": "δ1103 · widget and quick tile · outside the app",
+   "w": 1280,
+   "x": 5040,
+   "y": 34857
+  },
+  "R12-signin-phone.dc.html": {
+   "h": 2480,
+   "page": "redesign",
+   "title": "δ102 · sign-in options · phone",
+   "w": 1280,
+   "x": 1360,
+   "y": 3320
+  },
+  "R121-hold-menu.dc.html": {
+   "h": 2492,
+   "page": "redesign",
+   "title": "δ1201 · menus · the hold menu · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 37462
+  },
+  "R122-menus.dc.html": {
+   "h": 2117,
+   "page": "redesign",
+   "title": "δ1202 · menus · where it opens · phone",
+   "w": 1280,
+   "x": 1360,
+   "y": 37462
+  },
+  "R13-email-phone.dc.html": {
+   "h": 2290,
+   "page": "redesign",
+   "title": "δ103 · email sign-in · phone",
+   "w": 1280,
+   "x": 2720,
+   "y": 3320
+  },
+  "R21-dump-field.dc.html": {
+   "h": 2970,
+   "page": "redesign",
+   "title": "δ201 · dump field · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 6220
+  },
+  "R22-file-it.dc.html": {
+   "h": 2500,
+   "page": "redesign",
+   "title": "δ202 · file it · kind it · phone",
+   "w": 1280,
+   "x": 1360,
+   "y": 6220
+  },
+  "R23-lately.dc.html": {
+   "h": 2410,
+   "page": "redesign",
+   "title": "δ203 · lately · phone",
+   "w": 1280,
+   "x": 2720,
+   "y": 6220
+  },
+  "R31-projects.dc.html": {
+   "h": 2500,
+   "page": "redesign",
+   "title": "δ301 · projects · shelf · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 9610
+  },
+  "R32-project.dc.html": {
+   "h": 2500,
+   "page": "redesign",
+   "title": "δ302 · project · the head · phone",
+   "w": 1280,
+   "x": 1360,
+   "y": 9610
+  },
+  "R33-briefs.dc.html": {
+   "h": 3040,
+   "page": "redesign",
+   "title": "δ303 · project · the stack · phone",
+   "w": 1280,
+   "x": 2720,
+   "y": 9610
+  },
+  "R41-inbox.dc.html": {
+   "h": 2040,
+   "page": "redesign",
+   "title": "δ401 · inbox · the list · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 13070
+  },
+  "R42-filing.dc.html": {
+   "h": 1980,
+   "page": "redesign",
+   "title": "δ402 · inbox · filing · phone",
+   "w": 1280,
+   "x": 1360,
+   "y": 13070
+  },
+  "R43-answers.dc.html": {
+   "h": 2000,
+   "page": "redesign",
+   "title": "δ403 · answer sheet · round 2 · phone",
+   "w": 1280,
+   "x": 2720,
+   "y": 13070
+  },
+  "R51-brief-top.dc.html": {
+   "h": 3010,
+   "page": "redesign",
+   "title": "δ501 · brief · the top · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 15530
+  },
+  "R52-brief-thread.dc.html": {
+   "h": 2980,
+   "page": "redesign",
+   "title": "δ502 · brief · the thread · phone",
+   "w": 1280,
+   "x": 1360,
+   "y": 15530
+  },
+  "R61-chat.dc.html": {
+   "h": 2040,
+   "page": "redesign",
+   "title": "δ601 · chat · the thread · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 18960
+  },
+  "R62-composer.dc.html": {
+   "h": 2520,
+   "page": "redesign",
+   "title": "δ602 · chat · the composer · phone",
+   "w": 1280,
+   "x": 1360,
+   "y": 18960
+  },
+  "R63-mcp.dc.html": {
+   "h": 2000,
+   "page": "redesign",
+   "title": "δ603 · chat · brief's box · phone",
+   "w": 1280,
+   "x": 2720,
+   "y": 18960
+  },
+  "R71-chats.dc.html": {
+   "h": 2490,
+   "page": "redesign",
+   "title": "δ701 · chats · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 21900
+  },
+  "R72-new-chat.dc.html": {
+   "h": 2000,
+   "page": "redesign",
+   "title": "δ702 · chats · new chat · phone",
+   "w": 1280,
+   "x": 1360,
+   "y": 21900
+  },
+  "R81-desk.dc.html": {
+   "h": 3250,
+   "page": "redesign",
+   "title": "δ801 · desk · the pc · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 24810
+  },
+  "R82-pairing.dc.html": {
+   "h": 2032,
+   "page": "redesign",
+   "title": "δ802 · desk · pairing · phone",
+   "w": 1280,
+   "x": 1360,
+   "y": 24810
+  },
+  "R91-settings.dc.html": {
+   "h": 2710,
+   "page": "redesign",
+   "title": "δ901 · you · settings · phone",
+   "w": 1280,
+   "x": 0,
+   "y": 28480
+  },
+  "R92-on-phone.dc.html": {
+   "h": 2174,
+   "page": "redesign",
+   "title": "δ902 · settings · on this phone · phone",
+   "w": 1280,
+   "x": 1360,
+   "y": 28480
+  },
+  "R93-agents-pc.dc.html": {
+   "h": 3323,
+   "page": "redesign",
+   "title": "δ903 · settings · agents and the pc · phone",
+   "w": 1280,
+   "x": 2720,
+   "y": 28480
+  },
+  "R102-search-filters.dc.html": {
+   "x": 1360,
+   "y": 32233,
+   "w": 1280,
+   "h": 2182,
+   "title": "δ1002 · search · filters and asking · phone",
+   "page": "redesign"
+  }
+ },
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-20T09:44:30Z"
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "redesign",
+  "view": "canvas"
+ },
+ "notes": {
+  "r_brief": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "05 · the brief · phone · approved",
+   "w": 240,
+   "x": 0,
+   "y": 15230
+  },
+  "r_capture": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "11 · capture · share sheet · phone · approved",
+   "w": 240,
+   "x": 0,
+   "y": 34557
+  },
+  "r_chat": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "06 · chat · phone · approved",
+   "w": 240,
+   "x": 0,
+   "y": 18660
+  },
+  "r_chats": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "07 · chats · phone · approved",
+   "w": 240,
+   "x": 0,
+   "y": 21600
+  },
+  "r_desk": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "08 · desk · pairing · phone · approved",
+   "w": 240,
+   "x": 0,
+   "y": 24510
+  },
+  "r_dump": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "02 · dump · phone · approved",
+   "w": 240,
+   "x": 0,
+   "y": 5920
+  },
+  "r_login": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "01 · login · phone · approved",
+   "w": 240,
+   "x": 0,
+   "y": 3020
+  },
+  "r_menus": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "12 · menus · long-press · phone · approved",
+   "w": 240,
+   "x": 0,
+   "y": 37162
+  },
+  "r_outside": {
+   "fill": "blue",
+   "page": "redesign",
+   "text": "outside the app\n\nδ1103 · widget and quick tile\n\nbuilt separately from the expo app: native android pieces (an app widget provider and a quick settings tile service).\n\nthey only show what brief already knows (needs you, to brief) and open it in one of two places: the quick dump sheet (δ1101, empty) or a screen.\n\nadded from settings → dump → outside the app.",
+   "w": 400,
+   "x": 4560,
+   "y": 34857
+  },
+  "r_projects": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "03 · projects · phone · approved",
+   "w": 240,
+   "x": 0,
+   "y": 9310
+  },
+  "r_review": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 00 · shell · approved oct 15\n\n· no dot on the selected slot, no corner flare\n· dump: action flips normal / raw\n· inbox: sort cycles newest → oldest → by type\n· projects: new project\n· inside a chat: no islands\n· you & settings: avatar at the top of dump\n· toasts: icon + icon buttons\n· confirms kept, as a bottom sheet; undo still follows\n· rose for drop and stop, punchy red #E0203A with white text for sign out",
+   "w": 400,
+   "x": 4080,
+   "y": 1020
+  },
+  "r_review_brief": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 05 · the brief · approved oct 15\n\nsettled:\n· kind · project · agent in a mono head row, more on the right, back on the nav\n· state, kind and importance as three chips up top, one sheet for all three\n· one action row: send to agent + copy, edit, picture; it turns into a strip once a run starts\n· pictures: the cover above the thought; several sit in a row, the next one peeking, arrows, dots, 1 / 3\n· the thread: questions, your lines, the debrief, docs, history, more in the project\n· drop keeps cellar's archive instead; wave off keeps cellar's confirm",
+   "w": 400,
+   "x": 2720,
+   "y": 15530
+  },
+  "r_review_capture": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 11 · capture · approved oct 15\n\nsettled:\n· the share sheet is a small dump: the words, a link card for a link, file it and kind it, start a chat too, drop\n· text and pictures come in; nothing picked lands in to brief; the kind is guessed as in dump\n· the keyboard waits until you tap the words; the button says what happens\n· back to the app you shared from, with the undo toast; shares wait in order, filed once\n· the crash report: a sheet on the next start, dev and release builds, files a glitch with screenshot, stack and log\n· a dump widget and a quick tile, built outside the app (δ1103, on the side)",
+   "w": 400,
+   "x": 2720,
+   "y": 34857
+  },
+  "r_review_chat": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 06 · chat · approved oct 15\n\nsettled:\n· no islands: the header (back, title, project · agent · pc, stop), the composer the bottom\n· the composer: the field, a hairline, then + · access · model as short text · mic · send\n· + attaches pictures and files; the rest with $ @ /\n· access: ask · edit · full\n· the agent is fixed once a chat has run; a chat starts in a project or a folder\n· voice transcribes for you to check, then you send\n· queued messages in a compact tray tucked under the composer, steer · drop · more\n· brief's own tool calls in a box of their own; no mcp in the header\n\nchanged oct 20: a question or an approval docks onto the composer, part of the chat (as web W601); δ403's sheet stays for the inbox, a project and the brief",
+   "w": 400,
+   "x": 4080,
+   "y": 18960
+  },
+  "r_review_chats": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 07 · chats · approved oct 15\n\nsettled:\n· needs you, on it, lately; state in the gutter, project · agent · branch · age, what it's doing in mono\n· the slot dot: amber when something needs you, lime for an unread debrief, amber wins\n· stop all on the chats list, behind a confirm\n· races and night shifts stay on the phone\n· new chat: where it runs (a project or a trusted folder), the agent picked once, the composer; from briefs; offline waits in the tray; a new folder is confirmed on the pc",
+   "w": 400,
+   "x": 2720,
+   "y": 21900
+  },
+  "r_review_desk": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 08 · desk · pairing · approved oct 15\n\nsettled:\n· the desk is the pc: its card (online, how it's reached, windows 11 · 3 agents, screen), slots, cpu & memory folded\n· commands by project; jobs; look at the pc (the screen, local pages); builds to install; the folders an agent may use\n· the pc picked in desk is where every new chat and send to agent goes; no pc chips anywhere else\n· the screen, sideways: the whole pc screen with two control rails, typing keys and a trackpad mode\n· the test phone: a second phone plugged into the pc, mirrored and controlled from yours\n· pairing: scan or type the six-character code; paired says what it found; several pcs; forget behind δ003\n· the desk island: quiet, running arc, amber waiting dot, dashed offline",
+   "w": 400,
+   "x": 2720,
+   "y": 24810
+  },
+  "r_review_dump": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 02 · dump · approved oct 15\n\nsettled:\n· notes share one full-length line, ├ … └\n· file it and kind it are two parts, chips wrap; the shelf sits on the right of file it\n· \"to brief\" is the first chip: the brief waits in the inbox to be briefed\n· crop: free, square, 4:3, 3:2, 16:9, turned; no round\n· the split question sits up by the avatar\n· kind guesses are plain rules, not ai\n· no hand to desk: a new chat makes the brief when you send\n· lately is brief history only; hold several: send to agent, copy, drop\n· **bold** and *italic* only, typed or from a selection",
+   "w": 400,
+   "x": 4080,
+   "y": 6220
+  },
+  "r_review_login": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 01 · login · approved oct 15\n\nsettled:\n· own accounts, nothing shared with ping\n· entry: full when signed out and after an update, 0.8 s when signed in\n· tagline: \"catch it, brief it, ship it.\"\n· email confirmation: on with the new db\n· google · github · email · scan a code; labels are just the name\n· the dashed slots take google's and github's official marks\n· a lime dot marks the last-used way in\n· after the entry only the caret after \"brief\" keeps blinking; twice as fast while anything waits; the mark's cursor stays still",
+   "w": 400,
+   "x": 4080,
+   "y": 3320
+  },
+  "r_review_menus": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 12 · menus · long-press · approved oct 15\n\nsettled:\n· one rule: a brief in a list holds; a chip picks several; an icon shows its name; text you write selects with a markdown bar (bold, italic, copy); any other single thing opens the hold menu\n· the hold menu: the thing lifts, a head names it, up to eight actions, one level of pages, disabled rows say why, rose rows go through δ003\n· your message: edit from here asks: the chat and the code, or the chat only\n· the desk island long-press opens your pcs; your lines get edit\n\nthe phone is done → web is on its own page now.",
+   "w": 400,
+   "x": 2720,
+   "y": 37462
+  },
+  "r_review_projects": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 03 · projects · approved oct 15\n\nsettled:\n· folders lead the shelf, then pinned, then your order\n· every project has a colour + icon, or a picture\n· folders are drawn as a tab (W304 A): their projects as sheets, a front with the count\n· an opened folder's sheets fly out into the grid after it and leave it empty, inside one neutral loop, no empty cells (open isn't active)\n· no drag on the phone; order and the board are web and desktop only\n· \"repo & path\" (was folder & remote)\n· inside a project: big head, the live line, one control row, five sections: needs you, on it, back, up next, finished\n· filters + agents; figures behind more; dropped is now parked\n· needs you: the question and a choices pill; the answer sheet takes any number of picks and always has a note",
+   "w": 400,
+   "x": 4080,
+   "y": 9610
+  },
+  "r_review_search": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 10 · search · approved oct 15\n\nsettled:\n· a search icon in the projects head; a project head's search opens it scoped to that project\n· δ701's field on a pushed page with no islands; clear and cancel share one spot: clear while there's text, cancel once it's empty\n· recent searches before typing, each with its own ×\n· projects whose name matches come first\n· results by project with its colour, the match lit, the found line under the title; settled and archived at half strength\n· hold uses δ303's bar; back keeps the query\n· chats keep their own search (δ701)",
+   "w": 400,
+   "x": 2720,
+   "y": 32233
+  },
+  "r_review_tobrief": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 04 · inbox · approved oct 15\n\nsettled:\n· the page and the slot are inbox; to brief is its section of briefs with no project\n· needs you first (blocked briefs from any project, named with it), then to brief\n· the sort orders to brief, never hides; newest → oldest → by type\n· an amber dot on the slot while something needs you; the count in the head\n· the file pill reads file; nothing is guessed\n· no folded corner once a brief is filed or answered; the fold marks only something new\n· importance mark, attachments, free-text questions, questions also asked in chat\n· the answer sheet: pager, up to 8 choices, any number of picks, a note, wave off behind cellar's confirm",
+   "w": 400,
+   "x": 4080,
+   "y": 13070
+  },
+  "r_review_you": {
+   "fill": "green",
+   "page": "redesign",
+   "text": "screen 09 · you · settings · approved oct 15\n\nsettled:\n· the avatar on dump opens settings: you on top, then on this phone, agents, the pc; pages hide the islands, like a chat\n· hosts folds into devices and pairing; display is its own section; the agent-tools password lives in account\n· the pc group follows the pc picked in desk; no pc offers pairing; offline shows what it last said\n· one control set for every section: switch, segmented, value → sheet, chips, times, field, copy line, meter, locked row\n· brief is dark only, no theme switch\n· ask · edit · full; the one-line setup; tokens shown once\n· recipes and rules edited from the phone too, synced both ways; a rule shows its diff first\n· removed: the ping-apps sign-out choice, push receipts, \"hand to the other agent\"",
+   "w": 400,
+   "x": 4080,
+   "y": 28480
+  },
+  "r_search": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "10 · search · phone · approved",
+   "w": 240,
+   "x": 0,
+   "y": 31933
+  },
+  "r_shell": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "00 · shell — on every phone screen",
+   "w": 240,
+   "x": 0,
+   "y": 720
+  },
+  "r_title": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "redesign · phone first",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "r_tobrief": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "04 · inbox · phone · approved",
+   "w": 240,
+   "x": 0,
+   "y": 12770
+  },
+  "r_you": {
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "redesign",
+   "text": "09 · you · settings · phone · approved",
+   "w": 240,
+   "x": 0,
+   "y": 28180
+  },
+  "r_review_search2": {
+   "fill": "green",
+   "page": "redesign",
+   "w": 400,
+   "x": 3200,
+   "y": 32233,
+   "text": "phone 10 · search · δ1002 · approved oct 20\n\nwhat you picked on the web (W1002, W1003), at phone size:\n· the control row, as δ302: the order as a chip, set filters as chips with ×, the funnel at the end with a count\n· the filter sheet: where, kinds, states, when it changed, what it reads; leave the settled out; clear · show 3\n· a filter alone: needs you, everywhere, is what waits on you across projects\n· typed filters: kind: and the rest offer their values in a strip over the keyboard\n· a typo shows what it meant; use redirct keeps your word\n· chats, debriefs, docs and pictures in the results\n· rather ask? at the end of the line under the field; the answer replaces the list, numbered to its sources, through the digest's ai, tokens said first"
+  }
+ },
+ "order": [
+  "R00-index.dc.html",
+  "R01-nav-islands.dc.html",
+  "R02-undo-toast.dc.html",
+  "R03-confirm.dc.html",
+  "R11-launch.dc.html",
+  "R12-signin-phone.dc.html",
+  "R13-email-phone.dc.html",
+  "R21-dump-field.dc.html",
+  "R22-file-it.dc.html",
+  "R23-lately.dc.html",
+  "R31-projects.dc.html",
+  "R32-project.dc.html",
+  "R33-briefs.dc.html",
+  "R41-inbox.dc.html",
+  "R42-filing.dc.html",
+  "R43-answers.dc.html",
+  "R51-brief-top.dc.html",
+  "R52-brief-thread.dc.html",
+  "R61-chat.dc.html",
+  "R62-composer.dc.html",
+  "R63-mcp.dc.html",
+  "R71-chats.dc.html",
+  "R72-new-chat.dc.html",
+  "R81-desk.dc.html",
+  "R82-pairing.dc.html",
+  "R91-settings.dc.html",
+  "R92-on-phone.dc.html",
+  "R93-agents-pc.dc.html",
+  "R101-search.dc.html",
+  "R102-search-filters.dc.html",
+  "R111-share.dc.html",
+  "R112-crash.dc.html",
+  "R113-widget.dc.html",
+  "R121-hold-menu.dc.html",
+  "R122-menus.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "redesign",
+   "name": "redesign - mobile"
+  }
+ ],
+ "title": "brief · redesign · mobile"
+}

@@ -1,0 +1,589 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "W00-index.dc.html": {
+   "h": 580,
+   "page": "web",
+   "title": "web · index",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "W001-rail.dc.html": {
+   "h": 3171,
+   "page": "web",
+   "title": "W001 · web · the rail",
+   "w": 1280,
+   "x": 0,
+   "y": 1020
+  },
+  "W002-palette.dc.html": {
+   "h": 2071,
+   "page": "web",
+   "title": "W002 · web · the palette",
+   "w": 1280,
+   "x": 1360,
+   "y": 1020
+  },
+  "W003-panes.dc.html": {
+   "h": 3235,
+   "page": "web",
+   "title": "W003 · web · panes and tabs",
+   "w": 1280,
+   "x": 2720,
+   "y": 1020
+  },
+  "W004-overlays.dc.html": {
+   "h": 2640,
+   "page": "web",
+   "title": "W004 · web · menus, dialogs, toasts",
+   "w": 1280,
+   "x": 4080,
+   "y": 1020
+  },
+  "W101-login.dc.html": {
+   "h": 4366,
+   "page": "web",
+   "title": "W101 · web · login",
+   "w": 1280,
+   "x": 0,
+   "y": 4685
+  },
+  "W201-dump-field.dc.html": {
+   "h": 3690,
+   "page": "web",
+   "title": "W201 · web · the dump field",
+   "w": 1280,
+   "x": 0,
+   "y": 9481
+  },
+  "W202-file-it.dc.html": {
+   "h": 2442,
+   "page": "web",
+   "title": "W202 · web · file it · kind it",
+   "w": 1280,
+   "x": 1360,
+   "y": 9481
+  },
+  "W203-lately.dc.html": {
+   "h": 2635,
+   "page": "web",
+   "title": "W203 · web · lately",
+   "w": 1280,
+   "x": 2720,
+   "y": 9481
+  },
+  "W301-shelf.dc.html": {
+   "h": 4563,
+   "page": "web",
+   "title": "W301 · web · the shelf",
+   "w": 1280,
+   "x": 0,
+   "y": 13601
+  },
+  "W302-project.dc.html": {
+   "h": 3127,
+   "page": "web",
+   "title": "W302 · web · a project",
+   "w": 1280,
+   "x": 1360,
+   "y": 13601
+  },
+  "W303-board.dc.html": {
+   "h": 3217,
+   "page": "web",
+   "title": "W303 · web · the board",
+   "w": 1280,
+   "x": 2720,
+   "y": 13601
+  },
+  "W304-folder-options.dc.html": {
+   "h": 932,
+   "page": "web",
+   "title": "W304 · folder options · A picked",
+   "w": 1295,
+   "x": 5440,
+   "y": 13601
+  },
+  "W401-inbox.dc.html": {
+   "x": 0,
+   "y": 18594,
+   "w": 1280,
+   "h": 2514,
+   "title": "W401 · web · inbox · the list",
+   "page": "web"
+  },
+  "W402-filing.dc.html": {
+   "x": 1360,
+   "y": 18594,
+   "w": 1280,
+   "h": 3023,
+   "title": "W402 · web · inbox · filing",
+   "page": "web"
+  },
+  "W403-answering.dc.html": {
+   "x": 2720,
+   "y": 18594,
+   "w": 1280,
+   "h": 2954,
+   "title": "W403 · web · answering",
+   "page": "web"
+  },
+  "W501-brief-top.dc.html": {
+   "x": 0,
+   "y": 22047,
+   "w": 1280,
+   "h": 4143,
+   "title": "W501 · web · brief · the top",
+   "page": "web"
+  },
+  "W502-brief-thread.dc.html": {
+   "x": 1360,
+   "y": 22047,
+   "w": 1280,
+   "h": 3988,
+   "title": "W502 · web · brief · the thread",
+   "page": "web"
+  },
+  "W601-chat-thread.dc.html": {
+   "x": 0,
+   "y": 26620,
+   "w": 1280,
+   "h": 5743,
+   "title": "W601 · web · chat · the thread",
+   "page": "web"
+  },
+  "W602-chat-composer.dc.html": {
+   "x": 1360,
+   "y": 26620,
+   "w": 1280,
+   "h": 4064,
+   "title": "W602 · web · chat · the composer",
+   "page": "web"
+  },
+  "W701-chats.dc.html": {
+   "x": 0,
+   "y": 32793,
+   "w": 1280,
+   "h": 4061,
+   "title": "W701 · web · chats · the list",
+   "page": "web"
+  },
+  "W702-new-chat.dc.html": {
+   "x": 1360,
+   "y": 32793,
+   "w": 1280,
+   "h": 4299,
+   "title": "W702 · web · chats · new chat",
+   "page": "web"
+  },
+  "W801-desk.dc.html": {
+   "x": 0,
+   "y": 37522,
+   "w": 1280,
+   "h": 4551,
+   "title": "W801 · web · desk · the pc",
+   "page": "web"
+  },
+  "W802-look.dc.html": {
+   "x": 1360,
+   "y": 37522,
+   "w": 1280,
+   "h": 3621,
+   "title": "W802 · web · desk · look at the pc",
+   "page": "web"
+  },
+  "W803-pairing.dc.html": {
+   "x": 2720,
+   "y": 37522,
+   "w": 1280,
+   "h": 3150,
+   "title": "W803 · web · desk · pairing",
+   "page": "web"
+  },
+  "W901-settings.dc.html": {
+   "x": 0,
+   "y": 42503,
+   "w": 1280,
+   "h": 3923,
+   "title": "W901 · web · settings · the list beside the page",
+   "page": "web"
+  },
+  "W902-sections.dc.html": {
+   "x": 1360,
+   "y": 42503,
+   "w": 1280,
+   "h": 4076,
+   "title": "W902 · web · settings · the sections",
+   "page": "web"
+  },
+  "W903-new-settings.dc.html": {
+   "x": 2720,
+   "y": 42503,
+   "w": 1280,
+   "h": 5090,
+   "title": "W903 · web · settings · how agents ask, debriefs, language",
+   "page": "web"
+  },
+  "W904-branches.dc.html": {
+   "x": 4080,
+   "y": 42503,
+   "w": 1280,
+   "h": 3261,
+   "title": "W904 · web · settings · branches and commits",
+   "page": "web"
+  },
+  "W905-more-settings.dc.html": {
+   "x": 5440,
+   "y": 42503,
+   "w": 1280,
+   "h": 6067,
+   "title": "W905 · web · settings · more of them",
+   "page": "web"
+  },
+  "W1001-search.dc.html": {
+   "x": 0,
+   "y": 49000,
+   "w": 1280,
+   "h": 4015,
+   "title": "W1001 · web · search · the page",
+   "page": "web"
+  },
+  "W1002-filters.dc.html": {
+   "x": 1360,
+   "y": 49000,
+   "w": 1280,
+   "h": 2855,
+   "title": "W1002 · web · search · filters",
+   "page": "web"
+  },
+  "W1003-more-search.dc.html": {
+   "x": 2720,
+   "y": 49000,
+   "w": 1280,
+   "h": 4133,
+   "title": "W1003 · web · search · more of it",
+   "page": "web"
+  },
+  "W1101-capture.dc.html": {
+   "x": 0,
+   "y": 53563,
+   "w": 1280,
+   "h": 3374,
+   "title": "W1101 · web · capture · from anywhere",
+   "page": "web"
+  },
+  "W1102-outside.dc.html": {
+   "x": 1360,
+   "y": 53563,
+   "w": 1280,
+   "h": 3195,
+   "title": "W1102 · web · capture · from outside",
+   "page": "web"
+  },
+  "W1103-extension.dc.html": {
+   "x": 2720,
+   "y": 53563,
+   "w": 1280,
+   "h": 3165,
+   "title": "W1103 · web · capture · the browser extension",
+   "page": "web"
+  },
+  "W1201-menus.dc.html": {
+   "x": 0,
+   "y": 57367,
+   "w": 1280,
+   "h": 5323,
+   "title": "W1201 · web · menus · every right-click",
+   "page": "web"
+  },
+  "W1202-menus-in-place.dc.html": {
+   "x": 1360,
+   "y": 57367,
+   "w": 1280,
+   "h": 2818,
+   "title": "W1202 · web · menus · in place",
+   "page": "web"
+  }
+ },
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-20T09:44:30Z"
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "web",
+  "view": "canvas"
+ },
+ "notes": {
+  "w_dump": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "02 · dump — the field, lately beside it · approved",
+   "w": 240,
+   "x": 0,
+   "y": 9181
+  },
+  "w_login": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "01 · login — the way in, before the rail · approved",
+   "w": 240,
+   "x": 0,
+   "y": 4385
+  },
+  "w_projects": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "03 · projects — the shelf, a project, the board · approved",
+   "w": 240,
+   "x": 0,
+   "y": 13301
+  },
+  "w_review_dump": {
+   "fill": "green",
+   "page": "web",
+   "text": "web 02 · dump · approved oct 19\n\nsettled:\n· the field and its parts at 600, lately in a 340 column beside it, as cellar; under 1104 lately drops under the field\n· cellar's keys: enter drops, shift enter a note; raw: enter the next line, ctrl enter drops them\n· the hint row names the keys and changes with the state\n· on dump the rail's action flips one thought / raw list, as on the phone\n· pictures: the button, ctrl v or drag onto the field; crop as a dialog\n· ctrl b / ctrl i bold and italic while typing in a field; elsewhere ctrl b toggles the rail\n· file it: hover, ctrl/shift click for several, the shelf popover, ‹ › to step, arrows inside\n· lately: hover actions, right-click, a box to pick several + the bar, ctrl click = new tab, drag onto a rail pin to file it\n\nnext: web 03 · projects.",
+   "w": 400,
+   "x": 4080,
+   "y": 9481
+  },
+  "w_review_login": {
+   "fill": "green",
+   "page": "web",
+   "text": "web 01 · login · approved oct 19\n\nsettled:\n· no card around the column\n· google and github open a window of their own\n\nchanged:\n· the entry plays as on the phone (δ101), live on the board: the lockup draws in the middle of the page, then rises into the column and the options fade in; a click or any key skips\n· signed in on the web: no centre entry; dump opens at once and the rail's mark does the 0.8 s tuck\n· google and github are just their names, no \"continue with\"\n· the window opens right of the column; the google pill reads \"finish in the google window\"; clicking it brings the window back, esc closes it\n· blocked window → this tab goes to google instead and comes back\n· in: the mark flies into the rail's top slot as the rail slides in, then dump (loops on the board)\n\nnext: web 02 · dump.",
+   "w": 400,
+   "x": 1360,
+   "y": 4685
+  },
+  "w_review_projects": {
+   "fill": "green",
+   "page": "web",
+   "text": "web 03 · projects · approved oct 20\n\nsettled:\n· the shelf tiles stretch to fill the row, 112 at the least: 8 of 128 at 1280, nothing left at the end\n· on a project, n goes to that project's field\n· on it takes you too: dragging there puts you on it, no agent starts; send to agent stays its own action; only needs you and back are agents-only\n\nchanged:\n· the drag example ends in the last place\n· the corner fold is a real fold now: the corner is cut away (whatever is behind shows through) and the flap is its mirror, its tip rounded like the card (20 on tiles, 14 on rows), with a soft shadow; changed everywhere, phone boards too\n· svgs are favoured as icons: drawn in one colour like the built-in ones, marked as yours; png and jpg stay pictures\n· a colour of your own: the rainbow swatch opens a picker (field, hue, hex), your colours stay in the row\n· a folder as a page: its menu (open here, open as a page, new tab, rename, add, take out, drop) and its page (apps › ping, a dashed new project tile)\n· set state gains on it · you (o)\n· folders: A · tab picked (W304); opened, the sheets fly out and leave the folder empty; the loop is neutral, not lime, on web and phone\n\nnext: web 04 · inbox.",
+   "w": 400,
+   "x": 4080,
+   "y": 13601
+  },
+  "w_review_shell": {
+   "fill": "green",
+   "page": "web",
+   "text": "web 00 · shell · approved oct 19\n\nsettled:\n· keys on the web stay cellar's bare keys: 1–5, n, /, and ctrl k\n· every pane shows its tab strip, even with one tab; settings → display can hide it\n· the rail starts narrow\n· tab strip: folder (option 4): the open tab is the pane's own ground and joins it; the rest on a darker strip with thin dividers, no lime\n\nchanged:\n· the rail: just icons, no plates; only the lit slot sits on one\n· search sits right under the action, then a hairline, then the four\n· clicking the brief mark widens or narrows the rail, like ctrl b\n· a project's figures side, from cellar: where it stands, by kind, its desk; drag its edge to resize, × to close, the head's figures button brings it back; a setting too\n· the shelf list: the shelf name in the projects head and a shelf line in the wide rail open it as a popover (on the phone it's δ301's shelf list)\n· the keys inside the confirm's buttons are small hints now\n· toasts sit bottom-right\n\nnext: web 01 · login.",
+   "w": 400,
+   "x": 5440,
+   "y": 1020
+  },
+  "w_shell": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "00 · shell — on every web screen · approved",
+   "w": 240,
+   "x": 0,
+   "y": 720
+  },
+  "w_inbox": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "04 · inbox — the list, filing, answering · approved",
+   "x": 0,
+   "y": 18294,
+   "w": 240
+  },
+  "w_review_inbox": {
+   "fill": "green",
+   "page": "web",
+   "x": 4080,
+   "y": 18594,
+   "w": 400,
+   "text": "web 04 · inbox · approved oct 20\n\nsettled:\n· the list alone at 640: needs you on top, then to brief in days; no preview pane\n· the sort is a button in the head with a popover; s and the rail's action step it\n· row hover: open and ··· beside the file pill; an arrival folds its corner and the toast says where from\n· filing: a popover under the pill with a find field; nothing found → enter asks, enter again makes the project and files there\n· drag one or several onto a rail pin\n· answering: W403's dialog; 1–8 pick, tab to the note, [ ] between questions, ctrl enter sends, esc keeps a draft\n· wave off has no key, just its button and cellar's confirm\n\nnext: web 05 · brief."
+  },
+  "w_brief": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "05 · brief — two columns at 1180, the thread · approved",
+   "x": 0,
+   "y": 21747,
+   "w": 240
+  },
+  "w_review_brief": {
+   "fill": "green",
+   "page": "web",
+   "x": 2720,
+   "y": 22047,
+   "w": 400,
+   "text": "web 05 · brief · approved oct 20\n\nsettled:\n· two columns from a 1180 pane: the thread at 640; docs, history and more in brief in a 300 aside that stays put; under 1180 one column, the aside after the thread\n· the thought is edited in place: e or a click, enter saves, esc keeps the old words\n· the chips use the lists' state names, up next and on it · you (as W302); the phone's brief (δ501–502) now says the same, and needs you and back follow the agent\n· r sends to an agent\n· properties and send as popovers; hover tools and a full view for pictures; drop on the top for the cover, on your lines for a note; ctrl v pastes\n· copy and remove on a hovered line, cellar's remove dialog; docs with hover actions, attach and history in place; gone keeps the tab\n\nnext: web 06 · chat."
+  },
+  "w_chat": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "06 · chat — a 720 column, the composer with keys · approved",
+   "x": 0,
+   "y": 26320,
+   "w": 240
+  },
+  "w_review_chat": {
+   "fill": "green",
+   "page": "web",
+   "x": 2720,
+   "y": 26620,
+   "w": 400,
+   "text": "web 06 · chat · approved oct 20\n\nsettled:\n· the chat is a 720 column, centred in the pane, the composer pinned to the bottom\n· esc twice stops; the first press arms it\n· while a run goes, enter queues and ctrl enter steers it in now\n· what waits on you docks onto the composer, part of the chat, and takes the focus unless you're typing; esc tucks it away\n· a question: numbered choices (1–8, any number), a note, wave off, send\n· an approval: the command, a note, and buttons, not choices: deny (d), allow it here (h), allow once (lime, ctrl enter); a note turns deny into the main button\n· the phone's chat docks both too (δ601, δ603); δ403's sheet and W403's dialog stay for the inbox, a project and the brief\n· hover on messages, steps and code; edit from here and restore as dialogs; $ @ / popovers with a file preview; drop or paste files; access and model popovers; the queue tray; ctrl m dictates; drafts stay with their chat\n\nnext: web 07 · chats."
+  },
+  "w_chats": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "07 · chats — the list beside the chat, a new chat · approved",
+   "x": 0,
+   "y": 32493,
+   "w": 240
+  },
+  "w_review_chats": {
+   "fill": "green",
+   "page": "web",
+   "x": 2720,
+   "y": 32793,
+   "w": 400,
+   "text": "web 07 · chats · approved oct 20\n\nsettled:\n· the chats tab is a 288 list beside the open chat, as chat apps do; ctrl shift b or its button hides it, and it remembers\n· answer (a) opens the chat with what waits in focus; shift click (shift a) answers in a popup by the list; tab goes to the next one waiting\n· a race: compare side by side; keeping one archives the other chat (its worktree goes) and the winner carries on as the chat\n· a new chat opens like claude and codex: the greeting in the middle, the composer at the bottom with the brief project (fills the folder) and the working folder\n· no cloud: every chat runs on the paired pc; the pickers' row says \"runs on michu-pc\" (ssh access later)\n· the model switcher: agents down the left with favourites, their models with search, stars and ctrl 1–3, older models folded; effort its own word (alt 1–4); the agent locks after the first run\n· the agent icons stay letter tiles for now; the real marks go in later\n\nnext: web 08 · desk."
+  },
+  "w_desk": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "08 · desk — the pc, its screen, pairing · approved",
+   "x": 0,
+   "y": 37222,
+   "w": 240
+  },
+  "w_review_desk": {
+   "fill": "green",
+   "page": "web",
+   "x": 4080,
+   "y": 37522,
+   "w": 400,
+   "text": "web 08 · desk · approved oct 20\n\nsettled:\n· on the web desk is a remote: the browser is never the pc, and runs stay in chats\n· two columns from a 1180 pane, as the brief: the pc, commands, jobs and folders at 640; the live screen, local pages and builds in a 300 aside; under 1180 one column\n· tiles six across: hover says the real command, shift click adds arguments, right-click for the rest; a job started offline waits as queued\n· jobs open their output or receipt in the other pane; ask claude about it starts a new chat in brief with the log attached\n· the screen is a tab (or beside a chat); once michu-pc allows it, your own mouse and keys go through, hold esc hands it back; the keys a tab keeps come from a keys button, or full window\n· builds: a code to scan for a phone, a download, or onto the test phone; the test phone as a tab\n· pairing is per account: a pc paired on the phone, the web or the desktop app shows on all three; forget takes it off the account\n· the desk's spinner runs along the squircle's edge on every rail; rename is an input\n\nstill open:\n· local pages: framed through michu-pc or only in a new tab\n\nnext: web 09 · settings."
+  },
+  "w_settings": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "09 · settings — the list beside the page, new sections · approved",
+   "x": 0,
+   "y": 42203,
+   "w": 240
+  },
+  "w_review_settings": {
+   "fill": "green",
+   "page": "web",
+   "x": 6800,
+   "y": 42503,
+   "w": 400,
+   "text": "web 09 · settings · approved oct 20\n\nsettled:\n· a 260 list beside the 640 page; / finds a setting; ctrl k knows them too\n· three question levels: simple (choices only, you never have to write) · balanced (choices, open where choices would guess; the default) · open; no yes or no questions\n· if you don't answer: its pick after 15 m or 1 h, marked and counted down; never for an approval\n· branches and commits (W904), under agents\n· finishing: checks in order before done; a failed check is fixed once, then needs you; where a finished brief goes\n· installing packages: ask, from npm, pip and cargo, or anything; it wins over access; an install docks like an approval\n· replies and debriefs: terse, normal, or explains as it goes; model and effort per kind in each recipe\n· a digest has its own page: the plain list is free, from your briefs' states; the notes on top are written on michu-pc when it's online, or by an ai through your api key; never code\n· held pings while a chat is open · guess the project · reduce motion · export and backup\n\nleft out: run limits · files agents never open\n\nnext: web 10 · search."
+  },
+  "w_search": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "10 · search — the page, filters, asking · approved",
+   "x": 0,
+   "y": 48700,
+   "w": 240
+  },
+  "w_review_search": {
+   "fill": "green",
+   "page": "web",
+   "x": 4080,
+   "y": 49000,
+   "w": 400,
+   "text": "web 10 · search · approved oct 20\n\nsettled:\n· the palette finds titles; / or see all opens this page as a tab; the query and filters live in the url; / searches where you are\n· a 720 column: a 48 input, the chips, the count line, results grouped as δ1001 with the line they matched; more lines fold\n· keys: ↑ ↓, enter, ctrl enter beside (follow keeps that pane on the ring), x picks, / back to the field, esc clears, then leaves\n· filters: project, kind, state, time, what it reads; several at once; leave the settled out; filters alone; the order\n· typed filters become chips; typos show what they meant; close forms come after, dashed\n· chats, debriefs, docs and pictures in the results\n· rather ask? at the end of the chips: an answer from what it found, numbered to its sources, tokens said first; it uses the digest's ai, and stays there\n· the phone has all of it (δ1002)\n\nnext: web 11 · capture."
+  },
+  "w_capture": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "11 · capture — the quick dump, paste and drop anywhere, from outside · approved",
+   "x": 0,
+   "y": 53263,
+   "w": 240
+  },
+  "w_review_capture": {
+   "fill": "green",
+   "page": "web",
+   "x": 4080,
+   "y": 53563,
+   "w": 400,
+   "text": "web 11 · capture · approved oct 20\n\nsettled:\n· the quick dump: shift n over any screen, a 640 dialog; the project you're on is picked; you stay where you are; n still goes to dump\n· paste anywhere outside a field: text, a link as a link card, a picture\n· drop files anywhere; onto a rail pin files them; several: one brief or one each; offline drops wait\n· the share list once installed; its icon's list; settings → dump → outside the app\n· the crash report on the next load: the line, the stack, the console, the last steps\n· the browser extension (W1103): the toolbar button or alt shift b, a page, a selection, a picture; it sends only what you pick\n· a hotkey from any app: noted for the desktop app on the docs canvas\n\nnext: web 12 · menus."
+  },
+  "w_menus": {
+   "kind": "title1",
+   "maxW": 5440,
+   "page": "web",
+   "text": "12 · menus — every right-click, in place · approved",
+   "x": 0,
+   "y": 57067,
+   "w": 240
+  },
+  "w_review_menus": {
+   "fill": "green",
+   "page": "web",
+   "x": 2720,
+   "y": 57367,
+   "w": 400,
+   "text": "web 12 · menus · approved oct 21\n\nsettled:\n· one menu per thing, the phone's hold menu at the pointer: a head naming the thing, open first, at most eight, copy, then the rose ones after a hairline\n· › opens one level to the side; can't right now stays dimmed with why in amber; keys on the right\n· kept: a brief, a project and a folder, a chat, a tile and a job\n· new: to brief, waiting on you, a search result, a tab, a rail slot, a pinned project, the thought, your line, a doc, a picture, your message, the agent's, a code block, a step, several picked\n· near an edge it opens the other way; never cut\n· shift f10 or the menu key at the focused thing; a letter jumps\n· fields keep the browser's own menu\n\nthe web is done. next: the desktop app, on its own canvas."
+  }
+ },
+ "order": [
+  "W001-rail.dc.html",
+  "W002-palette.dc.html",
+  "W003-panes.dc.html",
+  "W004-overlays.dc.html",
+  "W00-index.dc.html",
+  "W101-login.dc.html",
+  "W201-dump-field.dc.html",
+  "W202-file-it.dc.html",
+  "W203-lately.dc.html",
+  "W301-shelf.dc.html",
+  "W302-project.dc.html",
+  "W303-board.dc.html",
+  "W304-folder-options.dc.html",
+  "W401-inbox.dc.html",
+  "W402-filing.dc.html",
+  "W403-answering.dc.html",
+  "W501-brief-top.dc.html",
+  "W502-brief-thread.dc.html",
+  "W601-chat-thread.dc.html",
+  "W602-chat-composer.dc.html",
+  "W701-chats.dc.html",
+  "W702-new-chat.dc.html",
+  "W801-desk.dc.html",
+  "W802-look.dc.html",
+  "W803-pairing.dc.html",
+  "W901-settings.dc.html",
+  "W902-sections.dc.html",
+  "W903-new-settings.dc.html",
+  "W904-branches.dc.html",
+  "W905-more-settings.dc.html",
+  "W1001-search.dc.html",
+  "W1002-filters.dc.html",
+  "W1003-more-search.dc.html",
+  "W1101-capture.dc.html",
+  "W1102-outside.dc.html",
+  "W1103-extension.dc.html",
+  "W1201-menus.dc.html",
+  "W1202-menus-in-place.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "web",
+   "name": "redesign - web"
+  }
+ ],
+ "title": "brief · redesign · web"
+}

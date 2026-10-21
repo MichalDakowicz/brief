@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>brief · layout, panes and split view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#171717}a:hover{color:#4D7C0F}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1040px; box-sizing: border-box; padding: 60px 64px; background: #FAFAFA; color: #171717; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
+
+<header style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #6B6B6B">08 · layout, panes &amp; split view</span>
+<h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15">every pixel to content on phones, equal panes everywhere else.</h1>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #171717; padding-top: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 15px">under 600</b><span style="font-size: 12px; color: #6B6B6B">phone</span></div>
+<div style="height: 176px; display: flex; align-items: center; justify-content: center; background: #F0F0EE; border-radius: 14px" aria-hidden="true">
+<div style="position: relative; width: 92px; height: 156px; box-sizing: border-box; border: 1px solid #171717; border-radius: 12px; background: #FFFFFF; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px">
+<span style="height: 4px; width: 80%; background: #8A8A8A"></span><span style="height: 4px; width: 65%; background: #BDBDBD"></span><span style="height: 4px; width: 75%; background: #BDBDBD"></span><span style="height: 4px; width: 55%; background: #BDBDBD"></span><span style="height: 4px; width: 70%; background: #BDBDBD"></span>
+<div style="position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; gap: 4px"><span style="flex: 1; height: 14px; border: 1px solid #171717; display: flex; border-radius: 10px"><span style="flex: 1; background: #171717; border-radius: 10px"></span><span style="flex: 1"></span></span><span style="width: 14px; height: 14px; border: 1px solid #171717; border-radius: 3px"></span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5">One pane, no page header. 1–4–1 nav islands at the bottom: action, four destinations, desk on its own. A chat opens full screen and the action island turns into back.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #171717; padding-top: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 15px">600 – 1023</b><span style="font-size: 12px; color: #6B6B6B">foldable, tablet</span></div>
+<div style="height: 176px; display: flex; align-items: center; justify-content: center; background: #F0F0EE; border-radius: 14px" aria-hidden="true">
+<div style="width: 220px; height: 140px; box-sizing: border-box; border: 1px solid #171717; border-radius: 8px; background: #FFFFFF; display: flex; overflow: hidden">
+<div style="width: 22px; border-right: 1px solid #BDBDBD; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 10px"><span style="width: 10px; height: 10px; background: #171717; border-radius: 3px"></span><span style="width: 10px; height: 10px; border: 1px solid #8A8A8A; border-radius: 3px"></span><span style="width: 10px; height: 10px; border: 1px solid #171717; margin-top: 8px; border-radius: 3px"></span></div>
+<div style="flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 9px; color: #6B6B6B">dump<span style="height: 4px; width: 80%; background: #BDBDBD"></span><span style="height: 4px; width: 60%; background: #BDBDBD"></span></div>
+<div style="width: 1px; background: #171717; border-radius: 3px"></div>
+<div style="flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 9px; color: #6B6B6B">chat<span style="height: 4px; width: 70%; background: #BDBDBD"></span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5">One pane; two at 50/50 with split view on. The islands become the rail. Also phone landscape and Android split screen.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #171717; padding-top: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 15px">1024 – 1439</b><span style="font-size: 12px; color: #6B6B6B">laptop, web</span></div>
+<div style="height: 176px; display: flex; align-items: center; justify-content: center; background: #F0F0EE; border-radius: 14px" aria-hidden="true">
+<div style="width: 228px; height: 140px; box-sizing: border-box; border: 1px solid #171717; border-radius: 6px; background: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+<div style="height: 16px; border-bottom: 1px solid #BDBDBD; display: flex; align-items: center; justify-content: flex-end; padding: 0 6px; font-family: 'Geist Mono', monospace; font-size: 8px; color: #555555">michu-pc · 2 running</div>
+<div style="flex: 1; display: flex">
+<div style="width: 46px; border-right: 1px solid #BDBDBD; padding: 6px; display: flex; flex-direction: column; gap: 5px"><span style="height: 4px; background: #171717; border-radius: 10px"></span><span style="height: 4px; width: 70%; background: #BDBDBD"></span><span style="height: 4px; width: 80%; background: #BDBDBD"></span></div>
+<div style="flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 9px; color: #6B6B6B">projects<span style="height: 4px; width: 80%; background: #BDBDBD"></span><span style="height: 4px; width: 60%; background: #BDBDBD"></span></div>
+<div style="width: 1px; background: #171717; border-radius: 3px"></div>
+<div style="flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 9px; color: #6B6B6B">chat<span style="height: 4px; width: 70%; background: #BDBDBD"></span></div>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5">One pane plus the rail; two panes with split view on. Desk status rides on the rail's desk slot.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #171717; padding-top: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 15px">1440 +</b><span style="font-size: 12px; color: #6B6B6B">desktop, wide web</span></div>
+<div style="height: 176px; display: flex; align-items: center; justify-content: center; background: #F0F0EE; border-radius: 14px" aria-hidden="true">
+<div style="width: 240px; height: 136px; box-sizing: border-box; border: 1px solid #171717; border-radius: 6px; background: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+<div style="height: 16px; border-bottom: 1px solid #BDBDBD; display: flex; align-items: center; justify-content: flex-end; padding: 0 6px; font-family: 'Geist Mono', monospace; font-size: 8px; color: #555555">michu-pc · idle</div>
+<div style="flex: 1; display: flex">
+<div style="width: 38px; border-right: 1px solid #BDBDBD; padding: 6px; display: flex; flex-direction: column; gap: 5px"><span style="height: 4px; background: #171717; border-radius: 10px"></span><span style="height: 4px; width: 70%; background: #BDBDBD"></span></div>
+<div style="flex: 1; padding: 6px; display: flex; flex-direction: column; gap: 5px; font-family: 'Geist Mono', monospace; font-size: 8px; color: #6B6B6B">dump<span style="height: 4px; width: 80%; background: #BDBDBD"></span><span style="height: 4px; width: 60%; background: #BDBDBD"></span></div>
+<div style="width: 1px; background: #171717; border-radius: 3px"></div>
+<div style="flex: 1; padding: 6px; display: flex; flex-direction: column; gap: 5px; font-family: 'Geist Mono', monospace; font-size: 8px; color: #6B6B6B">chat<span style="height: 4px; width: 70%; background: #BDBDBD"></span></div>
+<div style="width: 1px; background: #171717; border-radius: 3px"></div>
+<div style="width: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: 'Geist Mono', monospace; font-size: 8px; color: #6B6B6B"><span style="width: 24px; height: 44px; border: 1px solid #171717; border-radius: 14px"></span>phone</div>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5">One pane plus the rail; up to three with split view on: briefing, chat, and the phone screen or a preview.</p>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px">
+<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">panes · any pane can hold any of these</span>
+<div style="display: grid; grid-template-columns: 130px 1fr; border-top: 1px solid #171717; font-size: 14px">
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">dump</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">every brief, newest first, with filters</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">projects</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">shelves, then a project's briefs</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">brief</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">one brief with its debriefs</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">chat</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">agent chat for a brief, or a free session</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">phone screen</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">the phone mirrored over adb · desktop only</span>
+<b style="padding: 9px 0; border-bottom: 1px solid #E5E5E5; font-family: 'Geist Mono', monospace; font-weight: 500">preview</b><span style="padding: 9px 0; border-bottom: 1px solid #E5E5E5">a live page, build or screenshot</span>
+</div>
+</div>
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B6B">split view · optional, off by default</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; border-top: 1px solid #171717; font-size: 14px; line-height: 1.45">
+<p style="margin: 0; padding: 9px 0; border-bottom: 1px solid #E5E5E5">Turn it on from the pane header or <span style="font-family: 'Geist Mono', monospace">ctrl+\</span>; remembered per device, not synced.</p>
+<p style="margin: 0; padding: 9px 0; border-bottom: 1px solid #E5E5E5">Each pane gets its own browser-style tab strip (board 13); its header adds swap, follow and close. Swapping never loses scroll or a half-written message.</p>
+<p style="margin: 0; padding: 9px 0; border-bottom: 1px solid #E5E5E5">Follow is on by default: picking a brief on the left opens its chat on the right. Turn it off to chat about one project while dumping into another.</p>
+<p style="margin: 0; padding: 9px 0; border-bottom: 1px solid #E5E5E5">Drag a row into a chat → <span style="font-family: 'Geist Mono', monospace">$</span> reference. Drop it on brief it → dispatch. The <span style="font-family: 'Geist Mono', monospace">$</span> picker does both without dragging.</p>
+<p style="margin: 0; padding: 9px 0; border-bottom: 1px solid #E5E5E5">The divider snaps at ⅓, ½ and ⅔; double-click resets it.</p>
+<p style="margin: 0; padding: 9px 0; border-bottom: 1px solid #E5E5E5">Either side can take the other's place, so neither half becomes the main thing.</p>
+</div>
+</div>
+</section>
+
+<section style="display: flex; gap: 24px; align-items: baseline; background: #F0F0EE; padding: 14px 20px; font-size: 14px; line-height: 1.5; border-radius: 999px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; flex: none">code change</span>
+<span><span style="font-family: 'Geist Mono', monospace">useResponsive.ts</span> keeps native apps on bottom tabs at every width — only web switches to the desktop shell. Foldables, tablets and Android split screen need to reach the rail and split view too.</span>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
