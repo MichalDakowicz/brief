@@ -1,0 +1,48 @@
+# Implementation and verification ledger
+
+This file tracks actual work. A board is complete only after its behaviors, error states, accessibility and real data path are verified. A route or screenshot alone does not count.
+
+## Current unit
+
+Standalone database/auth and the mobile rewrite. This is an unfinished preview, not a completed implementation of every approved board. Mobile is a new Expo app under `mobile/`. Web and Electron are later apps; their designs define some shared contracts but their UI implementation is outside this unit.
+
+## Verified
+
+- Brief remote identity checked against the env URL; Ping is separate.
+- Legacy Brief database reset: zero old public tables and auth users before fresh migrations.
+- Core and workspace migrations applied transactionally; Supabase security advisors reported no issues.
+- Migration versions and exact applied SQL recorded in remote migration history.
+- Real API tests: email login/bootstrap; atomic capture and rollback; two-account RLS and cross-owner parent rejection; questions/unblock; history; project removal preserving notes; private files; five-minute single-use PC pairing; device login requiring owner approval and recipient proof; OTP replay rejection. Disposable accounts removed.
+- Browser smoke test: email sign-in → normal multiline capture → brief and notes → create project → file from inbox; inbox count changed from one to zero with undo offered.
+- Strict TypeScript, lint, capture tests and web export passed. Android ARM64 debug and standalone preview APK builds passed. Launcher/splash assets now come from the approved vector mark.
+
+Current advisor results include the existing Auth warning that leaked-password protection is disabled. Schema/RLS/function checks have no reported findings. Production release still requires reviewing that Auth setting and the upstream dependency audit noted in `development.md`.
+
+## Pending external setup
+
+- Google/GitHub OAuth credentials: user explicitly deferred. Empty placeholders and complete redirects live in `auth.md` and `.env.example`.
+- Production hostname, SMTP, legal document destinations and release signing need real configuration; design copy alone does not establish ownership or deployment.
+
+## Remaining acceptance scope
+
+Follow `R00-index`: shell and undo/confirm; launch and every auth path; durable dump, filing and lately; projects and all list views; inbox and answers; brief properties/thread/history/media; chats/composer/tool boxes; pairing and desk; every settings section; search/filter/ask; share/crash/widget/quick tile; hold menus and their accessible alternatives.
+
+Desk-dependent flows require a working Brief host and trusted transport. MCP server implementation is deferred by user instruction; only the complete agent-facing contract is rewritten now. Never simulate agent work or present mock usage meters, runs, successful pairing or approvals as real.
+
+| Boards | Implemented path | Still required for board-complete acceptance |
+| --- | --- | --- |
+| R01–03 | Solid islands, contextual actions, common toast/menu/confirm sheets | Exact marker/exit motion, toast keyboard/composer anchoring, swipes/focus/large text, durable destructive undo across restart |
+| R11–13 | Launch/skip, email/create/recovery, Google/GitHub wiring, secure device-code backend and scanner/approval UI | Provider credentials, SMTP delivery verification, exact corner/wordmark animation and all auth visual states, physical scanner/recovery tests, offline LAN device handoff |
+| R21–23 | Normal/raw durable capture, multi-project chips, kind choice/guess, image outbox, last twenty briefs, hold/copy/send | Rich editor elbow/note typography, exact capture/arrival motion, crop shape choices, complete share-to-chat behavior and native restart/offline stress tests |
+| R31–33 | Project creation/edit/pin, grid and expandable folders, project capture, state/kind/day lists, filters, multi-hold/actions | Complete shelf/folder creation and menus, folder animation/icon art, remembered folds, all filters and figures presentation, host live-step/running/back states |
+| R41–43 | Inbox filing with undo and multi-question answers/picks/notes/wave-off | Exact day/kind grouping, pager transitions, comprehensive multi-selection and offline/concurrent answer scenarios |
+| R51–52 | Properties, notes, docs, private pictures/viewer, history, copy/archive/drop | Full edit/history presentation, picture-note variants, cover swiping, link/colour rendering, live run strips and durable destructive undo |
+| R61–63 | Saved message stream, queued chats/replies, access, voice transcription, approval/question controls, Brief-only tool box renderer | Host execution/streaming/stop confirmation, model/effort and token/file/skill pickers, queue tray, attachments, formatted code/tables, checkpoints and every tool-box state |
+| R71–72 | Chat scope/search, state groups, new project chat with attached briefs and fixed agent | Trusted-folder choices and host trust confirmation, race/night/worktree variants, complete chat menus and live unread/stop behavior |
+| R81–82 | Real account-scoped expiring PC pairing RPC; typed/scanned path; PC/folder/job data | Brief host registration/runtime, command tiles/output/receipts, local screen/control consent, previews/build install/phone mirror, full multi-PC/forget states |
+| R91–93 | Own account/profile/password/provider link wiring; saved preferences, recipes/rules, kind order, basic notification permission/foreground handling, device code, widget/tile entry points | Every preference's runtime behavior, complete notification routing/background push/nudges, key/recipe/rule review states, usage/accounts/night queue host integration, update delivery, token UI consistent with documentation-only MCP scope |
+| R101–102 | Case-insensitive thought/note/doc search including archive, scope, kind/state filters, query retained on back | Project/chat/debrief/picture result types and highlights, recent queries, typed filter parsing, ordering, Ask cost/stream/sources backend and states |
+| R111–113 | Native text/image share target with durable intake, quick capture, Android widget/tile, consent-first JS/native crash record | Physical OS verification, complete share queue/editor/chat states, crash screenshots/log/evidence choices, widget layout/deep-link/age/accessibility acceptance |
+| R121–122 | Shared accessible menu entry points and basic per-item actions | Complete ordered action catalog, second pages, lift/slide gesture behavior, disabled explanations and destructive/undo equivalence |
+
+Nothing in this table is waived. It is the remaining work queue. Do not merge this preview as a finished rewrite or mark the overall task complete while these criteria remain open.

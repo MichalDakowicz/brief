@@ -1,0 +1,40 @@
+# Running and verifying Brief
+
+Install from the repository root with `npm ci`. Copy only `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` from root `.env` into `mobile/.env`. Keep service-role and provider credentials out of that file. `.env.example` lists empty placeholders for the user-deferred Google/GitHub setup.
+
+`npm run mobile` starts Expo. `npm run web --workspace @brief/mobile` opens the mobile web preview on port 8081. This is a phone-width preview of the native app, not the future standalone web app. `npm run build` exports it; `node scripts/serve-preview.mjs` serves the export on port 8092 for browser verification. Email sign-in works on that preview; OAuth callbacks use the canonical 8081 redirects in `auth.md`.
+
+## Checks
+
+- `npm run typecheck` — strict TypeScript.
+- `npm run lint` — Expo/React hooks lint.
+- `npm test` — capture parsing behavior.
+- `node scripts/verify-api.mjs` — real two-account auth, atomic writes, RLS, answers, history, pairing, private files and device-login checks against Brief only. Creates disposable, confirmed fixture accounts and deletes them in `finally`. Requires root service-role key; never runs in the client.
+- `npx supabase db query --linked --file supabase/tests/ownership.sql` — rollback-only database lifecycle tests.
+- `npx supabase db advisors --linked --type all` — live security/performance advisors.
+
+Integration tests must end with `verification fixtures removed`. A green assertion followed by cleanup failure is a failed run. The initial auth cleanup failure was isolated to question-state recalculation under GoTrue's managed role and corrected without giving that role app-table privileges.
+
+## Android
+
+The local Expo module under `mobile/modules/brief-system` supplies the Android home widget, quick tile and local uncaught-crash record. Expo Sharing receives text and pictures. Speech recognition fills the composer and never sends automatically. These need a native build; Expo Go cannot load the custom module.
+
+Run `npx expo prebuild --platform android --no-install` from `mobile/`, then build with the installed JDK/Android SDK. Native generated directories are ignored; source lives in the Expo config, local module and build plugin. `withBriefBuild.cjs` selects CMake 3.31.6 and a shorter workspace-local staging path because the SDK's older Ninja failed on Windows codegen paths. It does not change Windows registry settings.
+
+An ARM64 debug build passed on 21 October 2026. A connected phone was not available, so widget placement, camera scanning, share intent delivery, OS permissions, microphone behavior, background execution and system navigation still need physical-device verification. Build success alone does not satisfy those acceptance criteria.
+
+Preview APKs under `artifacts/` use development signing, not a store release key. Do not publish them as production releases. Launcher and splash images are rendered from the approved vector mark. Production signing, a dedicated notification asset, legal pages, OAuth credentials, SMTP and push credentials remain separate release setup.
+
+## Persistence and isolation
+
+Native auth tokens use SecureStore. Account drafts, snapshots and outbox batches use private application files with a last-complete backup; web preview uses IndexedDB. This avoids AsyncStorage row limits for image drafts. A drop is acknowledged locally only after its batch is durable. Uploads are replayed before their metadata in the same batch; SQL changes apply atomically. Stable IDs make replay idempotent.
+
+Every cache/outbox/draft key includes the account ID. Incoming OS shares are an explicit pre-sign-in queue, limited to ten, and stay until filed. Signing out clears widget contents; it does not move another account's drafts into the next account. Tokens and queued file contents are never written into repository files.
+
+## Remaining infrastructure
+
+The new database is not connected to the old Cellar/Ping host. A Brief desktop host must advertise agents, models, trusted folders, commands, usage, builds and local screen/preview capabilities, consume queued chats and stop requests, and enforce its own OS consent. Database ownership is not host consent. Until that host exists, queued work must remain queued; no simulated completion, usage percentage or screen-control success is acceptable.
+
+Foreground question notifications use Expo Notifications once permission is granted. Reliable notifications while the app is closed still require a configured push provider and delivery service. Do not describe foreground realtime delivery as working background push.
+
+`npm audit` currently reports upstream Expo/Metro toolchain advisories. The compatible automatic fix does not clear them; the suggested forced fix downgrades Expo to an incompatible major and was not applied. This preview is not a production release.
