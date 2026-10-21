@@ -8,10 +8,10 @@ import { Button } from './Button';
 import { IconButton } from './IconButton';
 import { Icon, type IconName } from './Icon';
 
-type Toast = { text: string; tone?: 'done' | 'undo' | 'error' | 'waiting'; undo?: () => void; commit?: () => void; retry?: () => void };
+type Toast = { text: string; scope?: string; tone?: 'done' | 'undo' | 'error' | 'waiting'; undo?: () => void; commit?: () => void; retry?: () => void };
 type Confirm = { title: string; body: string; keep?: string; action?: string; signout?: boolean; resolve: (answer: boolean) => void };
 export type MenuItem = { label: string; icon?: IconName; action: () => void; detail?: string; destructive?: boolean; disabled?: boolean };
-type UI = { toast: (t: Toast) => void; confirm: (options: Omit<Confirm, 'resolve'>) => Promise<boolean>; menu: (title: string, items: MenuItem[]) => void; hideMenu: () => void };
+type UI = { toast: (t: Toast) => void; clearScope: (scope: string) => void; confirm: (options: Omit<Confirm, 'resolve'>) => Promise<boolean>; menu: (title: string, items: MenuItem[]) => void; hideMenu: () => void };
 const UIContext = createContext<UI | null>(null);
 export function UIProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<(Toast & { id: number })[]>([]);
@@ -29,10 +29,11 @@ export function UIProvider({ children }: { children: ReactNode }) {
     AccessibilityInfo.announceForAccessibility(value.text);
   }, []);
   const dismiss = useCallback((id: number) => { toastQueue.current = toastQueue.current.filter(t => t.id !== id); setToasts(toastQueue.current); }, []);
+  const clearScope = useCallback((scope: string) => { toastQueue.current = toastQueue.current.filter(t => t.scope !== scope); setToasts(toastQueue.current); }, []);
   const confirm = useCallback((options: Omit<Confirm, 'resolve'>) => new Promise<boolean>(resolve => { setMenu(null); setConfirmation({ ...options, resolve }); }), []);
   const closeConfirm = (answer: boolean) => { confirmation?.resolve(answer); setConfirmation(null); };
   const current = toasts.at(-1);
-  return <UIContext.Provider value={{ toast, confirm, menu: (title, items) => setMenu({ title, items }), hideMenu: () => setMenu(null) }}>
+  return <UIContext.Provider value={{ toast, clearScope, confirm, menu: (title, items) => setMenu({ title, items }), hideMenu: () => setMenu(null) }}>
     {children}
     {current && <ToastView key={current.id} toast={current} bottom={insets.bottom + 82} dismiss={() => dismiss(current.id)} />}
     {menuState && <Sheet title={menuState.title} onClose={() => setMenu(null)}>{menuState.items.map(item => <Pressable key={item.label} accessibilityRole="button" accessibilityState={{ disabled: item.disabled }} disabled={item.disabled} onPress={() => { setMenu(null); item.action(); }} style={{ minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 14, opacity: item.disabled ? .42 : 1 }}>
@@ -50,7 +51,7 @@ function ToastView({ toast, bottom, dismiss }: { toast: Toast; bottom: number; d
   const settle = useCallback(() => { if (!settled.current) { settled.current = true; toast.commit?.(); } dismiss(); }, [toast, dismiss]);
   useEffect(() => { void AccessibilityInfo.isScreenReaderEnabled().then(setScreenReader); }, []);
   useEffect(() => {
-    if (paused || toast.tone === 'error' || toast.tone === 'waiting' || screenReader) return;
+    if (paused || toast.tone === 'error' || toast.tone === 'waiting' || screenReader && toast.tone === 'undo') return;
     const duration = remaining.current; const started = Date.now();
     Animated.timing(drain, { toValue: 0, duration, useNativeDriver: false }).start();
     const timer = setTimeout(settle, duration);

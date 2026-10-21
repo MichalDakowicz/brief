@@ -22,6 +22,8 @@ The CLI's direct database reset stalled during connection. It was stopped; the v
 
 States are `open`, `doing`, `blocked`, `done`, `parked`. The UI names them up next, on it, needs you, finished and parked. Archive is separate; search includes it. Importance is a mark, never an ordering rule. A project drop files its briefs back to inbox, preserving their notes and questions.
 
+Folder membership has a deferred composite `(user_id, shelf_id, folder_id)` foreign key. Moving a folder updates all its projects in the same transaction through an invoker trigger, regardless of folder size. RLS still applies; moving to another account's shelf fails. Ungroup removes the folder association while keeping its projects. Dropping a shelf removes its projects and returns their briefs to the inbox.
+
 ## Isolation
 
 Every exposed table has RLS. Policies compare the session user to `user_id`; profiles use their primary key. Composite parent foreign keys include `user_id` so an owner cannot attach their row to another account's project, brief, chat or PC. Explicit grants expose only needed operations. Anonymous callers receive no application table grants.

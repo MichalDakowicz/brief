@@ -8,7 +8,7 @@ Install from the repository root with `npm ci`. Copy only `EXPO_PUBLIC_SUPABASE_
 
 - `npm run typecheck` — strict TypeScript.
 - `npm run lint` — Expo/React hooks lint.
-- `npm test` — capture parsing behavior.
+- `npm test` — capture parsing, draft hydration/route races and offline parent preservation behavior.
 - `node scripts/verify-api.mjs` — real two-account auth, atomic writes, RLS, answers, history, pairing, private files and device-login checks against Brief only. Creates disposable, confirmed fixture accounts and deletes them in `finally`. Requires root service-role key; never runs in the client.
 - `npx supabase db query --linked --file supabase/tests/ownership.sql` — rollback-only database lifecycle tests.
 - `npx supabase db advisors --linked --type all` — live security/performance advisors.
@@ -30,6 +30,8 @@ Preview APKs under `artifacts/` use development signing, not a store release key
 Native auth tokens use SecureStore. Account drafts, snapshots and outbox batches use private application files with a last-complete backup; web preview uses IndexedDB. This avoids AsyncStorage row limits for image drafts. A drop is acknowledged locally only after its batch is durable. Uploads are replayed before their metadata in the same batch; SQL changes apply atomically. Stable IDs make replay idempotent.
 
 Every cache/outbox/draft key includes the account ID. Incoming OS shares are an explicit pre-sign-in queue, limited to ten, and stay until filed. Signing out clears widget contents; it does not move another account's drafts into the next account. Tokens and queued file contents are never written into repository files.
+
+Brief/line/project/shelf/folder destructive changes enter the durable outbox as held batches. The local overlay hides them immediately; the server receives them only after the undo toast settles. Undo removes the held batch, restoring current server data and its children. A restart reoffers the held change with a fresh window; account switches clear its toast and leave its journal for that same account's next login. A second undo settles the first, matching R02. This does not yet make the inverse callbacks for filing/archive/capture durable across restart.
 
 ## Remaining infrastructure
 

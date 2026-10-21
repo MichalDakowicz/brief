@@ -20,6 +20,19 @@ try {
   const one = await createFixture(`brief-one-${randomUUID()}@example.com`, `Brief-${randomUUID()}!`);
   const two = await createFixture(`brief-two-${randomUUID()}@example.com`, `Brief-${randomUUID()}!`);
   const shelf = ok(await one.from('shelves').select('*'))[0]; assert.equal(shelf.name, 'apps');
+  const destination = randomUUID(), folder = randomUUID(), child = randomUUID();
+  ok(await one.from('shelves').insert({ id: destination, name: 'move target' }));
+  ok(await one.from('folders').insert({ id: folder, shelf_id: shelf.id, name: 'move fixture' }));
+  ok(await one.from('projects').insert({ id: child, shelf_id: shelf.id, folder_id: folder, name: 'folder child' }));
+  assert.ok((await two.from('folders').update({ shelf_id: destination }).eq('id', folder).select()).data?.length === 0);
+  ok(await one.rpc('apply_changes', { p_changes: [{ table: 'folders', verb: 'update', row: { id: folder, shelf_id: destination } }] }));
+  assert.equal(ok(await one.from('projects').select('shelf_id').eq('id', child).single()).shelf_id, destination);
+  ok(await one.from('folders').delete().eq('id', folder));
+  assert.equal(ok(await one.from('projects').select('folder_id').eq('id', child).single()).folder_id, null);
+  const keptBrief = randomUUID();
+  ok(await one.from('briefs').insert({ id: keptBrief, project_id: child, text: 'shelf removal preserves this brief', kind: 'idea' }));
+  ok(await one.from('shelves').delete().eq('id', destination));
+  assert.equal(ok(await one.from('briefs').select('project_id').eq('id', keptBrief).single()).project_id, null);
   const project = randomUUID(), brief = randomUUID();
   ok(await one.rpc('apply_changes', { p_changes: [
     { table: 'projects', verb: 'upsert', row: { id: project, shelf_id: shelf.id, name: 'API fixture' } },
@@ -76,6 +89,7 @@ try {
   assert.equal((await device({ action: 'ack', id: loginId, proof })).body.state, 'done');
   assert.equal((await device({ action: 'poll', id: loginId, proof })).body.verification_hash, null);
   console.log('PASS: real email login, bootstrap, atomic capture/rollback, two-account RLS, answers, history, project removal, single-use pairing and private storage');
+  console.log('PASS: folder moves preserve contents and ownership; ungroup preserves projects; shelf removal preserves briefs');
   console.log('PASS: device sign-in requires owner approval and recipient proof; wrong owner/secret/proof rejected; one-time OTP creates correct account session');
 } finally {
   if (objects.length) ok(await admin.storage.from('brief-files').remove(objects));
