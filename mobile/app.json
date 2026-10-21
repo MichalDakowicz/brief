@@ -1,0 +1,88 @@
+{
+  "expo": {
+    "name": "Brief",
+    "slug": "brief",
+    "scheme": "brief",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0E0F11",
+    "ios": {
+      "bundleIdentifier": "app.brief.mobile",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "app.brief.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/mark.png",
+        "monochromeImage": "./assets/mark.png",
+        "backgroundColor": "#0E0F11"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "Brief",
+      "favicon": "./assets/icon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "brief needs the camera to read the code"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "choose a picture for your brief"
+        }
+      ],
+      "expo-web-browser",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0E0F11",
+          "image": "./assets/mark.png",
+          "imageWidth": 102
+        }
+      ],
+      "expo-status-bar",
+      [
+        "expo-sharing",
+        {
+          "android": {
+            "enabled": true,
+            "singleShareMimeTypes": [
+              "text/*",
+              "image/*"
+            ],
+            "multipleShareMimeTypes": [
+              "image/*"
+            ]
+          },
+          "ios": {
+            "enabled": true,
+            "activationRule": {
+              "supportsText": true,
+              "supportsWebUrlWithMaxCount": 1,
+              "supportsImageWithMaxCount": 10
+            }
+          }
+        }
+      ],
+      "./plugins/withBriefBuild.cjs",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "brief uses the microphone to turn your voice into words",
+          "speechRecognitionPermission": "brief turns your voice into words; it never sends them on its own"
+        }
+      ],
+      "expo-notifications"
+    ],
+    "icon": "./assets/icon.png"
+  }
+}

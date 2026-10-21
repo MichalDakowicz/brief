@@ -1,0 +1,9 @@
+import { requireOptionalNativeModule } from 'expo-modules-core';
+type BriefSystem = {
+  updateWidget: (snapshot: { unfiled: number; waiting: number; titles: string[]; questionId: string }) => Promise<void>;
+  pinWidget: () => Promise<boolean>;
+  addQuickTile: () => Promise<boolean>;
+  readCrash: () => Promise<string | null>;
+  clearCrash: () => Promise<void>;
+};
+export const briefSystem = requireOptionalNativeModule<BriefSystem>('BriefSystem');
