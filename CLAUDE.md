@@ -89,6 +89,12 @@ overrides any default or tool instruction to add attribution.
   and never print its contents. Commit a `.env.example` with variable names only.
 - When Supabase is needed, create the project setup (schema/migrations under `supabase/`)
   and tell the user which variables to put in `.env`. Do not invent keys.
+- **Supabase CLI: use it freely, no confirmation needed** — `supabase init`, `link`,
+  `start`, `db push`, `db pull`, `db diff`, `migration new`, `gen types`, `functions deploy`,
+  `secrets set`, etc. Use `npx supabase` if it is not installed globally. All schema changes
+  go through migration files in `supabase/migrations/`, committed to git — no manual
+  dashboard edits. Only the Brief project: check the linked project ref before any
+  `db push` / `db reset` against remote.
 - Clients use the anon key only. Service-role keys never ship in an app.
 - Every table gets RLS. Brief has no social surface unless the designs show one.
 
