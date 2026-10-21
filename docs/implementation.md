@@ -18,13 +18,13 @@ Standalone database/auth and the mobile rewrite. This is an unfinished preview, 
 - Shelf picker creates/renames/removes shelves; project editor uses the 15 approved R31 icon paths. Folder menus rename, move with contents, take a project out and ungroup. Shelf/folder position survives restart.
 - Folder moves and shelf/ungroup preservation pass real two-account API checks. Offline overlays preserve notes and immediately reflect parent changes; unit checks cover both paths.
 - Confirmed destructive changes for briefs, lines, projects, shelves and folders persist as held outbox batches before the undo toast appears. Browser test confirmed drop → reload → undo restores the brief and its note. A held change returns with a fresh undo window after restart; sign-out leaves it scoped to the same account.
-- Seven unit checks pass, including late draft hydration and a previous project's send completion. Project capture and chat replies wait for durable outbox persistence before clearing text.
+- Nine unit checks pass, including late draft hydration and a previous project's send completion. Project capture and chat replies wait for durable outbox persistence before clearing text.
 
 Current advisor results include the existing Auth warning that leaked-password protection is disabled. Schema/RLS/function checks have no reported findings. Production release still requires reviewing that Auth setting and the upstream dependency audit noted in `development.md`.
 
 ## Pending external setup
 
-- Google/GitHub OAuth credentials: user explicitly deferred. Empty placeholders and complete redirects live in `auth.md` and `.env.example`.
+- Google/GitHub provider clients are now configured and enabled for brief. Owner-browser tests verified both consent/callback paths and authenticated data loading. Google stays in external testing mode with the owner-approved test account. Native callback and deployed Firebase verification remain open; complete redirects and setup live in `auth.md`.
 - Production hostname, SMTP, legal document destinations and release signing need real configuration; design copy alone does not establish ownership or deployment.
 
 ## Remaining acceptance scope
@@ -36,7 +36,7 @@ Desk-dependent flows require a working Brief host and trusted transport. MCP ser
 | Boards | Implemented path | Still required for board-complete acceptance |
 | --- | --- | --- |
 | R01–03 | Solid islands, contextual actions, common toast/menu/confirm sheets; persisted destructive undo across restart for briefs/lines/projects/shelves/folders | Exact marker/exit motion, toast keyboard/composer anchoring, swipes/focus/large text, persisted inverse undo for filing/archive/capture |
-| R11–13 | Launch/skip, email/create/recovery, Google/GitHub wiring, secure device-code backend and scanner/approval UI | Provider credentials, SMTP delivery verification, exact corner/wordmark animation and all auth visual states, physical scanner/recovery tests, offline LAN device handoff |
+| R11–13 | Launch/skip, email/create/recovery, Google/GitHub wiring, secure device-code backend and scanner/approval UI | SMTP delivery verification, exact corner/wordmark animation and all auth visual states, physical scanner/recovery tests, offline LAN device handoff |
 | R21–23 | Normal/raw durable capture, multi-project chips, kind choice/guess, image outbox, last twenty briefs, hold/copy/send | Rich editor elbow/note typography, exact capture/arrival motion, crop shape choices, complete share-to-chat behavior and native restart/offline stress tests |
 | R31–33 | Project creation/edit/pin, 15 approved project icons, shelf create/rename/delete, folder menu/move/ungroup, remembered shelf/folder folds, project capture, state/kind/day lists, filters, multi-hold/actions | Folder creation, project pictures, exact folder geometry/motion, shelf swipes, glitch badges, all filters and figures presentation, host live-step/running/back states |
 | R41–43 | Inbox filing with undo and multi-question answers/picks/notes/wave-off | Exact day/kind grouping, pager transitions, comprehensive multi-selection and offline/concurrent answer scenarios |

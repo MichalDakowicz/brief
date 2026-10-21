@@ -22,22 +22,22 @@ enabled = false
 [auth]
 enabled = true
 site_url = "http://localhost:8081"
-additional_redirect_urls = ["brief://auth/callback", "brief://reset", "http://localhost:8081/auth/callback", "http://localhost:8081/reset"]
+additional_redirect_urls = ["brief://auth/callback", "brief://reset", "http://localhost:8081/auth/callback", "http://localhost:8081/reset", "https://debriefit.web.app/auth/callback", "https://debriefit.web.app/reset"]
 minimum_password_length = 8
 
 [auth.email]
 enable_signup = true
 enable_confirmations = true
 
-# Enable only after adding provider credentials; see docs/auth.md
+# Provider credentials stay in root .env; see docs/auth.md.
 [auth.external.google]
-enabled = false
+enabled = true
 skip_nonce_check = false
 client_id = "env(GOOGLE_CLIENT_ID)"
 secret = "env(GOOGLE_CLIENT_SECRET)"
 
 [auth.external.github]
-enabled = false
+enabled = true
 client_id = "env(GITHUB_CLIENT_ID)"
 secret = "env(GITHUB_CLIENT_SECRET)"
 

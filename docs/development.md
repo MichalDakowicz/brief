@@ -1,6 +1,6 @@
 # Running and verifying Brief
 
-Install from the repository root with `npm ci`. Copy only `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` from root `.env` into `mobile/.env`. Keep service-role and provider credentials out of that file. `.env.example` lists empty placeholders for the user-deferred Google/GitHub setup.
+Install from the repository root with `npm ci`. Copy only `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` from root `.env` into `mobile/.env`. Keep service-role and provider credentials out of that file. Google/GitHub setup is complete; `.env.example` keeps empty credential names for other environments. Run the exported preview on an allowed OAuth origin with `$env:PORT='8081'; node scripts/serve-preview.mjs` in PowerShell.
 
 `npm run mobile` starts Expo. `npm run web --workspace @brief/mobile` opens the mobile web preview on port 8081. This is a phone-width preview of the native app, not the future standalone web app. `npm run build` exports it; `node scripts/serve-preview.mjs` serves the export on port 8092 for browser verification. Email sign-in works on that preview; OAuth callbacks use the canonical 8081 redirects in `auth.md`.
 
@@ -23,7 +23,7 @@ Run `npx expo prebuild --platform android --no-install` from `mobile/`, then bui
 
 An ARM64 debug build passed on 21 October 2026. A connected phone was not available, so widget placement, camera scanning, share intent delivery, OS permissions, microphone behavior, background execution and system navigation still need physical-device verification. Build success alone does not satisfy those acceptance criteria.
 
-Preview APKs under `artifacts/` use development signing, not a store release key. Do not publish them as production releases. Launcher and splash images are rendered from the approved vector mark. Production signing, a dedicated notification asset, legal pages, OAuth credentials, SMTP and push credentials remain separate release setup.
+Preview APKs under `artifacts/` use development signing, not a store release key. Do not publish them as production releases. Launcher and splash images are rendered from the approved vector mark. Production signing, a dedicated notification asset, legal pages, SMTP and push credentials remain separate release setup. Google/GitHub are configured and browser-verified; Google production audience and physical native callback testing remain release checks.
 
 ## Persistence and isolation
 

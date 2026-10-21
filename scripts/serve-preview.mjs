@@ -10,4 +10,4 @@ http.createServer(async (request, response) => {
   try { await fs.access(target); } catch { target = path.join(root,'index.html'); }
   try { response.setHeader('Content-Type', types[path.extname(target)] ?? 'application/octet-stream'); response.end(await fs.readFile(target)); }
   catch { response.writeHead(404); response.end('not found'); }
-}).listen(8092,'127.0.0.1', () => console.log('Brief production preview: http://localhost:8092'));
+}).listen(Number(process.env.PORT ?? 8092),'127.0.0.1', () => console.log(`brief production preview: http://localhost:${process.env.PORT ?? 8092}`));

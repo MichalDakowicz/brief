@@ -7,6 +7,7 @@ import { supabase, assertResult } from '../../lib/supabase';
 import type { Shelf, Folder, Project, Brief, Line, Question, Doc, PC, Chat, Message, Approval, Attachment, Settings } from '../../lib/model';
 import { overlay } from './overlay';
 import { useUI } from '../../ui/UIProvider';
+import { tokenClockRetry } from '../../lib/tokenClockRetry';
 
 export type Snapshot = { shelves: Shelf[]; folders: Folder[]; projects: Project[]; briefs: Brief[]; brief_lines: Line[]; questions: Question[]; brief_docs: Doc[]; pcs: PC[]; chats: Chat[]; chat_messages: Message[]; approvals: Approval[]; attachments: Attachment[]; user_settings: Settings[]; recipes: Row[]; rules: Row[]; trusted_folders: Row[]; profiles: Row[]; brief_history: Row[]; chat_briefs: Row[] };
 export type Row = Record<string, unknown>;
@@ -20,7 +21,7 @@ async function fetchTable(table: Table) {
   for (let page = 0; ; page++) {
     let query = supabase.from(table).select('*').order(table === 'user_settings' ? 'user_id' : table === 'chat_briefs' ? 'chat_id' : 'id');
     if (table === 'pcs') query = query.not('paired_at', 'is', null);
-    const data = assertResult(await query.range(page * 500, page * 500 + 499)) as Row[];
+    const data = assertResult(await tokenClockRetry(() => query.range(page * 500, page * 500 + 499))) as Row[];
     rows.push(...data); if (data.length < 500) return rows;
   }
 }
@@ -68,7 +69,7 @@ export function DataProvider({ userId, children }: { userId: string; children: R
           const bytes = Uint8Array.from(atob(change.upload.base64), c => c.charCodeAt(0));
           assertResult(await supabase.storage.from('brief-files').upload(change.upload.path, bytes, { contentType: change.upload.mime, upsert: true }));
         }
-        assertResult(await supabase.rpc('apply_changes', { p_changes: group.map(({ upload, ...change }) => change) }));
+        assertResult(await tokenClockRetry(() => supabase.rpc('apply_changes', { p_changes: group.map(({ upload, ...change }) => change) })));
         setBase(old => overlay(old, group));
         await persistQueue(pending.current.filter(item => item.batch !== m.batch));
       }

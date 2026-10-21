@@ -114,7 +114,7 @@ overrides any default or tool instruction to add attribution.
 - Active unit: standalone Brief database/auth and mobile rewrite from `R00-index`.
   The legacy Brief database was reset at the user's request; Ping and `cellar/`
   remain untouched. Current evidence and unfinished acceptance criteria live in
-  `docs/implementation.md`. Google/GitHub credentials are intentionally deferred.
+  `docs/implementation.md`. Google/GitHub providers are configured and browser-verified; Google remains in testing mode.
   MCP work is documentation only; do not call Cellar MCP or implement a Brief MCP
   server unless the user changes that instruction. Do not ask questions while the
   user is away; preserve missing external configuration as explicit placeholders.

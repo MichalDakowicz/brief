@@ -1,6 +1,6 @@
 # Authentication and redirects
 
-Brief owns Supabase project `brcwbinkffupgsebwbpl` in `eu-west-1`. Ping uses a different project. No account, session, signing key, provider client or database table is shared.
+brief owns Supabase project `brcwbinkffupgsebwbpl` in `eu-west-1`. Ping uses a different project. No account, session, signing key, provider client or database table is shared.
 
 ## Redirect registry
 
@@ -12,22 +12,29 @@ Brief owns Supabase project `brcwbinkffupgsebwbpl` in `eu-west-1`. Ping uses a d
 | `http://localhost:8081/auth/callback` | Supabase redirect allow list | Local mobile web preview OAuth and email confirmation |
 | `http://localhost:8081/reset` | Supabase redirect allow list | Local web password recovery |
 | `http://localhost:8081` | Supabase site URL during local development | Explicit local fallback; replace with the actual production origin before release |
+| `https://debriefit.web.app` | Google JavaScript origin; GitHub application homepage; production Supabase site URL when deployed | Firebase Hosting site `debriefit`, verified in the Firebase console |
+| `https://debriefit.web.app/auth/callback` | Supabase redirect allow list | Hosted web OAuth and email confirmation |
+| `https://debriefit.web.app/reset` | Supabase redirect allow list | Hosted web password recovery |
 
 The custom scheme is registered in `mobile/app.json`. A development or release build is required to test `brief://` callbacks; Expo Go is not the release callback target. Do not put `brief://` into Google's or GitHub's provider callback field. They return to Supabase's HTTPS callback first.
 
-There is no verified production web domain yet. The designs' `brief.app` is product copy, not evidence that this project owns that domain. Add the real production origin and its `/auth/callback` and `/reset` routes to this registry when hosting is configured. Do not deploy a wildcard callback policy.
+Firebase project/site `debriefit` and its `https://debriefit.web.app` URL were verified in the owner's browser on 21 October 2026. The console still showed initial Hosting setup; this verification does not mean the app is deployed. Google Cloud setup uses the account selected by the owner for this project. The designs' `brief.app` is product copy, not evidence of domain ownership. Do not deploy a wildcard callback policy.
 
-## Provider credentials deferred by the user
+## Provider configuration
 
-Google and GitHub activation is intentionally pending. `.env.example` contains empty names, not invented credentials. Put `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in root `.env` when available. Never prefix these with `EXPO_PUBLIC_` or put them in mobile env files.
+Google and GitHub are enabled in the brief Supabase dashboard as of 21 October 2026. Dedicated clients belong to this app, with secrets stored only in the ignored root .env and provider settings. GitHub OAuth application ID is 3952757. Google web client belongs to Cloud project debriefit, uses the Firebase HTTPS origin and exact Supabase callback, and has external audience in testing mode with the owner-approved account added as a test user. Google nonce checks are enforced; users without an email remain disallowed. Neither provider requests repository or file access.
 
-1. Create a Google OAuth web client for Brief, configure consent and test/production audience, and register the HTTPS callback above. Add the client ID and secret to the Brief Supabase Google provider, turn off the legacy `skip_nonce_check` setting, then enable it. The current CLI reports provider client IDs and `skip_nonce_check` as unmanaged; set and verify those provider fields in the dashboard rather than assuming `config push` applied them.
-2. Create a dedicated GitHub OAuth app for Brief, register the same HTTPS callback, and put its client ID and secret in the Brief Supabase GitHub provider, then enable it.
+Browser verification completed Google account chooser/consent, PKCE callback into the local app, account bootstrap and authenticated shelf loading. A transient JWT issued-at-future error appeared immediately after login and cleared on retry/reload; local/server response clocks differed by roughly two seconds. Native builds and hosted Firebase callbacks still require separate device/deployment testing. GitHub consent, PKCE callback and authenticated shelf loading were also verified in the owner browser. A bounded client retry now handles only this specific token-time rejection for up to 7.5 seconds; it never ignores token validation or retries other permission failures.
+
+The six exact Supabase allowed redirects are recorded above. Site URL remains http://localhost:8081 until the hosted app is deployed; change it to https://debriefit.web.app at deployment. Provider IDs and secrets use GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in root .env. Never prefix these with EXPO_PUBLIC_ or put them in mobile env files.
+
+1. Create a Google OAuth web client for brief, configure consent and test/production audience, and register the HTTPS callback above. Add the client ID and secret to the brief Supabase Google provider, turn off the legacy `skip_nonce_check` setting, then enable it. The current CLI reports provider client IDs and `skip_nonce_check` as unmanaged; set and verify those provider fields in the dashboard rather than assuming `config push` applied them.
+2. Create a dedicated GitHub OAuth app for brief, register the same HTTPS callback, and put its client ID and secret in the brief Supabase GitHub provider, then enable it.
 3. Set Supabase site URL and redirect allow list from the registry. Keep email confirmation enabled and minimum password length eight.
-4. Verify each provider on an actual development build: first account, returning account, browser cancellation, error, cold callback and warm callback. Verify the account appears only in Brief.
+4. Verify each provider on an actual development build: first account, returning account, browser cancellation, error, cold callback and warm callback. Verify the account appears only in brief.
 5. Test create → email confirmation and forgot password → recovery → new password. Configure production SMTP before relying on delivery; default Supabase mail limits are for testing.
 
-Local `supabase/config.toml` records desired auth behavior. Its provider flags stay false until credentials exist. Do not push that local config blindly to remote: review auth drift first, and preserve unrelated remote configuration.
+Local `supabase/config.toml` records desired auth behavior. Its provider flags now match the enabled dashboard providers. Do not push that local config blindly to remote: review auth drift first, and preserve unrelated remote configuration.
 
 ## Client behavior
 
