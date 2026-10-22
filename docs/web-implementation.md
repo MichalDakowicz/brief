@@ -51,4 +51,10 @@ The later local browser preview was rejected by automatic approval review becaus
 
 ## Remaining acceptance
 
+Integration validation on 22 October 2026 passed after a fresh locked dependency
+install: workspace typecheck and lint, 32 repository tests plus 37 web tests,
+mobile production web export, Vite production build, and extension source/package
+checks. Mobile capture runtime sources are preserved. The separate web checkout's
+uncommitted Firebase configuration files were not included in this merge.
+
 Close each remaining canvas group with browser evidence. Complete browser-only behavior first, then coordinate the missing Brief host/device-login contracts without importing Cellar UI. The user's integration request changes the branch merge gate, not these acceptance requirements.
