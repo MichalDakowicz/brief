@@ -66,6 +66,7 @@ You do **not** need the user's confirmation to branch, commit, push, open PRs or
 - `main` is always working. Never commit feature work directly to `main`
   (the initial scaffolding commit is the only exception).
 - One branch per unit: `feat/<area>-<thing>`, `fix/...`, `chore/...`, `docs/...`.
+- Use these normal branch names. Never create branches with a `codex/` prefix.
 - **Commit often** — small, logical commits, each leaving the tree buildable. Conventional
   Commits style (`feat(mobile): dump field`). Push regularly.
 - Finish a unit: push the branch, open a PR with `gh pr create`, then merge it yourself

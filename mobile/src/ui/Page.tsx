@@ -8,15 +8,22 @@ import { useData } from '../features/data/DataProvider';
 import { IconButton } from './IconButton';
 import { Text } from './Text';
 import { useToastAnchor, useUI } from './UIProvider';
+import { useReducedMotion } from './useReducedMotion';
 
 type Props = { count?: number | string; title?: string; subtitle?: string; children: ReactNode; back?: boolean; action?: ReactNode; noNav?: boolean; onTitlePress?: () => void; footer?: ReactNode; fixedHeader?: boolean; chat?: boolean; art?: ReactNode; collapsible?: boolean; customHeader?: ReactNode; compactHeader?: ReactNode; gap?: number; scrollTarget?: { y: number; key: number } };
 export function Page({ title, subtitle, children, back = false, action, noNav = false, onTitlePress, footer, fixedHeader = false, chat = false, art, collapsible = false, count, customHeader, compactHeader, gap = 16, scrollTarget }: Props) {
   const insets = useSafeAreaInsets(); const nav = useNavigation(); const store = useData(); const [footerHeight, setFooterHeight] = useState(0);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null); const follow = useRef(true);
+  const reduced = useReducedMotion(); const lastScrollRequest = useRef(nav.scrollRequest);
   const [compact, setCompact] = useState(false); const { setNavHidden } = useUI(); const hasFooter = !!footer;
   useEffect(() => { setNavHidden(hasFooter); return () => setNavHidden(false); }, [hasFooter, setNavHidden]);
   useToastAnchor(footer ? footerHeight : insets.bottom + (noNav ? 0 : 66));
   useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [nav.route]);
+  useEffect(() => {
+    if (lastScrollRequest.current === nav.scrollRequest) return;
+    lastScrollRequest.current = nav.scrollRequest;
+    scroll.current?.scrollTo({ y: 0, animated: reduced === false });
+  }, [nav.scrollRequest, reduced]);
   useEffect(() => { if (scrollTarget) scroll.current?.scrollTo({ y: scrollTarget.y, animated: true }); }, [scrollTarget]);
   const header = title && <View style={{ flexDirection: 'row', alignItems: 'center', gap: art ? 12 : 8, minHeight: art ? 52 : 48 }}>{back && <IconButton name="back" label="back" size={20} onPress={nav.back} style={chat ? { minWidth: 40, minHeight: 40 } : undefined} />}{art}<Pressable disabled={!onTitlePress} accessibilityRole={onTitlePress ? 'button' : undefined} accessibilityLabel={onTitlePress ? `${title}, choose shelf` : undefined} onPress={onTitlePress} style={{ flex: 1 }}><View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 10 }}><Text accessibilityRole="header" size={chat ? 16 : back ? 24 : 26} weight="semibold">{title}</Text>{count !== undefined && <Text mono muted size={13}>{count}</Text>}</View>{subtitle && <Text mono muted size={chat ? 11.5 : 12}>{subtitle}</Text>}</Pressable>{action}</View>;
   return <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.ground }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>

@@ -1,0 +1,13 @@
+# Findings
+
+- Current branch is codex/r32-project with uncommitted capture and project work; keep those changes intact.
+- R01 specifies repeat-tap scroll, focus ring (2 px lime with a gap), slot labels and desk status on hold, 140 ms action transition, 1.4 s flip label.
+- Navigation currently recreates the route on every root tap, accidentally coupling scroll reset to route identity. Page has no explicit repeat-tap signal.
+- Held slot labels do not expire; desk hold opens a PC menu instead of showing status. Focus ring and action transition are missing.
+- Full audit still includes external setup, physical acceptance and deferred host/MCP dependencies. A passing build cannot close those rows.
+
+- Navigation now distinguishes repeat taps from route changes. Four reducer regressions cover every root, detail-to-root, pairing exit and back behavior.
+- Added timed labels, focus rings and a 140 ms action crossfade. Reduced-motion preference remains conservative until loaded.
+- Reference review found Desk action should open new chat with a paired PC; corrected alongside Chats waiting-count badge.
+- Initial TypeScript discriminant used a combined union variant; split it into distinct variants for proper narrowing. Initial icon animation violated hooks lint; switched to render-time prop adjustment plus layout-effect animation.
+- Android device disconnected after interruption. Native interaction acceptance is pending; no current APK/device claim.
