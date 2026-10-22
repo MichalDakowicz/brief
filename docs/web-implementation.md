@@ -1,8 +1,8 @@
 # Web implementation ledger
 
-Branch: `feat/web-app`. Worktree: `C:/Users/MSI/.codex/worktrees/brief-web/brief`.
+Original branch: `feat/web-app`. Worktree: `C:/Users/MSI/.codex/worktrees/brief-web/brief`.
 
-Draft review base is `chore/web-foundation-base`, a fixed ref at the pre-existing `4cec495` checkpoint. The mobile foundation/audit work was not yet merged into main when this worktree started. This base keeps the web diff independent. Do not merge this draft into that base or main until the foundation history is reconciled and web acceptance passes. Existing mobile branches were not changed.
+The initial draft review base was `chore/web-foundation-base`, a fixed ref at the pre-existing `4cec495` checkpoint. The foundation/audit history has now been reconciled with main. On 22 October 2026 the user explicitly requested pushing and merging all branches, including this development checkpoint. This integration preserves the acceptance gaps below; it does not mark the web app complete.
 
 The user's parallel mobile work stays in its existing checkout. This branch adds the standalone React/Vite web app and a shared pure TypeScript package. No Cellar source, mobile UI, database migration, or desktop host is included.
 
@@ -59,6 +59,12 @@ Earlier browser checks at 1440 × 1000 confirmed shelf/project rendering, captur
 
 The later local browser preview was rejected by automatic approval review because its usage limit was exhausted. No alternate browser transport was used to bypass that block. Changes made afterward (including final editor/crop, reorder, filters, folds, search, figures, pane fixes, dictation, waiting docks and notifications) have not received browser acceptance. Responsive widths, full canvas comparisons, OAuth, multi-tab races, and extension lifecycle remain unverified.
 
-## Completion gate
+## Remaining acceptance
 
-Keep this branch in draft until browser access returns and each remaining canvas group is closed with evidence. Complete browser-only behavior first, then coordinate the missing Brief host/device-login contracts without importing Cellar UI or changing the parallel mobile checkout.
+Integration validation on 22 October 2026 passed after a fresh locked dependency
+install: workspace typecheck and lint, 32 repository tests plus 37 web tests,
+mobile production web export, Vite production build, and extension source/package
+checks. Mobile capture runtime sources are preserved. The separate web checkout's
+uncommitted Firebase configuration files were not included in this merge.
+
+Close each remaining canvas group with browser evidence. Complete browser-only behavior first, then coordinate the missing Brief host/device-login contracts without importing Cellar UI. The user's integration request changes the branch merge gate, not these acceptance requirements.

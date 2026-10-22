@@ -45,9 +45,8 @@ function ProjectView({ id }: { id: string }) {
     setBusy(true);
     try {
       const now = new Date().toISOString(); const parsed = parseDump(draft.text, false)[0]!; const briefId = Crypto.randomUUID();
-      await store.transact([{ table: 'briefs', verb: 'upsert', row: { id: briefId, text: parsed.text, kind: captureKind, state: 'open', project_id: id, importance: 'normal', archived: false, position: Math.min(0, ...allBriefs.map(b => b.position)) - 1, agent: null, created_at: now, updated_at: now } }, ...parsed.notes.map((text, position) => ({ table: 'brief_lines' as const, verb: 'upsert' as const, row: { id: Crypto.randomUUID(), brief_id: briefId, text, source: 'user', position, created_at: now } }))]);
+      await store.defer([{ table: 'briefs', verb: 'upsert', row: { id: briefId, text: parsed.text, kind: captureKind, state: 'open', project_id: id, importance: 'normal', archived: false, position: Math.min(0, ...allBriefs.map(b => b.position)) - 1, agent: null, created_at: now, updated_at: now } }, ...parsed.notes.map((text, position) => ({ table: 'brief_lines' as const, verb: 'upsert' as const, row: { id: Crypto.randomUUID(), brief_id: briefId, text, source: 'user', position, created_at: now } }))], `filed to ${project.name}`);
       setDraft(current => current.text === draft.text ? { text: '' } : current);
-      ui.toast({ text: `filed to ${project.name}`, tone: 'undo', undo: () => { void store.mutate('briefs', 'delete', { id: briefId }); } });
     } catch (error) { ui.toast({ text: String(error), tone: 'error' }); throw error; }
     finally { setBusy(false); }
   };

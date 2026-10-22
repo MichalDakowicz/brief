@@ -24,8 +24,7 @@ export function QuickCaptureSheet({ onClose }: { onClose: () => void }) {
         changes.push({ table: 'briefs', verb: 'upsert', row: { id, text: thought.text, kind: draft.kind, project_id, state: 'open', importance: 'normal', archived: false, position: 0, created_at: now, updated_at: now } });
         thought.notes.forEach((text, position) => changes.push({ table: 'brief_lines', verb: 'upsert', row: { id: Crypto.randomUUID(), brief_id: id, text, position, source: 'user', created_at: now } }));
       }
-      await store.transact(changes); setDraft({ ...draft, text: '' }); onClose();
-      ui.toast({ text: ids.length > 1 ? `dropped to ${ids.length} projects` : 'dropped', tone: 'undo', undo: () => { void store.transact(ids.map(id => ({ table: 'briefs', verb: 'delete', row: { id } }))); } });
+      await store.defer(changes, ids.length > 1 ? `dropped to ${ids.length} projects` : 'dropped'); setDraft({ ...draft, text: '' }); onClose();
     }
     catch (err) { ui.toast({ text: String(err), tone: 'error' }); } finally { setBusy(false); }
   };

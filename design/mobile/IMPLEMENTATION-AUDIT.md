@@ -62,9 +62,9 @@ Every row below is **partial** unless explicitly marked open. No board is comple
 
 | Board | Repairs in source | Remaining acceptance / mismatches |
 | --- | --- | --- |
-| R01 | `ApprovedIcon` uses approved SVG paths, including distinct dump/inbox; 54/180/54 islands and 42 slots; contextual actions; marker/exit motion; desk arc/count/offline ring and PC selector. | Repeat-tap scroll, exact long-press/focus, all device/motion/large-text states. |
-| R02 | Edge-owner/keyboard anchoring, backing toast, 32 action, enter/exit/swipe/reduced motion. | Sync-pill matrix; durable capture/file/archive undo across restart; competing owners on device. |
-| R03 | Panel/backdrop timing, swipe dismissal, web focus trap/restore, large-text action above keep, phone-width web portal. | Native swipe/back/focus matrix and nested-sheet transitions. |
+| R01 | Approved paths and 54/180/54 islands; root repeat-scroll; timed hold labels; keyboard focus with pointer filtering; 140 ms mode/sort stroke morph; waiting-count pulse, app text scaling and offscreen keyboard/accessibility exclusion. Browser matrix and fresh APK project/sort/keyboard checks recorded. | Physical assistive hardware, OS font/reduced motion and real host running/waiting matrices; route-context changes retain a crossfade. |
+| R02 | Edge-owner anchoring, backing toast, 32 action, timed exit and hold labels; modal timer pause. Capture/file/archive/deletion undo restored and invoked after native process restart. | Complete sync/offline/reconnect, host/push/update/haptic, screen-reader and competing-owner matrices. |
+| R03 | Timed panel/backdrop and confirmed-action exit; native grabber hit bounds/capture, swipe/Back keep verified; web focus trap/restore and large-text stacking. | Physical TalkBack/hardware focus, OS large text and complete nested-sheet transitions. |
 | R11 | Ink native splash with transparent icon; horizontal logo, draw/peel/flight/tuck/letters/caret; short entry, skip, reduced fade/session hold; options share rise clock from 6.62 s without replay. Expanded SVG viewport and measured-prefix vertical cursor checked in phone recording. Larger 84/.92 geometry follows user's correction. | Warm/update/deep-link/slow-session/reduced-motion matrix and full native-to-JS continuity. |
 | R12 | Larger resting lockup, bottom 52 buttons/10 gaps/24 gutter, last-used dot, busy brand/dimming; full-screen scan frame and pending lockup. Approved QR login glyph checked on phone. | Offline/LAN, success fold/tuck, expired/approval scanner states, last-used explanation and legal destinations. |
 | R13 | Sliding 36 toggle, field focus/invalid state, return-next focus, recovery link, mapped login error and busy lockup. | Native keyboard, offline/rate-limit/create/recovery/success matrix and SMTP. |
@@ -98,3 +98,5 @@ Every row below is **partial** unless explicitly marked open. No board is comple
 | R122 | Existing basic project/brief actions and new chat rename/drop retained. | **Open:** complete ordered line/doc/picture/message/code/command/desk catalog and undo equivalents. |
 
 Continue shared shell and auth device acceptance first, then remaining rows in order. A successful build or route does not establish a matched board.
+
+- Continuation 2026-10-22: R01–R03 evidence and unresolved acceptance are recorded in [shell verification](../../docs_dev/mobile-audit-followup/verification.md). This update does not close the full audit or external auth/host prerequisites.

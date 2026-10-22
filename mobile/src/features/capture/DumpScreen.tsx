@@ -31,9 +31,9 @@ export function DumpScreen({ raw, projectId, onRawChange }: { raw: boolean; proj
     if (!parsed.length || busy) return;
     setBusy(true);
     try {
-      const now = new Date().toISOString(); const changes: Change[] = []; const ids: string[] = [];
+      const now = new Date().toISOString(); const changes: Change[] = [];
       for (const item of parsed) for (const target of draft.projectIds.length ? draft.projectIds : [null]) {
-        const id = Crypto.randomUUID(); ids.push(id);
+        const id = Crypto.randomUUID();
         changes.push({ table: 'briefs', verb: 'upsert', row: { id, text: item.text, kind: draft.kind, project_id: target, state: 'open', importance: 'normal', archived: false, position: 0, agent: null, created_at: now, updated_at: now } });
         item.notes.forEach((text, position) => changes.push({ table: 'brief_lines', verb: 'upsert', row: { id: Crypto.randomUUID(), brief_id: id, text, source: 'user', position, created_at: now } }));
         if (draft.picture) {
@@ -42,8 +42,7 @@ export function DumpScreen({ raw, projectId, onRawChange }: { raw: boolean; proj
         }
       }
       if (changes.length > 100) throw new Error('drop fewer lines at once');
-      await store.transact(changes); setDraft({ ...draft, text: '', picture: null, projectIds: store.data.user_settings[0]?.preferences.keepProject ? draft.projectIds : projectId ? [projectId] : [] });
-      ui.toast({ text: draft.projectIds.length === 1 ? `filed to ${store.data.projects.find(p => p.id === draft.projectIds[0])?.name}` : 'dropped', tone: 'undo', undo: () => { void store.transact(ids.map(id => ({ table: 'briefs', verb: 'delete', row: { id } }))); } });
+      await store.defer(changes, draft.projectIds.length === 1 ? `filed to ${store.data.projects.find(p => p.id === draft.projectIds[0])?.name}` : 'dropped'); setDraft({ ...draft, text: '', picture: null, projectIds: store.data.user_settings[0]?.preferences.keepProject ? draft.projectIds : projectId ? [projectId] : [] });
     } catch (err) { ui.toast({ text: String(err), tone: 'error' }); }
     finally { setBusy(false); }
   };

@@ -141,13 +141,15 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
-- Parallel web unit: standalone React/Vite app in the isolated `brief-web` worktree,
-  branch `feat/web-app`, following `design/web/`. Coverage and unfinished acceptance
-  live in `docs/web-implementation.md`. Keep mobile work in its existing checkout.
-
-- Current subtask: match the mobile project view to R32: project head, live line,
-  capture field, view/filter controls, grouped briefs, debriefs and figures.
-  Preserve existing capture and shelf changes while verifying this unit.
+- Current integration: merge committed mobile and web branches at the user's
+  request. Keep documented mobile/web acceptance gaps open; integration is not
+  acceptance of a finished rewrite. Web coverage: `docs/web-implementation.md`.
+- Current subtask: fix Android capture Return/caret placement, note-panel flashing,
+  first-character resizing and held deletion through the title. Fresh standalone
+  APK evidence is recorded in `docs_dev/mobile-capture-fixes/verification.md`.
+  Previous R01/R02/R03 verification remains in
+  `docs_dev/mobile-audit-followup/verification.md`. Preserve the remaining audit
+  boundaries; the full mobile rewrite is not accepted.
 - Active unit: standalone Brief database/auth and mobile rewrite from `R00-index`.
   The legacy Brief database was reset at the user's request; Ping and `cellar/`
   remain untouched. Current evidence and unfinished acceptance criteria live in
