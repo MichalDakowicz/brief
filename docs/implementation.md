@@ -8,6 +8,28 @@ Standalone database/auth and the mobile rewrite. This is an unfinished preview, 
 
 ## Verified
 
+### R21 photo crop · 22 October 2026
+
+- Replaced native picker editing with Brief's full-screen crop screen: free, square,
+  4:3, 3:2 and 16:9, thirds grid, corner handles, dimmed surround and `use it`.
+- User refinements: Free defaults to the complete picture; two explicit left/right
+  buttons rotate the photo by 90 degrees. A stable canvas responder handles resizing
+  and moving; corner targets are 96 × 96 logical pixels and extend into the gutters.
+- The 64 px draft thumbnail opens the cropper; its separate cross removes the picture.
+  Original bytes, MIME and dimensions are saved with the durable draft, together with
+  the selected crop region, ratio and rotation. Reopening restores the last selection
+  over the original, including after restart; it never resets to the full frame.
+  Only the confirmed crop is
+  uploaded when the brief is dropped. Older drafts without an original use their
+  available image.
+- Typecheck, ESLint and 22 unit tests pass, including pixel bounds, all four resize
+  corners, rotation dimensions, expanded hit areas and original retention through
+  repeated crop/save/restore and restoring the saved selection at different screen
+  sizes after rotation. A fresh ARM64 release APK builds and is installed.
+- The user confirmed dragging and the updated design on the physical device.
+  Final original-retention device checks are pending phone unlock; no new brief has
+  been submitted during this task.
+
 - Brief remote identity checked against the env URL; Ping is separate.
 - Legacy Brief database reset: zero old public tables and auth users before fresh migrations.
 - Core and workspace migrations applied transactionally; Supabase security advisors reported no issues.

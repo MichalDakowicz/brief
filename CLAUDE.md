@@ -140,9 +140,10 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
-- Current subtask: fix native dump title clipping and connect note arms to match R21.
-  Verified title plus four notes, wrapping, paste-only split count and draft restart
-  on the standalone Android APK using ADB; the sample remains an unsubmitted draft.
+- Current subtask: R21 custom photo crop and durable original-image retention for
+  recropping before dropping a brief. Free starts with the complete image; corner
+  targets extend into the gutters; separate left/right controls rotate the photo.
+  Preserve the user's existing draft when verifying the standalone Android APK.
 - Active unit: standalone Brief database/auth and mobile rewrite from `R00-index`.
   The legacy Brief database was reset at the user's request; Ping and `cellar/`
   remain untouched. Current evidence and unfinished acceptance criteria live in
