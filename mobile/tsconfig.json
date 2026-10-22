@@ -5,5 +5,5 @@
     "noUncheckedIndexedAccess": true,
     "resolveJsonModule": true
   },
-  "include": ["**/*.ts", "**/*.tsx"]
+  "include": ["**/*.ts", "**/*.tsx", "../scripts/fixtures/**/*.ts", "../scripts/fixtures/**/*.tsx"]
 }

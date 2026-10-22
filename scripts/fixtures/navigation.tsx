@@ -1,0 +1,51 @@
+import { registerRootComponent } from 'expo';
+import { useState } from 'react';
+import { AccessibilityInfo, TextInput, View, Pressable } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { DataContext } from '../../mobile/src/features/data/DataProvider';
+import { Navigation, useNavigation } from '../../mobile/src/features/navigation/Navigation';
+import { NavIslands } from '../../mobile/src/features/navigation/NavIslands';
+import { Page } from '../../mobile/src/ui/Page';
+import { Text } from '../../mobile/src/ui/Text';
+import { UIProvider, useUI } from '../../mobile/src/ui/UIProvider';
+import { useFonts } from 'expo-font';
+import { Geist_400Regular } from '@expo-google-fonts/geist/400Regular';
+import { Geist_500Medium } from '@expo-google-fonts/geist/500Medium';
+import { Geist_600SemiBold } from '@expo-google-fonts/geist/600SemiBold';
+import { GeistMono_400Regular } from '@expo-google-fonts/geist-mono/400Regular';
+import { navigationData } from './navigationData';
+import { DisplayPreferences } from '../../mobile/src/ui/DisplayPreferences';
+
+// This isolated entry never ships in App. It tests the reduced-motion branch without changing OS settings.
+if (new URL(window.location.href).searchParams.get('motion') === 'reduce') AccessibilityInfo.isReduceMotionEnabled = async () => true;
+
+function Shell() {
+  const nav = useNavigation(); const ui = useUI();
+  const [raw, setRaw] = useState(false); const [sort, setSort] = useState(0); const [status, setStatus] = useState('quiet');
+  const [large, setLarge] = useState(false); const [composer, setComposer] = useState(false);
+  const data = navigationData(status);
+  const button = (label: string, action: () => void) => <Pressable key={label} accessibilityRole="button" accessibilityLabel={label} onPress={action} style={{padding:8,backgroundColor:'#23262B'}}><Text>{label}</Text></Pressable>;
+  return <DataContext.Provider value={{data,userId:'r01-fixture',ready:true,syncing:false,pending:0,pendingBriefIds:[],syncedAt:null,error:status === 'sync error' ? 'fixture offline' : null,mutate:async()=>{},transact:async()=>{},defer:async()=>{},refresh:async()=>{},retry:()=>{}}}><DisplayPreferences textSize={large ? 'large' : 'normal'} density="normal">
+    <Page title={`${nav.route.screen}${nav.route.screen === 'desk' && nav.route.pair ? ' pairing' : ''}`} footer={composer ? <TextInput accessibilityLabel="fixture composer" placeholder="fixture composer" style={{color:'white',height:52}} /> : undefined}>
+      <Text>scroll request {nav.scrollRequest}</Text>
+      <View style={{flexDirection:'row',flexWrap:'wrap',gap:4}}>{['quiet','running','waiting','unread','offline','unpaired','sync error'].map(value => button(value,()=>setStatus(value)))}</View>
+      {button('project detail',()=>nav.go({screen:'project',id:'fixture'}))}
+      {button('pairing',()=>nav.root({screen:'desk',pair:true}))}
+      {button('confirmation',()=>{void ui.confirm({title:'drop fixture?',body:'fixture confirmation',action:'drop'});})}
+      {button('undo toast',()=>ui.toast({text:'fixture dropped',tone:'undo',undo:()=>ui.toast({text:'fixture restored'})}))}
+      {button('done toast',()=>ui.toast({text:'fixture done'}))}
+      {button('waiting toast',()=>ui.toast({text:'fixture waiting',tone:'waiting'}))}
+      {button('error toast',()=>ui.toast({text:'fixture error',tone:'error',retry:()=>ui.toast({text:'fixture retry'})}))}
+      {button('large text',()=>setLarge(value=>!value))}
+      {button('composer owner',()=>setComposer(value=>!value))}
+      <TextInput accessibilityLabel="fixture input" placeholder="fixture input" style={{color:'white',padding:12,borderWidth:1,borderColor:'#33373E'}} />
+      {Array.from({length:60},(_,i)=><Text key={i}>row {i}</Text>)}
+    </Page>
+    <NavIslands raw={raw} sort={sort} action={()=>{if(nav.route.screen==='dump')setRaw(!raw);else if(nav.route.screen==='inbox')setSort((sort+1)%3);else if(nav.route.screen==='project'||nav.route.screen==='brief')nav.back();else if(nav.route.screen==='desk'&&!data.pcs.length)nav.root({screen:'desk',pair:true});else nav.go({screen:'new-chat'});}} />
+  </DisplayPreferences></DataContext.Provider>;
+}
+function Fixture() {
+  const [fonts] = useFonts({Geist_400Regular,Geist_500Medium,Geist_600SemiBold,GeistMono:GeistMono_400Regular});
+  return <SafeAreaProvider><View style={{flex:1,alignItems:'center',backgroundColor:'#090A0C'}}><View style={{flex:1,width:'100%',maxWidth:430,backgroundColor:'#0E0F11'}}>{fonts&&<UIProvider><Navigation><Shell/></Navigation></UIProvider>}</View></View></SafeAreaProvider>;
+}
+registerRootComponent(Fixture);
