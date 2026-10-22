@@ -140,8 +140,9 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
-- Current subtask: hide the page refresh spinner while preserving manual refresh
-  and background synchronization.
+- Current subtask: fix native dump title clipping and connect note arms to match R21.
+  Verified title plus four notes, wrapping, paste-only split count and draft restart
+  on the standalone Android APK using ADB; the sample remains an unsubmitted draft.
 - Active unit: standalone Brief database/auth and mobile rewrite from `R00-index`.
   The legacy Brief database was reset at the user's request; Ping and `cellar/`
   remain untouched. Current evidence and unfinished acceptance criteria live in
