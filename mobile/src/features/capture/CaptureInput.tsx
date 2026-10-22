@@ -7,7 +7,8 @@ import { capturePasteCount, hasMultilineInsertion, joinCaptureTitle, replaceCapt
 import { CaptureTree } from './CaptureTree';
 
 type Range = { start: number; end: number };
-export type CaptureInputProps = { value: string; onChange: (value: string) => void; raw: boolean; editable: boolean; inputRef?: Ref<ComponentRef<typeof TextInput>>; onSelection?: (range: Range) => void; onPasteLines?: (count: number) => void };
+export type CaptureInputHandle = { focus: () => void };
+export type CaptureInputProps = { value: string; onChange: (value: string) => void; raw: boolean; editable: boolean; inputRef?: Ref<CaptureInputHandle>; onSelection?: (range: Range) => void; onPasteLines?: (count: number) => void };
 
 export function CaptureInput({ value, onChange, raw, editable, inputRef, onSelection, onPasteLines }: CaptureInputProps) {
   const scale = useTextScale(); const titleRef = useRef<ComponentRef<typeof TextInput>>(null); const notesRef = useRef<ComponentRef<typeof TextInput>>(null);

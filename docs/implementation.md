@@ -104,3 +104,18 @@ The navigation handoff was resumed with a committed real-component browser fixtu
 Capture/file/archive/deletion undo was observed before process stop, restored after restart and successfully used. Test captures were removed. Native modal testing exposed countdown behind a crash sheet; shared overlay registration now pauses covered toasts. Browser confirmation traps/restores focus and both confirmed actions and timed-out toasts animate out. Details, reproducible fixture command and remaining acceptance: [shell verification](../docs_dev/mobile-audit-followup/verification.md).
 
 Strict TypeScript, lint, all 32 tests, production web export and ARM64 release build pass. Live API checks pass and end with verification fixtures removed. Physical assistive/system-preference matrices, complete auth delivery/scanner/provider states and host-dependent acceptance remain open.
+
+### R21 Android capture editor fixes — 22 October 2026
+
+Android capture now uses one native editor for title and notes, preserving
+paragraph typography and the tree gutter. Return and held Backspace keep one
+input connection; native edit revisions reject stale React updates. Native
+layout reserves the trailing blank row so typing its first glyph does not resize
+the editor. The same editor powers project capture and retains its autofocus.
+
+A fresh standalone ARM64 APK passed soft-keyboard repeated Return, continuous
+held deletion through the title, first-character sizing, wrapped/empty notes,
+raw-mode switching and draft restart checks. A reusable device regression script
+also passed in normal dump and expanded project capture. Typecheck, lint, all 32
+tests, web export and Android release build passed. Evidence and remaining test
+limits: [capture verification](../docs_dev/mobile-capture-fixes/verification.md).
