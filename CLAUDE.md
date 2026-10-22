@@ -141,9 +141,10 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
-- Current subtask: match the mobile project view to R32: project head, live line,
-  capture field, view/filter controls, grouped briefs, debriefs and figures.
-  Preserve existing capture and shelf changes while verifying this unit.
+- Current subtask: complete the R01 navigation handoff and shared R02/R03
+  verification. Browser and fresh-APK evidence is recorded in
+  `docs_dev/mobile-audit-followup/verification.md`. Preserve the remaining audit
+  boundaries; the full mobile rewrite is not accepted.
 - Active unit: standalone Brief database/auth and mobile rewrite from `R00-index`.
   The legacy Brief database was reset at the user's request; Ping and `cellar/`
   remain untouched. Current evidence and unfinished acceptance criteria live in

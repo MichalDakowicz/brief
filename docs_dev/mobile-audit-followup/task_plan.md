@@ -6,7 +6,7 @@ Goal: work through IMPLEMENTATION-AUDIT.md in board order, preserving existing c
 - [x] Inspect audit, repository agreement, current working tree and device availability.
 - [x] Implement R01 follow-up source behavior: explicit repeat-tap scroll, long-press labels, focus ring, action crossfade. Visual acceptance remains open.
 - [x] Run automated checks and build the standalone APK. Final checkpoint check recorded in progress.md.
-- [ ] Exercise the changed shell on the connected device; record evidence and remaining acceptance.
+- [x] Exercise the changed shell on the connected device; record evidence and remaining acceptance.
 - [x] Record actual results and exact continuation in LEFT-OFF.md; preserve the pre-existing audit edits unstaged.
 
 ## Decisions
@@ -20,3 +20,13 @@ Goal: work through IMPLEMENTATION-AUDIT.md in board order, preserving existing c
 - Replaced ref access/effect state update in icon animation to satisfy hooks lint.
 - Browser fixture runBuild selected native safe-area modules; Expo CLI fixed resolution, but production DataProvider remained. UI fixture is still unfinished.
 - First fixture CLI config-copy command used root-relative paths from mobile cwd; corrected paths. No production source changed by that error.
+
+## Resumed continuation — 22 October
+- [x] Fetch all remotes, fast-forward local branches and resume the checkpoint.
+- [x] Commit a real-component in-memory browser fixture and run the R01 matrix.
+- [x] Replace mode/sort crossfades with stroke morphs; fix pointer focus, badge pulse, glyph scaling and hidden keyboard targets.
+- [x] Extend durable undo to capture, filing and archive; verify capture/file/archive/deletion undo after process restart.
+- [x] Pause covered toasts; animate confirmation/timeout exits; fix native grabber hit bounds.
+- [x] Record browser/auth/API/build evidence without closing unverified board states.
+
+The historical errors above describe the earlier checkpoint. The resolver fixture and native-device blockers were resolved by this continuation; the full board audit remains open.
