@@ -140,6 +140,8 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
+- Current subtask: display imported Cellar project image icons and persist randomized
+  project colours from the approved palette.
 - Active unit: standalone Brief database/auth and mobile rewrite from `R00-index`.
   The legacy Brief database was reset at the user's request; Ping and `cellar/`
   remain untouched. Current evidence and unfinished acceptance criteria live in
