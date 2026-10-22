@@ -24,3 +24,10 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+audit.local.json
+mobile/.preview-fixture.json
+/mobile/android/
+/mobile/ios/
+**/.gradle/
+/.cxx/
+/artifacts/

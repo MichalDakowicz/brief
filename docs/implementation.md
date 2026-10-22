@@ -1,0 +1,58 @@
+# Implementation and verification ledger
+
+This file tracks actual work. A board is complete only after its behaviors, error states, accessibility and real data path are verified. A route or screenshot alone does not count.
+
+## Current unit
+
+Standalone database/auth and the mobile rewrite. This is an unfinished preview, not a completed implementation of every approved board. Mobile is a new Expo app under `mobile/`. Web and Electron are later apps; their designs define some shared contracts but their UI implementation is outside this unit.
+
+## Verified
+
+- Brief remote identity checked against the env URL; Ping is separate.
+- Legacy Brief database reset: zero old public tables and auth users before fresh migrations.
+- Core and workspace migrations applied transactionally; Supabase security advisors reported no issues.
+- Migration versions and exact applied SQL recorded in remote migration history.
+- Real API tests: email login/bootstrap; atomic capture and rollback; two-account RLS and cross-owner parent rejection; questions/unblock; history; project removal preserving notes; private files; five-minute single-use PC pairing; device login requiring owner approval and recipient proof; OTP replay rejection. Disposable accounts removed.
+- Browser smoke test: email sign-in → normal multiline capture → brief and notes → create project → file from inbox; inbox count changed from one to zero with undo offered.
+- Strict TypeScript, lint, capture tests and web export passed. Android ARM64 debug and standalone preview APK builds passed. Launcher/splash assets now come from the approved vector mark.
+- Shelf picker creates/renames/removes shelves; project editor uses the 15 approved R31 icon paths. Folder menus rename, move with contents, take a project out and ungroup. Shelf/folder position survives restart.
+- Imported Cellar project image icons render alongside the named SVG icons, including collapsed folder thumbnails and expanded folder projects. Browser verification loaded all ten original images without console errors; the disposable account and project fixtures were removed. A one-time update saved randomized colours for all 22 migrated projects using the existing seven-colour palette, preserving icon bytes and every other project field. A freshly built ARM64 standalone APK was installed on the owner's phone; project grids, folder icons and colours were verified, including persistence after restart. ReactNativeJS, ReactNative and AndroidRuntime checks returned no warnings/errors; separate process logs contain Android HWUI/ashmem startup diagnostics.
+- Page reloads and background sync do not display a pull-to-refresh spinner. The native refresh indicator and Android indicator background are transparent and kept offscreen during the pull gesture, which still calls the same retry/sync operation. Android forces the indicator alpha during a pull, so transparency alone leaves a dark arc.
+- Folder moves and shelf/ungroup preservation pass real two-account API checks. Offline overlays preserve notes and immediately reflect parent changes; unit checks cover both paths.
+- Confirmed destructive changes for briefs, lines, projects, shelves and folders persist as held outbox batches before the undo toast appears. Browser test confirmed drop → reload → undo restores the brief and its note. A held change returns with a fresh undo window after restart; sign-out leaves it scoped to the same account.
+- Native dump capture keeps its title visible while notes grow. Title and note editors use matching text measurements without internal scrolling; one 2 px SVG rail joins every note arm and rounds the final elbow, including wrapped notes. Return moves into notes after Android applies the visible layout; Backspace at the start rejoins the first note to the title. The split suggestion is triggered by multiline clipboard insertion, counts every nonempty line in the resulting draft and shares the avatar row without moving the composer. Web uses its paste event and the same whole-draft count.
+- On 22 October 2026 a freshly built ARM64 standalone APK was installed and checked using ADB: title plus one through four notes, wrapped notes followed by another branch, empty-note Backspace, copy/paste, the five-line split count, raw mode showing `drop 5`, and draft restoration after force-stop/relaunch. The title stayed at y=360 with and without the paste hint. Filtered ReactNativeJS/ReactNative/AndroidRuntime logs were empty. No brief was submitted. Screenshots and the APK remain in local `.tmp/capture-fix/`. Windows Device Guard blocked the bundled Hermes compiler; the verification APK embeds minified source JavaScript with the Hermes runtime unchanged, using a local generated Gradle task override. No Windows policy or tracked build configuration changed.
+- Fourteen unit checks pass, including capture editing/paste counts, late draft hydration and a previous project's send completion. Project capture and chat replies wait for durable outbox persistence before clearing text.
+
+Current advisor results include the existing Auth warning that leaked-password protection is disabled. Schema/RLS/function checks have no reported findings. Production release still requires reviewing that Auth setting and the upstream dependency audit noted in `development.md`.
+
+## Pending external setup
+
+- Google/GitHub provider clients are now configured and enabled for brief. Owner-browser tests verified both consent/callback paths and authenticated data loading. Google stays in external testing mode with the owner-approved test account. Native callback and deployed Firebase verification remain open; complete redirects and setup live in `auth.md`.
+- Production hostname, SMTP, legal document destinations and release signing need real configuration; design copy alone does not establish ownership or deployment.
+
+## Remaining acceptance scope
+
+The current file-by-file design audit and repair ledger is [design/mobile/IMPLEMENTATION-AUDIT.md](../design/mobile/IMPLEMENTATION-AUDIT.md). It supersedes stale visual-gap descriptions below while preserving unfinished acceptance. On 21 October 2026 a freshly bundled standalone APK was installed on the connected phone. Cold-launch video confirms the complete unclipped chevron flight, vertical typing cursor after measured letters, larger 84 px entry shrinking only 8%, and the approved QR login icon. Brief process error logs were empty. These targeted checks do not establish acceptance for the other screens or all auth states.
+
+Follow `R00-index`: shell and undo/confirm; launch and every auth path; durable dump, filing and lately; projects and all list views; inbox and answers; brief properties/thread/history/media; chats/composer/tool boxes; pairing and desk; every settings section; search/filter/ask; share/crash/widget/quick tile; hold menus and their accessible alternatives.
+
+Desk-dependent flows require a working Brief host and trusted transport. MCP server implementation is deferred by user instruction; only the complete agent-facing contract is rewritten now. Never simulate agent work or present mock usage meters, runs, successful pairing or approvals as real.
+
+| Boards | Implemented path | Still required for board-complete acceptance |
+| --- | --- | --- |
+| R01–03 | Solid islands, contextual actions, common toast/menu/confirm sheets; persisted destructive undo across restart for briefs/lines/projects/shelves/folders | Exact marker/exit motion, toast keyboard/composer anchoring, swipes/focus/large text, persisted inverse undo for filing/archive/capture |
+| R11–13 | Launch/skip, email/create/recovery, Google/GitHub wiring, secure device-code backend and scanner/approval UI | SMTP delivery verification, exact corner/wordmark animation and all auth visual states, physical scanner/recovery tests, offline LAN device handoff |
+| R21–23 | Normal/raw durable capture, multi-project chips, kind choice/guess, image outbox, last twenty briefs, hold/copy/send | Rich editor elbow/note typography, exact capture/arrival motion, crop shape choices, complete share-to-chat behavior and native restart/offline stress tests |
+| R31–33 | Project creation/edit/pin, 15 approved project icons, shelf create/rename/delete, folder menu/move/ungroup, remembered shelf/folder folds, project capture, state/kind/day lists, filters, multi-hold/actions | Folder creation, project pictures, exact folder geometry/motion, shelf swipes, glitch badges, all filters and figures presentation, host live-step/running/back states |
+| R41–43 | Inbox filing with undo and multi-question answers/picks/notes/wave-off | Exact day/kind grouping, pager transitions, comprehensive multi-selection and offline/concurrent answer scenarios |
+| R51–52 | Properties, notes, docs, private pictures/viewer, history, copy/archive/drop, durable brief/line removal undo | Full edit/history presentation, picture-note variants, cover swiping, link/colour rendering, live run strips |
+| R61–63 | Saved message stream, queued chats/replies, access, voice transcription, approval/question controls, Brief-only tool box renderer | Host execution/streaming/stop confirmation, model/effort and token/file/skill pickers, queue tray, attachments, formatted code/tables, checkpoints and every tool-box state |
+| R71–72 | Chat scope/search, state groups, new project chat with attached briefs and fixed agent | Trusted-folder choices and host trust confirmation, race/night/worktree variants, complete chat menus and live unread/stop behavior |
+| R81–82 | Real account-scoped expiring PC pairing RPC; typed/scanned path; PC/folder/job data | Brief host registration/runtime, command tiles/output/receipts, local screen/control consent, previews/build install/phone mirror, full multi-PC/forget states |
+| R91–93 | Own account/profile/password/provider link wiring; saved preferences, recipes/rules, kind order, basic notification permission/foreground handling, device code, widget/tile entry points | Every preference's runtime behavior, complete notification routing/background push/nudges, key/recipe/rule review states, usage/accounts/night queue host integration, update delivery, token UI consistent with documentation-only MCP scope |
+| R101–102 | Case-insensitive thought/note/doc search including archive, scope, kind/state filters, query retained on back | Project/chat/debrief/picture result types and highlights, recent queries, typed filter parsing, ordering, Ask cost/stream/sources backend and states |
+| R111–113 | Native text/image share target with durable intake, quick capture, Android widget/tile, consent-first JS/native crash record | Physical OS verification, complete share queue/editor/chat states, crash screenshots/log/evidence choices, widget layout/deep-link/age/accessibility acceptance |
+| R121–122 | Shared accessible menu entry points and basic per-item actions | Complete ordered action catalog, second pages, lift/slide gesture behavior, disabled explanations and destructive/undo equivalence |
+
+Nothing in this table is waived. It is the remaining work queue. Do not merge this preview as a finished rewrite or mark the overall task complete while these criteria remain open.

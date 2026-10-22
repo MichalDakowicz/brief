@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/brief_widget_capture" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp" android:background="@drawable/brief_widget_ground" android:contentDescription="dump, brief">
+  <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/brief_mark" android:contentDescription="brief" />
+  <TextView android:id="@+id/brief_widget_prompt" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="what just hit you?" android:fontFamily="@font/geist_regular" android:textSize="13.5sp" android:textColor="#9B9FA6" />
+  <ImageView android:layout_width="34dp" android:layout_height="34dp" android:padding="8dp" android:src="@drawable/brief_dump" android:background="@drawable/brief_widget_drop" android:contentDescription="drop" />
+</LinearLayout>
