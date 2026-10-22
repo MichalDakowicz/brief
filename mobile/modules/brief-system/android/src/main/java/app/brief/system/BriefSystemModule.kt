@@ -8,6 +8,7 @@ import android.graphics.drawable.Icon
 import android.os.Build
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import expo.modules.kotlin.functions.Queues
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
@@ -17,6 +18,14 @@ class BriefSystemModule : Module() {
 
   override fun definition() = ModuleDefinition {
     Name("BriefSystem")
+    View(BriefCaptureView::class) {
+      Events("onEdit", "onSelection")
+      Prop("document") { view: BriefCaptureView, document: Map<String, Any?> -> view.setDocument(document) }
+      Prop("raw") { view: BriefCaptureView, raw: Boolean -> view.setRaw(raw) }
+      Prop("editable") { view: BriefCaptureView, editable: Boolean -> view.setEditable(editable) }
+      Prop("textScale") { view: BriefCaptureView, scale: Double -> view.setTextScale(scale.toFloat()) }
+      AsyncFunction("focusEditor") { view: BriefCaptureView -> view.focusEditor() }.runOnQueue(Queues.MAIN)
+    }
     OnCreate {
       val prefs = context.getSharedPreferences("brief-system", Context.MODE_PRIVATE)
       val previous = Thread.getDefaultUncaughtExceptionHandler()
