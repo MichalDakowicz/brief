@@ -1,0 +1,41 @@
+{
+  "name": "brief",
+  "short_name": "brief",
+  "description": "Catch it, brief it, ship it.",
+  "start_url": "/dump",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0E0F11",
+  "theme_color": "#0E0F11",
+  "icons": [
+    {
+      "src": "/mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "share_target": {
+    "action": "/capture",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "shortcuts": [
+    {
+      "name": "new brief",
+      "url": "/capture"
+    },
+    {
+      "name": "inbox",
+      "url": "/inbox"
+    },
+    {
+      "name": "new chat",
+      "url": "/chats/new"
+    }
+  ]
+}

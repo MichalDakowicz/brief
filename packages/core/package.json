@@ -1,0 +1,13 @@
+{
+  "name": "@brief/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --allowImportingTsExtensions --skipLibCheck src/index.ts",
+    "lint": "eslint src --config ../../web/eslint.config.js"
+  }
+}
