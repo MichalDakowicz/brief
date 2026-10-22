@@ -2,6 +2,8 @@
 
 Branch: `feat/web-app`. Worktree: `C:/Users/MSI/.codex/worktrees/brief-web/brief`.
 
+Draft review base is `chore/web-foundation-base`, a fixed ref at the pre-existing `4cec495` checkpoint. The mobile foundation/audit work was not yet merged into main when this worktree started. This base keeps the web diff independent. Do not merge this draft into that base or main until the foundation history is reconciled and web acceptance passes. Existing mobile branches were not changed.
+
 The user's parallel mobile work stays in its existing checkout. This branch adds the standalone React/Vite web app and a shared pure TypeScript package. No Cellar source, mobile UI, database migration, or desktop host is included.
 
 ## Design coverage
