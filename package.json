@@ -15,7 +15,8 @@
     "build": "npm run build --workspace @brief/mobile",
     "web": "npm run dev --workspace @brief/web",
     "build:web": "npm run build --workspace @brief/web",
-    "test:web": "npm run test --workspace @brief/web"
+    "test:web": "npm run test --workspace @brief/web",
+    "deploy:web": "npm run build:web && firebase deploy --only hosting --project debriefit --config firebase.json --non-interactive"
   },
   "devDependencies": {
     "sharp": "0.35.5"

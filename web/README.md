@@ -13,7 +13,7 @@ npm run web
 
 Open http://127.0.0.1:5173. Put `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the root ignored `.env`; existing `EXPO_PUBLIC_SUPABASE_*` names also work. See `web/.env.example` for variable names. The client rejects any Supabase host except the dedicated Brief project.
 
-Add the exact origin's `/auth/callback` and `/reset` URLs to the Brief Auth redirect allowlist before testing OAuth or email recovery. Port 5173 has not been registered by this branch. Public credentials are bundled; service credentials must never be passed to Vite.
+Production Firebase callback/reset URLs are registered in Brief Auth. For local OAuth or recovery, register the exact local origin's `/auth/callback` and `/reset` URLs first. Port 5173 remains unregistered. Public credentials are bundled; service credentials must never be passed to Vite.
 
 Development-only `?preview=design` loads isolated canvas fixtures. Its data and outbox use a separate account namespace, with no backend writes. Production builds cannot enable it.
 
@@ -32,8 +32,16 @@ The extension package appears in ignored `web/.tmp/extension`. Load that directo
 
 `node web/scripts/verify-backend.mjs PATH_TO_ENV` is an optional integration check. It needs the dedicated project's public credentials plus a service credential, creates a disposable verification account, exercises actions through its ordinary authenticated client, and deletes that account in `finally`. Never run it against another project.
 
+## Firebase Hosting
+
+Live web app: https://debriefit.web.app (also https://debriefit.firebaseapp.com).
+
+From the repository root, `npm run deploy:web` builds the React app and publishes only Hosting site `debriefit` through Firebase CLI. `firebase.json` serves `web/dist`, rewrites application routes to the SPA entry, revalidates HTML, disables service-worker caching, and caches hashed assets immutably. The CLI must be signed into an account with access to this project. Environment credentials stay in the ignored root `.env`.
+
+Brief Supabase uses `https://debriefit.web.app` as its Site URL. Both Firebase domains' exact root, `/auth/callback`, and `/reset` URLs are allowed, alongside existing native/mobile-preview redirects. Port 5173 callbacks remain unregistered.
+
 ## Structure and status
 
 `packages/core` contains typed data, tokens, logo timing, and pure rules. `web/src/data` owns account-scoped IndexedDB cache, durable mutations, private attachments, and realtime refresh. Feature folders contain the separate web UI.
 
-Connected screens and stored actions exist across every main section. This is not yet full acceptance of every canvas state. See [the implementation ledger](../docs/web-implementation.md) for tested flows, missing host contracts, and remaining visual/interaction work. Do not merge or publish as a completed design implementation until those criteria pass.
+Connected screens and stored actions exist across every main section. This is not yet full acceptance of every canvas state. See [the implementation ledger](../docs/web-implementation.md) for tested flows, missing host contracts, and remaining visual/interaction work. The current checkpoint is deployed for review at the user's request. Do not mark the full design implementation complete until those criteria pass.

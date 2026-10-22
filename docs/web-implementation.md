@@ -39,6 +39,16 @@ The final `design/web/W00-index.dc.html` defines the order; its references to ap
 - Long-lived local attachment blobs need eviction/orphan cleanup. Removing a reference does not delete shared remote bytes. Permanent outbox errors remain retained; recovery UI needs completion.
 - PWA caching is a shell fallback, not verified offline installation acceptance. Notifications do not work while the app is fully closed without a push service.
 
+## Deployment
+
+Deployed this React/Vite checkpoint to Firebase project/site `debriefit` through Firebase CLI on 22 October 2026. Primary URL: `https://debriefit.web.app`; alternate: `https://debriefit.firebaseapp.com`. Only `web/dist` is published, with SPA rewrites and cache headers recorded in `firebase.json`.
+
+Dedicated Brief Supabase Site URL is now `https://debriefit.web.app`. Ten exact redirects retain all existing native/mobile-preview entries and allow both Firebase domains' roots, `/auth/callback`, and `/reset`. Auth-only CLI diff/push changed exactly those two properties; readback confirmed other exported settings unchanged. No schema or mobile changes were made.
+
+Deployment verification passed 11 SPA routes, SHA-256 comparison of all 25 deployed files, HTML/asset/service-worker cache headers, and alternate-domain callback/reset routes. Brief Auth settings remained reachable with Google/GitHub enabled; both authorization endpoints returned redirects to their expected provider. These checks do not establish a completed consent/session browser round-trip.
+
+This deployment was explicitly requested for the current checkpoint; it does not close the unfinished canvas/host acceptance criteria above.
+
 ## Verification
 
 Latest local checks: 37 web/domain/extension regression tests; 29 existing repository tests; monorepo lint and typecheck after a fresh npm ci; production Vite build and unchanged mobile web export; extension syntax/package checks. Final command results belong in the PR.

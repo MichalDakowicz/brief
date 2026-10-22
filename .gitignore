@@ -32,3 +32,4 @@ mobile/.preview-fixture.json
 /.cxx/
 /artifacts/
 /web/.tmp/
+/.firebase/
