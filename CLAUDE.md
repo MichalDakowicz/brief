@@ -140,10 +140,9 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
-- Current subtask: R21 custom photo crop and durable original-image retention for
-  recropping before dropping a brief. Free starts with the complete image; corner
-  targets extend into the gutters; separate left/right controls rotate the photo.
-  Preserve the user's existing draft when verifying the standalone Android APK.
+- Current subtask: match the mobile project view to R32: project head, live line,
+  capture field, view/filter controls, grouped briefs, debriefs and figures.
+  Preserve existing capture and shelf changes while verifying this unit.
 - Active unit: standalone Brief database/auth and mobile rewrite from `R00-index`.
   The legacy Brief database was reset at the user's request; Ping and `cellar/`
   remain untouched. Current evidence and unfinished acceptance criteria live in

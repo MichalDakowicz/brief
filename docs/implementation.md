@@ -78,3 +78,21 @@ Desk-dependent flows require a working Brief host and trusted transport. MCP ser
 | R121–122 | Shared accessible menu entry points and basic per-item actions | Complete ordered action catalog, second pages, lift/slide gesture behavior, disabled explanations and destructive/undo equivalence |
 
 Nothing in this table is waived. It is the remaining work queue. Do not merge this preview as a finished rewrite or mark the overall task complete while these criteria remain open.
+
+### R32 project view — 22 October 2026
+
+Implemented the reference head and compact scroll title, PC/agent status pill and
+paging motion, project capture with title/notes and undo, state/kind/day popover,
+kind/state/agent filter sheet with removable chips and match counts, empty states,
+question choices, running steps/progress, unread debriefs, folded finished summary,
+project options and figures. Project navigation now keeps the projects tab selected.
+Views and folds persist per project; filters reset on leaving the project.
+
+Validation: workspace typecheck, lint and all 31 tests pass. Production web export
+and Android release APK build pass. The initial fresh APK was installed and the
+project head/controls/groups appeared in the device accessibility tree. Full native
+interaction testing was stopped when the phone was in active use. An isolated
+browser fixture exercised view changes, combined filters/counts, chip removal,
+offline presence, capture focus/title/note/drop/undo, options, figures and the compact
+scroll header. Host-driven run/debrief updates and the final APK's native keyboard,
+large system font and restart/offline persistence still need physical-device checks.

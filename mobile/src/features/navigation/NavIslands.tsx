@@ -18,7 +18,8 @@ export function NavIslands({ raw, sort, action }: { raw: boolean; sort: number; 
   const [marker] = useState(() => new Animated.Value(0)); const [slide] = useState(() => new Animated.Value(0)); const [rotation] = useState(() => new Animated.Value(0));
   const screen = nav.route.screen;
   const roots = ['dump', 'projects', 'inbox', 'chats'] as const;
-  const index = roots.findIndex(item => item === screen);
+  const activeRoot = screen === 'project' ? 'projects' : screen;
+  const index = roots.findIndex(item => item === activeRoot);
   const hidden = navHidden || keyboard || ['chat', 'new-chat', 'settings', 'search'].includes(screen);
   const pc = data.pcs.find(p => p.id === data.user_settings[0]?.selected_pc_id) ?? data.pcs[0];
   const pcChats = data.chats.filter(c => c.pc_id === pc?.id);
@@ -53,8 +54,8 @@ export function NavIslands({ raw, sort, action }: { raw: boolean; sort: number; 
     <Pressable accessibilityRole="button" accessibilityLabel={actionLabel} onLongPress={() => setLabel(actionLabel)} onPressOut={() => { if (label) setTimeout(() => setLabel(undefined), 1400); }} onPress={action} style={({ pressed }) => [round, { backgroundColor: detail ? pressed ? colors.raised : colors.selected : colors.live, borderWidth: detail ? 1 : 0, borderColor: colors.edge, boxShadow: detail ? undefined : '0 4px 14px rgba(163,230,53,.3)' }]}><Icon name={actionIcon} size={size} color={detail ? colors.text : colors.ground} /></Pressable>
     <View style={{ width: 180, height: 54, padding: 5, borderRadius: 27, backgroundColor: colors.plate, borderWidth: 1, borderColor: colors.edge, flexDirection: 'row', alignItems: 'center' }}>
       {index >= 0 && <Animated.View pointerEvents="none" style={{ position: 'absolute', left: 5, top: 5, width: 42, height: 42, borderRadius: 21, backgroundColor: colors.selected, borderWidth: 1, borderColor: '#A3E63559', transform: [{ translateX: marker }] }} />}
-      {roots.map(root => <Pressable key={root} accessibilityRole="tab" accessibilityLabel={`${root}${root === 'inbox' && inboxWaiting ? ', something needs you' : root === 'chats' && waiting ? ', something needs you' : root === 'chats' && unread ? ', debrief not read' : ''}`} aria-selected={screen === root} accessibilityState={{ selected: screen === root }} onLongPress={() => setLabel(root)} onPress={() => nav.root({ screen: root })} style={({ pressed }) => ({ width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? colors.raised : 'transparent' })}>
-        <Icon name={root} size={size} color={screen === root ? colors.text : colors.secondary} />
+      {roots.map(root => <Pressable key={root} accessibilityRole="tab" accessibilityLabel={`${root}${root === 'inbox' && inboxWaiting ? ', something needs you' : root === 'chats' && waiting ? ', something needs you' : root === 'chats' && unread ? ', debrief not read' : ''}`} aria-selected={activeRoot === root} accessibilityState={{ selected: activeRoot === root }} onLongPress={() => setLabel(root)} onPress={() => nav.root({ screen: root })} style={({ pressed }) => ({ width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? colors.raised : 'transparent' })}>
+        <Icon name={root} size={size} color={activeRoot === root ? colors.text : colors.secondary} />
         {(root === 'inbox' && inboxWaiting || root === 'chats' && (waiting || unread)) && <View style={{ position: 'absolute', right: 4, top: 4, height: 8, width: 8, borderRadius: 4, borderWidth: 2, borderColor: colors.plate, backgroundColor: root === 'inbox' || waiting ? colors.amber : colors.live }} />}
       </Pressable>)}
     </View>
