@@ -24,6 +24,7 @@ import { IncomingShares } from './features/capture/IncomingShares';
 import { CrashBoundary } from './features/capture/CrashBoundary';
 import { LaunchScreen } from './features/auth/LaunchScreen';
 import { AuthNotices } from './features/auth/AuthNotices';
+import { PictureProvider } from './features/briefs/PictureProvider';
 
 if (Platform.OS !== 'web') void SplashScreen.preventAutoHideAsync();
 
@@ -35,8 +36,8 @@ export function App() {
   const finishLaunch = useCallback(() => { setLaunched(true); void AsyncStorage.setItem('brief:entry-version', version); }, [version]);
   useEffect(() => { void AsyncStorage.getItem('brief:entry-version').then(value => setShort(value === version)); void Linking.getInitialURL().then(url => setBypass(!!url && /(?:capture|question|chat|auth|reset|share)/.test(url))); }, [version]);
   useEffect(() => { if (fonts || fontError) void SplashScreen.hideAsync(); }, [fonts, fontError]);
-  return <CrashBoundary><SafeAreaProvider><StatusBar style="light" /><View style={{ flex: 1, backgroundColor: '#090A0C', alignItems: 'center' }}><View style={{ flex: 1, width: '100%', maxWidth: Platform.OS === 'web' ? 430 : undefined, backgroundColor: colors.ground }}><UIProvider key={auth.session?.user.id ?? 'signed-out'}><IncomingShares>
+  return <CrashBoundary><SafeAreaProvider><StatusBar style="light" /><View style={{ flex: 1, backgroundColor: '#090A0C', alignItems: 'center' }}><View style={{ flex: 1, width: '100%', maxWidth: Platform.OS === 'web' ? 430 : undefined, backgroundColor: colors.ground }}><UIProvider key={auth.session?.user.id ?? 'signed-out'}><PictureProvider><IncomingShares>
     <AuthNotices error={auth.error} clear={auth.clearError} />
     {fontError ? <Text color={colors.rose}>{fontError.message}</Text> : !fonts ? <View style={{ flex: 1, backgroundColor: colors.ground }} /> : !launched || !auth.ready ? <LaunchScreen done={finishLaunch} ready={auth.ready && short !== null} signedIn={!!auth.session} short={short === true} bypass={bypass} /> : !auth.session || auth.reset ? <LoginScreen reset={auth.reset} onRecovered={() => auth.setReset(false)} /> : <DataProvider key={auth.session.user.id} userId={auth.session.user.id}><Navigation><MobileShell /></Navigation></DataProvider>}
-  </IncomingShares></UIProvider></View></View></SafeAreaProvider></CrashBoundary>;
+  </IncomingShares></PictureProvider></UIProvider></View></View></SafeAreaProvider></CrashBoundary>;
 }

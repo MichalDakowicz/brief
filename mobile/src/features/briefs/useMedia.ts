@@ -1,16 +1,13 @@
-import * as ImagePicker from 'expo-image-picker';
 import * as Crypto from 'expo-crypto';
 import { useData } from '../data/DataProvider';
 import { useUI } from '../../ui/UIProvider';
 import { supabase } from '../../lib/supabase';
 import { useEffect, useState } from 'react';
+import { usePicturePicker } from './PictureProvider';
 
-export async function pickPicture() {
-  const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, base64: true, quality: 1 });
-  return result.canceled ? null : result.assets[0] ?? null;
-}
 export function useMedia() {
   const store = useData(); const ui = useUI();
+  const pickPicture = usePicturePicker();
   const attach = async (briefId: string) => {
     try {
       const asset = await pickPicture(); if (!asset?.base64) return;

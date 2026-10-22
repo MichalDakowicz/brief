@@ -46,10 +46,10 @@ export function MobileShell() {
   useEffect(() => { if (store.error) toast({ text: store.error, tone: 'error', retry }); }, [store.error, toast, retry]);
   const action = () => {
     if (['brief','project'].includes(nav.route.screen)) { nav.back(); return; }
-    if (nav.route.screen === 'dump') { setRaw(!raw); void AsyncStorage.setItem(`brief:${store.userId}:nav`, JSON.stringify({ raw: !raw, sort })); ui.toast({ text: !raw ? 'one thought per line — raw' : 'one line · one thought' }); }
-    else if (nav.route.screen === 'inbox') { const next = (sort + 1) % 3; setSort(next); void AsyncStorage.setItem(`brief:${store.userId}:nav`, JSON.stringify({ raw, sort: next })); ui.toast({ text: ['newest first','oldest first','by type'][next]! }); }
+    if (nav.route.screen === 'dump') { setRaw(!raw); void AsyncStorage.setItem(`brief:${store.userId}:nav`, JSON.stringify({ raw: !raw, sort })); }
+    else if (nav.route.screen === 'inbox') { const next = (sort + 1) % 3; setSort(next); void AsyncStorage.setItem(`brief:${store.userId}:nav`, JSON.stringify({ raw, sort: next })); }
     else if (nav.route.screen === 'projects') setCreate(true);
-    else if (nav.route.screen === 'desk') nav.root({ screen: 'desk', pair: true });
+    else if (nav.route.screen === 'desk' && !store.data.pcs.length) nav.root({ screen: 'desk', pair: true });
     else nav.go({ screen: 'new-chat' });
   };
   const route = nav.route;

@@ -33,7 +33,7 @@ export function BriefScreen({ id, openAnswer = false }: { id: string; openAnswer
   const openRef = async (value: string) => { if (/^https?:\/\//i.test(value)) { await Linking.openURL(value); } else ui.toast({ text: value }); };
   const more = () => ui.menu(brief.text, [
     { label: 'edit thought', icon: 'edit', action: () => setEdit(brief.text) }, { label: 'copy with notes', icon: 'copy', action: () => { void actions.copy([brief]); } },
-    { label: brief.archived ? 'bring back' : 'archive', icon: 'archive', action: () => { update({ archived: !brief.archived }); ui.toast({ text: brief.archived ? 'brought back' : 'archived', tone: 'undo', undo: () => update({ archived: brief.archived }) }); } },
+    { label: brief.archived ? 'bring back' : 'archive', icon: 'archive', action: () => { void store.defer([{ table: 'briefs', verb: 'update', row: { id, archived: !brief.archived } }], brief.archived ? 'brought back' : 'archived'); } },
     { label: 'add picture', icon: 'picture', action: () => { void media.attach(id); } }, { label: 'attach doc', icon: 'doc', action: () => setDoc(true) },
     { label: 'history', icon: 'clock', action: () => setHistory(true) }, { label: 'drop', icon: 'drop', destructive: true, action: () => { void actions.drop([brief]); } },
   ]);

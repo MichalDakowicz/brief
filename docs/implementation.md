@@ -8,6 +8,28 @@ Standalone database/auth and the mobile rewrite. This is an unfinished preview, 
 
 ## Verified
 
+### R21 photo crop · 22 October 2026
+
+- Replaced native picker editing with Brief's full-screen crop screen: free, square,
+  4:3, 3:2 and 16:9, thirds grid, corner handles, dimmed surround and `use it`.
+- User refinements: Free defaults to the complete picture; two explicit left/right
+  buttons rotate the photo by 90 degrees. A stable canvas responder handles resizing
+  and moving; corner targets are 96 × 96 logical pixels and extend into the gutters.
+- The 64 px draft thumbnail opens the cropper; its separate cross removes the picture.
+  Original bytes, MIME and dimensions are saved with the durable draft, together with
+  the selected crop region, ratio and rotation. Reopening restores the last selection
+  over the original, including after restart; it never resets to the full frame.
+  Only the confirmed crop is
+  uploaded when the brief is dropped. Older drafts without an original use their
+  available image.
+- Typecheck, ESLint and 22 unit tests pass, including pixel bounds, all four resize
+  corners, rotation dimensions, expanded hit areas and original retention through
+  repeated crop/save/restore and restoring the saved selection at different screen
+  sizes after rotation. A fresh ARM64 release APK builds and is installed.
+- The user confirmed dragging and the updated design on the physical device.
+  Final original-retention device checks are pending phone unlock; no new brief has
+  been submitted during this task.
+
 - Brief remote identity checked against the env URL; Ping is separate.
 - Legacy Brief database reset: zero old public tables and auth users before fresh migrations.
 - Core and workspace migrations applied transactionally; Supabase security advisors reported no issues.
@@ -41,7 +63,7 @@ Desk-dependent flows require a working Brief host and trusted transport. MCP ser
 
 | Boards | Implemented path | Still required for board-complete acceptance |
 | --- | --- | --- |
-| R01–03 | Solid islands, contextual actions, common toast/menu/confirm sheets; persisted destructive undo across restart for briefs/lines/projects/shelves/folders | Exact marker/exit motion, toast keyboard/composer anchoring, swipes/focus/large text, persisted inverse undo for filing/archive/capture |
+| R01–03 | Root repeat-scroll, timed hold labels, keyboard focus, mode/sort stroke morphs, live badges; overlay-aware toasts and animated native swipe/Back confirmation; durable capture/file/archive/delete undo verified after process restart | Physical assistive hardware/system font/reduced motion, offline/reconnect stress, host/push/update/haptic states and complete nested-sheet matrix |
 | R11–13 | Launch/skip, email/create/recovery, Google/GitHub wiring, secure device-code backend and scanner/approval UI | SMTP delivery verification, exact corner/wordmark animation and all auth visual states, physical scanner/recovery tests, offline LAN device handoff |
 | R21–23 | Normal/raw durable capture, multi-project chips, kind choice/guess, image outbox, last twenty briefs, hold/copy/send | Rich editor elbow/note typography, exact capture/arrival motion, crop shape choices, complete share-to-chat behavior and native restart/offline stress tests |
 | R31–33 | Project creation/edit/pin, 15 approved project icons, shelf create/rename/delete, folder menu/move/ungroup, remembered shelf/folder folds, project capture, state/kind/day lists, filters, multi-hold/actions | Folder creation, project pictures, exact folder geometry/motion, shelf swipes, glitch badges, all filters and figures presentation, host live-step/running/back states |
@@ -56,3 +78,29 @@ Desk-dependent flows require a working Brief host and trusted transport. MCP ser
 | R121–122 | Shared accessible menu entry points and basic per-item actions | Complete ordered action catalog, second pages, lift/slide gesture behavior, disabled explanations and destructive/undo equivalence |
 
 Nothing in this table is waived. It is the remaining work queue. Do not merge this preview as a finished rewrite or mark the overall task complete while these criteria remain open.
+
+### R32 project view — 22 October 2026
+
+Implemented the reference head and compact scroll title, PC/agent status pill and
+paging motion, project capture with title/notes and undo, state/kind/day popover,
+kind/state/agent filter sheet with removable chips and match counts, empty states,
+question choices, running steps/progress, unread debriefs, folded finished summary,
+project options and figures. Project navigation now keeps the projects tab selected.
+Views and folds persist per project; filters reset on leaving the project.
+
+Validation: workspace typecheck, lint and all 31 tests pass. Production web export
+and Android release APK build pass. The initial fresh APK was installed and the
+project head/controls/groups appeared in the device accessibility tree. Full native
+interaction testing was stopped when the phone was in active use. An isolated
+browser fixture exercised view changes, combined filters/counts, chip removal,
+offline presence, capture focus/title/note/drop/undo, options, figures and the compact
+scroll header. Host-driven run/debrief updates and the final APK's native keyboard,
+large system font and restart/offline persistence still need physical-device checks.
+
+### R01–R03 shell continuation — 22 October 2026
+
+The navigation handoff was resumed with a committed real-component browser fixture and fresh standalone Android APKs. Browser tests covered every root repeat tap, project/pairing return, hold release/expiry, pointer versus keyboard focus, synthetic live states, fixed island geometry, app text scaling and forced reduced motion. Offscreen islands now leave keyboard and accessibility navigation. Native tests covered project return, sort cycling, keyboard hide/restore, signed-in restart, confirmation Back and grabber swipe.
+
+Capture/file/archive/deletion undo was observed before process stop, restored after restart and successfully used. Test captures were removed. Native modal testing exposed countdown behind a crash sheet; shared overlay registration now pauses covered toasts. Browser confirmation traps/restores focus and both confirmed actions and timed-out toasts animate out. Details, reproducible fixture command and remaining acceptance: [shell verification](../docs_dev/mobile-audit-followup/verification.md).
+
+Strict TypeScript, lint, all 32 tests, production web export and ARM64 release build pass. Live API checks pass and end with verification fixtures removed. Physical assistive/system-preference matrices, complete auth delivery/scanner/provider states and host-dependent acceptance remain open.
