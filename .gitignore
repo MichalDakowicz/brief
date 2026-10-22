@@ -31,3 +31,4 @@ mobile/.preview-fixture.json
 **/.gradle/
 /.cxx/
 /artifacts/
+/web/.tmp/

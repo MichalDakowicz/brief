@@ -141,6 +141,10 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
+- Parallel web unit: standalone React/Vite app in the isolated `brief-web` worktree,
+  branch `feat/web-app`, following `design/web/`. Coverage and unfinished acceptance
+  live in `docs/web-implementation.md`. Keep mobile work in its existing checkout.
+
 - Current subtask: match the mobile project view to R32: project head, live line,
   capture field, view/filter controls, grouped briefs, debriefs and figures.
   Preserve existing capture and shelf changes while verifying this unit.

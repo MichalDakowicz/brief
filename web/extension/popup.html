@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>brief</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="mark.svg" alt="" width="26" height="26" /><strong>brief</strong><span>catch it here</span>
+    </header>
+    <main>
+      <textarea id="words" aria-label="what just hit you?" placeholder="what just hit you?" autofocus></textarea>
+      <div id="source"></div>
+      <div class="label">file it</div>
+      <div id="projects" class="chips"></div>
+      <div class="label">kind it</div>
+      <div id="kinds" class="chips"></div>
+      <p id="status" role="status"></p>
+      <button id="drop">drop <span>enter</span></button><button id="open">continue in brief</button>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
