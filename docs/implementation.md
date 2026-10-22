@@ -119,3 +119,11 @@ raw-mode switching and draft restart checks. A reusable device regression script
 also passed in normal dump and expanded project capture. Typecheck, lint, all 32
 tests, web export and Android release build passed. Evidence and remaining test
 limits: [capture verification](../docs_dev/mobile-capture-fixes/verification.md).
+
+Follow-up screenshots exposed overlapping note indentation and a final empty
+note caret before the branch. Exclusive nonempty formatting spans and an
+internal display-only end guard now keep both text and caret in the note column.
+The guard is excluded from the draft, accessibility text and selection range.
+A fresh APK was installed; corrected screenshot geometry and the user's direct
+phone check confirm the fix. Screenshot regression checks now cover the missed
+positions; the expanded write-driven script remains available for an idle phone.

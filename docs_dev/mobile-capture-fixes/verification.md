@@ -64,3 +64,30 @@ separately on the phone.
 Workspace typecheck, lint, all 32 existing tests, production web export and the
 final Android release build passed. These checks do not establish the full
 TalkBack, hardware keyboard, system font-size or third-party IME matrix.
+
+## Follow-up: paragraph and empty-note cursor alignment
+
+User screenshots exposed two gaps in the original visual checks: a later note
+could acquire a second indent, and the caret in the final empty note appeared
+before the branch instead of in the note column. The earlier assertion that
+all empty-note geometry was verified was too broad.
+
+Formatting now uses nonempty spans with exclusive boundaries. A final empty
+display paragraph receives an invisible end guard, so Android applies the same
+note typography and margin there. The guard is excluded from emitted draft text,
+accessibility text, and valid selection offsets; saved drafts keep their actual
+newlines. Android's empty-paragraph behavior is documented in the platform's
+[Layout implementation](https://github.com/aosp-mirror/platform_frameworks_base/blob/master/core/java/android/text/Layout.java).
+
+A fresh ARM64 release APK (`artifacts/capture-indent.apk`) was installed.
+The corrected screenshot shows every note in one column and the empty-note
+caret after the branch. The user then exercised the phone and confirmed the fix.
+The screenshot geometry checker accepts that corrected capture and rejects the
+original capture for accumulated indentation and misplaced empty-note caret.
+The device script now includes repeated-glyph paragraph geometry, an empty-note
+cursor check, and title alignment after notes are deleted.
+
+Typecheck, lint, the 32 existing tests and the native release build passed.
+The expanded write-driven device script was not rerun while the user was
+actively typing; final follow-up geometry checks used saved screenshots and
+did not alter the user's current draft. Full assistive/IME matrix remains open.

@@ -19,7 +19,7 @@ internal class CaptureSpan(
   private val topGap: Int = 0
 ) : MetricAffectingSpan(), LeadingMarginSpan, LineHeightSpan {
   fun applyTo(text: Spannable, start: Int, end: Int) {
-    text.setSpan(this, start, end, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
+    if (start < end) text.setSpan(this, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
   }
   fun removeFrom(text: Spannable) { text.removeSpan(this) }
   override fun updateMeasureState(paint: TextPaint) { paint.textSize = size; paint.typeface = font }

@@ -8,9 +8,11 @@ import android.graphics.Path
 import android.graphics.Typeface
 import android.text.Editable
 import android.text.InputType
+import android.text.NoCopySpan
 import android.text.TextWatcher
 import android.os.Build
 import android.view.Gravity
+import android.view.accessibility.AccessibilityNodeInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import com.facebook.react.common.assets.ReactFontManager
@@ -29,12 +31,21 @@ class BriefCaptureView(context: Context, appContext: AppContext) : ExpoView(cont
   private var raw = false
   private var textScale = 1f
   private var reportedHeight = 0
+  private val endGuard = NoCopySpan.Concrete()
   private val density = resources.displayMetrics.density
   private val textDensity get() = resources.displayMetrics.scaledDensity * textScale
   private val editor = object : EditText(context) {
+    override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
+      super.onInitializeAccessibilityNodeInfo(info)
+      info.text = draftText()
+    }
+
     override fun onSelectionChanged(start: Int, end: Int) {
       super.onSelectionChanged(start, end)
-      if (!applying && start >= 0 && end >= 0) onSelection(mapOf("start" to start, "end" to end))
+      if (applying || start < 0 || end < 0) return
+      val limit = text?.let { it.getSpanStart(endGuard).takeIf { offset -> offset >= 0 } ?: it.length } ?: 0
+      if (start > limit || end > limit) { setSelection(start.coerceAtMost(limit), end.coerceAtMost(limit)); return }
+      onSelection(mapOf("start" to start, "end" to end))
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -69,9 +80,10 @@ class BriefCaptureView(context: Context, appContext: AppContext) : ExpoView(cont
       override fun onTextChanged(text: CharSequence?, start: Int, before: Int, count: Int) = Unit
       override fun afterTextChanged(text: Editable) {
         if (applying) return
+        val value = draftText()
         revision++
         formatText()
-        onEdit(mapOf("text" to text.toString(), "revision" to revision))
+        onEdit(mapOf("text" to value, "revision" to revision))
       }
     })
     formatText()
@@ -81,7 +93,7 @@ class BriefCaptureView(context: Context, appContext: AppContext) : ExpoView(cont
     val text = document["text"] as? String ?: return
     val acknowledged = (document["revision"] as? Number)?.toInt() ?: 0
     // Never replace newer IME edits with an older React echo.
-    if (acknowledged != revision || text == editor.text.toString()) return
+    if (acknowledged != revision || text == draftText()) return
     val start = editor.selectionStart.coerceIn(0, text.length)
     val end = editor.selectionEnd.coerceIn(0, text.length)
     applying = true
@@ -102,7 +114,18 @@ class BriefCaptureView(context: Context, appContext: AppContext) : ExpoView(cont
   private fun formatText() {
     val text = editor.text ?: return
     applying = true
+    val value = draftText()
+    val selectionStart = editor.selectionStart.coerceIn(0, value.length)
+    val selectionEnd = editor.selectionEnd.coerceIn(0, value.length)
     text.getSpans(0, text.length, CaptureSpan::class.java).forEach { it.removeFrom(text) }
+    val guardStart = text.getSpanStart(endGuard)
+    if (guardStart >= 0) { text.removeSpan(endGuard); text.delete(guardStart, guardStart + 1) }
+    // Android ignores paragraph spans on a final empty line. Give that display
+    // paragraph one invisible glyph; keep it outside the draft and selection.
+    if (value.endsWith('\n')) {
+      text.append('\u200B')
+      text.setSpan(endGuard, value.length, text.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    }
     val family = ReactFontManager.getInstance()
     val hasNotes = !raw && text.contains('\n')
     editor.typeface = family.getTypeface(if (hasNotes) "Geist_400Regular" else "Geist_500Medium", Typeface.NORMAL, context.assets)
@@ -125,6 +148,7 @@ class BriefCaptureView(context: Context, appContext: AppContext) : ExpoView(cont
       start = end
     }
     editor.minHeight = (90 * density).toInt()
+    if (editor.selectionStart != selectionStart || editor.selectionEnd != selectionEnd) editor.setSelection(selectionStart, selectionEnd)
     applying = false
     editor.requestLayout()
     editor.invalidate()
@@ -133,7 +157,7 @@ class BriefCaptureView(context: Context, appContext: AppContext) : ExpoView(cont
 
   private fun reportHeight() {
     val layout = editor.layout ?: return
-    val text = editor.text?.toString().orEmpty()
+    val text = draftText()
     val lastLine = layout.lineCount - 1
     val separator = text.indexOf('\n')
     val lastRowHeight = if (raw) 27 else if (separator < 0) 31 else 30
@@ -152,7 +176,7 @@ class BriefCaptureView(context: Context, appContext: AppContext) : ExpoView(cont
 
   private fun drawGutter(canvas: Canvas) {
     val layout = editor.layout ?: return
-    val text = editor.text?.toString() ?: return
+    val text = draftText()
     if (text.isEmpty()) {
       val hint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.rgb(110, 115, 123)
@@ -185,5 +209,11 @@ class BriefCaptureView(context: Context, appContext: AppContext) : ExpoView(cont
       centers.dropLast(1).forEach { y -> moveTo(x, y); lineTo(end, y) }
     }
     canvas.drawPath(path, paint)
+  }
+
+  private fun draftText(): String {
+    val text = editor.text ?: return ""
+    val guardStart = text.getSpanStart(endGuard)
+    return if (guardStart < 0) text.toString() else text.toString().removeRange(guardStart, guardStart + 1)
   }
 }

@@ -53,11 +53,32 @@ try {
   Invoke-Adb shell input text 222
   Assert-Text (Read-Editor 'return-caret') "12345`n`n`n`n1`n222"
 
+  Invoke-Adb shell input keycombination 113 29
+  Invoke-Adb shell input text I
+  Invoke-Adb shell input keyevent 66
+  Invoke-Adb shell input text I
+  Invoke-Adb shell input keyevent 66
+  Invoke-Adb shell input text I
+  Invoke-Adb shell input keyevent 66
+  $paragraphs = Read-Editor 'paragraphs'
+  Assert-Text $paragraphs "I`nI`nI`n"
+  & node (Join-Path $PSScriptRoot 'capture-editor-geometry.mjs') $paragraphs.Bounds $captureRoot notes
+  if ($LASTEXITCODE -ne 0) { throw 'Paragraph or cursor geometry failed.' }
+
+  # Remove notes while keeping the title; paragraph styles must not leak back.
+  Invoke-Adb shell input keyevent 67 67 67 67 67
+  $titleOnly = Read-Editor 'title-after-notes'
+  Assert-Text $titleOnly 'I'
+  & node (Join-Path $PSScriptRoot 'capture-editor-geometry.mjs') $titleOnly.Bounds $captureRoot title
+  if ($LASTEXITCODE -ne 0) { throw 'Title geometry after deleting notes failed.' }
+  Invoke-Adb shell input keyevent 66
+  Invoke-Adb shell input text 222
+
   # Send one continuous key sequence across notes and title, with no refocus.
   $deleteKeys = @('shell', 'input', 'keyevent', '--delay', '30') + (@('67') * 20)
   Invoke-Adb @deleteKeys
   Assert-Text (Read-Editor 'deleted-through-title') ''
-  Write-Output 'PASS: stable title/note bounds, repeated Return caret, uninterrupted deletion through title.'
+  Write-Output 'PASS: stable bounds, Return, paragraph/cursor alignment, uninterrupted deletion through title.'
 } finally {
   if ($ownedDraft) {
     Invoke-Adb shell input keycombination 113 29
