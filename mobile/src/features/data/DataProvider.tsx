@@ -8,6 +8,7 @@ import type { Shelf, Folder, Project, Brief, Line, Question, Doc, PC, Chat, Mess
 import { overlay } from './overlay';
 import { useUI } from '../../ui/UIProvider';
 import { tokenClockRetry } from '../../lib/tokenClockRetry';
+import { undoBatch } from './undoBatch';
 
 export type Snapshot = { shelves: Shelf[]; folders: Folder[]; projects: Project[]; briefs: Brief[]; brief_lines: Line[]; questions: Question[]; brief_docs: Doc[]; pcs: PC[]; chats: Chat[]; chat_messages: Message[]; approvals: Approval[]; attachments: Attachment[]; user_settings: Settings[]; recipes: Row[]; rules: Row[]; trusted_folders: Row[]; profiles: Row[]; brief_history: Row[]; chat_briefs: Row[] };
 export type Row = Record<string, unknown>;
@@ -81,7 +82,7 @@ export function DataProvider({ userId, children }: { userId: string; children: R
   const offerUndo = useCallback((batch: string, text: string) => {
     toast({ text, tone: 'undo', scope: userId, undo: () => {
       if (!active.current) return;
-      void persistQueue(pending.current.filter(m => m.batch !== batch)).then(() => { toast({ text: 'restored', scope: userId }); void flush(); }).catch(err => setError(String(err)));
+      void persistQueue(undoBatch(pending.current, batch)).then(() => { toast({ text: 'restored', scope: userId, duration: 1000 }); void flush(); }).catch(err => setError(String(err)));
     }, commit: () => {
       if (!active.current) return;
       void persistQueue(pending.current.map(m => m.batch === batch ? { ...m, held: false } : m)).then(() => { void flush(); }).catch(err => setError(String(err)));
@@ -89,10 +90,10 @@ export function DataProvider({ userId, children }: { userId: string; children: R
   }, [toast, userId, persistQueue, flush]);
   const defer = useCallback(async (changes: Change[], text: string) => {
     const batch = Crypto.randomUUID();
-    const mutations: Mutation[] = changes.map(change => ({ ...change, id: Crypto.randomUUID(), batch, key: change.key ?? 'id', held: true, undoText: text }));
+    const mutations: Mutation[] = changes.map(change => ({ ...change, row: change.verb === 'upsert' ? { user_id: userId, ...change.row } : change.row, id: Crypto.randomUUID(), batch, key: change.key ?? 'id', held: true, undoText: text }));
     await persistQueue([...pending.current, ...mutations]);
     offerUndo(batch, text);
-  }, [persistQueue, offerUndo]);
+  }, [persistQueue, offerUndo, userId]);
   const transact = useCallback(async (changes: Change[]) => {
     const batch = Crypto.randomUUID();
     const mutations = changes.map(change => ({ ...change, id: Crypto.randomUUID(), batch, key: change.key ?? 'id', row: change.verb === 'upsert' ? { user_id: userId, ...change.row } : change.row }));

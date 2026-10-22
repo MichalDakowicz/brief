@@ -23,7 +23,7 @@ export function useBriefActions() {
     { label: 'send to agent', icon: 'send', action: () => nav.go({ screen: 'new-chat', briefIds: [brief.id] }) },
     { label: 'copy with notes', icon: 'copy', action: () => { void copy([brief]); } },
     { label: 'set state', icon: 'check', action: () => setState([brief]) },
-    { label: brief.archived ? 'bring back' : 'archive', icon: 'archive', action: () => { void store.mutate('briefs', 'update', { id: brief.id, archived: !brief.archived }); ui.toast({ text: brief.archived ? 'brought back' : 'archived', tone: 'undo', undo: () => { void store.mutate('briefs', 'update', { id: brief.id, archived: brief.archived }); } }); } },
+    { label: brief.archived ? 'bring back' : 'archive', icon: 'archive', action: () => { void store.defer([{ table: 'briefs', verb: 'update', row: { id: brief.id, archived: !brief.archived } }], brief.archived ? 'brought back' : 'archived'); } },
     { label: 'drop', icon: 'drop', destructive: true, action: () => { void drop([brief]); } },
   ]);
   return { copy, drop, setState, menu };
