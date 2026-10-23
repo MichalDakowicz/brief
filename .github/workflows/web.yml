@@ -1,0 +1,30 @@
+name: web
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck --workspace @brief/core
+      - run: npm run lint --workspace @brief/core
+      - run: npm run lint --workspace @brief/web
+      - run: npm run test:web
+      - run: npm run build:web
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: https://brcwbinkffupgsebwbpl.supabase.co
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+      - run: npm run extension --workspace @brief/web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brief-web
+          path: |
+            web/dist
+            web/.tmp/extension

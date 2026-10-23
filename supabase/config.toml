@@ -21,8 +21,8 @@ enabled = false
 
 [auth]
 enabled = true
-site_url = "http://localhost:8081"
-additional_redirect_urls = ["brief://auth/callback", "brief://reset", "http://localhost:8081/auth/callback", "http://localhost:8081/reset", "https://debriefit.web.app/auth/callback", "https://debriefit.web.app/reset"]
+site_url = "https://debriefit.web.app"
+additional_redirect_urls = ["brief://auth/callback","brief://reset","http://localhost:8081/auth/callback","http://localhost:8081/reset","https://debriefit.web.app/auth/callback","https://debriefit.web.app/reset","https://debriefit.web.app","https://debriefit.firebaseapp.com","https://debriefit.firebaseapp.com/auth/callback","https://debriefit.firebaseapp.com/reset"]
 minimum_password_length = 8
 
 [auth.email]

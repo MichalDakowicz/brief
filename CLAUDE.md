@@ -141,6 +141,9 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
+- Current integration: merge committed mobile and web branches at the user's
+  request. Keep documented mobile/web acceptance gaps open; integration is not
+  acceptance of a finished rewrite. Web coverage: `docs/web-implementation.md`.
 - Current subtask: fix Android capture Return/caret placement, note-panel flashing,
   first-character resizing and held deletion through the title. Fresh standalone
   APK evidence is recorded in `docs_dev/mobile-capture-fixes/verification.md`.
