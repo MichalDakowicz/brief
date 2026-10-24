@@ -152,3 +152,36 @@ and Enter; single and three-row drop with undo; Ctrl+Z; answer choice toggles,
 written-note outside-click protection, focus trap/return; capped three-toast
 stack with 46 px rows; 16 px menu radius and 36 px menu rows; all icons resolve.
 JavaScript syntax and whitespace checks pass.
+
+
+## W101 login
+
+Review [W101-login.html](W101-login.html), based on
+[W101-login.dc.html](../W101-login.dc.html). The 380 px column has provider,
+email, and phone-code states. All authentication is local simulation: no
+credentials are sent, no real provider endpoint is opened, and source QR art
+is a nonfunctional review fixture.
+
+Entry uses the source's logo stroke keyframes and dash patterns, corner flight,
+per-letter delays (3.45, 3.50, 3.73, 3.78, 3.89 s), 6.5 s rise, and option
+fades from 6.6 s. Any page click/key skips directly. Entry plays once per load;
+explicit replay and entry-version controls permit review. Reduced motion uses
+the final lockup and a 200 ms fade. Signed-in entry shows the rail immediately.
+
+Provider buttons open a local 460 by 620 review window. Parent simulation
+controls complete or fail it; Escape closes it without error. Simulated blocked
+windows visit the local provider fixture in this tab and return. Browser popup
+blocking follows the same fallback. Last-used method is stored locally.
+
+Email offers sign-in/create, show password, Enter submit, and an inline wrong
+password state. Forgot/legal buttons emit boundary events. Phone state has the
+source's 184 px code and K7 · 4Q match, two-minute timer, simulated scan/approval,
+expiry, and renewal. Successful simulation shows signing-in, flies the mark to
+the rail, and focuses a minimal dump-field fixture. Complete dump content is
+owned by W201.
+
+Browser checks: final column, exact stroke dasharray and per-letter timing,
+instant skip, email wrong password, create mode, visibility toggle, Enter,
+phone scan/pending/expire/renew/approve, provider failure/retry/Escape, provider
+success, local blocked-window redirect/return, signed-in short entry, reduced
+motion, and final dump focus. JavaScript syntax and whitespace checks pass.
