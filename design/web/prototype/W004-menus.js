@@ -75,7 +75,7 @@ export function openMenu(type, trigger, point, ids) {
       ]
         .map(
           ([name, count], index) =>
-            `<div class="shelf-row">${item(name, 'proj', `shelf:${name}`, String(count), name === state.shelf ? 'class="current"' : '')}${index ? `<button role="menuitem" class="pencil" data-action="rename:${name}" aria-label="Edit shelf: ${name}">${icon('pencil', 14)}</button>` : ''}</div>`,
+            `<div class="shelf-row">${item(name, 'proj', `shelf:${name}`, String(count), name === state.shelf ? 'class="current"' : '')}${index ? `<button role="menuitem" class="pencil" data-action="rename:${name}" aria-label="Edit shelf: ${name}">${icon('pencil', 14)}</button>` : ''}</div>${index === 0 ? separator : ''}`,
         )
         .join('') +
       separator +
@@ -89,7 +89,8 @@ export function openMenu(type, trigger, point, ids) {
   menu.setAttribute('aria-label', type === 'context' ? 'Brief actions' : type);
   const box = trigger?.getBoundingClientRect();
   place(menu, point?.x ?? box.left, point?.y ?? box.bottom + 6);
-  menu.querySelector('[role="menuitem"]')?.focus();
+  const initialItem = type === 'shelves' ? menu.querySelector('.current') : menu.querySelector('[role="menuitem"]');
+  initialItem?.focus();
 }
 function openSub(button) {
   const kind = button.dataset.action === 'kind';

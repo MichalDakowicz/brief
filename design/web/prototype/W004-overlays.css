@@ -146,7 +146,7 @@ kbd {
   white-space: nowrap;
 }
 .menu button:hover,
-.menu button:focus,
+.menu button:focus-visible,
 .menu button.current {
   background: #2e3238;
   outline: none;
