@@ -9,13 +9,13 @@ import { Button } from '../../ui/Button';
 import { useReducedMotion } from '../../ui/useReducedMotion';
 import { CaptureInput } from '../capture/CaptureInput';
 
-export function ProjectCapture({ name, text, setText, kind, setKind, busy, drop, kindOrder = kinds, onExpanded }: { name: string; text: string; setText: (text: string) => void; kind: Kind; setKind: (kind: Kind) => void; busy: boolean; drop: () => Promise<void>; kindOrder?: readonly Kind[]; onExpanded: (expanded: boolean) => void }) {
+export function ProjectCapture({ name, text, setText, kind, setKind, busy, drop, kindOrder = kinds, onExpanded }: { name: string; text: string; setText: (text: string) => void; kind: Kind; setKind: (kind: Kind) => void; busy: boolean; drop: () => Promise<boolean>; kindOrder?: readonly Kind[]; onExpanded: (expanded: boolean) => void }) {
   const [expanded, setExpanded] = useState(false); const reduced = useReducedMotion();
   const container = useRef<ComponentRef<typeof View>>(null);
   const input = useRef<ComponentRef<typeof TextInput>>(null); const [grow] = useState(() => new Animated.Value(0));
   useEffect(() => { onExpanded(expanded); Animated.timing(grow, { toValue: expanded ? 1 : 0, duration: reduced ? 0 : 220, useNativeDriver: false }).start(); }, [expanded, grow, reduced, onExpanded]);
   useEffect(() => { if (expanded) { input.current?.focus(); if (Platform.OS === 'web') (container.current as unknown as HTMLElement)?.querySelector<HTMLElement>('[contenteditable=true]')?.focus(); } }, [expanded]);
-  const submit = async () => { try { await drop(); setExpanded(false); Keyboard.dismiss(); } catch { /* Keep the draft open when saving fails. */ } };
+  const submit = async () => { try { if (await drop()) { setExpanded(false); Keyboard.dismiss(); } } catch { /* Keep the draft open when saving fails. */ } };
   return expanded ? <Animated.View ref={container} style={{ gap: 14, minHeight: grow.interpolate({ inputRange: [0, 1], outputRange: [50, 190] }) }}>
     <CaptureInput value={text} onChange={setText} raw={false} editable={!busy} inputRef={input} />
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><Text mono muted size={13} style={{ flex: 1 }}>return · new note</Text><Button label="drop" icon="dump" tone="live" busy={busy} disabled={!text.trim()} onPress={() => { void submit(); }} style={{ minHeight: 44, paddingVertical: 8, paddingHorizontal: 18 }} /></View>

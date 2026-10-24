@@ -2,14 +2,14 @@ import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import * as Crypto from 'expo-crypto';
-import { useData } from '../data/DataProvider';
+import { useData, type Change } from '../data/DataProvider';
 import { useDraft } from '../data/useDraft';
 import { useNavigation } from '../navigation/Navigation';
 import { Page } from '../../ui/Page';
 import { Text } from '../../ui/Text';
 import { Button } from '../../ui/Button';
 import { useUI } from '../../ui/UIProvider';
-import { type Brief, type Kind } from '../../lib/model';
+import { type Brief } from '../../lib/model';
 import { parseDump } from '../../lib/dump';
 import { ProjectEditor } from './ProjectEditor';
 import { ProjectLiveLine } from './ProjectLiveLine';
@@ -19,6 +19,8 @@ import { ProjectControls } from './ProjectControls';
 import { ProjectBriefList } from './ProjectBriefList';
 import { ProjectFigures } from './ProjectFigures';
 import { emptyProjectFilters, filterProjectBriefs, projectBriefChat } from './projectView';
+import { CaptureAttempt } from '../capture/captureAttempt';
+import { captureDefaults, completeCapture, type CaptureDraft } from '../capture/captureDraft';
 
 export function ProjectScreen({ id }: { id: string }) {
   return <ProjectView key={id} id={id} />;
@@ -26,8 +28,10 @@ export function ProjectScreen({ id }: { id: string }) {
 function ProjectView({ id }: { id: string }) {
   const store = useData(); const nav = useNavigation(); const ui = useUI();
   const project = store.data.projects.find(p => p.id === id); const settings = store.data.user_settings[0];
-  const [captureKind, setCaptureKind] = useState<Kind>(settings?.default_kind ?? 'idea');
-  const [draft, setDraft] = useDraft(`project-capture:${id}`, { text: '' });
+  const defaultKind = settings?.default_kind ?? 'idea';
+  const [stored, setDraft, draftReady] = useDraft<CaptureDraft>(`project-capture:${id}`, { text: '', projectIds: [id], kind: defaultKind, explicitKind: false, picture: null });
+  const draft = captureDefaults(stored, defaultKind); const captureKind = draft.kind;
+  const [attempt] = useState(() => new CaptureAttempt<Change[]>());
   const [busy, setBusy] = useState(false); const [edit, setEdit] = useState(false); const [figures, setFigures] = useState(false);
   const [expanded, setExpanded] = useState(false); const onExpanded = useCallback((value: boolean) => setExpanded(value), []);
   const [filters, setFilters] = useState(emptyProjectFilters); const [jump, setJump] = useState(0);
@@ -41,12 +45,16 @@ function ProjectView({ id }: { id: string }) {
   const chatFor = (brief: Brief) => projectBriefChat(brief, chats, [...store.data.chat_briefs, ...store.data.chat_messages.flatMap(m => Array.isArray(m.payload.brief_ids) ? m.payload.brief_ids.map(brief_id => ({ chat_id: m.chat_id, brief_id })) : [])]);
   const briefs = filterProjectBriefs(allBriefs, filters, chatFor);
   const drop = async () => {
-    if (!draft.text.trim() || busy) return;
+    if (!draftReady || !draft.text.trim() || attempt.pending) return false;
     setBusy(true);
     try {
-      const now = new Date().toISOString(); const parsed = parseDump(draft.text, false)[0]!; const briefId = Crypto.randomUUID();
-      await store.defer([{ table: 'briefs', verb: 'upsert', row: { id: briefId, text: parsed.text, kind: captureKind, state: 'open', project_id: id, importance: 'normal', archived: false, position: Math.min(0, ...allBriefs.map(b => b.position)) - 1, agent: null, created_at: now, updated_at: now } }, ...parsed.notes.map((text, position) => ({ table: 'brief_lines' as const, verb: 'upsert' as const, row: { id: Crypto.randomUUID(), brief_id: briefId, text, source: 'user', position, created_at: now } }))], `filed to ${project.name}`);
-      setDraft(current => current.text === draft.text ? { text: '' } : current);
+      const changes = await attempt.run(JSON.stringify({ id, text: draft.text, captureKind }), () => {
+        const now = new Date().toISOString(); const parsed = parseDump(draft.text, false)[0]!; const briefId = Crypto.randomUUID();
+        return [{ table: 'briefs', verb: 'upsert', row: { id: briefId, text: parsed.text, kind: captureKind, state: 'open', project_id: id, importance: 'normal', archived: false, position: Math.min(0, ...allBriefs.map(b => b.position)) - 1, agent: null, created_at: now, updated_at: now } }, ...parsed.notes.map((text, position) => ({ table: 'brief_lines' as const, verb: 'upsert' as const, row: { id: Crypto.randomUUID(), brief_id: briefId, text, source: 'user', position, created_at: now } }))];
+      }, changes => store.defer(changes, `filed to ${project.name}`));
+      if (!changes) return false;
+      setDraft(current => completeCapture(current, draft, { defaultKind, keepProject: true, projectId: id }));
+      return true;
     } catch (error) { ui.toast({ text: String(error), tone: 'error' }); throw error; }
     finally { setBusy(false); }
   };
@@ -63,7 +71,7 @@ function ProjectView({ id }: { id: string }) {
   const header = (compact = false) => <ProjectHeader project={project} copy={copy} more={more} edit={() => setEdit(true)} compact={compact} running={!!running.length} />;
   return <Page title={project.name} collapsible customHeader={header()} compactHeader={header(true)} gap={12} scrollTarget={scrollTarget}>
     {!expanded && <ProjectLiveLine chats={running} pc={pc} jump={() => { setJump(value => value + 1); void store.mutate('projects', 'update', { id, view: 'state', folded_sections: project.folded_sections.filter(section => section !== 'on it') }); setScrollTarget({ y: Math.max(0, listY + onItY - 48), key: jump + 1 }); }} />}
-    <ProjectCapture name={project.name} text={draft.text} setText={text => setDraft({ text })} kind={captureKind} setKind={setCaptureKind} kindOrder={settings?.kind_order} busy={busy} drop={drop} onExpanded={onExpanded} />
+    <ProjectCapture name={project.name} text={draft.text} setText={text => setDraft({ ...draft, text })} kind={captureKind} setKind={kind => setDraft({ ...draft, kind, explicitKind: true })} kindOrder={settings?.kind_order} busy={busy || !draftReady} drop={drop} onExpanded={onExpanded} />
     {!expanded && <><ProjectControls view={project.view} setView={view => { void store.mutate('projects', 'update', { id, view }); }} filters={filters} setFilters={setFilters} count={briefs.length} />
       {!briefs.length ? <View style={{ paddingTop: 26, paddingHorizontal: 6, gap: 7 }}><Text size={16}>{allBriefs.length ? 'nothing matches' : `nothing in ${project.name} yet`}</Text><Text mono muted size={12}>{allBriefs.length ? 'loosen a filter or clear it to see the rest' : 'drop the first one in the line above'}</Text>{!!allBriefs.length && <Button label="clear filter" onPress={() => setFilters(emptyProjectFilters)} style={{ alignSelf: 'flex-start', marginTop: 7 }} />}</View> : <View onLayout={event => setListY(event.nativeEvent.layout.y)}><ProjectBriefList onItLayout={setOnItY} briefs={briefs} project={project} chatFor={chatFor} onFold={folded_sections => { void store.mutate('projects', 'update', { id, folded_sections }); }} /></View>}
     </>}

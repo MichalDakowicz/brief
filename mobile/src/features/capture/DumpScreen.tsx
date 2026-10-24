@@ -15,34 +15,29 @@ import { BriefRow } from '../briefs/BriefRow';
 import { useBriefActions } from '../briefs/useBriefActions';
 import { useUI } from '../../ui/UIProvider';
 import { parseDump, guessKind } from '../../lib/dump';
-import type { Kind } from '../../lib/model';
 import { usePicturePicker } from '../briefs/PictureProvider';
 import { DraftPicture } from './DraftPicture';
-import { draftPhoto, type DraftPhoto } from '../../lib/draftPicture';
+import { draftPhoto } from '../../lib/draftPicture';
+import { captureDefaults, completeCapture, type CaptureDraft } from './captureDraft';
+import { CaptureAttempt } from './captureAttempt';
+import { captureChanges } from './captureChanges';
 
 export function DumpScreen({ raw, projectId, onRawChange }: { raw: boolean; projectId?: string; onRawChange?: (raw: boolean) => void }) {
   const store = useData(); const nav = useNavigation(); const ui = useUI(); const actions = useBriefActions();
   const pickPicture = usePicturePicker();
-  const [draft, setDraft, ready] = useDraft(`dump:${projectId ?? 'home'}`, { text: '', projectIds: projectId ? [projectId] : [] as string[], kind: store.data.user_settings[0]?.default_kind ?? 'idea' as Kind, explicitKind: false, picture: null as DraftPhoto | null });
+  const defaultKind = store.data.user_settings[0]?.default_kind ?? 'idea';
+  const [stored, setDraft, ready] = useDraft<CaptureDraft>(`dump:${projectId ?? 'home'}`, { text: '', projectIds: projectId ? [projectId] : [], kind: defaultKind, explicitKind: false, picture: null });
+  const draft = captureDefaults(stored, defaultKind);
+  const [attempt] = useState(() => new CaptureAttempt<Change[]>());
   const [selection, setSelection] = useState({ start: 0, end: 0 }); const [pasteCount, setPasteCount] = useState(0);
   const [busy, setBusy] = useState(false); const [held, setHeld] = useState<string[]>([]);
   const parsed = parseDump(draft.text, raw);
   const drop = async () => {
-    if (!parsed.length || busy) return;
+    if (!parsed.length || !ready || attempt.pending) return;
     setBusy(true);
     try {
-      const now = new Date().toISOString(); const changes: Change[] = [];
-      for (const item of parsed) for (const target of draft.projectIds.length ? draft.projectIds : [null]) {
-        const id = Crypto.randomUUID();
-        changes.push({ table: 'briefs', verb: 'upsert', row: { id, text: item.text, kind: draft.kind, project_id: target, state: 'open', importance: 'normal', archived: false, position: 0, agent: null, created_at: now, updated_at: now } });
-        item.notes.forEach((text, position) => changes.push({ table: 'brief_lines', verb: 'upsert', row: { id: Crypto.randomUUID(), brief_id: id, text, source: 'user', position, created_at: now } }));
-        if (draft.picture) {
-          const mediaId = Crypto.randomUUID(); const path = `${store.userId}/${mediaId}`;
-          changes.push({ table: 'attachments', verb: 'upsert', row: { id: mediaId, brief_id: id, chat_id: null, storage_path: path, name: draft.picture.name, mime_type: draft.picture.mime, size_bytes: Math.ceil(draft.picture.base64.length * .75) }, upload: { base64: draft.picture.base64, path, mime: draft.picture.mime } });
-        }
-      }
-      if (changes.length > 100) throw new Error('drop fewer lines at once');
-      await store.defer(changes, draft.projectIds.length === 1 ? `filed to ${store.data.projects.find(p => p.id === draft.projectIds[0])?.name}` : 'dropped'); setDraft({ ...draft, text: '', picture: null, projectIds: store.data.user_settings[0]?.preferences.keepProject ? draft.projectIds : projectId ? [projectId] : [] });
+      const changes = await attempt.run(JSON.stringify({ draft, raw }), () => captureChanges(parsed, draft, store.userId, Crypto.randomUUID, new Date().toISOString()), changes => store.defer(changes, draft.projectIds.length === 1 ? `filed to ${store.data.projects.find(p => p.id === draft.projectIds[0])?.name ?? 'project'}` : 'dropped'));
+      if (changes) setDraft(current => completeCapture(current, draft, { defaultKind, keepProject: store.data.user_settings[0]?.preferences.keepProject === true, projectId }));
     } catch (err) { ui.toast({ text: String(err), tone: 'error' }); }
     finally { setBusy(false); }
   };
@@ -51,7 +46,7 @@ export function DumpScreen({ raw, projectId, onRawChange }: { raw: boolean; proj
   return <Page footer={toolbar}><View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 36 }}>{!!pasteCount && !raw && <Text mono size={12} color={colors.live} onPress={() => { onRawChange?.(true); setPasteCount(0); }}>split into {pasteCount} briefs?</Text>}<Pressable accessibilityRole="button" accessibilityLabel="you and settings" onPress={() => nav.go({ screen: 'settings' })} style={[styles.avatar, { marginLeft: 'auto' }]}><Text size={14}>{String(store.data.profiles[0]?.display_name || 'you')[0]?.toLowerCase()}</Text></Pressable></View>
     <CaptureInput value={draft.text} raw={raw} editable={ready} onSelection={setSelection} onPasteLines={setPasteCount} onChange={text => { setPasteCount(0); setDraft({ ...draft, text, kind: draft.explicitKind || store.data.user_settings[0]?.preferences.guessKind === false ? draft.kind : guessKind(text) === 'idea' ? store.data.user_settings[0]?.default_kind ?? 'idea' : guessKind(text) }); }} />
     {draft.picture && <DraftPicture picture={draft.picture} onChange={picture => setDraft({ ...draft, picture })} />}
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><IconButton name="picture" label="add picture" onPress={() => { void pickPicture().then(asset => { if (asset?.base64) setDraft({ ...draft, picture: draftPhoto(asset) }); }).catch(err => ui.toast({ text: String(err), tone: 'error' })); }} style={{ backgroundColor: colors.panel }} />{selection.end > selection.start ? <View style={{ flex: 1, flexDirection: 'row', gap: 4 }}>{['**', '*'].map(mark => <Button key={mark} label={mark === '**' ? 'B' : 'I'} onPress={() => { const { start, end } = selection; setDraft({ ...draft, text: draft.text.slice(0, start) + mark + draft.text.slice(start, end) + mark + draft.text.slice(end) }); setSelection({ start: 0, end: 0 }); }} style={{ minHeight: 36, paddingVertical: 4, paddingHorizontal: 12 }} />)}</View> : <Text mono muted size={13} style={{ flex: 1 }}>{raw ? 'return · next brief' : 'return · new note'}</Text>}<Button label={raw && parsed.length > 1 ? `drop ${parsed.length}` : 'drop'} icon="dump" tone="live" disabled={!parsed.length || !ready} busy={busy} onPress={() => { void drop(); }} style={{ minHeight: 44, paddingVertical: 8 }} /></View>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><IconButton name="picture" label="add picture" onPress={() => { void pickPicture().then(asset => { if (asset?.base64) setDraft(current => ({ ...current, picture: draftPhoto(asset) })); }).catch(err => ui.toast({ text: String(err), tone: 'error' })); }} style={{ backgroundColor: colors.panel }} />{selection.end > selection.start ? <View style={{ flex: 1, flexDirection: 'row', gap: 4 }}>{['**', '*'].map(mark => <Button key={mark} label={mark === '**' ? 'B' : 'I'} onPress={() => { const { start, end } = selection; setDraft({ ...draft, text: draft.text.slice(0, start) + mark + draft.text.slice(start, end) + mark + draft.text.slice(end) }); setSelection({ start: 0, end: 0 }); }} style={{ minHeight: 36, paddingVertical: 4, paddingHorizontal: 12 }} />)}</View> : <Text mono muted size={13} style={{ flex: 1 }}>{raw ? 'return · next brief' : 'return · new note'}</Text>}<Button label={raw && parsed.length > 1 ? `drop ${parsed.length}` : 'drop'} icon="dump" tone="live" disabled={!parsed.length || !ready} busy={busy} onPress={() => { void drop(); }} style={{ minHeight: 44, paddingVertical: 8 }} /></View>
     <FilingChips guessed={!draft.explicitKind && !!draft.text && store.data.user_settings[0]?.preferences.guessKind !== false} projectIds={draft.projectIds} kind={draft.kind} onProjects={projectIds => setDraft({ ...draft, projectIds })} onKind={kind => setDraft({ ...draft, kind, explicitKind: true })} />
     <Text mono muted size={12} style={{ marginTop: 12 }}>lately</Text>
     {!lately.length && <View style={{ paddingVertical: 30, gap: 6 }}><Text size={16}>nothing caught yet</Text><Text mono muted size={12}>type above · drop when it&apos;s in</Text></View>}{lately.map(b => <BriefRow key={b.id} brief={b} lately selecting={!!held.length} held={held.includes(b.id)} onHold={() => setHeld(old => old.includes(b.id) ? old.filter(id => id !== b.id) : [...old, b.id])} onMenu={() => actions.menu(b)} />)}
