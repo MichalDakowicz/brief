@@ -125,11 +125,12 @@ function activate(button) {
     render();
   } else if (action.startsWith('view:')) {
     state.view = action.slice(5);
-    document.querySelector('#view').textContent = state.view;
+    document.querySelector('#view').innerHTML = icon('v-' + state.view) + '<span>' + state.view + '</span>';
   } else if (action.startsWith('shelf:')) {
     state.shelf = action.slice(6);
     const chip = document.querySelector('#shelf');
-    chip.replaceChildren(document.createTextNode(state.shelf + ' '));
+    chip.innerHTML = icon('proj');
+    chip.append(document.createTextNode(state.shelf + ' '));
     const count = document.createElement('span');
     count.className = 'mono';
     count.textContent = { 'every shelf': 44, apps: 24, 'minecraft mods': 11, school: 0 }[
@@ -204,3 +205,6 @@ document.addEventListener('pointerdown', (event) => {
     closeMenus(false);
 });
 window.addEventListener('resize', () => closeMenus(false));
+
+document.querySelector('#view').innerHTML = icon('v-' + state.view) + '<span>' + state.view + '</span>';
+document.querySelector('#shelf').insertAdjacentHTML('afterbegin', icon('proj'));
