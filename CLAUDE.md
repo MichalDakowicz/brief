@@ -144,7 +144,11 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 - Current integration: merge committed mobile and web branches at the user's
   request. Keep documented mobile/web acceptance gaps open; integration is not
   acceptance of a finished rewrite. Web coverage: `docs/web-implementation.md`.
-- Current subtask: continue `design/mobile/IMPLEMENTATION-TASKS.md` in order.
+- Current subtask: finish `design/mobile/IMPLEMENTATION-TASKS.md` one R board at
+  a time. User explicitly rejected partial work followed by moving to later boards.
+  R01 completion evidence: `docs_dev/mobile-r01-acceptance/verification.md`.
+  Selected unpaired Desk glyph must stay grey; user withdrew the earlier white
+  choice. R02 is next; do not start later board acceptance before closing it.
   R01–R03 lifecycle and the user's repeated/blank crash-popup fix landed in PR #10.
   R11 external entry/launch timing continuation and fresh standalone APK evidence
   are recorded in `docs_dev/mobile-entry-routing/verification.md`; preceding

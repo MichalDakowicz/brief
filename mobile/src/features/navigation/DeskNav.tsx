@@ -20,7 +20,7 @@ export function DeskNav({ selected, paired, online, running, hidden, size, reduc
     borderWidth: 1, borderStyle: !paired || !online ? 'dashed' : 'solid',
     borderColor: paired && !online ? colors.offlineEdge : selected ? '#A3E6358C' : !paired ? colors.offlineEdge : colors.edge,
   })}>
-    <Icon name="desk" size={size} color={paired && !online ? colors.quiet : selected ? colors.text : !paired ? colors.quiet : colors.secondary} />
+    <Icon name="desk" size={size} color={!paired || !online ? colors.quiet : selected ? colors.text : colors.secondary} />
     {live && <Animated.View pointerEvents="none" style={{ position: 'absolute', left: 5, top: 5, width: 42, height: 42, transform: [{ rotate: rotation.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }}><Svg width={42} height={42} viewBox="0 0 28 28"><Path d="M14 1.5a12.5 12.5 0 0 1 12.5 12.5" fill="none" stroke={colors.live} strokeWidth={1.4} strokeLinecap="round" /></Svg></Animated.View>}
   </NavPressable>;
 }

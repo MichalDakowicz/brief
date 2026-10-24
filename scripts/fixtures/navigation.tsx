@@ -46,6 +46,7 @@ function Shell() {
       <Text>scroll request {nav.scrollRequest}</Text>
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:4}}>{['quiet','running','waiting','unread','offline','offline running','unpaired','sync error'].map(value => button(value,()=>setStatus(value)))}</View>
       {button('project detail',()=>nav.go({screen:'project',id:'fixture'}))}
+      {button('brief detail',()=>nav.go({screen:'brief',id:'fixture'}))}
       {button('pairing',()=>nav.root({screen:'desk',pair:true}))}
       {button('confirmation',()=>{void ui.confirm({title:'drop fixture?',body:'fixture confirmation',action:'drop'}).then(answer=>setResult(answer ? 'dropped' : 'kept'));})}
       <Text>{`confirmation ${result} · commits ${settled}`}</Text>

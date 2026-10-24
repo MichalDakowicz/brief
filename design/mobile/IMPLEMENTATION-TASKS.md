@@ -12,7 +12,7 @@ Whole-board checkboxes below remain open until their complete criteria pass.
 References: [R01](R01-nav-islands.dc.html), [prototype](prototype/R01-nav-islands.html); [R02](R02-undo-toast.dc.html), [prototype](prototype/R02-undo-toast.html); [R03](R03-confirm.dc.html), [prototype](prototype/R03-confirm.html).
 
 - [ ] Implement shared mobile tokens, exact SVG glyphs, typography, colors, geometry, safe areas, compact/large text, and reduced motion.
-- [ ] Implement island navigation, pressed/selected states, hold-name bubbles, and back behavior across pushed screens.
+- [x] Implement island navigation, pressed/selected states, hold-name bubbles, and back behavior across pushed screens. [R01 acceptance](../../docs_dev/mobile-r01-acceptance/verification.md).
 - [ ] Implement toast lifecycle and action-specific undo; preserve recoverable data for each allowed undo window.
 - [ ] Implement destructive confirmation with keep as initial focus, correct consequences, keyboard dismissal, and focus return.
 
@@ -161,7 +161,7 @@ Inventory: **35 source boards and 20 prototype files**. Each source board gets i
 Status key: **Partial** = implementation/evidence exists, remaining criteria still open; **Needs audit** = existing code has not received a complete board-by-board acceptance review; **Catalog** = reference inventory, not a product screen. All board checkboxes remain open until every applicable state, interaction, motion and device check passes. Update this tracker and the relevant section above together.
 
 - [ ] [R00-index.dc.html](R00-index.dc.html) — Catalog — verify board/prototype coverage; no standalone prototype.
-- [ ] [R01-nav-islands.dc.html](R01-nav-islands.dc.html) · [R01-nav-islands.html](prototype/R01-nav-islands.html) — Partial — desk states and shell lifecycle verified; full navigation/visual matrix open.
+- [x] [R01-nav-islands.dc.html](R01-nav-islands.dc.html) · [R01-nav-islands.html](prototype/R01-nav-islands.html) — Complete — visual review accepted with grey selected unpaired Desk glyph; route, motion and device evidence in [R01 acceptance](../../docs_dev/mobile-r01-acceptance/verification.md).
 - [ ] [R02-undo-toast.dc.html](R02-undo-toast.dc.html) · [R02-undo-toast.html](prototype/R02-undo-toast.html) — Partial — queue, timing and undo lifecycle verified; action-by-action acceptance open.
 - [ ] [R03-confirm.dc.html](R03-confirm.dc.html) · [R03-confirm.html](prototype/R03-confirm.html) — Partial — confirmation focus, tones and dismissal improved; complete consequences matrix open.
 - [ ] [R11-launch.dc.html](R11-launch.dc.html) · [R11-launch.html](prototype/R11-launch.html) — Partial — durable external destinations and launch timing; real push/auth handoff open.
@@ -196,4 +196,4 @@ Status key: **Partial** = implementation/evidence exists, remaining criteria sti
 - [ ] [R121-hold-menu.dc.html](R121-hold-menu.dc.html) · [R121-hold-menu.html](prototype/R121-hold-menu.html) — Needs audit — complete production acceptance not established.
 - [ ] [R122-menus.dc.html](R122-menus.dc.html) · [R121-hold-menu.html](prototype/R121-hold-menu.html) — Needs audit — complete production acceptance not established.
 
-Current focus: **R31–R33**, including the user-selected W301 artwork behavior adapted into separate mobile sheets. Keep folder open/close animations. Evidence: [project flow](../../docs_dev/mobile-project-flow/verification.md), [folder motion](../../docs_dev/mobile-folder-motion/verification.md), [capture recovery](../../docs_dev/mobile-capture-recovery/verification.md), [entry routing](../../docs_dev/mobile-entry-routing/verification.md), [desk navigation](../../docs_dev/mobile-desk-nav/verification.md), [lifecycle](../../docs_dev/mobile-foundation-lifecycle/verification.md).
+Completion order: finish and verify one R board before starting the next. **R01 complete; R02 next, not yet started in this acceptance pass.** Earlier R31–R33 work remains partial, including the user-selected W301 artwork behavior adapted into separate mobile sheets. Keep folder open/close animations. Evidence: [project flow](../../docs_dev/mobile-project-flow/verification.md), [folder motion](../../docs_dev/mobile-folder-motion/verification.md), [capture recovery](../../docs_dev/mobile-capture-recovery/verification.md), [entry routing](../../docs_dev/mobile-entry-routing/verification.md), [desk navigation](../../docs_dev/mobile-desk-nav/verification.md), [lifecycle](../../docs_dev/mobile-foundation-lifecycle/verification.md).
