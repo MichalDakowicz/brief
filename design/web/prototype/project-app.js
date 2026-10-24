@@ -1,3 +1,4 @@
+import { initBoard } from './project-board.js';
 import { state, icon, update, subscribe, undo, boundary, announce } from './project-state.js';
 import { initMenus } from './project-menu.js';
 import { initRows } from './project-rows.js';
@@ -13,8 +14,13 @@ try {
 } catch {
   /* System preference. */
 }
+if (new URLSearchParams(location.search).get('view') === 'board') {
+  state.view = 'board';
+  state.figures = false;
+}
 const menus = initMenus();
 initRows(menus);
+initBoard(menus);
 initProjectField();
 initFigures();
 initProjectDrag();
@@ -78,3 +84,13 @@ document.querySelector('#project-drop').addEventListener('keydown', (event) => {
 
 document.querySelector('#project-drop-button').innerHTML = icon('dump', 18) + 'drop';
 document.querySelector('#project-finished .fo').innerHTML = icon('chev', 15);
+
+for (const [id, image] of [
+  ['board-project-art', 'p-term'],
+  ['board-figures', 'fig'],
+  ['board-copy', 'copyi'],
+  ['board-more', 'more'],
+])
+  document.querySelector('#' + id).innerHTML = icon(image, 18);
+document.querySelector('#board-view-picker').innerHTML =
+  icon('v-board', 16) + 'board' + icon('chevd', 14);

@@ -313,7 +313,7 @@ persistence. Kind is selectable; project is already brief. Drop lands atop
 Up Next; undo restores the expanded draft. Its HTML escaping helper is now
 pure so W302 can reuse editor functions without initializing W201 fixture UI.
 
-State, kind, and stream lists reuse the same fixture rows. Board, filters,
+State, kind, and stream lists reuse the same fixture rows. Filters,
 finished contents, project options, answers, debriefs, brief interiors, and
 agent chat interiors emit prototype boundary events, remaining with their
 own templates. Sections fold through their headings. Source templates stay
@@ -326,3 +326,33 @@ undo; capture thought/note, kind, drop and expanded draft undo; kind and stream
 views; F figures toggle; Ctrl-click background tab; resolved source icons;
 independent scroll geometry and W201 shared-editor regression load. Browser
 console, JavaScript syntax, and whitespace checks pass.
+
+
+## W303 board, integrated with W302
+
+Use the W302 view picker → board. [W303-board.html](W303-board.html) enters the
+same project preview directly. Source: [W303-board.dc.html](../W303-board.dc.html).
+The board shares project rows, state changes, capture additions, undo, context
+menus, and bulk actions with list views. Completed/parked source examples seed
+only the already-counted finished totals; they do not inflate project figures.
+
+The compact header exposes board view, states/kinds, and project actions. Figures
+close on entering board and can be reopened. Lanes are 280 px, spaced 12 px,
+24 px from the pane edge, with 40 px heads, independent vertical scrolling,
+horizontal scrolling and snap. Lane folds persist per project/axis at 52 px.
+Empty lanes keep their head and say “nothing here”.
+
+Drag cards between state or kind lanes. On It assigns you and starts no agent;
+Needs You and Back dim and reject drops. X or Ctrl-click picks multiple cards;
+dragging one carries their count and moves all together. Moved cards land first
+with a temporary folded corner and 200 ms arrival. Escape cancels drag/releases
+selection. Arrows navigate lanes/cards; Alt+Left/Right moves across valid lanes,
+Alt+Up/Down reorders within a lane. Enter/Ctrl+Enter, S, Delete, Ctrl+C, and
+Shift+F10 reuse project actions. Shift+wheel scrolls sideways. Kind lanes display
+each card’s state. Source templates remain unchanged.
+
+Browser checks: same-page list/board switching and shared finished counts;
+keyboard state move to Done and top insertion/undo; kind move/undo;
+two-card pointer drag to On It/undo; Ctrl-click/X selection; remembered Done and
+Parked folds at 52 px; empty Back lane; rejected move into Back; kind-board state
+labels; clean console. Syntax and whitespace checks pass.

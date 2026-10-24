@@ -11,11 +11,18 @@ export function initFigures() {
     const statuses = ['needs you', 'on it', 'back', 'up next', 'done', 'parked'],
       counts = statuses.map(
         (name, index) =>
-          (index === 4 ? 12 : index === 5 ? 2 : 0) +
-          state.rows.filter((row) => row.status === name).length,
+          (index === 4
+            ? state.boardFixtures
+              ? 9
+              : 12
+            : index === 5
+              ? state.boardFixtures
+                ? 0
+                : 2
+              : 0) + state.rows.filter((row) => row.status === name).length,
       ),
       total = counts.reduce((a, b) => a + b, 0);
-    side.innerHTML = `<header><b>figures</b><span>brief · ${27 + state.rows.length - fixture.length - state.rows.filter((row) => row.status === 'archive').length}</span><button id="close-project-figures" aria-label="Close figures">${icon('x', 14)}</button></header><div class="figure-label">where it stands</div><div class="state-bars">${counts.map((count, index) => `<i style="width:${(count / total) * 100}%;background:${colours[index]}"></i>`).join('')}</div><div class="state-legend">${statuses.map((name, index) => `<span><i style="background:${colours[index]}"></i>${name}<em>${counts[index]}</em></span>`).join('')}</div><div class="figure-label kind-label">by kind</div>${[
+    side.innerHTML = `<header><b>figures</b><span>brief · ${27 + state.rows.length - fixture.length - (state.boardFixtures ? 5 : 0) - state.rows.filter((row) => row.status === 'archive').length}</span><button id="close-project-figures" aria-label="Close figures">${icon('x', 14)}</button></header><div class="figure-label">where it stands</div><div class="state-bars">${counts.map((count, index) => `<i style="width:${(count / total) * 100}%;background:${colours[index]}"></i>`).join('')}</div><div class="state-legend">${statuses.map((name, index) => `<span><i style="background:${colours[index]}"></i>${name}<em>${counts[index]}</em></span>`).join('')}</div><div class="figure-label kind-label">by kind</div>${[
       ['glitch', 9],
       ['idea', 6],
       ['removal', 3],

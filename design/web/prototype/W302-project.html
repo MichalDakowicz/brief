@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="project-rows.css" />
     <link rel="stylesheet" href="project-figures.css" />
     <link rel="stylesheet" href="project-field.css" />
+    <link rel="stylesheet" href="project-board.css" />
     <script type="module" src="project-app.js"></script>
   </head>
   <body>
@@ -23,6 +24,20 @@
     </header>
     <div class="project-workspace">
       <main class="project-scroll">
+        <div id="board-head" hidden>
+          <span class="board-project-art" id="board-project-art"></span><b>brief</b
+          ><button id="board-view-picker" aria-haspopup="menu"></button>
+          <div class="board-axis" role="group" aria-label="Board lanes">
+            <button data-board-axis="states" aria-pressed="true">states</button
+            ><button data-board-axis="kinds" aria-pressed="false">kinds</button>
+          </div>
+          <div class="board-head-actions">
+            <button id="board-figures" aria-label="Figures"></button
+            ><button id="board-copy" aria-label="Copy a prompt"></button
+            ><button id="board-more" aria-label="Project options"></button>
+          </div>
+        </div>
+        <div id="project-board" aria-label="Project board" hidden></div>
         <div class="project-column">
           <div class="hd">
             <span class="pic" id="project-art"></span

@@ -10,6 +10,7 @@ export function initProjectField() {
   editor.innerHTML = state.draft;
   normalizeEditor(editor);
   function show() {
+    if (state.view === 'board') update({ view: 'state' });
     prompt.hidden = true;
     expanded.hidden = false;
     editor.focus();

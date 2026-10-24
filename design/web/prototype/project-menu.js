@@ -95,8 +95,7 @@ export function initMenus() {
     if (button.dataset.view) {
       const value = button.dataset.view;
       close();
-      if (value === 'board') boundary('board view', { project: 'brief' });
-      else update({ view: value });
+      update({ view: value, figures: value === 'board' ? false : state.figures });
       return;
     }
     const action = button.dataset.action;

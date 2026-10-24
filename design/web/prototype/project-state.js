@@ -68,6 +68,13 @@ export function subscribe(fn) {
 }
 export function update(values = {}) {
   Object.assign(state, values);
+  if (Object.hasOwn(values, 'view')) {
+    const url = new URL(location.href);
+    state.view === 'board'
+      ? url.searchParams.set('view', 'board')
+      : url.searchParams.delete('view');
+    history.replaceState(null, '', url);
+  }
   try {
     localStorage.setItem(key, JSON.stringify(state));
   } catch {
@@ -174,7 +181,7 @@ export function confirmDrop(ids, trigger) {
     close = () => {
       dialog.close();
       if (trigger?.isConnected) trigger.focus();
-      else document.querySelector('[data-row]')?.focus();
+      else document.querySelector(state.view === 'board' ? '[data-card]' : '[data-row]')?.focus();
     };
   document.querySelector('#project-drop-title').textContent =
     ids.length > 1 ? 'drop these briefs?' : 'drop this brief?';

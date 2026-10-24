@@ -1,3 +1,7 @@
+export function renderProjectRow(item, picked = new Set(), focusId) {
+  return `<div class="br${picked.has(item.id) ? ' picked' : ''}${item.fresh ? ' fresh' : ''}" role="option" tabindex="${focusId === item.id ? 0 : -1}" aria-selected="${picked.has(item.id)}" aria-label="${html(item.title)}, ${item.status}" data-row="${item.id}">${item.status === 'up next' ? `<button class="grip" data-grip="${item.id}" tabindex="-1" aria-label="Move ${html(item.title)}" title="move · alt ↑ ↓">${icon('grip', 16)}</button>` : ''}<span class="g">${icon('k-' + item.kind, 18)}<button class="row-pick" tabindex="-1" aria-label="Pick ${html(item.title)}">${picked.has(item.id) ? icon('check', 13) : ''}</button></span><span class="tx"><span class="t">${html(item.title)}</span>${item.status === 'needs you' ? `<span class="ask">${html(item.line)}</span><button class="choices" data-choices="${item.id}">${icon('v-state', 14)}4 choices ${icon('chev', 13)}</button>` : `<span class="m">${html(item.meta || '')}</span>${item.status === 'on it' && !item.user && item.line ? `<span class="tail">› ${html(item.line)}</span>` : ''}`}</span>${item.id === 'splash' ? '<span class="rt"><span class="thumb"></span></span>' : ''}${item.user ? '<span class="user-avatar" title="you">m</span>' : ''}${item.status === 'back' ? '<button class="debrief" data-debrief="true">debrief</button>' : ''}<span class="row-actions"><button data-agent="true" tabindex="-1" aria-label="Send to agent: ${html(item.title)}">${icon('chats', 16)}</button><button data-state="true" tabindex="-1" aria-label="Set state: ${html(item.title)}">${icon('state', 16)}</button><button data-more="true" tabindex="-1" aria-label="More: ${html(item.title)}">${icon('more', 16)}</button></span>${item.status === 'on it' && !item.user ? '<span class="progress"><i></i></span>' : ''}</div>`;
+}
+
 import {
   state,
   find,
@@ -19,10 +23,8 @@ export function initRows(menus) {
     picked = new Set();
   let focusId = 'auth',
     anchor;
-  function row(item) {
-    return `<div class="br${picked.has(item.id) ? ' picked' : ''}${item.fresh ? ' fresh' : ''}" role="option" tabindex="${focusId === item.id ? 0 : -1}" aria-selected="${picked.has(item.id)}" aria-label="${html(item.title)}, ${item.status}" data-row="${item.id}">${item.status === 'up next' ? `<button class="grip" data-grip="${item.id}" tabindex="-1" aria-label="Move ${html(item.title)}" title="move · alt ↑ ↓">${icon('grip', 16)}</button>` : ''}<span class="g">${icon('k-' + item.kind, 18)}<button class="row-pick" tabindex="-1" aria-label="Pick ${html(item.title)}">${picked.has(item.id) ? icon('check', 13) : ''}</button></span><span class="tx"><span class="t">${html(item.title)}</span>${item.status === 'needs you' ? `<span class="ask">${html(item.line)}</span><button class="choices" data-choices="${item.id}">${icon('v-state', 14)}4 choices ${icon('chev', 13)}</button>` : `<span class="m">${html(item.meta || '')}</span>${item.status === 'on it' && !item.user && item.line ? `<span class="tail">› ${html(item.line)}</span>` : ''}`}</span>${item.id === 'splash' ? '<span class="rt"><span class="thumb"></span></span>' : ''}${item.user ? '<span class="user-avatar" title="you">m</span>' : ''}${item.status === 'back' ? '<button class="debrief" data-debrief="true">debrief</button>' : ''}<span class="row-actions"><button data-agent="true" tabindex="-1" aria-label="Send to agent: ${html(item.title)}">${icon('chats', 16)}</button><button data-state="true" tabindex="-1" aria-label="Set state: ${html(item.title)}">${icon('state', 16)}</button><button data-more="true" tabindex="-1" aria-label="More: ${html(item.title)}">${icon('more', 16)}</button></span>${item.status === 'on it' && !item.user ? '<span class="progress"><i></i></span>' : ''}</div>`;
-  }
   function render() {
+    if (state.view === 'board') return;
     const previous = new Map(
       [...list.querySelectorAll('[data-row]')].map((node) => [
         node.dataset.row,
@@ -45,11 +47,11 @@ export function initRows(menus) {
         );
         if (!items.length && state.view !== 'state') return '';
         const folded = state.folded.includes(state.view + ':' + name);
-        return `<section aria-label="${name}"><button class="sh ${name === 'needs you' ? 'amber' : ''}" data-section="${name}" aria-expanded="${!folded}">${icon(state.view === 'state' ? images[index] : state.view === 'kind' ? 'k-' + name : 'v-stream', 15)}${name}<span class="count">${items.length}</span><span class="spacer"></span>${icon(folded ? 'chev' : 'chevd', 15)}</button><div role="listbox" aria-label="${name} briefs" aria-multiselectable="true" ${folded ? 'hidden' : ''}>${items.map(row).join('')}</div></section>`;
+        return `<section aria-label="${name}"><button class="sh ${name === 'needs you' ? 'amber' : ''}" data-section="${name}" aria-expanded="${!folded}">${icon(state.view === 'state' ? images[index] : state.view === 'kind' ? 'k-' + name : 'v-stream', 15)}${name}<span class="count">${items.length}</span><span class="spacer"></span>${icon(folded ? 'chev' : 'chevd', 15)}</button><div role="listbox" aria-label="${name} briefs" aria-multiselectable="true" ${folded ? 'hidden' : ''}>${items.map((item) => renderProjectRow(item, picked, focusId)).join('')}</div></section>`;
       })
       .join('');
     document.querySelector('#finished-counts').textContent =
-      `done ${12 + state.rows.filter((row) => row.status === 'done').length} · parked ${2 + state.rows.filter((row) => row.status === 'parked').length} · archive ${5 + state.rows.filter((row) => row.status === 'archive').length}`;
+      `done ${(state.boardFixtures ? 9 : 12) + state.rows.filter((row) => row.status === 'done').length} · parked ${(state.boardFixtures ? 0 : 2) + state.rows.filter((row) => row.status === 'parked').length} · archive ${5 + state.rows.filter((row) => row.status === 'archive').length}`;
     const full =
       document.body.dataset.motion === 'full' ||
       (document.body.dataset.motion !== 'reduced' &&
@@ -178,6 +180,7 @@ export function initRows(menus) {
     }
   });
   document.querySelector('#project-selection').addEventListener('click', (event) => {
+    if (state.view === 'board') return;
     const action = event.target.closest('[data-bulk]')?.dataset.bulk;
     if (action === 'clear') {
       picked.clear();
