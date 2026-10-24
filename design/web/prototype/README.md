@@ -31,3 +31,15 @@ No horizontal overflow at 420 px. No browser errors or warnings observed.
 
 `node --check W001-rail.js` and `git diff --check` pass. Reduced motion and touch
 hold behavior were inspected in source; physical touch was not exercised.
+
+## Motion review fix
+
+The review browser reported `prefers-reduced-motion: reduce`, so the original
+accessibility rule disabled every animation. A prototype-only motion selector now
+supports system, full, and reduced motion, remembering the reviewer choice.
+System remains the default; full motion is selected in the current review tab.
+Badge entry also uses the board's 120 ms pop animation.
+
+Browser verification: full mode restores the 180 ms indicator transition and
+1.1 s running animation; intermediate indicator transforms and rotating spinner
+transforms were observed. Reduced mode disables both. Full mode survives reload.

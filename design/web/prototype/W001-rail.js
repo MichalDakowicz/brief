@@ -18,6 +18,17 @@ const deskLabels = {
 const state = { route: 'dump', wide: false, desk: 'running', inbox: 3, unread: true, sort: 0, project: null };
 try { state.wide = localStorage.getItem('brief.w001.wide') === 'true'; } catch { /* Storage may be unavailable in a local preview. */ }
 
+const motionMode = document.querySelector('#motion-mode');
+try {
+  const savedMotion = localStorage.getItem('brief.w001.motion');
+  if (['system', 'full', 'reduced'].includes(savedMotion)) motionMode.value = savedMotion;
+} catch { /* Use the system preference when storage is unavailable. */ }
+document.body.dataset.motion = motionMode.value;
+motionMode.addEventListener('change', () => {
+  document.body.dataset.motion = motionMode.value;
+  try { localStorage.setItem('brief.w001.motion', motionMode.value); } catch { /* Keep the preview control usable without storage. */ }
+});
+
 function announce(message) { status.textContent = message; }
 function boundary(destination) {
   rail.dispatchEvent(new CustomEvent('prototype:navigate', { bubbles: true, detail: { destination } }));

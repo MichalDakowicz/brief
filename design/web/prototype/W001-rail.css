@@ -109,6 +109,11 @@ svg { flex: none; overflow: visible; pointer-events: none; }
   .arc rect { rx: 22; }
   .simulator { right: 16px; top: 16px; }
 }
+@keyframes badge-pop { from { transform: scale(.65); } to { transform: scale(1); } }
+.count, .unread, .wait, .offline { animation: badge-pop 120ms ease-out; }
+body[data-motion="reduced"] *, body[data-motion="reduced"] *::before,
+body[data-motion="reduced"] *::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  body:not([data-motion="full"]) *, body:not([data-motion="full"]) *::before,
+  body:not([data-motion="full"]) *::after { animation: none !important; transition: none !important; }
 }
