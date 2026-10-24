@@ -44,7 +44,7 @@ function Shell() {
   return <DataContext.Provider value={{data,userId:'r01-fixture',ready:true,syncing:false,pending:0,pendingBriefIds:[],syncedAt:null,error:status === 'sync error' ? 'fixture offline' : null,mutate:async()=>{},transact:async()=>{},defer:async()=>{},refresh:async()=>{},retry:()=>{}}}>
     <Page title={`${nav.route.screen}${nav.route.screen === 'desk' && nav.route.pair ? ' pairing' : ''}`} footer={composer ? <TextInput accessibilityLabel="fixture composer" placeholder="fixture composer" style={{color:'white',height:52}} /> : undefined}>
       <Text>scroll request {nav.scrollRequest}</Text>
-      <View style={{flexDirection:'row',flexWrap:'wrap',gap:4}}>{['quiet','running','waiting','unread','offline','unpaired','sync error'].map(value => button(value,()=>setStatus(value)))}</View>
+      <View style={{flexDirection:'row',flexWrap:'wrap',gap:4}}>{['quiet','running','waiting','unread','offline','offline running','unpaired','sync error'].map(value => button(value,()=>setStatus(value)))}</View>
       {button('project detail',()=>nav.go({screen:'project',id:'fixture'}))}
       {button('pairing',()=>nav.root({screen:'desk',pair:true}))}
       {button('confirmation',()=>{void ui.confirm({title:'drop fixture?',body:'fixture confirmation',action:'drop'}).then(answer=>setResult(answer ? 'dropped' : 'kept'));})}

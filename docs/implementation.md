@@ -8,6 +8,19 @@ Standalone database/auth and the mobile rewrite. This is an unfinished preview, 
 
 ## Verified
 
+### R01 desk navigation correction · 24 October 2026
+
+User review caught an incorrect inset dashed SVG ring. Offline/unpaired desk now
+uses the button's actual dashed border. This also corrects desk-selected dimming,
+Chats-only waiting count, stale offline-running indicators, arc geometry and
+pressed colors against R01. Earlier shell lifecycle verification did not establish
+complete visual acceptance.
+
+Typecheck/lint, 55 tests and standalone ARM64 build pass. Fresh APK installed;
+native screenshots verify unpaired outer border and selected desk styling. Other
+PC states were verified through the real-component browser fixture, since no PC
+is paired on the phone. [Evidence and limits](../docs_dev/mobile-desk-nav/verification.md).
+
 ### R11 external entry and launch timing · 24 October 2026
 
 Initial/live links and notification responses now share a durable pending target
