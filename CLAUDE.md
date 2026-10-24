@@ -151,6 +151,11 @@ confirm that fixes and features actually work, not just that lint, typecheck and
   shell evidence remains in `docs_dev/mobile-foundation-lifecycle/verification.md`.
   Earlier capture fixes
   remain recorded in `docs_dev/mobile-capture-fixes/verification.md`.
+  Current capture draft recovery and R31 folder motion continuation are recorded
+  in `docs_dev/mobile-capture-recovery/verification.md` and
+  `docs_dev/mobile-folder-motion/verification.md`. Retain the folder open/close
+  animations; the user explicitly approved their appearance. Broader board
+  acceptance remains open.
   Previous R01/R02/R03 verification remains in
   `docs_dev/mobile-audit-followup/verification.md`. Preserve the remaining audit
   boundaries; the full mobile rewrite is not accepted.
