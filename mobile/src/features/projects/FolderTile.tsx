@@ -4,11 +4,12 @@ import type { Folder, Project } from '../../lib/model';
 import { colors } from '../../design/tokens';
 import { Text } from '../../ui/Text';
 import { Icon } from '../../ui/Icon';
-import { ProjectIcon } from '../../ui/ProjectIcon';
+import { ProjectArt } from './ProjectArt';
 import { useReducedMotion } from '../../ui/useReducedMotion';
+import { useTextScale } from '../../ui/DisplayPreferences';
 
 export function FolderTile({ folder, projects, width, open, toggle, menu }: { folder: Folder; projects: Project[]; width: number; open: boolean; toggle: () => void; menu: () => void }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotion(); const scale = useTextScale();
   const [front] = useState(() => new Animated.Value(open ? 1 : 0));
   const [sheets] = useState(() => new Animated.Value(open ? 0 : 1));
   useEffect(() => {
@@ -22,9 +23,9 @@ export function FolderTile({ folder, projects, width, open, toggle, menu }: { fo
   return <View style={{ width, gap: 6 }}><Pressable accessibilityRole="button" accessibilityLabel={`${folder.name}, folder, ${projects.length} projects, ${open ? 'close' : 'open'}`} aria-expanded={open} accessibilityState={{ expanded: open }} onPress={toggle} onLongPress={menu} delayLongPress={400} style={{ width, height: width }}>
     <View style={{ position: 'absolute', left: 0, top: 0, width: '48%', height: '22%', borderTopLeftRadius: 12, borderTopRightRadius: 12, backgroundColor: colors.plate }} />
     <View style={{ position: 'absolute', left: 0, right: 0, top: '9%', bottom: 0, borderRadius: 20, borderTopLeftRadius: 0, backgroundColor: colors.plate }} />
-    {projects.slice(0, 3).map((project, i) => <Animated.View key={project.id} style={{ opacity: sheets, position: 'absolute', top: '14%', left: `${8 + i * 14}%`, width: '58%', aspectRatio: 1, borderRadius: 12, backgroundColor: project.color, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: `${[-7, 3, -2][i]}deg` }], boxShadow: '0 2px 6px rgba(0,0,0,.3)' }}><ProjectIcon name={project.icon} size={17} /></Animated.View>)}
+    {projects.slice(0, 3).map((project, i) => <Animated.View key={project.id} style={{ opacity: sheets, position: 'absolute', top: '14%', left: `${8 + i * 14}%`, width: '58%', aspectRatio: 1, borderRadius: 12, backgroundColor: project.color, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: `${[-7, 3, -2][i]}deg` }], boxShadow: '0 2px 6px rgba(0,0,0,.3)' }}><ProjectArt project={project} size={width * .58} radius={12} glyphSize={17} /></Animated.View>)}
     <Animated.View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '48%', transformOrigin: 'bottom', transform: [{ scaleY: front.interpolate({ inputRange: [0, 1], outputRange: [1, 40 / 48] }) }], borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomLeftRadius: 20, borderBottomRightRadius: 20, backgroundColor: '#2A2E34', boxShadow: '0 -8px 16px rgba(0,0,0,.4)' }} />
     <View pointerEvents="none" style={{ position: 'absolute', left: 12, bottom: 10 }}><Text mono size={12} color={colors.secondary}>{projects.length}</Text></View>
     {open && <View style={{ position: 'absolute', right: 8, top: 12 }}><Icon name="close" size={16} /></View>}
-  </Pressable><Text size={14} weight="medium" onPress={toggle}>{folder.name}</Text><Text mono muted size={11} onPress={menu}>{open ? `close ${folder.name}` : `folder · ${projects.length}`}</Text></View>;
+  </Pressable><Text size={scale > 1 ? 18 / scale : 14} weight="medium" onPress={toggle}>{folder.name}</Text><Text mono muted size={11} onPress={menu}>{open ? `close ${folder.name}` : `folder · ${projects.length}`}</Text></View>;
 }

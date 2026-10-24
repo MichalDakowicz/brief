@@ -156,6 +156,9 @@ confirm that fixes and features actually work, not just that lint, typecheck and
   `docs_dev/mobile-folder-motion/verification.md`. Retain the folder open/close
   animations; the user explicitly approved their appearance. Broader board
   acceptance remains open.
+  Larger R31–R33 prototype batch: `docs_dev/mobile-project-flow/verification.md`.
+  User selected W301's custom-colour/SVG/image behavior, separated into mobile
+  sheets. Retain custom colour controls and native SVG/raster picker workflows.
   Previous R01/R02/R03 verification remains in
   `docs_dev/mobile-audit-followup/verification.md`. Preserve the remaining audit
   boundaries; the full mobile rewrite is not accepted.

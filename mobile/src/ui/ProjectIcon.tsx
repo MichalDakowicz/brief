@@ -1,6 +1,8 @@
 import { Image } from 'react-native';
-import Svg, { Path, Circle, Rect } from 'react-native-svg';
+import Svg, { Path, Circle, Rect, SvgXml } from 'react-native-svg';
+import { useMemo } from 'react';
 import { colors } from '../design/tokens';
+import { normalizeProjectSVG } from '../lib/projectSVG';
 
 // Geometry from the approved R31 project icon picker.
 const glyphs = {
@@ -22,6 +24,8 @@ const glyphs = {
 };
 export const projectIcons = Object.keys(glyphs) as (keyof typeof glyphs)[];
 export function ProjectIcon({ name, size = 32, color = colors.ground }: { name: string; size?: number; color?: string }) {
+  const xml = useMemo(() => { if (!name.startsWith('svg:')) return; try { return normalizeProjectSVG(name.slice(4)).slice(4); } catch { return; } }, [name]);
+  if (xml) return <SvgXml xml={xml} width={size} height={size} color={color} />;
   if (name.startsWith('data:image/')) return <Image source={{ uri: name }} style={{ width: size, height: size, borderRadius: size / 5 }} resizeMode="contain" accessible={false} />;
   const key = name === 'terminal' ? 'term' : name;
   return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>{glyphs[key as keyof typeof glyphs] ?? glyphs.term}</Svg>;

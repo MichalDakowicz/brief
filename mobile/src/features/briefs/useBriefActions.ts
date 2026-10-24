@@ -12,8 +12,9 @@ export function useBriefActions() {
   };
   const drop = async (briefs: Brief[]) => {
     const answer = await ui.confirm({ title: briefs.length === 1 ? 'drop this brief?' : `drop ${briefs.length} briefs?`, body: briefs.length === 1 ? `“${briefs[0]!.text}” goes for good once the undo runs out.` : 'these briefs go for good once the undo runs out.' });
-    if (!answer) return;
+    if (!answer) return false;
     await store.defer(briefs.map(b => ({ table: 'briefs', verb: 'delete', row: { id: b.id } })), 'dropped');
+    return true;
   };
   const setState = (briefs: Brief[]) => {
     const waiting = store.data.questions.some(q => briefs.some(b => b.id === q.brief_id) && !q.answered_at && !q.dismissed_at);

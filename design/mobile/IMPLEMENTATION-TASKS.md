@@ -48,9 +48,15 @@ References: [R31](R31-projects.dc.html), [prototype](prototype/R31-projects.html
 
 - [ ] Implement shelves, folder groups, project metadata, artwork/crops, pinning, creation, rename, movement, and deletion while preserving briefs.
 - [x] Animate folder opening/closing: front drop, sheets lifting and flying into cells 70 ms apart, following-tile movement, neutral loop drawing, reversible taps and reduced motion. [Verification](../../docs_dev/mobile-folder-motion/verification.md).
+- [x] Separate project appearance controls into mobile sheets while preserving W301 custom colours, saved swatches, monochrome SVG import and cropped image import. [Batch verification](../../docs_dev/mobile-project-flow/verification.md).
 - [ ] Implement project activity, inline dump, compact header, list/board alternatives, grouping, filters, folds, and finished sections.
 - [ ] Implement multi-select hold bar and send/state/move/copy/drop actions. Phone preserves order; drag reorder remains web/desktop only.
 - [ ] Connect project and global search entry points, scoped queries, navigation context, and scroll restoration.
+
+  R31–R33 batch now covers staged project editing/creation, artwork, inline capture
+  tools, filter wrapping/archive state, finished subgroups, fixed held toolbar and
+  project-scoped search. Device/browser evidence and remaining acceptance live in
+  [project flow verification](../../docs_dev/mobile-project-flow/verification.md).
 
 ## Inbox, filing, and answers
 

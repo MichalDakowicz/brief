@@ -9,6 +9,7 @@ import { overlay } from './overlay';
 import { useUI } from '../../ui/UIProvider';
 import { tokenClockRetry } from '../../lib/tokenClockRetry';
 import { undoBatch } from './undoBatch';
+import { acknowledgeChanges } from './acknowledgeChanges';
 
 export type Snapshot = { shelves: Shelf[]; folders: Folder[]; projects: Project[]; briefs: Brief[]; brief_lines: Line[]; questions: Question[]; brief_docs: Doc[]; pcs: PC[]; chats: Chat[]; chat_messages: Message[]; approvals: Approval[]; attachments: Attachment[]; user_settings: Settings[]; recipes: Row[]; rules: Row[]; trusted_folders: Row[]; profiles: Row[]; brief_history: Row[]; chat_briefs: Row[] };
 export type Row = Record<string, unknown>;
@@ -31,6 +32,7 @@ export const DataContext = createContext<Context | null>(null);
 export function DataProvider({ userId, children }: { userId: string; children: ReactNode }) {
   const { toast, clearScope } = useUI();
   const [base, setBase] = useState<Snapshot>(empty);
+  const cachedBase = useRef<Snapshot>(empty);
   const [queue, setQueue] = useState<Mutation[]>([]);
   const [ready, setReady] = useState(false);
   const [syncing, setSyncing] = useState(false); const [syncedAt, setSyncedAt] = useState<number | null>(null);
@@ -53,7 +55,7 @@ export function DataProvider({ userId, children }: { userId: string; children: R
     const request = ++generation.current;
     const values = await Promise.all(tables.map(fetchTable));
     const next = Object.fromEntries(tables.map((t, i) => [t, values[i]])) as Snapshot;
-    if (active.current && request === generation.current) { setBase(next); await AsyncStorage.setItem(cacheKey, JSON.stringify(next)); const at = Date.now(); await AsyncStorage.setItem(`${cacheKey}:time`, String(at)); setSyncedAt(at); setError(null); }
+    if (active.current && request === generation.current) { await AsyncStorage.setItem(cacheKey, JSON.stringify(next)); cachedBase.current = next; setBase(next); const at = Date.now(); await AsyncStorage.setItem(`${cacheKey}:time`, String(at)); setSyncedAt(at); setError(null); }
   }, [cacheKey]);
   const flush = useCallback(async () => {
     if (!active.current) return;
@@ -71,13 +73,15 @@ export function DataProvider({ userId, children }: { userId: string; children: R
           assertResult(await supabase.storage.from('brief-files').upload(change.upload.path, bytes, { contentType: change.upload.mime, upsert: true }));
         }
         assertResult(await tokenClockRetry(() => supabase.rpc('apply_changes', { p_changes: group.map(({ upload, ...change }) => change) })));
-        setBase(old => overlay(old, group));
-        await persistQueue(pending.current.filter(item => item.batch !== m.batch));
+        // Keep acknowledged rows durable before removing their replayable mutations.
+        ++generation.current;
+        const next = overlay(cachedBase.current, group);
+        await acknowledgeChanges(next, value => AsyncStorage.setItem(cacheKey, JSON.stringify(value)), value => { cachedBase.current = value; setBase(value); }, () => persistQueue(pending.current.filter(item => item.batch !== m.batch)));
       }
       await refresh();
     } catch (err) { if (active.current) setError(err instanceof Error ? err.message : String(err)); }
     finally { busy.current = false; if (active.current) { setSyncing(false); if (rerun.current) { rerun.current = false; flushAgain.current(); } } }
-  }, [persistQueue, refresh]);
+  }, [cacheKey, persistQueue, refresh]);
   useEffect(() => { flushAgain.current = () => { void flush(); }; }, [flush]);
   const offerUndo = useCallback((batch: string, text: string) => {
     toast({ text, tone: 'undo', scope: userId, undo: () => {
@@ -107,7 +111,7 @@ export function DataProvider({ userId, children }: { userId: string; children: R
       try {
         const [cached, stored, at] = await Promise.all([AsyncStorage.getItem(cacheKey), AsyncStorage.getItem(queueKey), AsyncStorage.getItem(`${cacheKey}:time`)]);
         if (!active.current) return;
-        if (cached) setBase(JSON.parse(cached)); if (at) setSyncedAt(Number(at));
+        if (cached) { cachedBase.current = JSON.parse(cached); setBase(cachedBase.current); } if (at) setSyncedAt(Number(at));
         pending.current = stored ? JSON.parse(stored) : []; setQueue(pending.current); setReady(true);
         const held = new Map(pending.current.filter(m => m.held).map(m => [m.batch, m.undoText ?? 'removed']));
         for (const [batch, text] of held) offerUndo(batch, text);

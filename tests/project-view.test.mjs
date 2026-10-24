@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 const source = fs.readFileSync(new URL('../mobile/src/features/projects/projectView.ts', import.meta.url), 'utf8').replaceAll("'../../lib/model'", JSON.stringify(new URL('../mobile/src/lib/model.ts', import.meta.url).href));
-const { projectGroups, projectBriefChat, filterProjectBriefs } = await import(`data:text/javascript,${encodeURIComponent(stripTypeScriptTypes(source))}`);
+const { projectGroups, projectBriefChat, filterProjectBriefs, newProjectPosition } = await import(`data:text/javascript,${encodeURIComponent(stripTypeScriptTypes(source))}`);
 const brief = (id, state, extra = {}) => ({ id, state, kind: 'glitch', agent: null, archived: false, position: 0, created_at: '2026-10-22T12:00:00Z', ...extra });
 const chats = [{ id: 'old', state: 'running', agent: 'claude', updated_at: '2026-10-21' }, { id: 'new', state: 'done', agent: 'codex', updated_at: '2026-10-22', debrief: 'finished', debrief_read_at: null }];
 const links = [{ brief_id: 'back', chat_id: 'old' }, { brief_id: 'back', chat_id: 'new' }];
@@ -25,4 +25,26 @@ test('newly dropped briefs sort first without modifying the input list', () => {
   const briefs = [brief('old', 'open'), brief('new', 'open', { position: -1 })];
   assert.deepEqual(projectGroups(briefs, 'state', chatFor).find(g => g.label === 'up next').items.map(b => b.id), ['new', 'old']);
   assert.deepEqual(briefs.map(b => b.id), ['old', 'new']);
+});
+
+test('archive filtering never leaks archived done rows into the done filter', () => {
+  const briefs = [brief('done', 'done'), brief('archive', 'done', { archived: true })];
+  const filter = states => filterProjectBriefs(briefs, { kinds: [], states, agents: [] }, chatFor).map(item => item.id);
+  assert.deepEqual(filter(['done']), ['done']);
+  assert.deepEqual(filter(['archive']), ['archive']);
+  assert.deepEqual(filter(['done', 'archive']), ['done', 'archive']);
+});
+
+test('active and blocked briefs retain their actual state when an older debrief is unread', () => {
+  const unread = () => chats[1];
+  const briefs = [brief('active', 'doing'), brief('waiting', 'blocked')];
+  assert.deepEqual(filterProjectBriefs(briefs, { kinds: [], states: ['doing'], agents: [] }, unread).map(item => item.id), ['active']);
+  assert.deepEqual(filterProjectBriefs(briefs, { kinds: [], states: ['back'], agents: [] }, unread), []);
+  assert.deepEqual(projectGroups(briefs, 'state', unread).filter(group => group.items.length).map(group => group.label), ['needs you', 'on it']);
+});
+
+test('new projects land after pinned tiles and before existing unpinned shelf projects', () => {
+  const projects = [{ shelf_id: 'apps', folder_id: null, pinned: true, position: -20 }, { shelf_id: 'apps', folder_id: 'folder', pinned: false, position: -30 }, { shelf_id: 'other', folder_id: null, pinned: false, position: -40 }, { shelf_id: 'apps', folder_id: null, pinned: false, position: -3 }];
+  assert.equal(newProjectPosition(projects, 'apps'), -4);
+  assert.equal(newProjectPosition([], 'apps'), -1);
 });

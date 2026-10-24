@@ -1,4 +1,4 @@
-import { Modal, Pressable, View, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, AccessibilityInfo, Animated, Easing, PanResponder, useWindowDimensions } from 'react-native';
+import { Modal, Pressable, View, TextInput, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, AccessibilityInfo, Animated, Easing, PanResponder, useWindowDimensions } from 'react-native';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { colors } from '../design/tokens';
 import { Text } from './Text';
@@ -8,7 +8,7 @@ import { useOverlay } from './OverlayContext';
 
 const webSheets: HTMLElement[] = [];
 
-export function Sheet({ title, children, onClose, capture = false, inset = 0, heading, dismiss = false, initialFocus }: { title: string; children: ReactNode; onClose: () => void; capture?: boolean; inset?: number; heading?: ReactNode; dismiss?: boolean; initialFocus?: React.RefObject<ComponentRef<typeof View> | null> }) {
+export function Sheet({ title, children, onClose, capture = false, inset = 0, heading, dismiss = false, initialFocus }: { title: string; children: ReactNode; onClose: () => void; capture?: boolean; inset?: number; heading?: ReactNode; dismiss?: boolean; initialFocus?: React.RefObject<ComponentRef<typeof View> | ComponentRef<typeof TextInput> | null> }) {
   const insets = useSafeAreaInsets(); const reduced = useReducedMotion() !== false;
   useOverlay();
   const { width } = useWindowDimensions();

@@ -1,8 +1,11 @@
 import type { Brief, Chat, Kind, Project, State } from '../../lib/model';
 import { kinds, stateLabels } from '../../lib/model';
 
-export type ProjectFilters = { kinds: Kind[]; states: (State | 'back')[]; agents: string[] };
+export type ProjectFilters = { kinds: Kind[]; states: (State | 'back' | 'archive')[]; agents: string[] };
 export const emptyProjectFilters: ProjectFilters = { kinds: [], states: [], agents: [] };
+export function newProjectPosition(projects: Pick<Project, 'shelf_id' | 'folder_id' | 'pinned' | 'position'>[], shelfId: string) {
+  return Math.min(0, ...projects.filter(project => project.shelf_id === shelfId && !project.folder_id && !project.pinned).map(project => project.position)) - 1;
+}
 export function projectBriefChat(brief: Brief, chats: Chat[], links: { chat_id?: unknown; brief_id?: unknown }[]) {
   return chats.filter(chat => links.some(link => link.chat_id === chat.id && link.brief_id === brief.id))
     .sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0];
@@ -12,7 +15,7 @@ export function filterProjectBriefs(briefs: Brief[], filters: ProjectFilters, ch
   return briefs.filter(brief => {
     const chat = chatFor(brief);
     return (!filters.kinds.length || filters.kinds.includes(brief.kind)) &&
-      (!filters.states.length || filters.states.includes(isBack(chat) ? 'back' : brief.state)) &&
+      (!filters.states.length || filters.states.includes(brief.archived ? 'archive' : isBack(chat) && !['doing', 'blocked'].includes(brief.state) ? 'back' : brief.state)) &&
       (!filters.agents.length || filters.agents.includes(chat?.agent ?? brief.agent ?? ''));
   });
 }
@@ -28,7 +31,7 @@ export function projectGroups(briefs: Brief[], view: Project['view'], chatFor: (
     { label: 'finished', items: sorted.filter(b => b.archived || (b.state === 'done' || b.state === 'parked') && !isBack(chatFor(b))) },
   ];
 }
-export const projectStateOptions = [...(['blocked', 'doing'] as const).map(value => ({ value, label: stateLabels[value] })), { value: 'back', label: 'back' } as const, ...(['open', 'done', 'parked'] as const).map(value => ({ value, label: stateLabels[value] }))];
+export const projectStateOptions = [...(['blocked', 'doing'] as const).map(value => ({ value, label: stateLabels[value] })), { value: 'back', label: 'back' } as const, ...(['open', 'done', 'parked'] as const).map(value => ({ value, label: stateLabels[value] })), { value: 'archive', label: 'archive' } as const];
 export function projectDay(iso: string) {
   const date = new Date(iso); const today = new Date(); const yesterday = new Date(); yesterday.setDate(today.getDate() - 1);
   return date.toDateString() === today.toDateString() ? 'today' : date.toDateString() === yesterday.toDateString() ? 'yesterday' : date.toLocaleDateString('en', { day: 'numeric', month: 'short' });
