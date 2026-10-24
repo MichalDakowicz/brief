@@ -12,6 +12,12 @@ try {
 } catch {
   /* System motion. */
 }
+const requestedFolder = new URLSearchParams(location.search).get('folder');
+if (requestedFolder && state.items.some((item) => item.id === requestedFolder && item.folder)) {
+  state.shelf = 'apps';
+  state.folder = null;
+  state.expanded = [requestedFolder];
+}
 const edit = initDialog();
 let grid;
 const menu = initMenu(edit, (id) => grid.toggle(id));

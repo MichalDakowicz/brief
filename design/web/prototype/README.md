@@ -356,3 +356,50 @@ keyboard state move to Done and top insertion/undo; kind move/undo;
 two-card pointer drag to On It/undo; Ctrl-click/X selection; remembered Done and
 Parked folds at 52 px; empty Back lane; rejected move into Back; kind-board state
 labels; clean console. Syntax and whitespace checks pass.
+
+
+## W304 folder options
+
+[W304-folder-options.html](W304-folder-options.html) enters the existing shelf
+with ping expanded. The source board marks option A (tab) as picked; that option
+already powers W301. The review entry reuses its actual-mobile-app motion,
+neutral loop, count, sheet geometry, and the user's removal of the close ×.
+Click/Space toggles the folder. Retired variants are not added as interactive
+choices. [Source](../W304-folder-options.dc.html) stays unchanged.
+
+## W401 inbox and W402 filing
+
+[W401-inbox.html](W401-inbox.html) owns the list; [W402-filing.html](W402-filing.html)
+opens its filing popover in the same implementation. Sources:
+[W401](../W401-inbox.dc.html), [W402](../W402-filing.dc.html).
+The 640 px column sits 80 px below the pane strip. Needs You stays first;
+To Brief sorts newest, oldest, or by kind. Head menu, S, and rail sort action
+change order. Dates and row groups are labelled. Hover exposes open/more next
+to the file pill. Arrows, Enter/Ctrl+Enter, Ctrl/middle-click, F, A, X, Delete,
+Shift ranges, and Shift+F10 cover pointer and keyboard review. Brief/answer
+interiors and new capture emit boundary events to their own prototypes.
+
+Filing opens a right-aligned 340 px popover with its find field focused, source
+chips, shelf selector, and active option. Typing narrows; arrows move; Enter
+files. No match requires Enter to ask, then Enter again to create on the selected
+shelf and file. Escape/typing backs out of confirmation; Escape closes safely.
+Tab reaches shelf selection. Multiple picked rows share the same popover and
+file together. File actions slide rows right for 200 ms; local counts update.
+Six-second undo and Ctrl+Z restore rows and any project made by that filing;
+pointer/focus pauses toast expiry. Wide-rail pins accept single/multiple row
+drags with count and target highlight; Escape cancels. Relevant rail controls
+alone are included to review sort, width, and filing targets.
+
+Small simulation controls expose a Chrome arrival and inbox-clear state.
+Arrival slides in for 240 ms, folds its corner, increments count, and offers
+Open in its source toast. Clear hides the needs-you dot and shows source copy.
+Sorting reflows for 200 ms; hover for 80 ms. Reduced motion follows W001 choice
+or system setting. Data stays a local browser fixture and syncs across inbox tabs.
+
+Browser checks: W304 direct entry with ping open and no close ×; W402 direct
+entry with focused find and 340 px width; search “so”, arrow to sonar, Enter
+file; count change and undo; no-match two-Enter project creation; confirmation
+Escape backs out; two-row file popover and undo; two-row drag to Brief pin and
+undo; newest/oldest/by-type ordering; arrival toast; inbox clear/restore; Delete
+confirmation with keep focused, Enter/drop/undo. Source icons resolve; browser
+console, JavaScript syntax, and whitespace checks pass. Source boards unchanged.

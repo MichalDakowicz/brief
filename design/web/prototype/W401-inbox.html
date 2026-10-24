@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W401 · web · inbox</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"
+    />
+    <link rel="stylesheet" href="project.css" />
+    <link rel="stylesheet" href="project-source-rows.css" />
+    <link rel="stylesheet" href="inbox.css" />
+    <link rel="stylesheet" href="inbox-filing.css" />
+    <script type="module" src="inbox-app.js"></script>
+  </head>
+  <body>
+    <aside id="inbox-rail" aria-label="Inbox actions">
+      <button id="rail-width" aria-label="Widen or narrow rail" title="ctrl b">
+        <span
+          ><svg
+            width="22"
+            height="22"
+            viewBox="0 0 120 120"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="9"
+            aria-hidden="true"
+          >
+            <path
+              d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"
+              stroke-linejoin="round"
+            />
+            <path d="M84 12H108V36" transform="translate(-56 50) rotate(45 108 12)" />
+            <path d="M62 79H88" /></svg></span
+        ><b>brief</b></button
+      ><button id="rail-sort" aria-label="Step inbox sort">
+        <span id="rail-sort-icon"></span><b>sort</b></button
+      ><button id="inbox-new" aria-label="New brief">
+        <span id="rail-new-icon"></span><b>new brief</b>
+      </button>
+      <div class="rail-pins">
+        <span>apps</span
+        ><button data-inbox-pin="brief">
+          <i style="background: #a3e635"></i>brief <small>24</small></button
+        ><button data-inbox-pin="solar">
+          <i style="background: #8b5cf6"></i>solar <small>9</small></button
+        ><button data-inbox-pin="mathcoach">
+          <i style="background: #f43f5e"></i>mathcoach <small>12</small>
+        </button>
+      </div>
+      <span id="needs-dot" aria-label="needs you"></span>
+    </aside>
+    <header class="inbox-tabs">
+      <div id="inbox-tabs" role="tablist" aria-label="Pane tabs">
+        <button role="tab" aria-selected="true">inbox</button>
+      </div>
+    </header>
+    <main class="inbox-scroll">
+      <div class="inbox-column">
+        <header class="inbox-head">
+          <h1>inbox</h1>
+          <span id="inbox-count">9</span
+          ><button id="sort-inbox" aria-haspopup="menu">newest first</button>
+        </header>
+        <div id="inbox-list"></div>
+        <div id="inbox-empty" hidden>
+          <span id="empty-inbox-icon"></span><b>inbox clear</b
+          ><span>every brief has a project · <kbd>n</kbd> when the next one lands</span>
+        </div>
+      </div>
+    </main>
+    <div id="inbox-selection" role="toolbar" aria-label="Picked inbox briefs" hidden>
+      <button data-bulk="clear" aria-label="Let go">×</button><span>0</span><i class="spacer"></i
+      ><button data-bulk="file">file</button
+      ><button data-bulk="drop" class="danger" aria-label="Drop picked">drop</button>
+    </div>
+    <div id="filing-popover" role="dialog" aria-label="File to project" hidden>
+      <input
+        id="file-find"
+        role="combobox"
+        aria-label="Find project"
+        aria-controls="filing-chips"
+        aria-expanded="false"
+        aria-autocomplete="list"
+        placeholder="a project, or type to find one"
+        autocomplete="off"
+      />
+      <div class="filing-label">
+        <span id="file-label">file to</span
+        ><select id="file-shelf" aria-label="Filing shelf">
+          <option>apps</option>
+          <option>every shelf</option>
+          <option>minecraft mods</option>
+          <option>school</option>
+        </select>
+      </div>
+      <div id="filing-chips" role="listbox" aria-label="Matching projects"></div>
+      <button id="make-project" role="option" hidden></button
+      ><button id="new-filing-project">+ new project</button
+      ><span id="file-footer">← → move · enter files · esc closes</span>
+    </div>
+    <div id="inbox-menu" class="project-menu" role="menu" aria-label="Inbox menu" hidden></div>
+    <dialog id="inbox-confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">drop this brief?</h2>
+      <p id="confirm-copy"></p>
+      <footer>
+        <button id="inbox-keep">keep <kbd>esc</kbd></button
+        ><button id="inbox-drop" class="danger">drop <kbd>enter</kbd></button>
+      </footer>
+    </dialog>
+    <div id="inbox-toast" role="status" hidden>
+      <span id="toast-copy"></span
+      ><button id="inbox-toast-open" hidden>open <kbd>enter</kbd></button
+      ><button id="inbox-undo">undo <kbd>ctrl z</kbd></button>
+    </div>
+    <div id="inbox-status" role="status" aria-live="polite" class="sr-only"></div>
+    <div class="inbox-simulation" aria-label="Simulated inbox state">
+      <button id="simulate-arrival">arrival from chrome</button
+      ><label><input type="checkbox" id="simulate-empty" />inbox clear</label>
+    </div>
+  </body>
+</html>
