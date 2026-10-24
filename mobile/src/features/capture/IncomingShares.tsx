@@ -6,11 +6,11 @@ import { File } from 'expo-file-system';
 import { useUI } from '../../ui/UIProvider';
 
 type Share = { id: string; text: string; source?: string; mime?: string; base64?: string };
-const Context = createContext<{ queue: Share[]; remove: (id: string) => Promise<void> } | null>(null);
+const Context = createContext<{ queue: Share[]; ready: boolean; incoming: boolean; remove: (id: string) => Promise<void> } | null>(null);
 export function IncomingShares({ children }: { children: ReactNode }) {
   const incoming = useNativeIncoming(); const [queue, setQueue] = useState<Share[]>([]); const [ready, setReady] = useState(false); const seen = useRef(new Set<string>()); const { toast } = useUI();
   const pending = useRef<Share[]>([]);
-  useEffect(() => { void AsyncStorage.getItem('brief:incoming-shares').then(saved => { const value = saved ? JSON.parse(saved) as Share[] : []; pending.current = value; setQueue(value); setReady(true); }); }, []);
+  useEffect(() => { let active = true; void AsyncStorage.getItem('brief:incoming-shares').then(saved => { const value = saved ? JSON.parse(saved) as Share[] : []; if (active) { pending.current = value; setQueue(value); } }).catch(err => { if (active) toast({ text: String(err), tone: 'error' }); }).finally(() => { if (active) setReady(true); }); return () => { active = false; }; }, [toast]);
   const payloads = incoming.sharedPayloads; const clear = incoming.clearSharedPayloads;
   useEffect(() => {
     if (!ready) return;
@@ -34,6 +34,6 @@ export function IncomingShares({ children }: { children: ReactNode }) {
     })().catch(err => toast({ text: String(err), tone: 'error' }));
   }, [payloads, clear, ready, queue.length, toast]);
   const remove = async (id: string) => { const next = pending.current.filter(s => s.id !== id); await AsyncStorage.setItem('brief:incoming-shares', JSON.stringify(next)); pending.current = next; setQueue(next); };
-  return <Context.Provider value={{ queue, remove }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ queue, ready: ready && !incoming.isResolving, incoming: !!queue.length || !!payloads.length, remove }}>{children}</Context.Provider>;
 }
 export function useShares() { const shares = useContext(Context); if (!shares) throw new Error('IncomingShares missing'); return shares; }

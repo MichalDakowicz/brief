@@ -14,13 +14,16 @@ export function Sheet({ title, children, onClose, capture = false, inset = 0, he
   const { width } = useWindowDimensions();
   const [progress] = useState(() => new Animated.Value(0)); const [drag] = useState(() => new Animated.Value(0));
   const panel = useRef<ComponentRef<typeof View>>(null); const closing = useRef(false);
+  const mounted = useRef(false);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const onCloseRef = useRef(onClose);
   const reducedRef = useRef(reduced);
   useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
   useEffect(() => { reducedRef.current = reduced; }, [reduced]);
   const close = useCallback(() => {
     if (closing.current) return; closing.current = true;
-    Animated.timing(progress, { toValue: 0, duration: reducedRef.current ? 100 : 160, useNativeDriver: Platform.OS !== 'web' }).start(({ finished }) => { if (finished) onCloseRef.current(); });
+    // A native layout/keyboard update can interrupt exit; dismissal still consumes it.
+    Animated.timing(progress, { toValue: 0, duration: reducedRef.current ? 100 : 160, useNativeDriver: Platform.OS !== 'web' }).start(() => { if (mounted.current) onCloseRef.current(); });
   }, [progress]);
   useEffect(() => { if (dismiss) close(); }, [dismiss, close]);
   useEffect(() => () => progress.stopAnimation(), [progress]);

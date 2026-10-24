@@ -144,10 +144,12 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 - Current integration: merge committed mobile and web branches at the user's
   request. Keep documented mobile/web acceptance gaps open; integration is not
   acceptance of a finished rewrite. Web coverage: `docs/web-implementation.md`.
-- Current subtask: continue `design/mobile/IMPLEMENTATION-TASKS.md` from R01–R03,
-  including the user's requested repeated/blank crash-popup fix. Fresh standalone
-  APK and remaining acceptance are recorded in
-  `docs_dev/mobile-foundation-lifecycle/verification.md`. Earlier capture fixes
+- Current subtask: continue `design/mobile/IMPLEMENTATION-TASKS.md` in order.
+  R01–R03 lifecycle and the user's repeated/blank crash-popup fix landed in PR #10.
+  R11 external entry/launch timing continuation and fresh standalone APK evidence
+  are recorded in `docs_dev/mobile-entry-routing/verification.md`; preceding
+  shell evidence remains in `docs_dev/mobile-foundation-lifecycle/verification.md`.
+  Earlier capture fixes
   remain recorded in `docs_dev/mobile-capture-fixes/verification.md`.
   Previous R01/R02/R03 verification remains in
   `docs_dev/mobile-audit-followup/verification.md`. Preserve the remaining audit

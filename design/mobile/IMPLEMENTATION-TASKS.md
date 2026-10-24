@@ -22,7 +22,11 @@ References: [R11](R11-launch.dc.html), [prototype](prototype/R11-launch.html); [
 
 - [ ] Handle cold/warm launch, notification and shared-in entry, session restoration, offline startup, and destination restoration.
 - [ ] Implement provider and email sign-in states, validation, failures, loading, and pending-capture recovery.
-- [ ] Preserve review note identifying launch fixtures with no animation, including notification/shared-in cases.
+- [x] Preserve review note identifying launch fixtures with no animation, including notification/shared-in cases.
+
+  Review note preserved in [entry verification](../../docs_dev/mobile-entry-routing/verification.md#reviewed-launch-fixture-note).
+  Durable destination routing and native link/share checks landed in the 24 October
+  continuation; full auth/notification acceptance remains open.
 
 ## Dump, filing, and lately
 
