@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>δ701 · chats</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <style>
+        :root { color-scheme: dark; background: #0e0f11; color: #f1f2f3; font-family: Geist, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 12px; }
+    main { width: fit-content; max-width: 100%; margin: auto; }
+    header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.6px; }
+    .reference, aside label, output { font: 11px 'Geist Mono', monospace; color: #9b9fa6; }
+    .preview { display: flex; align-items: center; gap: 24px; }
+    .stage { position: relative; width: 360px; max-width: calc(100vw - 24px); height: 780px; overflow: hidden; background: #0e0f11; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    button { border: 0; background: transparent; padding: 0; }
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid #a3e635; outline-offset: 3px; }
+    button:active { filter: brightness(1.15); }
+    .glyph { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .status-bar { position: absolute; left: 22px; right: 22px; top: 14px; display: flex; justify-content: space-between; font: 13px 'Geist Mono', monospace; color: #9b9fa6; }
+    .nav { position: absolute; bottom: 30px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; align-items: center; }
+    .action, .desk { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+    .action { background: #a3e635; color: #0e0f11; box-shadow: 0 6px 20px #a3e6354d; }
+    .desk { background: #1c1f23; border: 1px solid #33373e; color: #c8cbd0; }
+    .nav-middle { display: flex; gap: 2px; padding: 5px; border: 1px solid #33373e; border-radius: 999px; background: #1c1f23; }
+    .nav-middle button { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; color: #c8cbd0; }
+    .nav-middle [aria-current] { color: #f1f2f3; background: #2e3238; box-shadow: inset 0 0 0 1px #a3e63559; }
+    .overlay { position: absolute; inset: 0; z-index: 3; background: #0009; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: calc(100% - 50px); overflow-y: auto; background: #16181b; border-top: 1px solid #2c3036; border-radius: 22px 22px 0 0; padding: 26px 20px 30px; display: flex; flex-direction: column; gap: 6px; animation: sheet-in 220ms ease-out; }
+    .grabber { position: absolute; top: 9px; left: calc(50% - 18px); width: 36px; height: 4px; background: #33373e; border-radius: 2px; }
+    .sheet h2 { font-size: 22px; font-weight: 600; margin: 0 6px; overflow-wrap: anywhere; }
+    .overlay.writing .sheet { bottom: 290px; left: 10px; right: 10px; border: 1px solid #2c3036; border-radius: 22px; max-height: calc(100% - 330px); }
+    .keyboard { display: none; position: absolute; bottom: 0; left: 0; right: 0; height: 280px; padding: 12px 7px 32px; background: #1c1f23; border-top: 1px solid #2c3036; flex-direction: column; justify-content: center; gap: 9px; }
+    .overlay.writing .keyboard { display: flex; }
+    .keyboard div { display: flex; justify-content: center; gap: 5px; }
+    .keyboard i { flex: 1; max-width: 42px; height: 42px; border-radius: 5px; background: #2e3238; }
+    .keyboard div:last-child i:nth-child(2) { flex: 4; max-width: none; }
+    .subtitle { font: 13px 'Geist Mono',monospace; color: #9b9fa6; padding: 0 6px 6px; }
+    .option { display: flex; gap: 14px; align-items: center; min-height: 52px; padding: 8px 12px; border-radius: 14px; font-size: 17px; text-align: left; }
+    .option > span:last-child:not(:first-child) { margin-left: auto; font: 13px 'Geist Mono',monospace; color: #9b9fa6; overflow-wrap: anywhere; }
+    .option.red, .red { color: #fb7185; }
+    .option.on, [aria-pressed="true"] { background: #2e3238; box-shadow: inset 0 0 0 1.5px #a3e63573; }
+    .shelf-row { display: flex; gap: 3px; }
+    .shelf-row .option { flex: 1; min-width: 0; }
+    .shelf-row .edit { width: 42px; flex: none; display: grid; place-items: center; color: #9b9fa6; border-radius: 50%; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label, .label { font: 12px 'Geist Mono',monospace; color: #9b9fa6; padding: 6px 6px 0; }
+    .field input { height: 52px; width: 100%; min-width: 0; border: 1px solid #2c3036; border-radius: 999px; padding: 0 16px; background: #0e0f11; font-size: 17px; }
+    input::placeholder { color: #6e737b; }
+    .go { min-height: 52px; border-radius: 999px; background: #a3e635; color: #0e0f11; font-size: 17px; font-weight: 600; margin-top: 8px; }
+    .go:disabled { background: #1c1f23; color: #6e737b; border: 1px solid #2c3036; cursor: default; }
+    .go.danger { background: #fb7185; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 0; }
+    .chip { min-height: 32px; border-radius: 999px; border: 1px solid #33373e; padding: 5px 12px; background: #1c1f23; color: #c8cbd0; font-size: 14px; }
+    .colors { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 6px; }
+    .color { width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent; }
+    .color[aria-pressed="true"] { border-color: #f1f2f3; box-shadow: 0 0 0 2px #16181b inset; }
+    .icons { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; padding: 8px 0; }
+    .icons button { height: 46px; border-radius: 12px; display: grid; place-items: center; background: #1c1f23; }
+    .icons .glyph { width: 26px; height: 26px; }
+    .mini { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; overflow: hidden; flex: none; color: #15171a; }
+    .mini img { width: 100%; height: 100%; object-fit: cover; }
+    .hint { font: 12px/1.5 'Geist Mono',monospace; color: #9b9fa6; margin: 4px 6px; }
+    .confirm-copy { font-size: 17px; line-height: 1.45; color: #c8cbd0; margin: 10px 6px; }
+    .confirm-actions { display: flex; gap: 8px; }
+    .confirm-actions button { flex: 1; }
+    .keep { background: #2e3238; color: #f1f2f3; }
+    .toast { position: absolute; z-index: 2; bottom: 104px; left: 20px; right: 20px; min-height: 44px; display: flex; gap: 8px; align-items: center; padding: 8px 14px; background: #23262b; border: 1px solid #33373e; border-radius: 999px; font-size: 14px; }
+    .toast button { margin-left: auto; color: #a3e635; }
+    aside { display: grid; gap: 8px; width: 180px; }
+    select { width: 100%; padding: 8px; background: #1c1f23; border: 1px solid #33373e; border-radius: 8px; font-size: 12px; }
+    output { line-height: 1.5; min-height: 36px; }
+    [hidden] { display: none !important; }
+    @keyframes arrive { from { opacity: 0; transform: translate(-20px,-40px) scale(.6); } to { opacity: 1; transform: none; } }
+    @keyframes sheet-in { from { transform: translateY(30px); opacity: .4; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    :root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before { animation: none !important; transition: none !important; }
+    @media (max-width: 650px) { .preview { flex-direction: column; align-items: start; } aside { width: 100%; max-width: 360px; grid-template-columns: 1fr 1fr; align-items: center; } output { grid-column: 1/-1; } }
+
+
+    .crw{position:relative;display:grid;grid-template-columns:24px 1fr auto;column-gap:10px;align-items:start;padding:11px 10px 12px 6px;border-radius:14px}
+.crw>.g{padding-top:2px}
+.crw .tx{min-width:0;display:flex;flex-direction:column}
+.crw .t{font-size:16px;font-weight:500;color:#F1F2F3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crw .m{font-family:'Geist Mono',monospace;font-size:12px;color:#9B9FA6;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crw .d{font-family:'Geist Mono',monospace;font-size:12px;line-height:1.45;color:#C8CBD0;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.crw .d.amb{color:#FBBF24}.crw .d.lime{color:#A3E635}.crw .d.red{color:#FB7185}.crw .d.gry{color:#9B9FA6}
+.crw .rt{padding-top:4px}
+.crw .ud{width:9px;height:9px;border-radius:50%;background:#A3E635;display:block}
+.crw.wait{background:#16181B}
+.crw.sel{background:#16181B}
+.crw.sel{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}.crw.sel::before{content:"";position:absolute;right:0;top:0;width:20px;height:20px;border-bottom-left-radius:14px;background:rgba(0,0,0,.4);transform:translate(-2px,2px);filter:blur(2px);clip-path:polygon(0 0,100% 100%,0 100%)}.crw.sel::after{content:"";position:absolute;right:0;top:0;width:20px;height:20px;border-bottom-left-radius:14px;background:#2E3238;clip-path:polygon(0 0,100% 100%,0 100%)}
+.crw.d1 .t{color:#C8CBD0}
+.crw .sub2{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.crw .sub2 span{display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;color:#C8CBD0}
+.crw .sub2 b{font-weight:400;color:#F1F2F3;width:78px}
+.crw .bar{height:4px;border-radius:2px;background:#1C1F23;overflow:hidden;margin-top:8px}
+.crw .bar i{display:block;height:100%;background:#A3E635;border-radius:2px}
+.crw .acts2{display:flex;gap:6px;margin-top:9px}
+.crw .acts2 span{height:32px;padding:0 12px;border-radius:999px;background:#1C1F23;border:1px solid #33373E;box-sizing:border-box;display:flex;align-items:center;gap:6px;font-size:13px;color:#F1F2F3}
+.crw .acts2 span.lm{background:#A3E635;border-color:#A3E635;color:#0E0F11;font-weight:600}
+.clh{position:absolute;left:20px;right:12px;top:48px;display:flex;align-items:center;gap:8px}
+.clh .t{font-size:26px;font-weight:600;letter-spacing:-0.02em;color:#F1F2F3}
+.clh .c{font-family:'Geist Mono',monospace;font-size:13px;color:#9B9FA6;align-self:flex-end;padding-bottom:5px}
+.clh .sr{margin-left:auto;width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.clh.sm .t{font-size:20px}
+.shx{display:flex;align-items:center;gap:9px;height:38px;font-size:15px;font-weight:600;color:#F1F2F3}
+.shx .c{font-family:'Geist Mono',monospace;font-size:12px;font-weight:400;color:#9B9FA6}
+.shx .ra{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#FB7185}
+.shx.amb{color:#FBBF24}
+.srch{position:absolute;left:12px;right:12px;top:46px;height:46px;border-radius:999px;background:#16181B;border:1px solid rgba(163,230,53,.55);display:flex;align-items:center;gap:9px;padding:0 6px 0 14px;font-size:15px;color:#F1F2F3;box-sizing:border-box}
+.srch .cx{margin-left:auto;height:34px;padding:0 12px;display:flex;align-items:center;font-size:14px;color:#9B9FA6}
+.big2 .crw .t{font-size:20px;white-space:normal;line-height:1.25}.big2 .crw .d{font-size:14px}.big2 .shx{font-size:18px;height:44px}
+.hl{background:rgba(163,230,53,.18);color:#F1F2F3;border-radius:3px;padding:0 2px}
+
+    .chats-scroll { position: absolute; inset: 0 0 104px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+    .list-heading { min-height: 40px; margin: 48px 12px 12px 20px; display: flex; align-items: center; gap: 8px; }
+    .list-heading h2 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+    .list-heading .count { align-self: flex-end; padding-bottom: 5px; font: 13px 'Geist Mono',monospace; color: #9b9fa6; }
+    .search-button { display: grid; place-items: center; margin-left: auto; width: 40px; height: 40px; border-radius: 50%; }
+    .scope { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 12px; }
+    .scope button { display: flex; gap: 5px; align-items: center; min-height: 36px; padding: 0 10px 0 12px; border-radius: 999px; background: #1c1f23; border: 1px solid #33373e; font-size: 14px; }
+    .scope .glyph { width: 13px; height: 13px; color: #9b9fa6; }
+    .list { padding: 0 20px 16px; display: flex; flex-direction: column; gap: 6px; }
+    .section-label { display: flex; gap: 9px; align-items: center; min-height: 38px; }
+    .section-label h3 { margin: 0; font-size: 15px; font-weight: 600; }
+    .section-label > .glyph { width: 15px; height: 15px; }
+    .section-label .count { font: 12px 'Geist Mono',monospace; color: #9b9fa6; }
+    .section-label.amber { color: #fbbf24; }
+    .section-label .stop-all { margin-left: auto; display: inline-flex; gap: 5px; align-items: center; font-size: 13px; font-weight: 600; color: #fb7185; min-height: 32px; }
+    .stop-all .glyph { width: 13px; height: 13px; }
+    .chat-row { position: relative; margin-bottom: 2px; border-radius: 14px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    .chat-row.wait { background: #16181b; }
+    .chat-row.selected { background: #16181b; clip-path: polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%); }
+    .chat-row.selected::after { content: ''; position: absolute; top: 0; right: 0; width: 20px; height: 20px; background: #2e3238; clip-path: polygon(0 0,100% 100%,0 100%); border-bottom-left-radius: 14px; }
+    .chat-row .crw { width: 100%; text-align: left; }
+    .chat-row .g > .glyph { width: 17px; height: 17px; color: #9b9fa6; }
+    .chat-row.wait .g > .glyph { color: #fbbf24; }
+    .chat-row.running .g > .glyph { color: #a3e635; }
+    .chat-row.running .d:not(.paused) { animation: tick 3.2s ease-in-out infinite; }
+    .chat-row .diff-add { color: #a3e635; }
+    .chat-row .diff-remove { color: #fb7185; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 10px 10px 40px; }
+    .row-actions button { min-height: 32px; padding: 0 12px; border: 1px solid #33373e; border-radius: 999px; background: #1c1f23; font-size: 13px; }
+    .row-actions .primary { background: #a3e635; border-color: #a3e635; color: #0e0f11; font-weight: 600; }
+    .special-detail { padding: 0 10px 10px 40px; font: 12px/1.5 'Geist Mono',monospace; color: #c8cbd0; }
+    .race-lines { display: flex; flex-direction: column; gap: 6px; }
+    .race-lines > div { display: flex; flex-wrap: wrap; column-gap: 8px; }
+    .race-lines b { color: #f1f2f3; font-weight: 400; min-width: 70px; }
+    .night-progress { height: 4px; background: #1c1f23; border-radius: 2px; overflow: hidden; margin: 8px 0 0; }
+    .night-progress i { display: block; height: 100%; width: 25%; background: #a3e635; border-radius: inherit; }
+    .brief-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .brief-chips button { display: flex; align-items: center; gap: 5px; min-height: 30px; padding: 4px 10px; border: 1px solid #33373e; border-radius: 999px; background: #1c1f23; font-size: 13px; text-align: left; }
+    .brief-chips .glyph { width: 14px; height: 14px; }
+    .compact { position: absolute; top: 0; left: 0; right: 0; z-index: 2; min-height: 96px; background: #0e0f11; border-bottom: 1px solid #24272c; }
+    .compact .list-heading { margin-bottom: 8px; }
+    .compact h2 { font-size: 20px; }
+    .status-bar { z-index: 4; pointer-events: none; }
+    .search-top { position: absolute; top: 46px; left: 12px; right: 12px; height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 6px 0 14px; border-radius: 999px; border: 1px solid #a3e6358c; background: #16181b; z-index: 3; }
+    .search-top input { width: 0; min-width: 0; flex: 1; border: 0; background: none; color: #f1f2f3; outline: none; font-size: 15px; }
+    .search-top .glyph { width: 17px; height: 17px; color: #9b9fa6; }
+    .search-top button { min-height: 34px; padding: 0 12px; font-size: 14px; color: #9b9fa6; }
+    .searching .chats-scroll { top: 104px; }
+    .search-summary { font: 12px 'Geist Mono',monospace; color: #9b9fa6; padding: 8px 6px 4px; }
+    .search-match { display: grid; grid-template-columns: 24px 1fr; column-gap: 10px; width: 100%; padding: 11px 10px 12px 6px; text-align: left; border-radius: 14px; }
+    .search-match .glyph { width: 17px; height: 17px; margin-top: 2px; color: #9b9fa6; }
+    .search-match b { font-size: 16px; font-weight: 500; }
+    .search-match small { display: block; font: 12px 'Geist Mono',monospace; color: #9b9fa6; margin-top: 3px; }
+    .search-match p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #c8cbd0; }
+    .empty-state { position: absolute; top: 300px; left: 30px; right: 30px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+    .empty-state b { font-size: 18px; font-weight: 500; color: #c8cbd0; }
+    .empty-state span { font: 13px/1.5 'Geist Mono',monospace; color: #9b9fa6; }
+    .empty-state button { padding: 8px; color: #a3e635; font-size: 14px; }
+    .offline-note { position: absolute; left: 20px; right: 20px; bottom: 96px; min-height: 34px; padding: 8px 12px; border-radius: 999px; background: #16181b; font: 11.5px 'Geist Mono',monospace; color: #9b9fa6; }
+    .offline .chats-scroll { bottom: 140px; }
+    .nav-middle button { position: relative; }
+    .tab-dot { position: absolute; right: 6px; top: 6px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid #1c1f23; background: #a3e635; }
+    .tab-dot.amber { background: #fbbf24; }
+    .compare { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .compare th, .compare td { padding: 10px 6px; text-align: left; border-bottom: 1px solid #2c3036; }
+    .compare th { font: 12px 'Geist Mono',monospace; color: #9b9fa6; }
+    .sheet .go { min-height: 48px; font-size: 16px; }
+    .sheet .option { font-size: 16px; }
+    .large .crw .t { font-size: 20px; white-space: normal; line-height: 1.25; }
+    .large .crw .d { font-size: 14px; }
+    .large .section-label h3 { font-size: 18px; }
+    .large .section-label { min-height: 44px; }
+    .large .scope button { font-size: 16px; }
+    .large .search-match b { font-size: 20px; }
+    .spin { animation: spin 1.1s linear infinite; }
+    .arriving { animation: row-in 240ms ease-out; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes row-in { from { opacity: 0; transform: translateY(-16px); } }
+    @keyframes tick { 0% { opacity: 0; transform: translateY(5px); } 10%,88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-5px); } }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><symbol id="i-p-cap" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"></path><path d="M6.5 11.5V16c3 2.5 8 2.5 11 0v-4.5M21.5 9.5V14"></path></symbol>
+<symbol id="i-p-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5M12 12v9"></path></symbol>
+<symbol id="i-p-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"></path></symbol>
+<symbol id="i-p-house" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20H4z"></path><path d="M10 20v-5h4v5"></path></symbol>
+<symbol id="i-p-layers" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"></path><path d="M4 12l8 4 8-4M4 16l8 4 8-4"></path></symbol>
+<symbol id="i-p-lidar" viewBox="0 0 24 24"><path d="M12 20L5 6M12 20l7-14M12 20V5"></path><circle cx="12" cy="20" r="1"></circle></symbol>
+<symbol id="i-p-note" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4M9 12h6M9 16h4"></path></symbol>
+<symbol id="i-p-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"></path></symbol>
+<symbol id="i-p-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><path d="M12 12l6-6"></path></symbol>
+<symbol id="i-p-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="13" width="16" height="7" rx="2"></rect><path d="M8 7.5h.01M8 16.5h.01"></path></symbol>
+<symbol id="i-p-sigma" viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"></path></symbol>
+<symbol id="i-p-sonar" viewBox="0 0 24 24"><path d="M4.5 9a10.5 10.5 0 0 1 15 0M7.8 12.4a6 6 0 0 1 8.4 0"></path><circle cx="12" cy="16.5" r="1.6"></circle></symbol>
+<symbol id="i-p-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"></path><path d="M18 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"></path></symbol>
+<symbol id="i-p-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></symbol>
+<symbol id="i-p-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3.5"></rect><path d="M7.5 10l2.5 2-2.5 2M12.5 15h4"></path></symbol>
+<symbol id="i-fopen" viewBox="0 0 24 24"><path d="M3 8V7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v1"></path><path d="M3.5 19l2.2-8h16l-2.2 8z"></path></symbol>
+<symbol id="i-mnorm" viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M10 18h7"></path><path d="M6 9v9h2M6 12h2"></path></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5"></rect><path d="M9 20h6M12 16v4"></path></symbol>
+<symbol id="i-dump" viewBox="0 0 24 24"><path d="M3 13h5l1.5 2h5L16 13h5v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 3v8M8.5 7.5L12 11l3.5-3.5"></path></symbol>
+<symbol id="i-proj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol>
+<symbol id="i-today" viewBox="0 0 24 24"><path d="M3 13l2.2-6.6A2 2 0 0 1 7.1 5h9.8a2 2 0 0 1 1.9 1.4L21 13v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M3 13h5l1.5 2h5L16 13h5"></path></symbol>
+<symbol id="i-chats" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="M20.5 16l-5-5L6 19"></path></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></symbol>
+<symbol id="i-chevl" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2.5V18h15.5"></path><path d="M2.5 6H18v15.5"></path></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v4.5M8 3.5h8l-1 6 3 3.5H6l3-3.5z"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+<symbol id="i-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></symbol>
+<symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M3 3l18 18"></path><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.6M14.5 10.6A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4.5-2.8M10 5.1A15 15 0 0 1 22 9.5"></path><path d="M12 20h.01"></path></symbol>
+<symbol id="i-later" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+<symbol id="i-arcs" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"></path></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7.5l8 5.5 8-5.5"></path></symbol>
+<symbol id="i-k-glitch" viewBox="0 0 24 24"><path d="M3 12h4.5l2-5 4 10 2-5H21"></path></symbol>
+<symbol id="i-k-removal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M8 12h8"></path></symbol>
+<symbol id="i-k-idea" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"></path><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"></path></symbol>
+<symbol id="i-k-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"></path></symbol>
+<symbol id="i-k-research" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol>
+<symbol id="i-k-copy" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"></path></symbol>
+<symbol id="i-k-design" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"></circle><rect x="12" y="12" width="8" height="8" rx="2"></rect></symbol>
+<symbol id="i-chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></symbol>
+<symbol id="i-copyi" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"></rect><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"></path></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6"></path><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5h6V7"></path></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"></path></symbol>
+<symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.4V19l-3.6-1.8v-4.8z"></path></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M10 13h6M13.5 10.5L16 13l-2.5 2.5"></path></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2"></circle><circle cx="6" cy="18.5" r="2"></circle><circle cx="18" cy="8" r="2"></circle><path d="M6 7.5v9M18 10c0 4-6 3-11 6.5"></path></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+<symbol id="i-newproj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 10v6M9 13h6"></path></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.5 3"></circle></symbol>
+<symbol id="i-circ" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"></circle></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4.5" rx="1.5"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"></path></symbol>
+<symbol id="i-imp-hi" viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"></path></symbol>
+<symbol id="i-imp-lo" viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5L12 18l5.5-5.5"></path></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.2-8.2a3.4 3.4 0 0 1 4.8 4.8l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"></path></symbol>
+<symbol id="i-v-state" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h14"></path></symbol>
+<symbol id="i-v-kind" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><circle cx="16.5" cy="7.5" r="3.5"></circle><path d="M4.5 20l3-5.5 3 5.5z"></path><path d="M14 14l5 5M19 14l-5 5"></path></symbol>
+<symbol id="i-v-days" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></symbol>
+<symbol id="i-v-board" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"></rect><path d="M9.3 4v16M14.7 4v16"></path></symbol>
+<symbol id="i-v-back" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4M9 13.5l2 2 4-4"></path></symbol>
+<symbol id="i-park" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M10 9v6M14 9v6"></path></symbol>
+<symbol id="i-fig" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"></path></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 8L5 12l5 4"></path><path d="M5 12h9a5 5 0 0 1 5 5v1"></path></symbol>
+<symbol id="i-state" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"></circle><circle cx="17" cy="17" r="3"></circle><path d="M10 7h4a3 3 0 0 1 3 3v4M7 10v4a3 3 0 0 0 3 3h4"></path></symbol>
+<symbol id="i-sortdn" viewBox="0 0 24 24"><path d="M4 6h9M4 12h6M4 18h3"></path><path d="M18 5v14M14.5 15.5L18 19l3.5-3.5"></path></symbol>
+<symbol id="i-sortup" viewBox="0 0 24 24"><path d="M4 6h3M4 12h6M4 18h9"></path><path d="M18 19V5M14.5 8.5L18 5l3.5 3.5"></path></symbol>
+<symbol id="i-sortkind" viewBox="0 0 24 24"><rect x="4" y="4.5" width="6" height="6" rx="1.6"></rect><rect x="4" y="13.5" width="6" height="6" rx="1.6"></rect><path d="M14 7.5h6M14 16.5h6"></path></symbol>
+<symbol id="i-fileto" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M10 13h6M13.5 10.5L16 13l-2.5 2.5"></path></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18"></path><path d="M8.5 8.6A7 7 0 0 0 6 14a4 4 0 0 0 4 4h7.5M12.5 6.1A6 6 0 0 1 18 11.5a3.5 3.5 0 0 1 2.4 5.4"></path></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5z"></path></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"></path><path d="M4 4.5V8h3.5M12 8v4.5l3 2"></path></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"></path><path d="M4 4.5V8h3.5"></path></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><path d="M8 12.5l3 3 5-6"></path></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"></rect></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"></path></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="M5 8l4 4-4 4M11 17h8"></path></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4"></path></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 3v5.5c0 4.2-3 7.4-7 8.5-4-1.1-7-4.3-7-8.5V6.5z"></path></symbol>
+<symbol id="i-slash" viewBox="0 0 24 24"><path d="M15 4L9 20"></path></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"></circle><path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.4 6.8"></path></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3.5v17M16 7.5c-.6-1.5-2.2-2.3-4-2.3-2.3 0-4 1.2-4 3s1.7 2.6 4 3.1 4 1.4 4 3.3-1.7 3.1-4 3.1c-1.9 0-3.5-.9-4-2.5"></path></symbol>
+<symbol id="i-newchat" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path><path d="M12 8v6M9 11h6"></path></symbol>
+<symbol id="i-race" viewBox="0 0 24 24"><path d="M5 20V5M5 5h10l-2 3 2 3H5"></path><path d="M19 20V11"></path></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"></path></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2"></circle><circle cx="6" cy="18.5" r="2"></circle><circle cx="18" cy="12" r="2"></circle><path d="M6 7.5v9M8 18.5c6 0 10-2 10-4.5"></path></symbol></defs></svg>
+  <main>
+    <header><span class="reference">δ701</span><h1>chats</h1></header>
+    <div class="preview">
+      <section class="stage" id="stage" aria-label="Chats list preview">
+        <div id="screen">
+          <div class="chats-scroll" id="scroll"><div class="list-heading" id="heading"></div><div class="scope" id="scope"></div><div class="list" id="list"></div></div>
+          <div class="compact" id="compact" hidden><div class="list-heading" id="compact-heading"></div></div>
+          <div class="search-top" id="search-top" hidden><span id="search-icon"></span><input id="query" aria-label="Search chat titles and messages" placeholder="search chats…" autocomplete="off"><button id="cancel-search">cancel</button></div>
+          <div class="status-bar" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="empty-state" id="empty-state" hidden></div>
+          <div class="offline-note" id="offline-note" hidden>michu-pc is offline · chats are saved</div>
+          <nav class="nav" aria-label="Main navigation"><button class="action" id="new-chat" aria-label="New chat"></button><div class="nav-middle"><button data-nav="dump" aria-label="Dump"></button><button data-nav="proj" aria-label="Projects"></button><button data-nav="today" aria-label="Inbox"></button><button data-nav="chats" aria-label="Chats, something needs you" aria-current="page"></button></div><button class="desk" data-nav="desk" aria-label="Desk"></button></nav>
+        </div>
+        <div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button id="undo">undo</button></div>
+        <div class="overlay" id="overlay" hidden><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></section></div>
+      </section>
+      <aside>
+        <label for="scenario">chats example</label><select id="scenario"><option value="source">Source · eight chats</option><option value="debrief">Unread debrief</option><option value="offline">PC offline · saved chats</option><option value="empty">No chats</option><option value="race">Race · two agents</option><option value="night">Bounded night shift</option><option value="across">Across projects</option><option value="worktree">Finished worktree</option><option value="briefs">Started from briefs</option></select>
+        <label for="text-size">text size</label><select id="text-size"><option value="normal">Normal</option><option value="large">Large</option></select>
+        <label for="motion">preview motion</label><select id="motion"><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select>
+        <output id="status" aria-live="polite"></output>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const byId = id => document.getElementById(id);
+    const icon = (name,extra = '') => `<svg class="glyph ${extra}" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-${name}"></use></svg>`;
+    const esc = value => String(value ?? '').replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const sourceRows = [
+      {id:'redirect',title:'fix the redirect loop',project:'brief',agent:'claude',branch:'fix/redirect',age:'12m',status:'waiting',doing:'wants to run rm -rf .next && npm run build',approval:true,rank:8,worktree:{branch:'fix/redirect',files:3}},
+      {id:'listing',title:'store listing, shorter',project:'brief',agent:'codex',age:'1h',status:'waiting',doing:'asks: keep the 80-character title, or cut to 30?',rank:7,question:true},
+      {id:'rail',title:'rail icons at 20 px',project:'brief',agent:'codex',branch:'rail-icons',age:'14m',status:'running',doing:'› resizing 14 icons in src/ui/rail',rank:6},
+      {id:'digest',title:'weekly digest for solar',project:'solar',agent:'claude',age:'3m',status:'running',doing:'› reading src/digest/schedule.ts',rank:5},
+      {id:'share',title:'share sheet loses the kind',project:'brief',agent:'claude',age:'1h',status:'back',doing:'debrief back · fixed the kind on android share',unread:true,added:18,removed:6,rank:4},
+      {id:'cosmic',title:'cosmic colour for the hub',project:'solar',agent:'antigravity',age:'yesterday',status:'done',doing:'done · read',rank:3},
+      {id:'android',title:'login loops on android',project:'brief',agent:'claude',age:'2d',status:'stopped',doing:'stopped by you',rank:2},
+      {id:'api',title:'drop the old api route',project:'home server',agent:'codex',age:'3d',status:'failed',doing:'failed · npm test exited 1',rank:1}
+    ];
+    const specialRows = {
+      race:{id:'race',title:'fix the redirect loop · a race',project:'brief',agent:'claude',agents:['claude','codex'],age:'20m',status:'running',type:'race',doing:'',rank:9,branch:'from main@4f2c1'},
+      night:{id:'night',title:'night shift · 4 tasks',project:'brief',agent:'claude',age:'until 07:00 · at most 2 h',status:'running',type:'night',doing:'',rank:9},
+      across:{id:'across',title:'rename cellar to brief everywhere',project:'brief',projects:['brief','solar','radar'],agent:'claude',age:'40m',status:'running',doing:'› editing radar/app.json · 2 of 3 projects done',rank:9},
+      briefs:{id:'from-briefs',title:'two from the inbox',project:'brief',agent:'claude',age:'1m',status:'running',type:'briefs',doing:'› reading the briefs',attached:[{id:'sync',title:'sync drops the last note'},{id:'listing',title:'store listing'}],rank:9}
+    };
+    const searchSnippets = {
+      redirect:'…the second check runs before the cookie is set, so it bounces back…',
+      oauth:'…the redirect uri had a trailing slash…',
+      android:'…same redirect as the web build?…'
+    };
+    const state = {scenario:'source',rows:structuredClone(sourceRows),project:null,agent:null,searching:false,selected:null,pendingStops:new Set(),sheet:null,newId:null};
+    let returnFocus,toastTimer,undoAction,holdTimer,gesture,suppressClick = false;
+    function online() { return state.scenario !== 'offline'; }
+    function motion() { return byId('motion').value === 'full'; }
+    function save() { try { localStorage.setItem('r71-chats-' + state.scenario,JSON.stringify({rows:state.rows,project:state.project,agent:state.agent})); } catch { byId('status').textContent = 'Changes stay in this preview; browser storage unavailable.'; } }
+    function filteredRows() { return state.rows.filter(row => (!state.project || (row.projects || [row.project]).includes(state.project) || row.folder === state.project) && (!state.agent || (row.agents || [row.agent]).includes(state.agent))); }
+    function globalDot() { return state.rows.some(row => row.status === 'waiting') ? 'amber' : state.rows.some(row => row.unread) ? 'lime' : null; }
+    function headingMarkup() { return `<h2>chats</h2><span class="count">${filteredRows().length}</span><button class="search-button" data-search aria-label="Search chats">${icon('search')}</button>`; }
+    function metadata(row) {
+      return [row.projects ? row.projects.join(' + ') : row.project || row.folder,row.type === 'race' ? null : row.agent,row.branch,row.age].filter(Boolean).map(esc).join(' · ') + (row.added ? ` · <span class="diff-add">+${row.added}</span> <span class="diff-remove">−${row.removed}</span>` : '');
+    }
+    function rowMarkup(row) {
+      const glyph = row.status === 'waiting' ? 'fail' : row.status === 'running' ? 'arcs' : row.status === 'back' ? 'v-back' : row.status === 'failed' ? 'fail' : row.status === 'stopped' ? 'stop' : 'check';
+      const waiting = state.pendingStops.has(row.id), paused = row.status === 'running' && !online();
+      const doing = waiting ? 'stopping · waiting for michu-pc' : paused ? 'paused · waiting for michu-pc' : row.doing;
+      const doingClass = row.status === 'waiting' ? 'amb' : row.status === 'failed' ? 'red' : row.status === 'back' && row.unread ? 'lime' : row.status === 'running' && online() && !waiting ? '' : 'gry';
+      let detail = '';
+      if (row.type === 'race' && !row.winner) detail = '<div class="special-detail race-lines"><div><b>claude</b><span>3 files · tests pass</span></div><div><b>codex</b><span>2 files · 1 failing</span></div></div><div class="row-actions"><button class="primary" data-pick-race="claude">pick claude</button><button data-compare-race>compare</button></div>';
+      if (row.type === 'night') detail = '<div class="special-detail race-lines"><div><b>1 done</b><span>the rail icons</span></div><div><b>1 on it</b><span>store listing</span></div><div><b>2 queued</b><span>e2e suite, changelog</span></div><div class="night-progress" aria-label="1 of 4 tasks done"><i></i></div></div>';
+      if (row.type === 'briefs') detail = `<div class="special-detail brief-chips">${row.attached.map(brief => `<button data-brief="${brief.id}">${icon('k-idea')}${brief.title}</button>`).join('')}</div>`;
+      if (row.worktree && ['done','back','stopped','failed'].includes(row.status)) detail += `<div class="row-actions"><button data-review="${row.id}">review merge</button><button data-keep="${row.id}">${row.worktree.kept ? 'kept' : 'keep'}</button><button data-remove-worktree="${row.id}">remove</button></div>`;
+      return `<div class="chat-row ${row.status === 'waiting' ? 'wait' : ''} ${row.status === 'running' ? 'running' : ''} ${state.selected === row.id || row.new ? 'selected' : ''} ${state.newId === row.id || row.new ? 'arriving' : ''}" data-chat="${row.id}"><button class="crw" data-open="${row.id}" aria-label="${esc(row.title)}, ${row.status === 'waiting' ? 'needs you' : row.status === 'running' ? 'on it' : row.status}, ${esc(row.project || row.folder)}, ${row.agent}, ${row.age}${row.unread ? ', debrief not read' : ''}"><span class="g">${icon(glyph,row.status === 'running' && online() && !waiting ? 'spin' : '')}</span><span class="tx"><span class="t">${esc(row.title)}</span><span class="m">${metadata(row)}</span>${doing ? `<span class="d ${doingClass} ${paused || waiting ? 'paused' : ''}">${esc(doing)}</span>` : ''}</span><span class="rt">${row.unread ? '<span class="ud" aria-hidden="true"></span>' : ''}</span></button>${detail}</div>`;
+    }
+    function highlight(text,query) {
+      if (!query) return esc(text); let html = '', cursor = 0, index;
+      while ((index = text.toLowerCase().indexOf(query.toLowerCase(),cursor)) >= 0) { html += esc(text.slice(cursor,index)) + '<mark class="hl">' + esc(text.slice(index,index+query.length)) + '</mark>'; cursor = index+query.length; }
+      return html + esc(text.slice(cursor));
+    }
+    function searchResults(query) {
+      if (!query.trim()) return [];
+      const rows = state.rows.length ? [...state.rows,{id:'oauth',title:'oauth callback 500',project:'brief',agent:'claude',age:'3w',status:'done',doing:searchSnippets.oauth,rank:0}] : [];
+      return rows.filter(row => `${row.title} ${row.doing} ${searchSnippets[row.id] || ''}`.toLowerCase().includes(query.toLowerCase()) || query.toLowerCase() === 'redirect' && row.id === 'redirect');
+    }
+    function renderSearch() {
+      const query = byId('query').value.trim(), results = searchResults(query);
+      const messageCount = query.toLowerCase() === 'redirect' && results.length === 3 ? 5 : results.filter(row => (searchSnippets[row.id] || row.doing).toLowerCase().includes(query.toLowerCase())).length;
+      byId('list').innerHTML = `<div class="search-summary">${results.length} chats · ${query ? messageCount : 0} messages</div>` + results.map(row => `<button class="search-match" data-search-open="${row.id}">${icon('chats')}<span><b>${highlight(row.title,query)}</b><small>${esc(row.project || row.folder)} · ${row.agent} · ${row.age}</small><p>“${highlight(searchSnippets[row.id] || row.doing || '',query)}”</p></span></button>`).join('');
+      byId('empty-state').hidden = true;
+      if (query && !results.length) byId('list').insertAdjacentHTML('beforeend','<p class="search-summary">no chats match</p>');
+    }
+    function render() {
+      byId('heading').innerHTML = headingMarkup(); byId('compact-heading').innerHTML = headingMarkup();
+      byId('scope').innerHTML = `<button data-scope="project" aria-label="Project scope, ${esc(state.project || 'all projects')}">${esc(state.project || 'all projects')}${icon('chevd')}</button><button data-scope="agent" aria-label="Agent scope, ${state.agent || 'all agents'}">${state.agent || 'all agents'}${icon('chevd')}</button>`;
+      byId('heading').hidden = state.searching; byId('scope').hidden = state.searching || !state.rows.length; byId('search-top').hidden = !state.searching;
+      byId('stage').classList.toggle('searching',state.searching); byId('stage').classList.toggle('offline',!online()); byId('offline-note').hidden = online();
+      byId('compact').hidden = state.searching || byId('scroll').scrollTop < 60;
+      if (state.searching) renderSearch();
+      else {
+        const rows = filteredRows(); let html = '';
+        const sections = [['needs you',rows.filter(row => row.status === 'waiting'),'fail'],['on it',rows.filter(row => row.status === 'running'),'arcs'],['lately',rows.filter(row => !['waiting','running'].includes(row.status)).sort((a,b) => Number(!!b.unread)-Number(!!a.unread) || b.rank-a.rank),'hist']];
+        for (const [label,items,glyph] of sections) {
+          if (!items.length) continue;
+          html += `<section><div class="section-label ${label === 'needs you' ? 'amber' : ''}">${icon(glyph)}<h3>${label}</h3><span class="count">${items.length}</span>${label === 'on it' && online() ? `<button class="stop-all" data-stop-all aria-label="Stop all ${runningCount()} runs">${icon('stop')}stop all</button>` : ''}</div>${items.map(rowMarkup).join('')}</section>`;
+        }
+        byId('list').innerHTML = html;
+        byId('empty-state').hidden = !!rows.length;
+        byId('empty-state').innerHTML = state.rows.length ? '<b>no chats match this scope</b><button id="clear-scope">all projects · all agents</button>' : '<b>no chats yet</b><span>the action below starts one,<br>in a project or a folder</span>';
+      }
+      const dot = globalDot(), tab = document.querySelector('[data-nav="chats"]'); tab.innerHTML = icon('chats') + (dot ? `<span class="tab-dot ${dot}" aria-hidden="true"></span>` : ''); tab.setAttribute('aria-label',dot === 'amber' ? 'Chats, something needs you' : dot === 'lime' ? 'Chats, unread debrief' : 'Chats');
+    }
+    function showSheet(title,html,focus = null) {
+      if (byId('overlay').hidden) returnFocus = document.activeElement;
+      byId('screen').inert = true; document.querySelector('aside').inert = true; byId('overlay').hidden = false;
+      byId('sheet').innerHTML = `<span class="grabber" aria-hidden="true"></span><h2 id="sheet-title">${esc(title)}</h2>${html}`;
+      (byId(focus) || byId('sheet').querySelector('button,input')).focus({preventScroll:true});
+    }
+    function closeSheet() { byId('overlay').hidden = true; byId('screen').inert = false; document.querySelector('aside').inert = false; state.sheet = null; state.selected = null; byId('list').querySelectorAll('.selected').forEach(row => row.classList.remove('selected')); if (returnFocus?.isConnected) returnFocus.focus({preventScroll:true}); }
+    const option = (text,glyph,action,extra = '') => `<button class="option" data-action="${action}">${icon(glyph)}${text}${extra}</button>`;
+    function scopeSheet(group) {
+      state.sheet = 'scope'; state.scopeGroup = group;
+      const values = group === 'project' ? [...new Set(state.rows.flatMap(row => row.projects || [row.project || row.folder]))] : ['claude','codex','antigravity'];
+      showSheet(group,`<button class="option ${!state[group] ? 'on' : ''}" data-scope-value="">all ${group === 'project' ? 'projects' : 'agents'}</button>${values.filter(Boolean).map(value => `<button class="option ${state[group] === value ? 'on' : ''}" data-scope-value="${esc(value)}">${esc(value)}</button>`).join('')}${group === 'project' ? option('a folder','proj','scope-folder') : ''}`);
+    }
+    function runningCount() { return state.rows.filter(row => row.status === 'running').reduce((count,row) => count+(row.type === 'race' && !row.winner ? 2 : 1),0); }
+    function stopAllSheet() {
+      if (!runningCount()) return; state.sheet = 'stop';
+      const agents = [...new Set(state.rows.filter(row => row.status === 'running').flatMap(row => row.agents || [row.agent]))].join(' and ');
+      showSheet(`stop ${runningCount()} runs?`,`<p class="confirm-copy">${esc(agents)} stop where they are; each chat keeps what it did so far. michu-pc confirms each stop.</p><div class="confirm-actions"><button class="go keep" data-action="cancel" id="keep-running">keep running</button><button class="go danger" data-action="confirm-stop">stop all</button></div>`,'keep-running');
+    }
+    function confirmStops() {
+      const rows = state.rows.filter(row => row.status === 'running' && !state.pendingStops.has(row.id)); closeSheet();
+      rows.forEach((row,index) => {
+        state.pendingStops.add(row.id);
+        setTimeout(() => {
+          if (!state.rows.includes(row) || !state.pendingStops.has(row.id)) return;
+          state.pendingStops.delete(row.id); row.status = 'stopped'; row.doing = 'stopped by you'; row.rank = 20+index; state.newId = row.id; save(); render();
+          setTimeout(() => { state.newId = null; byId('list').querySelector(`[data-chat="${row.id}"]`)?.classList.remove('arriving'); },240);
+        },300+index*160);
+      });
+      render();
+    }
+    function chatSheet(id) {
+      const row = state.rows.find(row => row.id === id); if (!row) return;
+      state.selected = id; state.sheet = 'chat'; render();
+      showSheet(row.title,`<div class="subtitle">${esc(row.project || row.folder)} · ${row.agent}</div>` + option('open','chats','open') + option('rename','pencil','rename') + (row.worktree ? `<div class="label">worktree · ${esc(row.worktree.branch)} · ${row.worktree.files} files</div>` + option('review the merge into main','branch','review') + option(row.worktree.kept ? 'worktree kept' : 'keep the worktree','check','keep') + option('remove the worktree','bin','remove-worktree') : '') + `<button class="option red" data-action="delete">${icon('bin')}delete chat</button>`);
+    }
+    function openChat(row) {
+      if (!row) return; row.unread = false; row.new = false; save();
+      const context = {pcHost:row.pcHost,from:'chats',id:row.id,title:row.title,agent:row.agent,project:row.project,status:row.status === 'running' ? 'on it' : row.status === 'waiting' ? 'needs you' : row.status,step:row.doing?.replace(/^›\s*/,''),offline:!online(),approval:!!row.approval,summary:row.doing,attached:row.attached};
+      if (row.question) context.questions = [{id:'listing-title',text:'keep the 80-character title, or cut to 30?',options:['keep the 80-character title','cut to 30'],status:'pending'}];
+      sessionStorage.setItem('chat-preview-context',JSON.stringify(context)); location.href = './R61-chat.html';
+    }
+    function searchOpen(id) { const row = state.rows.find(row => row.id === id) || {id:'oauth',title:'oauth callback 500',project:'brief',agent:'claude',age:'3w',status:'done',doing:searchSnippets.oauth}; openChat(row); }
+    function toast(text,undo = null) { clearTimeout(toastTimer); undoAction = undo; byId('toast-text').textContent = text; byId('undo').hidden = !undo; byId('toast').hidden = false; toastTimer = setTimeout(() => { undoAction = null; byId('toast').hidden = true; },5000); }
+    function review(row) { if (!row?.worktree) return; byId('status').textContent = `Merge review · ${row.worktree.branch} → main · ${row.worktree.files} files · desktop handoff`; closeSheet(); }
+    function removeWorktreeSheet(row) { state.worktreeId = row.id; state.sheet = 'remove-worktree'; showSheet('remove the worktree?',`<p class="confirm-copy">${esc(row.worktree.branch)} is removed from the pc. this chat stays saved.</p><div class="confirm-actions"><button class="go keep" data-action="cancel" id="keep-worktree">keep it</button><button class="go danger" data-action="confirm-remove-worktree">remove</button></div>`,'keep-worktree'); }
+    function raceSheet() { state.sheet = 'race'; showSheet('compare · from main@4f2c1','<table class="compare"><thead><tr><th>agent</th><th>changed</th><th>tests</th></tr></thead><tbody><tr><td>claude</td><td>3 files</td><td>pass</td></tr><tr><td>codex</td><td>2 files</td><td>1 failing</td></tr></tbody></table><div class="confirm-actions"><button class="go" data-race-winner="claude">pick claude</button><button class="go keep" data-race-winner="codex">pick codex</button></div>'); }
+    function pickRace(agent) { const row = state.rows.find(row => row.type === 'race'); if (!row) return; row.winner = agent; row.agent = agent; row.agents = [agent]; row.status = 'done'; row.doing = 'done · ' + agent + ' kept'; row.unread = true; row.rank = 20; closeSheet(); render(); save(); toast(agent + ' kept'); }
+    function setSearch(open) { state.searching = open; byId('scroll').scrollTop = 0; if (!open) byId('query').value = ''; render(); if (open) byId('query').focus(); }
+    function loadScenario(name,restore = false) {
+      state.scenario = name; state.rows = structuredClone(sourceRows); state.project = null; state.agent = null; state.selected = null; state.pendingStops.clear(); state.searching = false; byId('query').value = '';
+      if (name === 'debrief') state.rows = state.rows.filter(row => ['rail','share','cosmic','android'].includes(row.id));
+      if (name === 'offline') state.rows = state.rows.filter(row => ['rail','digest','share','cosmic'].includes(row.id));
+      if (name === 'empty') state.rows = [];
+      if (specialRows[name]) state.rows.splice(state.rows.findIndex(row => row.id === 'digest'),1,structuredClone(specialRows[name]));
+      if (name === 'worktree') {
+        state.rows = state.rows.filter(row => ['rail','cosmic','android'].includes(row.id));
+        const rail = state.rows[0]; rail.status = 'done'; rail.age = '2h'; rail.branch = 'rail-icons worktree'; rail.doing = 'done · 14 files changed in its worktree'; rail.worktree = {branch:'rail-icons',files:14};
+      }
+      if (restore) { try { const saved = JSON.parse(localStorage.getItem('r71-chats-' + name) || 'null'); if (saved?.rows) { state.rows = saved.rows; state.project = saved.project; state.agent = saved.agent; } } catch {} }
+      if (name === 'source') {
+        try {
+          const started = JSON.parse(localStorage.getItem('r72-started-chats') || '[]');
+          for (const row of started.slice().reverse()) if (!state.rows.some(existing => existing.id === row.id)) state.rows.unshift(row);
+          if (started.length) { save(); localStorage.removeItem('r72-started-chats'); }
+        } catch {}
+      }
+      closeSheet(); byId('scroll').scrollTop = 0; render(); save();
+    }
+    byId('screen').addEventListener('click',event => {
+      if (event.target.closest('[data-search]')) setSearch(true);
+      const scope = event.target.closest('[data-scope]'); if (scope) scopeSheet(scope.dataset.scope);
+      if (event.target.closest('[data-stop-all]')) stopAllSheet();
+      if (event.target.closest('#clear-scope')) { state.project = null; state.agent = null; render(); save(); }
+    });
+    byId('list').addEventListener('click',event => {
+      const open = event.target.closest('[data-open]'); if (open) { if (suppressClick) { suppressClick = false; return; } openChat(state.rows.find(row => row.id === open.dataset.open)); }
+      const result = event.target.closest('[data-search-open]'); if (result) searchOpen(result.dataset.searchOpen);
+      const reviewButton = event.target.closest('[data-review]'); if (reviewButton) review(state.rows.find(row => row.id === reviewButton.dataset.review));
+      const keep = event.target.closest('[data-keep]'); if (keep) { const row = state.rows.find(row => row.id === keep.dataset.keep); row.worktree.kept = true; render(); save(); toast('worktree kept'); }
+      const remove = event.target.closest('[data-remove-worktree]'); if (remove) removeWorktreeSheet(state.rows.find(row => row.id === remove.dataset.removeWorktree));
+      if (event.target.closest('[data-compare-race]')) raceSheet();
+      const pick = event.target.closest('[data-pick-race]'); if (pick) pickRace(pick.dataset.pickRace);
+      const brief = event.target.closest('[data-brief]'); if (brief) { const source = state.rows.find(row => row.type === 'briefs').attached.find(item => item.id === brief.dataset.brief); sessionStorage.setItem('brief-preview-context',JSON.stringify({...source,project:'brief',kind:'idea'})); location.href = './R51-brief-top.html?from=chat'; }
+    });
+    byId('list').addEventListener('pointerdown',event => { const row = event.target.closest('[data-open]'); if (!row || event.button !== 0) return; suppressClick = false; gesture = {x:event.clientX,y:event.clientY}; holdTimer = setTimeout(() => { suppressClick = true; chatSheet(row.dataset.open); gesture = null; },550); });
+    byId('list').addEventListener('pointermove',event => { if (gesture && Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)>9) { clearTimeout(holdTimer); gesture = null; } });
+    ['pointerup','pointercancel'].forEach(name => window.addEventListener(name,() => { clearTimeout(holdTimer); gesture = null; }));
+    byId('list').addEventListener('contextmenu',event => { const row = event.target.closest('[data-open]'); if (row) { event.preventDefault(); clearTimeout(holdTimer); chatSheet(row.dataset.open); } });
+    byId('list').addEventListener('keydown',event => { if (event.shiftKey && event.key === 'Enter' && event.target.dataset.open) { event.preventDefault(); chatSheet(event.target.dataset.open); } });
+    byId('sheet').addEventListener('click',event => {
+      const button = event.target.closest('button'); if (!button) return; const action = button.dataset.action;
+      if (button.dataset.scopeValue !== undefined) { state[state.scopeGroup] = button.dataset.scopeValue || null; closeSheet(); render(); save(); return; }
+      if (button.dataset.raceWinner) { pickRace(button.dataset.raceWinner); return; }
+      const row = state.rows.find(row => row.id === state.selected);
+      if (action === 'cancel') closeSheet();
+      if (action === 'confirm-stop') confirmStops();
+      if (action === 'open') openChat(row);
+      if (action === 'rename') { state.renameId = row.id; state.sheet = 'rename'; showSheet('rename chat',`<div class="field"><label for="chat-name">name</label><input id="chat-name" value="${esc(row.title)}"></div><button class="go" id="save-name" data-action="save-name">save</button>`,'chat-name'); }
+      if (action === 'save-name') { const target = state.rows.find(row => row.id === state.renameId), name = byId('chat-name').value.trim(); if (!name) return; target.title = name; closeSheet(); render(); save(); }
+      if (action === 'review') review(row);
+      if (action === 'keep') { row.worktree.kept = true; closeSheet(); render(); save(); toast('worktree kept'); }
+      if (action === 'remove-worktree') removeWorktreeSheet(row);
+      if (action === 'confirm-remove-worktree') { const target = state.rows.find(row => row.id === state.worktreeId), worktree = target.worktree, branch = target.branch; delete target.worktree; target.branch = target.branch?.replace(' worktree',''); closeSheet(); render(); save(); toast('worktree removed (simulation)',() => { target.worktree = worktree; target.branch = branch; render(); save(); }); }
+      if (action === 'delete') { state.deleteId = row.id; state.sheet = 'delete'; showSheet('delete chat?',`<p class="confirm-copy">${esc(row.title)}</p><div class="confirm-actions"><button class="go keep" data-action="cancel" id="keep-chat">keep</button><button class="go danger" data-action="confirm-delete">delete chat</button></div>`,'keep-chat'); }
+      if (action === 'confirm-delete') { const index = state.rows.findIndex(row => row.id === state.deleteId), removed = state.rows.splice(index,1)[0]; closeSheet(); render(); save(); toast('chat deleted',() => { state.rows.splice(index,0,removed); render(); save(); }); }
+      if (action === 'scope-folder') { state.sheet = 'folder'; showSheet('scope to a folder',`<div class="field"><label for="scope-folder">path on your pc</label><input id="scope-folder" placeholder="~/dev/brief"></div><button class="go" id="use-folder" data-action="use-folder" disabled>show chats</button>`,'scope-folder'); }
+      if (action === 'use-folder') { state.project = byId('scope-folder').value.trim(); closeSheet(); render(); save(); }
+    });
+    byId('sheet').addEventListener('input',event => { if (event.target.id === 'chat-name') byId('save-name').disabled = !event.target.value.trim(); if (event.target.id === 'scope-folder') byId('use-folder').disabled = !event.target.value.trim(); });
+    byId('sheet').addEventListener('keydown',event => {
+      if (event.key === 'Escape') { event.preventDefault(); closeSheet(); }
+      if (event.key === 'Enter' && event.target.matches('input')) { event.preventDefault(); byId('sheet').querySelector('.go:not(:disabled)')?.click(); }
+      if (event.key === 'Tab') { const controls = [...byId('sheet').querySelectorAll('button:not(:disabled),input')]; if (event.shiftKey && document.activeElement === controls[0]) { event.preventDefault(); controls.at(-1).focus(); } else if (!event.shiftKey && document.activeElement === controls.at(-1)) { event.preventDefault(); controls[0].focus(); } }
+    });
+    byId('overlay').addEventListener('click',event => { if (event.target === byId('overlay')) closeSheet(); });
+    byId('query').addEventListener('input',renderSearch); byId('query').addEventListener('keydown',event => { if (event.key === 'Escape') setSearch(false); });
+    byId('cancel-search').addEventListener('click',() => setSearch(false)); byId('search-icon').innerHTML = icon('search');
+    byId('scroll').addEventListener('scroll',() => byId('compact').hidden = state.searching || byId('scroll').scrollTop < 60);
+    byId('new-chat').innerHTML = icon('newchat'); byId('new-chat').addEventListener('click',() => location.href = './R72-new-chat.html');
+    byId('undo').addEventListener('click',() => { const action = undoAction; undoAction = null; clearTimeout(toastTimer); byId('toast').hidden = true; action?.(); });
+    document.querySelectorAll('[data-nav]').forEach(button => { button.innerHTML = icon(button.dataset.nav); button.addEventListener('click',() => { const routes = {dump:'./R21-dump-field.html',proj:'./R31-projects.html',today:'./R41-inbox.html'}; if (routes[button.dataset.nav]) location.href = routes[button.dataset.nav]; else if (button.dataset.nav === 'desk') location.href = './R81-desk.html'; else byId('scroll').scrollTop = 0; }); });
+    byId('scenario').addEventListener('change',() => loadScenario(byId('scenario').value));
+    byId('text-size').addEventListener('change',() => byId('stage').classList.toggle('large',byId('text-size').value === 'large'));
+    byId('motion').value = sessionStorage.getItem('nav-preview-motion') || 'full';
+    function setMotion() { document.documentElement.dataset.motion = byId('motion').value; sessionStorage.setItem('nav-preview-motion',byId('motion').value); }
+    byId('motion').addEventListener('change',setMotion);
+    const requestedExample = new URLSearchParams(location.search || '').get('example');
+    setMotion(); loadScenario(['source','debrief','offline','empty','race','night','across','worktree','briefs'].includes(requestedExample) ? requestedExample : 'source',!requestedExample);
+    if (requestedExample) byId('scenario').value = state.scenario;
+  </script>
+</body>
+</html>

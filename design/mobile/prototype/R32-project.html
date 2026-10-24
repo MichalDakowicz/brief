@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>δ302–303 · project &amp; briefs</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <style>
+
+    :root { color-scheme: dark; background: #0e0f11; color: #f1f2f3; font-family: Geist, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 12px; }
+    main { width: fit-content; max-width: 100%; margin: auto; }
+    header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.6px; }
+    .reference, aside label, output { font: 11px 'Geist Mono', monospace; color: #9b9fa6; }
+    .preview { display: flex; align-items: center; gap: 24px; }
+    .stage { position: relative; width: 360px; max-width: calc(100vw - 24px); height: 780px; overflow: hidden; background: #0e0f11; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    button { border: 0; background: transparent; padding: 0; }
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid #a3e635; outline-offset: 3px; }
+    button:active { filter: brightness(1.15); }
+    .glyph { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .status-bar { position: absolute; left: 22px; right: 22px; top: 14px; display: flex; justify-content: space-between; font: 13px 'Geist Mono', monospace; color: #9b9fa6; }
+    .nav { position: absolute; bottom: 30px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; align-items: center; }
+    .action, .desk { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+    .action { background: #a3e635; color: #0e0f11; box-shadow: 0 6px 20px #a3e6354d; }
+    .desk { background: #1c1f23; border: 1px solid #33373e; color: #c8cbd0; }
+    .nav-middle { display: flex; gap: 2px; padding: 5px; border: 1px solid #33373e; border-radius: 999px; background: #1c1f23; }
+    .nav-middle button { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; color: #c8cbd0; }
+    .nav-middle [aria-current] { color: #f1f2f3; background: #2e3238; box-shadow: inset 0 0 0 1px #a3e63559; }
+    .overlay { position: absolute; inset: 0; z-index: 3; background: #0009; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: calc(100% - 50px); overflow-y: auto; background: #16181b; border-top: 1px solid #2c3036; border-radius: 22px 22px 0 0; padding: 26px 20px 30px; display: flex; flex-direction: column; gap: 6px; animation: sheet-in 220ms ease-out; }
+    .grabber { position: absolute; top: 9px; left: calc(50% - 18px); width: 36px; height: 4px; background: #33373e; border-radius: 2px; }
+    .sheet h2 { font-size: 22px; font-weight: 600; margin: 0 6px; overflow-wrap: anywhere; }
+    .overlay.writing .sheet { bottom: 290px; left: 10px; right: 10px; border: 1px solid #2c3036; border-radius: 22px; max-height: calc(100% - 330px); }
+    .keyboard { display: none; position: absolute; bottom: 0; left: 0; right: 0; height: 280px; padding: 12px 7px 32px; background: #1c1f23; border-top: 1px solid #2c3036; flex-direction: column; justify-content: center; gap: 9px; }
+    .overlay.writing .keyboard { display: flex; }
+    .keyboard div { display: flex; justify-content: center; gap: 5px; }
+    .keyboard i { flex: 1; max-width: 42px; height: 42px; border-radius: 5px; background: #2e3238; }
+    .keyboard div:last-child i:nth-child(2) { flex: 4; max-width: none; }
+    .subtitle { font: 13px 'Geist Mono',monospace; color: #9b9fa6; padding: 0 6px 6px; }
+    .option { display: flex; gap: 14px; align-items: center; min-height: 52px; padding: 8px 12px; border-radius: 14px; font-size: 17px; text-align: left; }
+    .option > span:last-child:not(:first-child) { margin-left: auto; font: 13px 'Geist Mono',monospace; color: #9b9fa6; overflow-wrap: anywhere; }
+    .option.red, .red { color: #fb7185; }
+    .option.on, [aria-pressed="true"] { background: #2e3238; box-shadow: inset 0 0 0 1.5px #a3e63573; }
+    .shelf-row { display: flex; gap: 3px; }
+    .shelf-row .option { flex: 1; min-width: 0; }
+    .shelf-row .edit { width: 42px; flex: none; display: grid; place-items: center; color: #9b9fa6; border-radius: 50%; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label, .label { font: 12px 'Geist Mono',monospace; color: #9b9fa6; padding: 6px 6px 0; }
+    .field input { height: 52px; width: 100%; min-width: 0; border: 1px solid #2c3036; border-radius: 999px; padding: 0 16px; background: #0e0f11; font-size: 17px; }
+    input::placeholder { color: #6e737b; }
+    .go { min-height: 52px; border-radius: 999px; background: #a3e635; color: #0e0f11; font-size: 17px; font-weight: 600; margin-top: 8px; }
+    .go:disabled { background: #1c1f23; color: #6e737b; border: 1px solid #2c3036; cursor: default; }
+    .go.danger { background: #fb7185; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 0; }
+    .chip { min-height: 32px; border-radius: 999px; border: 1px solid #33373e; padding: 5px 12px; background: #1c1f23; color: #c8cbd0; font-size: 14px; }
+    .colors { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 6px; }
+    .color { width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent; }
+    .color[aria-pressed="true"] { border-color: #f1f2f3; box-shadow: 0 0 0 2px #16181b inset; }
+    .icons { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; padding: 8px 0; }
+    .icons button { height: 46px; border-radius: 12px; display: grid; place-items: center; background: #1c1f23; }
+    .icons .glyph { width: 26px; height: 26px; }
+    .mini { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; overflow: hidden; flex: none; color: #15171a; }
+    .mini img { width: 100%; height: 100%; object-fit: cover; }
+    .hint { font: 12px/1.5 'Geist Mono',monospace; color: #9b9fa6; margin: 4px 6px; }
+    .confirm-copy { font-size: 17px; line-height: 1.45; color: #c8cbd0; margin: 10px 6px; }
+    .confirm-actions { display: flex; gap: 8px; }
+    .confirm-actions button { flex: 1; }
+    .keep { background: #2e3238; color: #f1f2f3; }
+    .toast { position: absolute; z-index: 2; bottom: 104px; left: 20px; right: 20px; min-height: 44px; display: flex; gap: 8px; align-items: center; padding: 8px 14px; background: #23262b; border: 1px solid #33373e; border-radius: 999px; font-size: 14px; }
+    .toast button { margin-left: auto; color: #a3e635; }
+    aside { display: grid; gap: 8px; width: 180px; }
+    select { width: 100%; padding: 8px; background: #1c1f23; border: 1px solid #33373e; border-radius: 8px; font-size: 12px; }
+    output { line-height: 1.5; min-height: 36px; }
+    [hidden] { display: none !important; }
+    @keyframes arrive { from { opacity: 0; transform: translate(-20px,-40px) scale(.6); } to { opacity: 1; transform: none; } }
+    @keyframes sheet-in { from { transform: translateY(30px); opacity: .4; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    :root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before { animation: none !important; transition: none !important; }
+    @media (max-width: 650px) { .preview { flex-direction: column; align-items: start; } aside { width: 100%; max-width: 360px; grid-template-columns: 1fr 1fr; align-items: center; } output { grid-column: 1/-1; } }
+
+    .scroll { position: absolute; inset: 0 0 104px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scroll-behavior: smooth; }
+    .content { padding: 52px 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+    .project-head { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; }
+    .project-art { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; flex: none; overflow: hidden; color: #15171a; background: #a3e635; }
+    .project-art > .glyph { width: 26px; height: 26px; }
+    .project-art img { width: 100%; height: 100%; object-fit: cover; }
+    .project-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .project-title h2 { margin: 0 118px 0 0; font-size: 24px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; }
+    .repo { width: 100%; font: 12px/1.4 'Geist Mono',monospace; color: #9b9fa6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+    .repo b { font-weight: 400; color: #c8cbd0; }
+    .head-actions { position: absolute; right: -8px; top: 0; display: flex; }
+    .head-actions button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #c8cbd0; }
+    .status-bar { z-index: 2; pointer-events: none; }
+    .compact { position: absolute; z-index: 2; top: 0; left: 0; right: 0; min-height: 96px; padding: 46px 20px 10px; background: #0e0f11; border-bottom: 1px solid #24272c; }
+    .compact .project-head { min-height: 40px; gap: 10px; }
+    .compact .project-art { width: 32px; height: 32px; border-radius: 10px; }
+    .compact .project-art .glyph { width: 17px; height: 17px; }
+    .compact .project-title h2 { font-size: 20px; display: flex; gap: 8px; align-items: center; }
+    .compact .project-title h2 > .glyph { width: 15px; height: 15px; color: #a3e635; }
+    .live { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 13px; border: 1px solid #24272c; border-radius: 999px; font: 12px 'Geist Mono',monospace; color: #c8cbd0; text-align: left; }
+    .live > span { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }
+    .live .glyph { width: 13px; height: 13px; color: #a3e635; }
+    .live .who { color: #a3e635; flex: none; }
+    .live .step { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .live.running .step { animation: tick 3.2s ease-in-out infinite; }
+    .live.offline { color: #9b9fa6; }
+    .presence-dot { width: 7px; height: 7px; border-radius: 50%; background: #a3e635; flex: none; }
+    .offline .presence-dot { background: transparent; box-shadow: inset 0 0 0 1.5px #6e737b; }
+    .pages { display: flex; gap: 4px; flex: none; }
+    .pages i { width: 5px; height: 5px; border-radius: 50%; background: #33373e; }
+    .pages .on { background: #a3e635; }
+    .composer { border: 1px solid #2c3036; border-radius: 999px; padding: 4px 5px 4px 18px; background: #16181b; display: flex; align-items: center; gap: 8px; min-height: 50px; transition: border-radius 220ms; }
+    .composer .prompt { color: #a3e635; font-family: 'Geist Mono',monospace; }
+    .composer textarea { display: block; resize: none; background: transparent; border: 0; outline: none; padding: 8px 0; width: 100%; height: 40px; min-width: 0; color: #f1f2f3; font: 16px/24px Geist,sans-serif; }
+    .composer textarea::placeholder { color: #6e737b; }
+    .drop-button { display: flex; align-items: center; gap: 6px; padding: 0 12px; height: 40px; border: 1px solid #2c3036; border-radius: 999px; font-size: 14px; font-weight: 600; color: #6e737b; background: #1c1f23; flex: none; }
+    .drop-button .glyph { width: 16px; height: 16px; }
+    .drop-button:not(:disabled) { background: #a3e635; border-color: #a3e635; color: #0e0f11; }
+    .composer.focused { display: block; border-radius: 0; background: none; padding: 0; border: 0; }
+    .composer.focused .prompt { display: none; }
+    .composer.focused textarea { font-size: 24px; line-height: 31px; min-height: 80px; max-height: 186px; }
+    .composer-tools { display: none; align-items: center; gap: 10px; margin-top: 8px; }
+    .composer.focused .composer-tools { display: flex; }
+    .composer.focused > .drop-button { display: none; }
+    .composer-tools > span { font: 12px 'Geist Mono',monospace; color: #9b9fa6; }
+    .composer-tools .drop-button { margin-left: auto; }
+    .round { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #33373e; background: #1c1f23; flex: none; }
+    .composer-picture { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+    .composer-picture img { max-width: 160px; max-height: 100px; border-radius: 12px; display: block; }
+    .selection-tools { display: flex; gap: 8px; padding: 4px 0; }
+    .selection-tools button { min-height: 32px; padding: 0 10px; background: #23262b; border-radius: 999px; font-size: 13px; }
+    .kind-it { display: flex; flex-direction: column; gap: 7px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 36px; }
+    .view-button { display: flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 8px 0 11px; border-radius: 999px; background: #1c1f23; border: 1px solid #33373e; font-size: 14px; }
+    .view-button .glyph { width: 16px; height: 16px; }
+    .view-button .glyph:last-child { width: 14px; height: 14px; color: #9b9fa6; }
+    .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
+    .filter-chips button { min-height: 36px; display: flex; align-items: center; gap: 5px; font-size: 13px; padding: 0 9px 0 10px; border-radius: 999px; background: #1c1f23; border: 1px solid #33373e; }
+    .filter-chips .glyph { width: 12px; height: 12px; }
+    .funnel { position: relative; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #1c1f23; border: 1px solid #33373e; margin-left: auto; }
+    .funnel .glyph { width: 16px; height: 16px; }
+    .funnel .count { position: absolute; top: -4px; right: -4px; min-width: 18px; padding: 0 5px; height: 18px; display: grid; place-items: center; border-radius: 999px; background: #a3e635; color: #0e0f11; font: 600 11px 'Geist Mono',monospace; }
+    .stack { display: flex; flex-direction: column; gap: 6px; }
+    .section-head { width: 100%; display: flex; align-items: center; gap: 9px; min-height: 38px; font-size: 15px; font-weight: 600; text-align: left; }
+    .section-head > .glyph { width: 15px; height: 15px; }
+    .section-head .count { font: 12px 'Geist Mono',monospace; color: #9b9fa6; }
+    .section-head .chevron { margin-left: auto; display: flex; color: #9b9fa6; }
+    .section-head .chevron .glyph { width: 15px; height: 15px; transition: transform 160ms; }
+    .section-head[aria-expanded="false"] .chevron .glyph { transform: rotate(-90deg); }
+    .section-head.need { color: #fbbf24; }
+    .section-head.running > .glyph, .section-head.returned > .glyph { color: #a3e635; }
+    .rows { display: grid; grid-template-rows: 1fr; }
+    .rows.entering { animation: row-in 240ms ease-out; }
+    .brief-row { position: relative; width: 100%; display: grid; grid-template-columns: 24px minmax(0,1fr) auto; column-gap: 10px; padding: 11px 10px 12px 6px; border-radius: 14px; text-align: left; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    .brief-row > .gutter { padding-top: 2px; color: #9b9fa6; }
+    .gutter .glyph { width: 18px; height: 18px; }
+    .brief-text { min-width: 0; display: flex; flex-direction: column; }
+    .brief-title { font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 21px; }
+    .brief-meta { font: 12px/17px 'Geist Mono',monospace; color: #9b9fa6; margin-top: 3px; }
+    .brief-meta .agent { color: #a3e635; }
+    .brief-meta .glyph { width: 11px; height: 11px; vertical-align: -1px; margin-right: 3px; }
+    .question { font: 12.5px/1.45 'Geist Mono',monospace; color: #fbbf24; margin-top: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .choices-pill { width: fit-content; min-height: 32px; padding: 0 9px 0 12px; border-radius: 999px; border: 1px solid #fbbf2480; color: #fbbf24; display: flex; gap: 6px; align-items: center; font-size: 13.5px; margin-top: 10px; }
+    .choices-pill .glyph { width: 14px; height: 14px; }
+    .tail { font: 11.5px/16px 'Geist Mono',monospace; color: #9b9fa6; margin-top: 5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .sweep { position: absolute; bottom: 2px; left: 40px; right: 10px; height: 2px; border-radius: 2px; background: #1c1f23; overflow: hidden; }
+    .sweep i { position: absolute; top: 0; bottom: 0; width: 40%; left: -40%; background: linear-gradient(90deg,transparent,#a3e635,transparent); animation: sweep 1.8s ease-in-out infinite; }
+    .sweep.paused i { animation: none; width: 100%; left: 0; background: repeating-linear-gradient(90deg,#33373e 0 6px,transparent 6px 10px); }
+    .right { padding-top: 1px; display: flex; align-items: start; color: #9b9fa6; }
+    .debrief { font: 600 12px 'Geist Mono',monospace; border-radius: 999px; padding: 4px 10px; background: #a3e635; color: #0e0f11; }
+    .thumb { width: 40px; height: 40px; border-radius: 9px; background: repeating-linear-gradient(135deg,#2e3238 0 6px,#262a2f 6px 12px); object-fit: cover; }
+    .finished { width: 100%; display: flex; align-items: center; gap: 9px; min-height: 54px; color: #9b9fa6; text-align: left; }
+    .finished > .glyph { width: 15px; height: 15px; }
+    .finished > span { display: flex; flex-direction: column; gap: 3px; }
+    .finished b { font-size: 15px; font-weight: 600; }
+    .finished small { font: 11.5px 'Geist Mono',monospace; color: #6e737b; }
+    .finished > .glyph:last-child { margin-left: auto; }
+    .subheading { display: flex; align-items: center; gap: 7px; font: 12px 'Geist Mono',monospace; color: #9b9fa6; min-height: 30px; padding: 8px 6px 2px; }
+    .brief-row.done .brief-title { color: #c8cbd0; }
+    .brief-row.parked .brief-title { color: #9b9fa6; }
+    .brief-row.archive .brief-title { color: #6e737b; }
+    .brief-row.parked .gutter, .brief-row.archive .gutter { opacity: .6; }
+    .brief-row.held, .brief-row.new { background: #16181b; clip-path: polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%); }
+    .brief-row.held::after, .brief-row.new::after { content: ''; position: absolute; right: 0; top: 0; width: 20px; height: 20px; border-bottom-left-radius: 14px; background: #2e3238; clip-path: polygon(0 0,100% 100%,0 100%); }
+    .held-check { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: #a3e635; color: #0e0f11; animation: pick 120ms ease-out; }
+    .held-check .glyph { width: 14px; height: 14px; }
+    .holdbar { position: absolute; z-index: 2; bottom: 30px; left: 20px; right: 20px; height: 56px; display: flex; gap: 6px; align-items: center; padding: 0 7px; border: 1px solid #33373e; border-radius: 999px; background: #1c1f23; animation: sheet-in 200ms ease-out; }
+    .holdbar button { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #2e3238; }
+    .holdbar .held-count { display: flex; gap: 4px; width: auto; padding: 0 9px; font: 14px 'Geist Mono',monospace; }
+    .holdbar .glyph { width: 18px; height: 18px; }
+    .nav .action { background: #2e3238; box-shadow: none; color: #f1f2f3; }
+    .nothing { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; padding: 55px 8px; color: #c8cbd0; }
+    .nothing b { font-size: 18px; font-weight: 500; }
+    .nothing span { font: 13px/1.5 'Geist Mono',monospace; color: #9b9fa6; }
+    .nothing button { font-size: 14px; color: #a3e635; padding: 8px; }
+    .day { position: relative; padding-left: 22px; }
+    .day::before { content: ''; position: absolute; left: 8px; top: 14px; bottom: -15px; width: 1.5px; background: #2c3036; }
+    .day:last-child::before { bottom: 25px; }
+    .day h3 { position: relative; margin: 0; min-height: 36px; display: flex; align-items: center; font: 13px 'Geist Mono',monospace; color: #c8cbd0; }
+    .day h3::before { content: ''; position: absolute; left: -19px; top: 13px; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid #9b9fa6; background: #0e0f11; }
+    .day .brief-row::before { content: ''; position: absolute; left: -17px; top: 20px; width: 6px; height: 6px; border-radius: 50%; background: var(--state-color); }
+    .popover { position: absolute; left: 20px; width: 236px; z-index: 3; background: #1c1f23; border: 1px solid #33373e; border-radius: 20px; padding: 6px; box-shadow: 0 18px 40px #0008; animation: sheet-in 160ms ease-out; }
+    .popover button { width: 100%; min-height: 46px; padding: 0 12px; border-radius: 14px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 16px; }
+    .popover button .glyph:last-child:not(:first-child) { margin-left: auto; }
+    .popover p { margin: 4px 0 0; border-top: 1px solid #2c3036; padding: 8px 12px 6px; font: 11.5px/1.5 'Geist Mono',monospace; color: #6e737b; }
+    .answer-sheet { top: 60px; display: flex; flex-direction: column; overflow: hidden; padding-bottom: 20px; }
+    .answer-sheet h2 { font-size: 17px; }
+    .answer-question { font: 13px/1.5 'Geist Mono',monospace; color: #fbbf24; margin: 3px 6px 8px; }
+    .answer-options { flex: 1; min-height: 50px; overflow-y: auto; padding: 2px; scrollbar-width: thin; }
+    .answer-choice { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 12px 13px 10px; border-radius: 16px; width: 100%; text-align: left; font-size: 15px; line-height: 1.4; color: #c8cbd0; margin-bottom: 2px; }
+    .answer-choice .number { width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid #4a4f57; display: grid; place-items: center; font: 500 12px 'Geist Mono',monospace; }
+    .answer-choice[aria-checked="true"] { background: #2e3238; box-shadow: inset 0 0 0 1.5px #a3e63573; color: #f1f2f3; }
+    .answer-choice[aria-checked="true"] .number { background: #a3e635; border-color: #a3e635; color: #0e0f11; }
+    .answer-choice b { font-weight: 600; color: #f1f2f3; }
+    .answer-note { display: flex; flex-direction: column; min-height: 52px; border-radius: 16px; border: 1px solid #2c3036; background: #0e0f11; padding: 9px 14px 11px; margin-top: 8px; }
+    .answer-note:focus-within { border-color: #a3e63999; }
+    .answer-note label { font: 11px 'Geist Mono',monospace; color: #9b9fa6; }
+    .answer-note textarea { background: transparent; border: 0; resize: none; outline: none; font: 15px/1.4 Geist,sans-serif; height: 24px; min-height: 24px; max-height: 110px; padding: 0; }
+    .answer-note textarea::placeholder { color: #6e737b; }
+    .answer-actions { display: flex; gap: 10px; margin-top: 10px; flex: none; }
+    .answer-actions button { flex: 1; min-width: 0; padding: 8px 12px; }
+    .answer-actions .go { margin: 0; }
+    .answer-actions .wave { border: 1px solid #33373e; border-radius: 999px; font-size: 15px; color: #c8cbd0; }
+    .overlay.note-keyboard .sheet { bottom: 290px; left: 10px; right: 10px; border: 1px solid #2c3036; border-radius: 22px; max-height: none; }
+    .overlay.note-keyboard .keyboard { display: flex; }
+    .keyboard { z-index: 1; }
+    .overlay .keyboard { z-index: 0; }
+    .keyboard-up .scroll { bottom: 290px; }
+    .keyboard-up .nav, .keyboard-up .holdbar { transform: translateY(320px); visibility: hidden; }
+    .stage > .keyboard { display: flex; }
+    .nav { transition: transform 200ms; }
+    .spread { display: flex; gap: 3px; height: 14px; margin: 4px 6px 10px; }
+    .spread i { border-radius: 4px; min-width: 2px; }
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; padding: 0 6px; font: 12px 'Geist Mono',monospace; color: #c8cbd0; }
+    .legend span { display: flex; align-items: center; gap: 7px; }
+    .legend i { width: 8px; height: 8px; border-radius: 3px; }
+    .figures { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px 10px; padding: 4px 6px 8px; }
+    .figures span { display: flex; flex-direction: column; gap: 2px; }
+    .figures b { font-size: 24px; font-weight: 600; }
+    .figures small { font: 11px 'Geist Mono',monospace; color: #9b9fa6; }
+    .large .project-title h2 { font-size: 28px; }
+    .large .project-head { min-height: 65px; align-items: start; }
+    .large .repo { white-space: normal; overflow-wrap: anywhere; }
+    .large .brief-title { font-size: 20px; white-space: normal; line-height: 1.25; }
+    .large .brief-meta, .large .tail { white-space: normal; }
+    .large .section-head { font-size: 18px; min-height: 44px; }
+    .large .answer-choice, .large .answer-note textarea { font-size: 18px; }
+    .large .answer-sheet h2 { font-size: 20px; }
+    .large .answer-question { font-size: 15px; }
+    .large .chip { font-size: 17px; }
+    .spin { animation: spin 1.1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes tick { 0% { opacity: 0; transform: translateY(5px); } 10%,88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-5px); } }
+    @keyframes sweep { to { left: 100%; } }
+    @keyframes row-in { from { opacity: .3; transform: translateY(18px); } }
+    @keyframes pick { from { transform: rotateY(90deg); } }
+    :root[data-motion="reduced"] .scroll { scroll-behavior: auto; }
+        .answer-pager { position: absolute; right: 26px; top: 29px; font: 12px 'Geist Mono',monospace; color: #9b9fa6; }
+    .answer-sheet:has(.answer-pager) h2 { padding-right: 62px; }
+    .answer-actions .wave { flex: none; min-width: 86px; }
+    .crop-panel { position: absolute; inset: 0; z-index: 5; background: #0b0c0e; }
+    .crop-close { position: absolute; left: 18px; top: 52px; width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: #1c1f23; }
+    .crop-viewport { position: absolute; left: 30px; right: 30px; top: 110px; height: 300px; overflow: hidden; border-radius: 6px; background: #131417; }
+    .crop-viewport > img { position: absolute; max-width: none; pointer-events: none; user-select: none; }
+    .crop-window { position: absolute; box-sizing: content-box; border: 2px solid #f1f2f3; box-shadow: 0 0 0 999px rgb(11 12 14 / 72%); touch-action: none; cursor: move; }
+    .crop-grid { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right,transparent calc(33.333% - .5px),#f1f2f359 calc(33.333% - .5px),#f1f2f359 calc(33.333% + .5px),transparent calc(33.333% + .5px),transparent calc(66.666% - .5px),#f1f2f359 calc(66.666% - .5px),#f1f2f359 calc(66.666% + .5px),transparent calc(66.666% + .5px)),linear-gradient(to bottom,transparent calc(33.333% - .5px),#f1f2f359 calc(33.333% - .5px),#f1f2f359 calc(33.333% + .5px),transparent calc(33.333% + .5px),transparent calc(66.666% - .5px),#f1f2f359 calc(66.666% - .5px),#f1f2f359 calc(66.666% + .5px),transparent calc(66.666% + .5px)); }
+    .crop-handle { position: absolute; width: 44px; height: 44px; padding: 0; border: 0; background: none; touch-action: none; }
+    .crop-handle::after { content: ''; position: absolute; width: 18px; height: 18px; border: 0 solid #f1f2f3; }
+    .crop-handle[data-corner="nw"] { left: -24px; top: -24px; cursor: nwse-resize; }
+    .crop-handle[data-corner="ne"] { right: -24px; top: -24px; cursor: nesw-resize; }
+    .crop-handle[data-corner="sw"] { left: -24px; bottom: -24px; cursor: nesw-resize; }
+    .crop-handle[data-corner="se"] { right: -24px; bottom: -24px; cursor: nwse-resize; }
+    .crop-handle[data-corner="nw"]::after { right: 0; bottom: 0; border-top-width: 4px; border-left-width: 4px; }
+    .crop-handle[data-corner="ne"]::after { left: 0; bottom: 0; border-top-width: 4px; border-right-width: 4px; }
+    .crop-handle[data-corner="sw"]::after { right: 0; top: 0; border-bottom-width: 4px; border-left-width: 4px; }
+    .crop-handle[data-corner="se"]::after { left: 0; top: 0; border-bottom-width: 4px; border-right-width: 4px; }
+    .crop-presets { position: absolute; left: 16px; right: 16px; top: 432px; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+    .crop-presets button { min-height: 32px; padding: 0 12px; border: 1px solid #33373e; border-radius: 999px; background: #1c1f23; color: #c8cbd0; font-size: 14px; }
+    .crop-presets button[aria-pressed="true"] { background: #2e3238; color: #f1f2f3; box-shadow: inset 0 0 0 1.5px #a3e63573; }
+    .crop-presets .crop-icon { padding-inline: 10px; display: grid; place-items: center; }
+    .crop-presets .glyph { width: 16px; height: 16px; }
+    .crop-apply { position: absolute; top: 520px; left: 20px; right: 20px; min-height: 50px; border: 0; border-radius: 999px; background: #a3e635; color: #0e0f11; font-size: 17px; font-weight: 600; }
+    .crop-apply:disabled { opacity: .42; }
+
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="i-p-cap" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"></path><path d="M6.5 11.5V16c3 2.5 8 2.5 11 0v-4.5M21.5 9.5V14"></path></symbol>
+<symbol id="i-p-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5M12 12v9"></path></symbol>
+<symbol id="i-p-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"></path></symbol>
+<symbol id="i-p-house" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20H4z"></path><path d="M10 20v-5h4v5"></path></symbol>
+<symbol id="i-p-layers" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"></path><path d="M4 12l8 4 8-4M4 16l8 4 8-4"></path></symbol>
+<symbol id="i-p-lidar" viewBox="0 0 24 24"><path d="M12 20L5 6M12 20l7-14M12 20V5"></path><circle cx="12" cy="20" r="1"></circle></symbol>
+<symbol id="i-p-note" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4M9 12h6M9 16h4"></path></symbol>
+<symbol id="i-p-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"></path></symbol>
+<symbol id="i-p-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><path d="M12 12l6-6"></path></symbol>
+<symbol id="i-p-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="13" width="16" height="7" rx="2"></rect><path d="M8 7.5h.01M8 16.5h.01"></path></symbol>
+<symbol id="i-p-sigma" viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"></path></symbol>
+<symbol id="i-p-sonar" viewBox="0 0 24 24"><path d="M4.5 9a10.5 10.5 0 0 1 15 0M7.8 12.4a6 6 0 0 1 8.4 0"></path><circle cx="12" cy="16.5" r="1.6"></circle></symbol>
+<symbol id="i-p-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"></path><path d="M18 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"></path></symbol>
+<symbol id="i-p-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></symbol>
+<symbol id="i-p-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3.5"></rect><path d="M7.5 10l2.5 2-2.5 2M12.5 15h4"></path></symbol>
+<symbol id="i-fopen" viewBox="0 0 24 24"><path d="M3 8V7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v1"></path><path d="M3.5 19l2.2-8h16l-2.2 8z"></path></symbol>
+<symbol id="i-mnorm" viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M10 18h7"></path><path d="M6 9v9h2M6 12h2"></path></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5"></rect><path d="M9 20h6M12 16v4"></path></symbol>
+<symbol id="i-dump" viewBox="0 0 24 24"><path d="M3 13h5l1.5 2h5L16 13h5v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 3v8M8.5 7.5L12 11l3.5-3.5"></path></symbol>
+<symbol id="i-proj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol>
+<symbol id="i-today" viewBox="0 0 24 24"><path d="M3 13l2.2-6.6A2 2 0 0 1 7.1 5h9.8a2 2 0 0 1 1.9 1.4L21 13v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M3 13h5l1.5 2h5L16 13h5"></path></symbol>
+<symbol id="i-chats" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="M20.5 16l-5-5L6 19"></path></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></symbol>
+<symbol id="i-chevl" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2.5V18h15.5"></path><path d="M2.5 6H18v15.5"></path></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v4.5M8 3.5h8l-1 6 3 3.5H6l3-3.5z"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+<symbol id="i-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></symbol>
+<symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M3 3l18 18"></path><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.6M14.5 10.6A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4.5-2.8M10 5.1A15 15 0 0 1 22 9.5"></path><path d="M12 20h.01"></path></symbol>
+<symbol id="i-later" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+<symbol id="i-arcs" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"></path></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7.5l8 5.5 8-5.5"></path></symbol>
+<symbol id="i-k-glitch" viewBox="0 0 24 24"><path d="M3 12h4.5l2-5 4 10 2-5H21"></path></symbol>
+<symbol id="i-k-removal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M8 12h8"></path></symbol>
+<symbol id="i-k-idea" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"></path><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"></path></symbol>
+<symbol id="i-k-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"></path></symbol>
+<symbol id="i-k-research" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol>
+<symbol id="i-k-copy" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"></path></symbol>
+<symbol id="i-k-design" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"></circle><rect x="12" y="12" width="8" height="8" rx="2"></rect></symbol>
+<symbol id="i-chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></symbol>
+<symbol id="i-copyi" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"></rect><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"></path></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6"></path><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5h6V7"></path></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"></path></symbol>
+<symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.4V19l-3.6-1.8v-4.8z"></path></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M10 13h6M13.5 10.5L16 13l-2.5 2.5"></path></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2"></circle><circle cx="6" cy="18.5" r="2"></circle><circle cx="18" cy="8" r="2"></circle><path d="M6 7.5v9M18 10c0 4-6 3-11 6.5"></path></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+<symbol id="i-newproj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 10v6M9 13h6"></path></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.5 3"></circle></symbol>
+<symbol id="i-circ" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"></circle></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4.5" rx="1.5"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"></path></symbol>
+<symbol id="i-imp-hi" viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"></path></symbol>
+<symbol id="i-imp-lo" viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5L12 18l5.5-5.5"></path></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.2-8.2a3.4 3.4 0 0 1 4.8 4.8l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"></path></symbol>
+<symbol id="i-v-state" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h14"></path></symbol>
+<symbol id="i-v-kind" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><circle cx="16.5" cy="7.5" r="3.5"></circle><path d="M4.5 20l3-5.5 3 5.5z"></path><path d="M14 14l5 5M19 14l-5 5"></path></symbol>
+<symbol id="i-v-days" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></symbol>
+<symbol id="i-v-board" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"></rect><path d="M9.3 4v16M14.7 4v16"></path></symbol>
+<symbol id="i-v-back" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4M9 13.5l2 2 4-4"></path></symbol>
+<symbol id="i-park" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M10 9v6M14 9v6"></path></symbol>
+<symbol id="i-fig" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"></path></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 8L5 12l5 4"></path><path d="M5 12h9a5 5 0 0 1 5 5v1"></path></symbol>
+<symbol id="i-state" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"></circle><circle cx="17" cy="17" r="3"></circle><path d="M10 7h4a3 3 0 0 1 3 3v4M7 10v4a3 3 0 0 0 3 3h4"></path></symbol>
+</svg>
+  <main>
+    <header><span class="reference">δ302–303</span><h1>project · briefs</h1></header>
+    <div class="preview">
+      <section class="stage" id="stage" aria-label="Project and brief stack preview">
+        <div id="screen">
+          <div class="scroll" id="scroll"><div class="content">
+            <div class="project-head" id="project-head"></div>
+            <button class="live" id="live" aria-label="Agent activity. Jump to on it"><span id="live-content" aria-live="polite" aria-atomic="true"></span></button>
+            <div id="composer-region">
+              <div class="selection-tools" id="selection-tools" role="toolbar" aria-label="Text selection" hidden><button data-format="bold"><b>bold</b></button><button data-format="italic"><i>italic</i></button><button id="copy-selection">copy</button></div>
+              <div class="composer" id="composer"><span class="prompt">›</span><textarea id="draft" aria-label="Drop into brief" rows="1" placeholder="drop into brief…"></textarea><button class="drop-button" data-drop disabled></button><div class="composer-picture" id="composer-picture" hidden><button id="edit-picture" aria-label="Crop attached picture"><img id="draft-picture" alt="Attached picture"></button><button class="round" id="remove-picture" aria-label="Remove picture"></button></div><div class="composer-tools"><button class="round" id="add-picture" aria-label="Add picture"></button><span>return · new note</span><button class="drop-button" data-drop disabled></button></div></div>
+              <div class="kind-it" id="kind-it" hidden><span class="label">kind it</span><div class="chips" id="draft-kinds"></div></div>
+            </div>
+            <div class="controls" id="controls"><button class="view-button" id="view" aria-haspopup="menu" aria-expanded="false"></button><div class="filter-chips" id="filter-chips"></div><button class="funnel" id="funnel" aria-label="Filters, none active"></button></div>
+            <div class="stack" id="stack"></div>
+          </div></div>
+          <div class="compact" id="compact" hidden><div class="project-head" id="compact-head"></div></div>
+          <div class="status-bar" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>
+          <nav class="nav" id="nav" aria-label="Main navigation"><button class="action" id="back" aria-label="Back to projects"></button><div class="nav-middle"><button data-nav="dump" aria-label="Dump"></button><button data-nav="proj" aria-label="Projects" aria-current="page"></button><button data-nav="today" aria-label="Inbox"></button><button data-nav="chats" aria-label="Chats"></button></div><button class="desk" data-nav="desk" aria-label="Desk"></button></nav>
+          <div class="holdbar" id="holdbar" role="toolbar" aria-label="Held briefs" hidden><button class="held-count" id="release-held" aria-label="Let go of held briefs"></button><button data-hold="send" aria-label="Send held briefs to agent"></button><button data-hold="state" aria-label="Set state of held briefs"></button><button data-hold="move" aria-label="Move held briefs"></button><button data-hold="copy" aria-label="Copy held briefs"></button><button data-hold="drop" aria-label="Drop held briefs"></button></div>
+        </div>
+        <div class="popover" id="view-menu" role="menu" aria-label="Project view" hidden></div>
+        <div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button id="undo">undo</button></div>
+        <div class="keyboard" id="keyboard" aria-hidden="true" hidden></div>
+        <div class="overlay" id="overlay" hidden><div class="keyboard" id="answer-keyboard" aria-hidden="true"></div><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></section></div>
+        <input type="file" id="image-file" accept="image/*" hidden>
+        <div class="crop-panel" id="crop-panel" role="dialog" aria-modal="true" aria-label="Crop picture" hidden><button class="crop-close" id="cancel-crop" aria-label="Cancel crop"></button><div class="crop-viewport" id="crop-viewport"><img id="crop-image" alt="Original picture"><div class="crop-window" id="crop-window" tabindex="0" aria-label="Move crop with arrow keys"><span class="crop-grid" aria-hidden="true"></span><button class="crop-handle" data-corner="nw" aria-label="Resize crop from top left"></button><button class="crop-handle" data-corner="ne" aria-label="Resize crop from top right"></button><button class="crop-handle" data-corner="sw" aria-label="Resize crop from bottom left"></button><button class="crop-handle" data-corner="se" aria-label="Resize crop from bottom right"></button></div></div><div class="crop-presets" id="ratios"><button class="crop-icon" id="portrait" aria-label="Turn crop to portrait" aria-pressed="false" title="Swap portrait / landscape"></button><button class="crop-icon" id="rotate-left" aria-label="Rotate image left 90 degrees" title="Rotate left"></button><button class="crop-icon" id="rotate-right" aria-label="Rotate image right 90 degrees" title="Rotate right"></button></div><button class="crop-apply" id="apply-crop" disabled>use it</button></div>
+      </section>
+      <aside>
+        <label for="scenario">live scenario</label><select id="scenario"><option value="active">Agents running</option><option value="offline">PC offline</option><option value="idle">PC ready · idle</option><option value="quiet">Quiet project</option><option value="two">Two agents ask</option><option value="empty">Empty project</option></select>
+        <label for="text-size">text size</label><select id="text-size"><option value="normal">Normal</option><option value="large">Large</option></select>
+        <label for="motion">preview motion</label><select id="motion"><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select>
+        <output id="status" aria-live="polite"></output>
+      </aside>
+    </div>
+  </main>
+  <script src="./answer-sheet.js"></script>
+  <script>
+    const byId = id => document.getElementById(id);
+    const icon = (name, extra = '') => `<svg class="glyph ${extra}" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-${name}"></use></svg>`;
+    const escapeText = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    const kindOrder = ['glitch','removal','idea','question','research','copy','design'];
+    const states = ['needs you','on it','back','up next','done','parked','archive'];
+    const stateIcons = { 'needs you': 'fail', 'on it': 'arcs', back: 'v-back', 'up next': 'circ', done: 'check', parked: 'park', archive: 'archive' };
+    const stateColors = { 'needs you': '#fbbf24', 'on it': '#a3e635', back: '#a3e635', 'up next': '#9b9fa6', done: '#c8cbd0', parked: '#6e737b', archive: '#4a4f57' };
+    const authChoices = [
+      ['google first.', 'most of your testers already sign in with google, and the provider is one block in the auth config; github can follow the same route later.'],
+      ['github first.', 'brief is a dev tool, so github fits who uses it, and the same token can link repos to projects later on.'],
+      ['both at once.', 'they share the callback route and the session code, so the second one is about an hour more.'],
+      ['email only for now.', 'leave oauth until the database move, so you set up providers once, on the new server.']
+    ];
+    function brief(id,title,kind,status,extra = {}) { return { id,title,kind,status,age:'yesterday',day:'yesterday', ...extra }; }
+    const sourceBriefs = [
+      brief('auth','which auth provider?','question','needs you',{ agent:'claude', age:'2h', day:'mon 12 oct', question:'which provider should sign-in support first? i can wire one now and the other later.', choices:authChoices }),
+      brief('redirect','fix the redirect loop','glitch','on it',{ agent:'claude', age:'2m', day:'today', priority:'high', step:'editing src/routes/auth.ts' }),
+      brief('rail','rail icons at 20 px','design','on it',{ agent:'codex', age:'14m', day:'today', step:'resizing 14 icons in src/ui/rail' }),
+      brief('share','share sheet loses the kind','glitch','back',{ agent:'claude', age:'back 5m ago', day:'today', unread:true }),
+      brief('splash','new splash colour','design','up next',{ age:'40m', day:'today', notes:2, picture:'source' }),
+      brief('swipe','swipe between projects','idea','up next',{ notes:3 }),
+      brief('tray','a tray for briefs on desktop','idea','up next',{ age:'3h', day:'today' }),
+      brief('copy','onboarding copy, shorter','copy','up next'),
+      brief('stats','drop the stats tab','removal','up next'),
+      brief('research','how others do share sheets','research','up next',{ age:'2d', day:'mon 12 oct', priority:'low' }),
+      brief('cosmic','cosmic colour for the hub','design','done',{ age:'1d' }),
+      brief('android','login loops on android','glitch','done',{ age:'3d',day:'mon 12 oct' }),
+      brief('theme','a light theme','idea','parked',{ age:'4d',day:'mon 12 oct' }),
+      brief('tagline','old tagline, too long','copy','archive',{ age:'3w',day:'mon 12 oct' })
+    ];
+    const state = {
+      project:{ id:'brief', name:'brief', color:'#a3e635', glyph:'term', shelf:'apps', path:'~/dev/brief', remote:'github.com/MichalDakowicz/brief', pin:true },
+      rows: structuredClone(sourceBriefs), held:new Set(), filters:{ kinds:new Set(), states:new Set(), agents:new Set() },
+      view:'state', folds:new Set(), finished:false, scenario:'active', liveIndex:0, draftKind:'idea', kindManual:false,
+      draftPicture:{ picture:null, pictureSource:null, pictureCrop:null }, appearanceTarget:'project', answer:null, sheet:null, newId:null,
+      sendMode:'one', sendAgent:'claude', moveTarget:'to brief', inbox:[], moved:[], archivedOffsets:{done:10,parked:1,archive:4}
+    };
+    if (new URLSearchParams(location.search).get('from') === 'search') {
+      try {
+        const linked = JSON.parse(sessionStorage.getItem('search-preview-project') || 'null');
+        if (linked?.project) {
+          const p = linked.project;
+          state.project = {...state.project,id:p.name,name:p.name,color:p.color,glyph:p.name === 'solar' ? 'sun' : 'term',path:'',remote:'',pin:false};
+          state.rows = linked.rows.map(row => brief(row.id,row.title,row.kind,row.status,row));
+          state.archivedOffsets = {done:0,parked:0,archive:0};
+        }
+      } catch {}
+    }
+    let returnFocus, toastTimer, undoAction, holdTimer, holdGesture, suppressClick = false;
+    function selected() { return state.appearanceTarget === 'draft' ? state.draftPicture : state.project; }
+    function remember() {
+      try { localStorage.setItem('r32-view-' + state.project.id,JSON.stringify({ view:state.view, folds:[...state.folds], finished:state.finished })); } catch {}
+    }
+    function recall() {
+      state.view = 'state'; state.folds.clear(); state.finished = false;
+      try { const saved = JSON.parse(localStorage.getItem('r32-view-' + state.project.id) || '{}'); if (['state','kind','days'].includes(saved.view)) state.view = saved.view; state.folds = new Set(saved.folds || []); state.finished = !!saved.finished; } catch {}
+    }
+    function projectArt() { const p = state.project; return `<span class="project-art" style="background:${p.color}">${p.picture ? `<img src="${p.picture}" alt="">` : icon('p-' + p.glyph)}</span>`; }
+    function renderHead() {
+      const p = state.project;
+      const actions = `<div class="head-actions"><button data-search-briefs aria-label="Search in ${escapeText(p.name)}">${icon('k-research')}</button><button data-copy-prompt aria-label="Copy project prompt">${icon('copyi')}</button><button data-project-more aria-label="More project actions">${icon('more')}</button></div>`;
+      byId('project-head').innerHTML = projectArt() + `<div class="project-title"><h2>${escapeText(p.name)}</h2><button class="repo" data-repo aria-label="Edit repo and path">${p.remote || p.path ? `<b>${escapeText(p.remote.replace(/^.*github.com\//,''))}</b>${p.path ? ' · ' + escapeText(p.path) : ''}` : 'no repo yet · add repo &amp; path'}</button></div>` + actions;
+      byId('compact-head').innerHTML = projectArt() + `<div class="project-title"><h2>${escapeText(p.name)}${runningRows().length ? icon('arcs','spin') : ''}</h2></div>` + actions;
+      byId('draft').placeholder = 'drop into ' + p.name + '…'; byId('draft').setAttribute('aria-label','Drop into ' + p.name);
+    }
+    function runningRows() { return state.rows.filter(item => item.status === 'on it'); }
+    function offline() { return state.scenario === 'offline'; }
+    function renderLive() {
+      const rows = runningRows(), item = rows[state.liveIndex % (rows.length || 1)];
+      byId('live').classList.toggle('running',!!item && !offline()); byId('live').classList.toggle('offline',offline());
+      let html;
+      if (offline()) html = '<span class="presence-dot"></span><span class="step">michu-pc is offline · sends wait for it</span>';
+      else if (!item) html = '<span class="presence-dot"></span><span class="step">michu-pc ready · nothing running</span>';
+      else html = `${icon('arcs','spin')}<span class="who">${escapeText(item.agent)}</span><span class="step">${escapeText(item.step || 'reading the brief')}</span><span class="pages">${rows.map((_,index) => `<i class="${index === state.liveIndex % rows.length ? 'on' : ''}"></i>`).join('')}</span>`;
+      if (byId('live-content').innerHTML !== html) byId('live-content').innerHTML = html;
+    }
+    function activeFilters() { return Object.entries(state.filters).flatMap(([group,values]) => [...values].map(value => ({group,value}))); }
+    function filteredRows() { return state.rows.filter(item => (!state.filters.kinds.size || state.filters.kinds.has(item.kind)) && (!state.filters.states.size || state.filters.states.has(item.status)) && (!state.filters.agents.size || state.filters.agents.has(item.agent))); }
+    function countFor(status, rows) {
+      const count = rows.filter(item => item.status === status).length;
+      return count + (!activeFilters().length ? state.archivedOffsets[status] || 0 : 0);
+    }
+    function rowMarkup(item) {
+      const held = state.held.has(item.id), isRunning = item.status === 'on it', waiting = isRunning && offline();
+      let body = `<span class="brief-title">${escapeText(item.title)}</span>`;
+      if (item.status === 'needs you' && (item.question || item.questions?.length)) {
+        const pending = item.questions ? sharedAnswers.pending(item) : [], question = pending[0];
+        const count = pending.length > 1 ? pending.length + ' questions' : (question?.options.length ?? item.choices?.length ?? 0) + ' choices';
+        body += `<span class="question">${escapeText(item.agent)} asks: ${escapeText(question?.text || item.question)}</span><span class="choices-pill">${icon('v-state')}${count}${icon('chev')}</span>`;
+      }
+      else {
+        const meta = [];
+        if (item.priority) meta.push(`${icon(item.priority === 'high' ? 'imp-hi' : 'imp-lo')}${item.priority}`);
+        if (item.agent) meta.push(`<span class="${isRunning && !waiting ? 'agent' : ''}">${isRunning && !waiting ? icon('arcs','spin') : ''}${escapeText(item.agent)}</span>`);
+        meta.push(waiting ? 'paused 3m' : escapeText(item.age));
+        if (item.notes) meta.push(`${item.notes} notes`);
+        body += `<span class="brief-meta">${meta.join(' · ')}</span>`;
+        if (isRunning) body += `<span class="tail">› ${escapeText(waiting ? 'waiting for michu-pc' : item.step || 'reading the brief')}</span><span class="sweep ${waiting ? 'paused' : ''}" aria-hidden="true"><i></i></span>`;
+      }
+      let right = item.status === 'back' && item.unread ? '<span class="debrief">debrief</span>' : item.picture ? item.picture === 'source' ? '<span class="thumb" aria-label="Picture"></span>' : `<img class="thumb" src="${item.picture}" alt="Attached picture">` : '';
+      if (state.view === 'kind' && !right) right = icon(stateIcons[item.status],isRunning && !waiting ? 'spin' : '');
+      return `<button class="brief-row ${held ? 'held' : ''} ${item.id === state.newId ? 'new' : ''} ${item.status}" data-row="${item.id}" style="--state-color:${stateColors[item.status]}" aria-label="${escapeText(item.title)}, ${item.kind}, ${item.agent ? escapeText(item.agent) + ' ' : ''}${item.status}${isRunning ? ', ' + escapeText(waiting ? 'waiting for michu-pc' : item.step || 'reading the brief') : ''}${held ? ', held' : ''}" aria-pressed="${held}"><span class="gutter">${held ? `<span class="held-check">${icon('check')}</span>` : icon('k-' + item.kind)}</span><span class="brief-text">${body}</span><span class="right">${right}</span></button>`;
+    }
+    function sectionMarkup(key,label,items,count,glyph,extra = '') {
+      const folded = state.folds.has(key);
+      return `<section data-section="${escapeText(key)}"><button class="section-head ${extra}" data-fold="${escapeText(key)}" aria-expanded="${!folded}">${icon(glyph,extra === 'running' && !offline() ? 'spin' : '')}<span>${escapeText(label)}</span><span class="count">${count}</span><span class="chevron">${icon('chevd')}</span></button><div class="rows" ${folded ? 'hidden' : ''}>${items.map(rowMarkup).join('')}</div></section>`;
+    }
+    function renderStack() {
+      const rows = filteredRows(), filters = activeFilters(); let html = '';
+      if (!rows.length) {
+        html = filters.length ? `<div class="nothing"><b>nothing matches</b><span>loosen a filter or clear it to see the rest</span><button data-clear-filters>clear filter</button></div>` : `<div class="nothing"><b>nothing in ${escapeText(state.project.name)} yet</b><span>drop the first one in the line above</span></div>`;
+      } else if (state.view === 'state') {
+        for (const status of states.slice(0,4)) {
+          const items = rows.filter(item => item.status === status); if (!items.length) continue;
+          html += sectionMarkup(status,status,items,items.length,stateIcons[status],status === 'needs you' ? 'need' : status === 'on it' ? 'running' : status === 'back' ? 'returned' : '');
+        }
+        const completed = rows.filter(item => ['done','parked','archive'].includes(item.status));
+        if (completed.length) {
+          html += `<button class="finished" id="finished" aria-expanded="${state.finished}">${icon('check')}<span><b>finished</b><small>done ${countFor('done',rows)} · parked ${countFor('parked',rows)} · archive ${countFor('archive',rows)}</small></span>${icon(state.finished ? 'chevd' : 'chev')}</button>`;
+          if (state.finished) for (const status of states.slice(4)) {
+            const items = completed.filter(item => item.status === status); if (!items.length) continue;
+            html += `<section><div class="subheading">${icon(stateIcons[status])}${status} ${countFor(status,rows)}</div>${items.map(rowMarkup).join('')}</section>`;
+          }
+        }
+      } else if (state.view === 'kind') {
+        for (const kind of kindOrder) {
+          const items = rows.filter(item => item.kind === kind); if (items.length) html += sectionMarkup('kind-' + kind,kind,items,items.length,'k-' + kind);
+        }
+      } else {
+        for (const day of ['today','yesterday','mon 12 oct']) {
+          const items = rows.filter(item => item.day === day); if (items.length) html += `<section class="day"><h3>${day}</h3>${items.map(rowMarkup).join('')}</section>`;
+        }
+      }
+      byId('stack').innerHTML = html;
+      byId('view').innerHTML = icon('v-' + state.view) + state.view + icon('chevd');
+      byId('view').setAttribute('aria-label',state.view + ' view. Open view menu');
+      byId('filter-chips').innerHTML = filters.map(({group,value}) => `<button data-remove-filter="${group}:${value}" aria-label="Remove ${value} filter">${value}${icon('x')}</button>`).join('');
+      byId('funnel').innerHTML = icon('funnel') + (filters.length ? `<span class="count">${filters.length}</span>` : '');
+      byId('funnel').classList.toggle('on',!!filters.length); byId('funnel').setAttribute('aria-label',`Filters, ${filters.length} active`);
+      renderHoldbar(); renderHead(); renderLive();
+    }
+    function renderHoldbar() {
+      byId('holdbar').hidden = !state.held.size; byId('nav').hidden = !!state.held.size;
+      byId('release-held').innerHTML = state.held.size + icon('x');
+      byId('release-held').setAttribute('aria-label',`${state.held.size} held. Let go`);
+    }
+    function render() { renderHead(); renderStack(); renderDraftPicture(); }
+    function renderDraftPicture() {
+      const picture = state.draftPicture.picture; byId('composer-picture').hidden = !picture;
+      if (picture) byId('draft-picture').src = picture;
+      document.querySelectorAll('[data-drop]').forEach(button => { button.disabled = !byId('draft').value.trim() && !picture; });
+    }
+    function toast(text,undo = null) {
+      clearTimeout(toastTimer); undoAction = undo;
+      byId('toast-text').textContent = text; byId('undo').hidden = !undo; byId('toast').hidden = false;
+      toastTimer = setTimeout(() => { byId('toast').hidden = true; undoAction = null; },5000);
+    }
+    function handoff(text) { byId('status').textContent = text + ' · separate prototype'; }
+    function closeView() { byId('view-menu').hidden = true; byId('view').setAttribute('aria-expanded','false'); }
+    function showSheet(title,html,options = {}) {
+      closeView();
+      if (byId('overlay').hidden) returnFocus = document.activeElement;
+      setKeyboard(false); byId('screen').inert = true; byId('toast').inert = true; document.querySelector('aside').inert = true;
+      byId('overlay').hidden = false; byId('overlay').classList.remove('note-keyboard');
+      byId('sheet').className = 'sheet' + (options.answer ? ' answer-sheet' : '');
+      byId('sheet').innerHTML = `<span class="grabber" aria-hidden="true"></span><h2 id="sheet-title">${escapeText(title)}</h2>${html}`;
+      (byId(options.focus) || byId('sheet').querySelector('button,input,textarea') || byId('sheet')).focus({preventScroll:true});
+    }
+    function closeSheet() {
+      byId('overlay').hidden = true; byId('overlay').classList.remove('note-keyboard');
+      byId('screen').inert = false; byId('toast').inert = false; document.querySelector('aside').inert = false; state.sheet = null;
+      if (returnFocus?.isConnected) returnFocus.focus({preventScroll:true}); else byId('view').focus({preventScroll:true});
+    }
+    const option = (text,glyph,action,extra = '') => `<button class="option" data-action="${action}">${icon(glyph)}${text}${extra}</button>`;
+    const field = (id,label,value = '') => `<div class="field"><label for="${id}">${label}</label><input id="${id}" value="${escapeText(value)}" autocomplete="off"></div>`;
+    function showFilters() {
+      state.sheet = 'filters';
+      const groups = { kinds:kindOrder, states:states.slice(0,6), agents:['claude','codex','antigravity'] };
+      showSheet('filter', Object.entries(groups).map(([group,values]) => `<div class="label">${group}</div><div class="chips">${values.map(value => `<button class="chip" data-filter="${group}:${value}" aria-pressed="${state.filters[group].has(value)}">${value}</button>`).join('')}</div>`).join('') + `<div class="answer-actions"><button class="wave" data-action="clear-filters">clear</button><button class="go" id="show-filtered" data-action="apply-filters">show ${filteredRows().length}</button></div>`);
+    }
+    function clearFilters() { Object.values(state.filters).forEach(set => set.clear()); renderStack(); }
+    function answerSheet(item) {
+      state.sheet = 'answer'; item.project = state.project.name;
+      sharedAnswers.open(item);
+    }
+    function saveAnswers() {
+      try {
+        const records = Object.fromEntries(state.rows.filter(item => item.questions).map(item => [item.id,item.questions]));
+        localStorage.setItem('r32-question-records',JSON.stringify(records));
+      } catch { byId('status').textContent = 'Answers stay in this preview; browser storage unavailable.'; }
+    }
+    function animateRow(id) { const row = byId('stack').querySelector(`[data-row="${id}"]`); if (row && byId('motion').value === 'full') row.animate([{opacity:.2,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'}); }
+    function heldRows() { return state.rows.filter(item => state.held.has(item.id)); }
+    function releaseHeld() { state.held.clear(); renderStack(); }
+    function heldAction(action) {
+      if (!state.held.size) return;
+      const count = state.held.size; state.sheet = action;
+      if (action === 'copy') { copyText(heldRows().map(row => row.title).join('\n'),'copied ' + count + ' briefs'); return; }
+      if (action === 'state') showSheet(`set ${count} briefs to`, ['up next','needs you','done','parked','archive'].map(status => `<button class="option" data-set-state="${status}">${icon(stateIcons[status])}${status}</button>`).join('') + '<p class="hint">on it and back come from sending to an agent</p>');
+      if (action === 'send') {
+        state.sendMode = 'one'; state.sendAgent = 'claude'; showSend();
+      }
+      if (action === 'move') {
+        state.moveTarget = 'to brief'; showMove();
+      }
+      if (action === 'drop') showSheet(`drop ${count} briefs?`, `<p class="confirm-copy">drop ${count} held briefs?</p><div class="confirm-actions"><button class="go keep" data-action="cancel" id="keep-briefs">keep</button><button class="go danger" data-action="confirm-drop">drop briefs</button></div>`,{focus:'keep-briefs'});
+    }
+    function showSend() {
+      showSheet(`send ${state.held.size} briefs`, `<div class="label">how</div><button class="option ${state.sendMode === 'one' ? 'on' : ''}" data-send-mode="one">one run<span>one chat, all ${state.held.size}</span></button><button class="option ${state.sendMode === 'each' ? 'on' : ''}" data-send-mode="each">one run each<span>${state.held.size} chats</span></button><div class="label">agent</div><div class="chips">${['claude','codex','antigravity'].map(agent => `<button class="chip" data-send-agent="${agent}" aria-pressed="${state.sendAgent === agent}">${agent}</button>`).join('')}</div><p class="hint">on michu-pc · the pc picked in desk${offline() ? '<br>offline · sends wait for it' : ''}</p><button class="go" data-action="confirm-send">${offline() ? 'queue' : 'send'} · ${state.sendMode === 'one' ? 'one run' : state.held.size + ' runs'}</button>`);
+    }
+    function showMove() {
+      showSheet(`move ${state.held.size} briefs to`, `<div class="chips">${['to brief','brief','solar','radar','lidar','notes','mathcoach'].map(project => `<button class="chip" data-move-target="${project}" aria-pressed="${state.moveTarget === project}">${project}</button>`).join('')}</div><button class="go" data-action="confirm-move">move to ${state.moveTarget}</button>`);
+    }
+    function projectMenu() {
+      state.sheet = 'project'; state.appearanceTarget = 'project'; const p = state.project;
+      showSheet(p.name, `<div class="subtitle">${p.shelf} · ${state.project.id === 'brief' ? 25 : state.rows.length} briefs</div>` + option('figures','fig','figures') + option('rename','pencil','rename') + option('icon or picture','image','appearance') + option('repo &amp; path','branch','repo',`<span>${escapeText(p.path || '')}</span>`) + option(p.pin ? 'unpin' : 'pin','pin','pin') + option('move to a shelf','move','project-shelf') + `<button class="option red" data-action="drop-project">${icon('bin')}drop project</button>`);
+    }
+    function showFigures() {
+      state.sheet = 'figures';
+      const spread = states.slice(0,6).map(status => [status,countFor(status,state.rows)]);
+      const total = state.project.id === 'brief' ? 25 + state.rows.length - sourceBriefs.length : state.rows.length;
+      const openGlitches = state.rows.filter(item => item.kind === 'glitch' && !['done','parked','archive'].includes(item.status)).length;
+      const metrics = [[total,'briefs'],[state.project.id === 'brief' ? openGlitches + 1 : openGlitches,'open glitches'],[countFor('archive',state.rows),'archived'],[7,'runs this week'],[2,'agents used'],[4,'done this week']];
+      showSheet('figures · ' + state.project.name, '<div class="label">spread</div>' + `<div class="spread">${spread.filter(([,count]) => count).map(([status,count]) => `<i style="flex:${count};background:${stateColors[status]}"></i>`).join('')}</div><div class="legend">${spread.map(([status,count]) => `<span><i style="background:${stateColors[status]}"></i>${status} ${count}</span>`).join('')}</div><div class="label">figures</div><div class="figures">${metrics.map(([count,label]) => `<span><b>${state.project.id === 'brief' ? count : label === 'briefs' ? state.rows.length : 0}</b><small>${label}</small></span>`).join('')}</div>`);
+    }
+    const colors = [['lime','#a3e635'],['purple','#8b5cf6'],['blue','#3b82f6'],['green','#10b981'],['rose','#f43f5e'],['amber','#f59e0b'],['cyan','#22d3ee'],['grey','#2e3238']];
+    const projectIcons = ['cap','cube','globe','house','layers','lidar','note','pulse','radar','server','sigma','sonar','spark','sun','term'];
+    function appearanceSheet() {
+      if (state.appearanceTarget === 'draft') { renderDraftPicture(); return; }
+      state.sheet = 'appearance'; const p = state.project;
+      showSheet(p.name, `<div class="label">colour</div><div class="colors">${colors.map(([name,color]) => `<button class="color" data-color="${color}" style="background:${color}" aria-label="${name}" aria-pressed="${p.color === color && !p.picture}"></button>`).join('')}</div><div class="label">icon</div><div class="icons">${projectIcons.map(glyph => `<button data-project-icon="${glyph}" aria-label="${glyph}" aria-pressed="${p.glyph === glyph && !p.picture}">${icon('p-' + glyph)}</button>`).join('')}</div><button class="option" data-action="project-picture">${icon('image')}use a picture instead</button>${p.picture ? option('crop picture','crop','project-crop') : ''}<button class="go" data-action="project-menu">done</button>`);
+    }
+    function repoSheet() { state.sheet = 'repo'; showSheet(state.project.name, field('repo-path','path on your pc',state.project.path) + field('repo-remote','remote',state.project.remote) + '<p class="hint">so an agent can find the code</p><button class="go" data-action="save-repo">save</button>',{focus:'repo-path'}); }
+    async function copyText(text,message) {
+      try { await navigator.clipboard.writeText(text); toast(message); }
+      catch { byId('status').textContent = 'Clipboard unavailable in this preview.'; }
+    }
+    function copyPrompt() {
+      const p = state.project, open = state.rows.filter(item => !['done','parked','archive'].includes(item.status));
+      copyText([p.name, 'repo: ' + (p.remote || 'not set'), 'path: ' + (p.path || 'not set'), '', 'open briefs:', ...open.map(item => `- [${item.status}] ${item.title}${item.noteText ? '\n  ' + item.noteText : ''}`)].join('\n'),'prompt copied · paste it into any agent');
+    }
+    function setKeyboard(open) { byId('stage').classList.toggle('keyboard-up',open); byId('keyboard').hidden = !open; }
+    function focusDraft() {
+      byId('composer').classList.add('focused'); byId('kind-it').hidden = false; setKeyboard(true); closeView();
+      byId('scroll').scrollTop = 0; growDraft();
+    }
+    function collapseDraft() { byId('composer').classList.remove('focused'); byId('kind-it').hidden = true; byId('selection-tools').hidden = true; setKeyboard(false); byId('draft').style.height = '40px'; }
+    function growDraft() { const input = byId('draft'); input.style.height = 'auto'; input.style.height = Math.min(186,Math.max(byId('composer').classList.contains('focused') ? 80 : 40,input.scrollHeight)) + 'px'; }
+    function renderDraftKinds() { byId('draft-kinds').innerHTML = kindOrder.map(kind => `<button class="chip" data-draft-kind="${kind}" aria-pressed="${state.draftKind === kind}">${kind}</button>`).join(''); }
+    function dropDraft() {
+      const input = byId('draft'), text = input.value.trim(), image = state.draftPicture.picture; if (!text && !image) return;
+      const previous = {text,kind:state.draftKind,picture:{...state.draftPicture}};
+      const lines = text.split('\n'), item = brief('new-' + Date.now(),lines[0] || 'picture',state.draftKind,'up next',{age:'now',day:'today',notes:lines.length-1,noteText:lines.slice(1).join('\n'),picture:image});
+      const index = state.rows.findIndex(row => row.status === 'up next'); state.rows.splice(index < 0 ? 0 : index,0,item);
+      input.value = ''; state.draftPicture = {picture:null,pictureSource:null,pictureCrop:null}; state.newId = item.id; state.kindManual = false; state.draftKind = 'idea'; state.folds.delete('up next');
+      input.blur(); collapseDraft(); renderDraftKinds(); render();
+      toast('filed to ' + state.project.name, () => { state.rows = state.rows.filter(row => row.id !== item.id); input.value = previous.text; state.draftKind = previous.kind; state.draftPicture = previous.picture; render(); renderDraftKinds(); input.focus(); });
+      setTimeout(() => { state.newId = null; byId('stack').querySelector(`[data-row="${item.id}"]`)?.classList.remove('new'); },1200);
+    }
+    function scenarioChanged() {
+      state.scenario = byId('scenario').value; state.rows = structuredClone(sourceBriefs); state.held.clear(); clearFilters(); state.liveIndex = 0;
+      state.project = {id:state.scenario === 'empty' ? 'shader-lab' : 'brief',name:state.scenario === 'empty' ? 'shader lab' : 'brief',color:state.scenario === 'empty' ? '#22d3ee' : '#a3e635',glyph:state.scenario === 'empty' ? 'spark' : 'term',shelf:'apps',path:state.scenario === 'empty' ? '' : '~/dev/brief',remote:state.scenario === 'empty' ? '' : 'github.com/MichalDakowicz/brief',pin:true};
+      if (['idle','quiet'].includes(state.scenario)) state.rows = state.rows.filter(item => item.status !== 'on it' && item.status !== 'needs you');
+      if (state.scenario === 'quiet') state.rows = state.rows.filter(item => item.status === 'up next');
+      if (state.scenario === 'empty') state.rows = [];
+      if (state.scenario === 'two') {
+        const rail = state.rows.find(item => item.id === 'rail'); rail.status = 'needs you'; rail.age = '1h'; rail.question = 'keep the 1.8 stroke at 20 px, or go to 2 so they match the nav?';
+        rail.choices = [['keep 1.8.','use the current stroke at 20 px.'],['go to 2.','match the nav.'],['compare both.','show both weights at 20 px.']];
+      }
+      if (state.scenario === 'idle') state.rows.unshift(structuredClone(sourceBriefs[0]));
+      recall(); byId('scroll').scrollTop = 0; collapseDraft(); render();
+    }
+    byId('screen').addEventListener('click',event => {
+      if (event.target.closest('[data-search-briefs]')) location.href = 'R101-search.html?project=' + encodeURIComponent(state.project.name);
+      if (event.target.closest('[data-copy-prompt]')) copyPrompt();
+      if (event.target.closest('[data-project-more]')) projectMenu();
+      if (event.target.closest('[data-repo]')) repoSheet();
+    });
+    byId('stack').addEventListener('click',event => {
+      const row = event.target.closest('[data-row]'), fold = event.target.closest('[data-fold]');
+      if (fold) { const key = fold.dataset.fold; if (state.folds.has(key)) state.folds.delete(key); else state.folds.add(key); remember(); renderStack(); byId('stack').querySelector(`[data-fold="${key}"]`)?.focus({preventScroll:true}); return; }
+      if (event.target.closest('#finished')) { state.finished = !state.finished; remember(); renderStack(); byId('finished')?.focus({preventScroll:true}); return; }
+      if (event.target.closest('[data-clear-filters]')) { clearFilters(); return; }
+      if (!row) return;
+      if (suppressClick) { suppressClick = false; return; }
+      const item = state.rows.find(item => item.id === row.dataset.row);
+      if (state.held.size) { if (state.held.has(item.id)) state.held.delete(item.id); else state.held.add(item.id); renderStack(); return; }
+      if (item.status === 'needs you') answerSheet(item);
+      else if (item.status === 'on it') {
+        sessionStorage.setItem('chat-preview-context',JSON.stringify({...item,project:state.project.name}));
+        location.href = './R61-chat.html';
+      }
+      else {
+        if (item.status === 'back') { item.unread = false; renderStack(); }
+        sessionStorage.setItem('brief-preview-context',JSON.stringify({...item,project:state.project.name}));
+        location.href = './R51-brief-top.html?from=project';
+      }
+    });
+    function holdRow(row) { state.held.add(row.dataset.row); renderStack(); }
+    byId('stack').addEventListener('pointerdown',event => {
+      const row = event.target.closest('[data-row]'); if (!row || event.button !== 0) return;
+      suppressClick = false; holdGesture = {x:event.clientX,y:event.clientY};
+      holdTimer = setTimeout(() => { suppressClick = true; holdRow(row); holdGesture = null; },550);
+    });
+    byId('stack').addEventListener('pointermove',event => { if (holdGesture && Math.hypot(event.clientX-holdGesture.x,event.clientY-holdGesture.y) > 9) { clearTimeout(holdTimer); holdGesture = null; } });
+    ['pointerup','pointercancel'].forEach(name => window.addEventListener(name, () => { clearTimeout(holdTimer); holdGesture = null; }));
+    byId('stack').addEventListener('contextmenu',event => { const row = event.target.closest('[data-row]'); if (row) { event.preventDefault(); clearTimeout(holdTimer); holdRow(row); } });
+    byId('stack').addEventListener('keydown',event => { if (event.shiftKey && event.key === 'Enter' && event.target.dataset.row) { event.preventDefault(); holdRow(event.target); } });
+    document.querySelectorAll('[data-hold]').forEach(button => { button.innerHTML = icon({send:'chats',state:'state',move:'move',copy:'copyi',drop:'bin'}[button.dataset.hold]); button.addEventListener('click', () => heldAction(button.dataset.hold)); });
+    byId('release-held').addEventListener('click',releaseHeld);
+    byId('view').addEventListener('click', () => {
+      const menu = byId('view-menu'); if (!menu.hidden) { closeView(); return; }
+      menu.innerHTML = ['state','kind','days'].map(view => `<button role="menuitemradio" aria-checked="${state.view === view}" data-view="${view}" class="${state.view === view ? 'on' : ''}">${icon('v-' + view)}${view}${state.view === view ? icon('check') : ''}</button>`).join('') + '<p>board lives on web and desktop</p>';
+      const buttonRect = byId('view').getBoundingClientRect(), stageRect = byId('stage').getBoundingClientRect();
+      menu.style.top = Math.min(540,buttonRect.bottom - stageRect.top + 6) + 'px'; menu.hidden = false; byId('view').setAttribute('aria-expanded','true'); menu.querySelector('button').focus();
+    });
+    byId('view-menu').addEventListener('click',event => { const button = event.target.closest('[data-view]'); if (!button) return; state.view = button.dataset.view; remember(); closeView(); renderStack(); byId('view').focus(); });
+    byId('view-menu').addEventListener('keydown',event => {
+      if (event.key === 'Escape') { closeView(); byId('view').focus(); }
+      if (['ArrowUp','ArrowDown'].includes(event.key)) { event.preventDefault(); const buttons = [...byId('view-menu').querySelectorAll('button')], index = buttons.indexOf(document.activeElement); buttons[(index+(event.key === 'ArrowDown' ? 1 : 2))%3].focus(); }
+    });
+    document.addEventListener('pointerdown',event => { if (!event.target.closest('#view-menu,#view')) closeView(); });
+    byId('funnel').addEventListener('click',showFilters);
+    byId('filter-chips').addEventListener('click',event => { const button = event.target.closest('[data-remove-filter]'); if (button) { const [group,value] = button.dataset.removeFilter.split(':'); state.filters[group].delete(value); renderStack(); } });
+    byId('live').addEventListener('click', () => { state.folds.delete('on it'); remember(); renderStack(); byId('stack').querySelector('[data-section="on it"]')?.scrollIntoView({block:'start',behavior:byId('motion').value === 'full' ? 'smooth' : 'instant'}); });
+    byId('scroll').addEventListener('scroll', () => { byId('compact').hidden = byId('scroll').scrollTop < 75; closeView(); });
+    setInterval(() => { if (document.hidden || !byId('overlay').hidden || !byId('crop-panel').hidden) return; state.liveIndex++; renderLive(); },3200);
+    byId('sheet').addEventListener('click',event => {
+      const button = event.target.closest('button'); if (!button) return;
+      const action = button.dataset.action;
+      if (button.dataset.filter) { const [group,value] = button.dataset.filter.split(':'); if (state.filters[group].has(value)) state.filters[group].delete(value); else state.filters[group].add(value); button.setAttribute('aria-pressed',String(state.filters[group].has(value))); byId('show-filtered').textContent = 'show ' + filteredRows().length; return; }
+      if (button.dataset.setState) { const rows = heldRows(), before = rows.map(item => [item,item.status]); rows.forEach(item => item.status = button.dataset.setState); closeSheet(); releaseHeld(); toast('state set to ' + button.dataset.setState, () => { before.forEach(([item,status]) => item.status = status); renderStack(); }); return; }
+      if (button.dataset.sendMode) { state.sendMode = button.dataset.sendMode; showSend(); return; }
+      if (button.dataset.sendAgent) { state.sendAgent = button.dataset.sendAgent; showSend(); return; }
+      if (button.dataset.moveTarget) { state.moveTarget = button.dataset.moveTarget; showMove(); return; }
+      if (button.dataset.color) { state.project.color = button.dataset.color; state.project.picture = null; renderHead(); appearanceSheet(); return; }
+      if (button.dataset.projectIcon) { state.project.glyph = button.dataset.projectIcon; state.project.picture = null; renderHead(); appearanceSheet(); return; }
+      if (button.dataset.projectShelf) { state.project.shelf = button.dataset.projectShelf; projectMenu(); return; }
+      if (action === 'cancel') closeSheet();
+      if (action === 'apply-filters') { closeSheet(); renderStack(); }
+      if (action === 'clear-filters') { clearFilters(); showFilters(); }
+      if (action === 'confirm-send') {
+        const rows = heldRows(), count = rows.length;
+        rows.forEach(item => { item.status = 'on it'; item.agent = state.sendAgent; item.age = 'now'; item.step = 'reading the brief'; item.day = 'today'; item.runId = state.sendMode === 'one' ? 'run-' + Date.now() : 'run-' + item.id + Date.now(); });
+        state.folds.delete('on it'); closeSheet(); releaseHeld();
+        toast(offline() ? `${count} briefs queued · waiting for michu-pc` : `${state.sendMode === 'one' ? '1 run' : count + ' runs'} on michu-pc`);
+        if (state.sendMode === 'one') handoff('One chat with ' + count + ' briefs (R61)');
+      }
+      if (action === 'confirm-move') {
+        const rows = heldRows();
+        if (state.moveTarget === state.project.name) { closeSheet(); releaseHeld(); toast('already in ' + state.project.name); return; }
+        const before = state.rows.slice(), target = state.moveTarget;
+        state.moved.push(...rows.map(item => ({...item,project:target}))); state.rows = state.rows.filter(item => !state.held.has(item.id)); closeSheet(); releaseHeld();
+        toast(`${rows.length} moved to ${target}`, () => { state.rows = before; state.moved = state.moved.filter(item => !rows.some(row => row.id === item.id)); renderStack(); });
+      }
+      if (action === 'confirm-drop') {
+        const before = state.rows.slice(), count = state.held.size; state.rows = state.rows.filter(item => !state.held.has(item.id)); closeSheet(); releaseHeld(); toast(count + ' briefs dropped', () => { state.rows = before; renderStack(); });
+      }
+      if (action === 'figures') showFigures();
+      if (action === 'project-menu') projectMenu();
+      if (action === 'rename') { state.sheet = 'rename'; showSheet('rename ' + state.project.name,field('project-name','project name',state.project.name) + '<button class="go" id="save-name" data-action="save-name">save</button>',{focus:'project-name'}); }
+      if (action === 'save-name') { const name = byId('project-name').value.trim(); if (name) { state.project.name = name; renderHead(); projectMenu(); } }
+      if (action === 'repo') repoSheet();
+      if (action === 'save-repo') { state.project.path = byId('repo-path').value.trim(); state.project.remote = byId('repo-remote').value.trim(); renderHead(); projectMenu(); }
+      if (action === 'pin') { state.project.pin = !state.project.pin; projectMenu(); }
+      if (action === 'appearance') { state.appearanceTarget = 'project'; appearanceSheet(); }
+      if (action === 'project-picture') { state.appearanceTarget = 'project'; byId('image-file').click(); }
+      if (action === 'project-crop') { state.appearanceTarget = 'project'; openCrop(state.project.pictureSource,state.project.pictureCrop); }
+      if (action === 'project-shelf') { state.sheet = 'project-shelf'; showSheet('move to a shelf',['apps','minecraft mods','school'].map(name => `<button class="option" data-project-shelf="${name}">${name}${state.project.shelf === name ? '<span>here now</span>' : ''}</button>`).join('')); }
+      if (action === 'drop-project') { state.sheet = 'drop-project'; showSheet('drop ' + state.project.name + '?',`<p class="confirm-copy">its briefs move to the inbox; nothing in them is lost.</p><div class="confirm-actions"><button class="go keep" data-action="cancel" id="keep-project">keep</button><button class="go danger" data-action="confirm-project-drop">drop project</button></div>`,{focus:'keep-project'}); }
+      if (action === 'confirm-project-drop') { const before = state.rows; state.inbox.push(...before); state.rows = []; closeSheet(); renderStack(); toast('project dropped · briefs moved to inbox', () => { state.rows = before; state.inbox = []; renderStack(); }); }
+    });
+    byId('sheet').addEventListener('input',event => {
+      if (event.target.id === 'project-name') byId('save-name').disabled = !event.target.value.trim();
+    });
+    byId('sheet').addEventListener('keydown',event => {
+      if (event.key === 'Escape') { event.preventDefault(); if (byId('overlay').classList.contains('note-keyboard')) { byId('overlay').classList.remove('note-keyboard'); byId('sheet').querySelector('.wave').focus(); } else if (sharedAnswers.confirming && state.sheet === 'answer') { sharedAnswers.confirming = false; sharedAnswers.render(); } else closeSheet(); }
+      if (event.key === 'Tab') { const controls = [...byId('sheet').querySelectorAll('button:not(:disabled),input,textarea')]; const first = controls[0], last = controls.at(-1); if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); } }
+      if (event.key === 'Enter' && event.target.matches('input')) { event.preventDefault(); byId('sheet').querySelector('.go:not(:disabled)')?.click(); }
+    });
+    byId('overlay').addEventListener('click',event => { if (event.target === byId('overlay')) closeSheet(); });
+    byId('draft').addEventListener('focus',focusDraft);
+    byId('draft').addEventListener('input', () => {
+      growDraft(); renderDraftPicture();
+      if (!state.kindManual) { const text = byId('draft').value; state.draftKind = /\b(bug|broken|crash|loses|loop)\b/i.test(text) ? 'glitch' : /\?/.test(text) ? 'question' : /\b(drop|remove)\b/i.test(text) ? 'removal' : 'idea'; renderDraftKinds(); }
+    });
+    function formatDraft(format) {
+      const input = byId('draft'), start = input.selectionStart, end = input.selectionEnd, marker = format === 'bold' ? '**' : '*';
+      if (start === end) return;
+      input.setRangeText(marker + input.value.slice(start,end) + marker,start,end,'select'); input.focus(); growDraft(); renderDraftPicture();
+    }
+    byId('draft').addEventListener('select', () => { byId('selection-tools').hidden = byId('draft').selectionStart === byId('draft').selectionEnd; });
+    byId('draft').addEventListener('keydown',event => {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); dropDraft(); }
+      if ((event.ctrlKey || event.metaKey) && ['b','i'].includes(event.key.toLowerCase())) { event.preventDefault(); formatDraft(event.key.toLowerCase() === 'b' ? 'bold' : 'italic'); }
+      if (event.key === 'Escape') { event.preventDefault(); byId('draft').blur(); collapseDraft(); }
+    });
+    document.querySelectorAll('[data-format]').forEach(button => { button.addEventListener('pointerdown',event => event.preventDefault()); button.addEventListener('click', () => formatDraft(button.dataset.format)); });
+    byId('copy-selection').addEventListener('click', () => { const input = byId('draft'); copyText(input.value.slice(input.selectionStart,input.selectionEnd),'copied'); });
+    document.querySelectorAll('[data-drop]').forEach(button => { button.innerHTML = icon('dump') + 'drop'; button.addEventListener('click',dropDraft); });
+    byId('draft-kinds').addEventListener('click',event => { const button = event.target.closest('[data-draft-kind]'); if (button) { state.draftKind = button.dataset.draftKind; state.kindManual = true; renderDraftKinds(); } });
+    byId('add-picture').innerHTML = icon('image'); byId('remove-picture').innerHTML = icon('x');
+    byId('add-picture').addEventListener('click', () => { state.appearanceTarget = 'draft'; byId('image-file').click(); });
+    byId('edit-picture').addEventListener('click', () => { state.appearanceTarget = 'draft'; openCrop(state.draftPicture.pictureSource,state.draftPicture.pictureCrop); });
+    byId('remove-picture').addEventListener('click', () => { state.draftPicture = {picture:null,pictureSource:null,pictureCrop:null}; renderDraftPicture(); });
+    byId('undo').addEventListener('click', () => { const action = undoAction; undoAction = null; clearTimeout(toastTimer); byId('toast').hidden = true; action?.(); });
+    byId('back').innerHTML = icon('back'); byId('back').addEventListener('click', () => location.href = new URLSearchParams(location.search).get('from') === 'search' ? './R101-search.html?return=1' : './R31-projects.html');
+    document.querySelectorAll('[data-nav]').forEach(button => { button.innerHTML = icon(button.dataset.nav); button.addEventListener('click', () => {
+      if (button.dataset.nav === 'dump') location.href = './R21-dump-field.html';
+      else if (button.dataset.nav === 'proj') location.href = './R31-projects.html';
+      else if (button.dataset.nav === 'today') location.href = './R41-inbox.html';
+      else if (button.dataset.nav === 'chats') location.href = './R71-chats.html';
+      else location.href = './R81-desk.html';
+    }); });
+    byId('scenario').addEventListener('change',scenarioChanged);
+    byId('text-size').addEventListener('change', () => byId('stage').classList.toggle('large',byId('text-size').value === 'large'));
+    byId('motion').value = sessionStorage.getItem('nav-preview-motion') || 'full';
+    function setMotion() { document.documentElement.dataset.motion = byId('motion').value; sessionStorage.setItem('nav-preview-motion',byId('motion').value); }
+    byId('motion').addEventListener('change',setMotion);
+    const keyboardHtml = [10,9,9,3].map(count => `<div>${'<i></i>'.repeat(count)}</div>`).join('');
+    byId('keyboard').innerHTML = keyboardHtml; byId('answer-keyboard').innerHTML = keyboardHtml;
+    const crop = { source: '', ratio: '4:3', portrait: false, rotation: 0, original: null, savedRect: null, image: null, rect: null, drag: null };
+    byId('image-file').addEventListener('change', event => {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader(); reader.onload = () => openCrop(reader.result); reader.readAsDataURL(file);
+      event.target.value = '';
+    });
+    function cropRatio() {
+      const ratio = { free: null, square: 1, '4:3': 4/3, '3:2': 3/2, '16:9': 16/9 }[crop.ratio];
+      return ratio && crop.portrait ? 1 / ratio : ratio;
+    }
+    function cropModal(open) {
+      byId('crop-panel').hidden = !open;
+      byId('screen').inert = open || !byId('overlay').hidden;
+      byId('overlay').inert = open;
+      byId('toast').inert = open || !byId('overlay').hidden;
+      document.querySelector('aside').inert = open || !byId('overlay').hidden;
+      if (!open) {
+        if (state.appearanceTarget === 'draft') { renderDraftPicture(); byId('draft').focus({preventScroll:true}); }
+        else appearanceSheet();
+      }
+    }
+    function openCrop(source, saved = null) {
+      crop.source = source; crop.rect = null; crop.image = null; crop.drag = null;
+      crop.ratio = saved?.ratio || (state.appearanceTarget === 'draft' ? '4:3' : 'square'); crop.portrait = saved?.portrait || false;
+      crop.rotation = saved?.rotation || 0; crop.savedRect = saved?.rect || null; crop.original = null;
+      cropModal(true); setCropLoading(true);
+      const image = byId('crop-image');
+      image.style.visibility = 'hidden';
+      image.onload = () => {
+        const viewport = byId('crop-viewport');
+        const scale = Math.min(viewport.clientWidth / image.naturalWidth, viewport.clientHeight / image.naturalHeight);
+        const width = image.naturalWidth * scale, height = image.naturalHeight * scale;
+        crop.image = { x: (viewport.clientWidth - width) / 2, y: (viewport.clientHeight - height) / 2, width, height, scale };
+        Object.assign(image.style, { left: `${crop.image.x}px`, top: `${crop.image.y}px`, width: `${width}px`, height: `${height}px` });
+        fitCrop();
+        if (crop.savedRect) {
+          const rect = crop.savedRect;
+          crop.rect = { x: crop.image.x + rect.x * width, y: crop.image.y + rect.y * height, width: rect.width * width, height: rect.height * height };
+          crop.savedRect = null;
+          paintCrop();
+        }
+        image.style.visibility = 'visible';
+        setCropLoading(false);
+      };
+      image.onerror = () => { byId('status').textContent = 'This picture could not be loaded. Choose another image.'; };
+      const original = new Image();
+      original.onload = () => { crop.original = original; renderRotatedImage(); };
+      original.onerror = image.onerror;
+      original.src = source;
+      byId('cancel-crop').focus({ preventScroll: true });
+    }
+    function setCropLoading(loading) {
+      ['apply-crop','rotate-left','rotate-right'].forEach(id => { byId(id).disabled = loading; });
+    }
+    function renderRotatedImage() {
+      if (!crop.original) return;
+      setCropLoading(true);
+      if (!crop.rotation) { byId('crop-image').src = crop.source; return; }
+      const image = crop.original;
+      const canvas = document.createElement('canvas');
+      const sideways = crop.rotation % 180 !== 0;
+      canvas.width = sideways ? image.naturalHeight : image.naturalWidth;
+      canvas.height = sideways ? image.naturalWidth : image.naturalHeight;
+      const context = canvas.getContext('2d');
+      context.translate(canvas.width / 2, canvas.height / 2);
+      context.rotate(crop.rotation * Math.PI / 180);
+      context.drawImage(image, -image.naturalWidth / 2, -image.naturalHeight / 2);
+      byId('crop-image').src = canvas.toDataURL('image/png');
+    }
+    function rotateImage(direction) {
+      if (!crop.image || !crop.rect || !crop.original) return;
+      const image = crop.image, rect = crop.rect;
+      const x = (rect.x - image.x) / image.width, y = (rect.y - image.y) / image.height;
+      const width = rect.width / image.width, height = rect.height / image.height;
+      crop.savedRect = direction > 0
+        ? { x: 1 - y - height, y: x, width: height, height: width }
+        : { x: y, y: 1 - x - width, width: height, height: width };
+      crop.rotation = (crop.rotation + direction * 90 + 360) % 360;
+      if (!['free','square'].includes(crop.ratio)) crop.portrait = !crop.portrait;
+      renderRotatedImage();
+    }
+    function fitCrop() {
+      if (!crop.image) return;
+      const image = crop.image;
+      const ratio = cropRatio() || image.width / image.height;
+      const width = Math.min(image.width * .86, image.height * .86 * ratio);
+      const height = width / ratio;
+      crop.rect = { x: image.x + (image.width - width) / 2, y: image.y + (image.height - height) / 2, width, height };
+      paintCrop();
+    }
+    function paintCrop() {
+      if (!crop.rect) return;
+      const rect = crop.rect;
+      Object.assign(byId('crop-window').style, { left: `${rect.x - 2}px`, top: `${rect.y - 2}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+      byId('portrait').setAttribute('aria-pressed', String(crop.portrait));
+      byId('portrait').setAttribute('aria-label', crop.portrait ? 'Turn crop to landscape' : 'Turn crop to portrait');
+      document.querySelectorAll('[data-ratio]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.ratio === crop.ratio)));
+    }
+    byId('ratios').insertAdjacentHTML('afterbegin', ['free','square','4:3','3:2','16:9'].map(ratio => `<button data-ratio="${ratio}" aria-pressed="false">${ratio}</button>`).join(''));
+    byId('portrait').innerHTML = '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="8" width="10" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v9M16 11l5 5 2-2M5 3L2 6l3 3"/></svg>';
+    byId('rotate-left').innerHTML = '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3L3 7l4 4M3 7h11a7 7 0 0 1 7 7v3"/><rect x="5" y="13" width="8" height="8" rx="1.5"/></svg>';
+    byId('rotate-right').innerHTML = '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M21 7H10a7 7 0 0 0-7 7v3"/><rect x="11" y="13" width="8" height="8" rx="1.5"/></svg>';
+    byId('cancel-crop').innerHTML = icon('x');
+    byId('rotate-left').addEventListener('click', () => rotateImage(-1));
+    byId('rotate-right').addEventListener('click', () => rotateImage(1));
+    document.querySelectorAll('[data-ratio]').forEach(button => button.addEventListener('click', () => { crop.ratio = button.dataset.ratio; fitCrop(); }));
+    byId('portrait').addEventListener('click', () => { crop.portrait = !crop.portrait; fitCrop(); });
+    function moveCrop(dx, dy, original) {
+      const image = crop.image;
+      crop.rect = { ...original, x: Math.max(image.x, Math.min(image.x + image.width - original.width, original.x + dx)), y: Math.max(image.y, Math.min(image.y + image.height - original.height, original.y + dy)) };
+      paintCrop();
+    }
+    function resizeCrop(corner, dx, dy, original) {
+      const east = corner.includes('e'), south = corner.includes('s');
+      const anchorX = east ? original.x : original.x + original.width;
+      const anchorY = south ? original.y : original.y + original.height;
+      const maxWidth = east ? crop.image.x + crop.image.width - anchorX : anchorX - crop.image.x;
+      const maxHeight = south ? crop.image.y + crop.image.height - anchorY : anchorY - crop.image.y;
+      const ratio = cropRatio();
+      let width = Math.max(24, Math.min(maxWidth, original.width + (east ? dx : -dx)));
+      let height = Math.max(24, Math.min(maxHeight, original.height + (south ? dy : -dy)));
+      if (ratio) {
+        width = Math.abs(dx) >= Math.abs(dy) ? width : height * ratio;
+        width = Math.max(Math.min(24, maxWidth, maxHeight * ratio), Math.min(width, maxWidth, maxHeight * ratio));
+        height = width / ratio;
+      }
+      crop.rect = { x: east ? anchorX : anchorX - width, y: south ? anchorY : anchorY - height, width, height };
+      paintCrop();
+    }
+    byId('crop-window').addEventListener('pointerdown', event => {
+      if (!crop.rect || event.button !== 0) return;
+      event.preventDefault();
+      crop.drag = { x: event.clientX, y: event.clientY, rect: { ...crop.rect }, corner: event.target.closest('[data-corner]')?.dataset.corner };
+      byId('crop-window').setPointerCapture(event.pointerId);
+    });
+    byId('crop-window').addEventListener('pointermove', event => {
+      if (!crop.drag) return;
+      const { x, y, rect, corner } = crop.drag;
+      if (corner) resizeCrop(corner, event.clientX - x, event.clientY - y, rect);
+      else moveCrop(event.clientX - x, event.clientY - y, rect);
+    });
+    ['pointerup','pointercancel'].forEach(event => byId('crop-window').addEventListener(event, () => { crop.drag = null; }));
+    byId('crop-window').addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key) || !crop.rect) return;
+      event.preventDefault();
+      const step = event.shiftKey ? 10 : 1;
+      const dx = event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0;
+      const dy = event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0;
+      const corner = event.target.dataset.corner;
+      if (corner) resizeCrop(corner, dx, dy, { ...crop.rect }); else moveCrop(dx, dy, { ...crop.rect });
+    });
+    byId('crop-panel').addEventListener('keydown', event => {
+      if (event.key === 'Escape') { event.preventDefault(); cropModal(false); }
+      if (event.key === 'Tab') {
+        const controls = Array.from(byId('crop-panel').querySelectorAll('button:not(:disabled),[tabindex="0"]'));
+        const first = controls[0], last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+    byId('cancel-crop').addEventListener('click', () => cropModal(false));
+    byId('apply-crop').addEventListener('click', () => {
+      if (!crop.image || !crop.rect) return;
+      const image = byId('crop-image'), rect = crop.rect;
+      const x = (rect.x - crop.image.x) / crop.image.scale, y = (rect.y - crop.image.y) / crop.image.scale;
+      const width = rect.width / crop.image.scale, height = rect.height / crop.image.scale;
+      const outputScale = Math.min(1, 1000 / width, 1000 / height);
+      const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(width * outputScale)); canvas.height = Math.max(1, Math.round(height * outputScale));
+      canvas.getContext('2d').drawImage(image, x, y, width, height, 0, 0, canvas.width, canvas.height);
+      const target = selected();
+      target.picture = canvas.toDataURL('image/png'); target.pictureSource = crop.source; target.appearanceSet = true;
+      target.pictureCrop = { ratio: crop.ratio, portrait: crop.portrait, rotation: crop.rotation, rect: { x: (rect.x - crop.image.x) / crop.image.width, y: (rect.y - crop.image.y) / crop.image.height, width: rect.width / crop.image.width, height: rect.height / crop.image.height } };
+      render(); cropModal(false);
+    });
+
+
+    const sharedAnswers = new BriefAnswerSheet({
+      sheet:byId('sheet'), overlay:byId('overlay'), escape:escapeText, open:showSheet, close:closeSheet,
+      save:saveAnswers, online:() => !offline(), motion:() => byId('motion').value === 'full',
+      keyboard:open => byId('overlay').classList.toggle('note-keyboard',open),
+      settled(item,question,remaining) {
+        try {
+          const events = JSON.parse(localStorage.getItem('brief-live-questions') || '{}');
+          if (events[item.id]) { events[item.id].questions = item.questions; localStorage.setItem('brief-live-questions',JSON.stringify(events)); }
+        } catch {}
+        if (remaining) { renderStack(); return; }
+        item.status = 'on it'; item.age = 'now'; item.day = 'today';
+        const picks = question.draft.picks.map(index => index+1).sort().join(' + ');
+        item.step = question.status === 'dismissed' ? 'you waved off the question' : picks ? 'you picked ' + picks + (question.draft.note.trim() ? ' · with a note' : '') : 'you sent a note';
+        state.folds.delete('on it'); renderStack(); animateRow(item.id); saveAnswers();
+        toast(offline() ? 'saved · goes when michu-pc is back' : 'sent · back on it in ' + state.project.name);
+      }
+    });
+    try {
+      const records = JSON.parse(localStorage.getItem('r32-question-records') || '{}');
+      state.rows.forEach(item => {
+        if (!records[item.id]) return;
+        item.questions = records[item.id];
+        if (!sharedAnswers.pending(item).length) {
+          item.status = 'on it'; item.age = 'now'; item.step = 'answer received';
+        }
+      });
+    } catch {}
+    function mergeChatQuestions() {
+      try {
+        const events = JSON.parse(localStorage.getItem('brief-live-questions') || '{}');
+        for (const live of Object.values(events)) {
+          const item = state.rows.find(item => item.id === live.id); if (!item) continue;
+          item.questions = live.questions; item.agent = live.agent;
+          item.status = sharedAnswers.pending(item).length ? 'needs you' : 'on it';
+        }
+      } catch {}
+    }
+    window.addEventListener('storage',event => { if (event.key === 'brief-live-questions') { mergeChatQuestions(); renderStack(); } });
+    mergeChatQuestions(); recall(); setMotion(); renderDraftKinds(); render();
+    if (new URLSearchParams(location.search).get('hold') === 'auth') { state.held.add('auth'); renderStack(); }
+  </script>
+</body>
+</html>

@@ -64,7 +64,13 @@
     .placeholder:nth-child(3) { top: 58px; width: 130px; }
 
     button, select { font: inherit; color: inherit; }
-    button { cursor: pointer; padding: 0; }
+    button {
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
 
     button:focus-visible, select:focus-visible {
       outline: 2px solid var(--lime);
@@ -136,6 +142,7 @@
     }
 
     .slot[aria-current="page"] { color: var(--text); }
+    .middle.dimmed .slot { color: #6e737b; }
     .slot:active, .desk:active { background: #3a3f46; }
     .action:active { background: #b6ee60; }
 
@@ -145,6 +152,8 @@
     }
 
     .desk.offline { border-style: dashed; color: #6e737b; }
+
+    .action .glyph { animation: glyph-change 140ms ease-out; }
 
     .glyph {
       width: 20px;
@@ -217,19 +226,39 @@
     [hidden] { display: none !important; }
 
     @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes glyph-change {
+      from { opacity: .4; }
+      to { opacity: 1; }
+    }
     @keyframes pulse {
       from { box-shadow: 0 0 0 0 rgb(251 191 36 / 55%); }
       to { box-shadow: 0 0 0 6px rgb(251 191 36 / 0%); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+      :root:not([data-motion="full"]) *,
+      :root:not([data-motion="full"]) *::before,
+      :root:not([data-motion="full"]) *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    :root[data-motion="reduced"] *,
+    :root[data-motion="reduced"] *::before,
+    :root[data-motion="reduced"] *::after {
+      animation: none !important;
+      transition: none !important;
     }
 
     @media (max-width: 620px) {
       .preview { flex-direction: column; align-items: flex-start; gap: 18px; }
       body { padding: 28px 12px; }
       .stage { width: min(360px, calc(100vw - 24px)); }
+    }
+    @media (max-width: 340px) {
+      body { padding-inline: 4px; }
+      .stage { width: calc(100vw - 8px); }
     }
   </style>
 </head>
@@ -265,7 +294,7 @@
         </div>
         <nav class="islands" aria-label="Main navigation">
           <button class="action" id="action" aria-label="Toggle dump mode"></button>
-          <div class="middle">
+          <div class="middle" id="middle">
             <span class="marker" id="marker" aria-hidden="true"></span>
             <button class="slot" data-route="dump" aria-label="Dump"></button>
             <button class="slot" data-route="projects" aria-label="Projects"></button>
@@ -285,6 +314,12 @@
           <option value="debrief">Debrief waiting</option>
           <option value="offline">Desk offline</option>
           <option value="unpaired">No PC linked</option>
+        </select>
+        <label for="motion">preview motion</label>
+        <select id="motion">
+          <option value="system">Follow system</option>
+          <option value="full">Full motion</option>
+          <option value="reduced">Reduced motion</option>
         </select>
       </aside>
     </div>
@@ -335,6 +370,7 @@
         button.setAttribute('aria-current', button.dataset.route === state.route ? 'page' : 'false');
       });
       byId('marker').hidden = state.route === 'desk';
+      byId('middle').classList.toggle('dimmed', state.route === 'desk');
       byId('marker').style.transform = `translateX(${Math.max(0, routes.indexOf(state.route)) * 44}px)`;
     }
 
@@ -342,6 +378,11 @@
       const action = actionDetails();
       byId('action').innerHTML = icon(action.icon);
       byId('action').setAttribute('aria-label', action.label);
+      if (state.route === 'dump') {
+        byId('action').setAttribute('aria-pressed', String(state.raw));
+      } else {
+        byId('action').removeAttribute('aria-pressed');
+      }
     }
 
     function renderActivity() {
@@ -367,10 +408,15 @@
       chat.setAttribute('aria-label', `Chats${status}`);
     }
 
-    function showFeedback(message) {
+    function showFeedback(message, anchor = byId('action')) {
       clearTimeout(feedbackTimer);
       byId('feedback').textContent = message;
       byId('feedback').hidden = false;
+      const stage = document.querySelector('.stage').getBoundingClientRect();
+      const target = anchor.getBoundingClientRect();
+      const labelWidth = byId('feedback').offsetWidth;
+      const left = target.left - stage.left + target.width / 2 - labelWidth / 2;
+      byId('feedback').style.left = `${Math.max(8, Math.min(left, stage.width - labelWidth - 8))}px`;
       feedbackTimer = setTimeout(() => { byId('feedback').hidden = true; }, 1400);
     }
 
@@ -396,11 +442,13 @@
     function attachHoldLabel(button) {
       let holdTimer;
       let held = false;
-      button.addEventListener('pointerdown', () => {
+      button.addEventListener('contextmenu', event => event.preventDefault());
+      button.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
         held = false;
         holdTimer = setTimeout(() => {
           held = true;
-          showFeedback(button.getAttribute('aria-label'));
+          showFeedback(button.getAttribute('aria-label'), button);
         }, 500);
       });
       ['pointerup', 'pointerleave', 'pointercancel'].forEach(event => {
@@ -418,12 +466,26 @@
       button.addEventListener('click', () => switchRoute(button.dataset.route));
     });
 
+    attachHoldLabel(byId('action'));
     byId('action').addEventListener('click', performAction);
     byId('activity').addEventListener('change', event => {
       state.activity = event.target.value;
       renderActivity();
       renderAction();
     });
+
+    function setMotion(mode) {
+      document.documentElement.dataset.motion = mode;
+      byId('motion').value = mode;
+    }
+
+    byId('motion').addEventListener('change', event => {
+      setMotion(event.target.value);
+      sessionStorage.setItem('nav-preview-motion', event.target.value);
+    });
+
+    const savedMotion = sessionStorage.getItem('nav-preview-motion');
+    setMotion(['full', 'reduced'].includes(savedMotion) ? savedMotion : 'system');
 
     renderSelection();
     renderAction();

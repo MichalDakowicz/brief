@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>δ801–802 · desk & pairing</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <style>
+    :root { color-scheme: dark; background: #0e0f11; color: #f1f2f3; font-family: Geist, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 12px; }
+    main { width: fit-content; max-width: 100%; margin: auto; }
+    header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.6px; }
+    .reference, aside label, output { font: 11px 'Geist Mono', monospace; color: #9b9fa6; }
+    .preview { display: flex; align-items: center; gap: 24px; }
+    .stage { position: relative; width: 360px; max-width: calc(100vw - 24px); height: 780px; overflow: hidden; background: #0e0f11; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    button { border: 0; background: transparent; padding: 0; }
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid #a3e635; outline-offset: 3px; }
+    button:active { filter: brightness(1.15); }
+    .glyph { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .status-bar { position: absolute; left: 22px; right: 22px; top: 14px; display: flex; justify-content: space-between; font: 13px 'Geist Mono', monospace; color: #9b9fa6; }
+    .nav { position: absolute; bottom: 30px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; align-items: center; }
+    .action, .desk { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+    .action { background: #a3e635; color: #0e0f11; box-shadow: 0 6px 20px #a3e6354d; }
+    .desk { background: #1c1f23; border: 1px solid #33373e; color: #c8cbd0; }
+    .nav-middle { display: flex; gap: 2px; padding: 5px; border: 1px solid #33373e; border-radius: 999px; background: #1c1f23; }
+    .nav-middle button { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; color: #c8cbd0; }
+    .nav-middle [aria-current] { color: #f1f2f3; background: #2e3238; box-shadow: inset 0 0 0 1px #a3e63559; }
+    .overlay { position: absolute; inset: 0; z-index: 3; background: #0009; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: calc(100% - 50px); overflow-y: auto; background: #16181b; border-top: 1px solid #2c3036; border-radius: 22px 22px 0 0; padding: 26px 20px 30px; display: flex; flex-direction: column; gap: 6px; animation: sheet-in 220ms ease-out; }
+    .grabber { position: absolute; top: 9px; left: calc(50% - 18px); width: 36px; height: 4px; background: #33373e; border-radius: 2px; }
+    .sheet h2 { font-size: 22px; font-weight: 600; margin: 0 6px; overflow-wrap: anywhere; }
+    .overlay.writing .sheet { bottom: 290px; left: 10px; right: 10px; border: 1px solid #2c3036; border-radius: 22px; max-height: calc(100% - 330px); }
+    .keyboard { display: none; position: absolute; bottom: 0; left: 0; right: 0; height: 280px; padding: 12px 7px 32px; background: #1c1f23; border-top: 1px solid #2c3036; flex-direction: column; justify-content: center; gap: 9px; }
+    .overlay.writing .keyboard { display: flex; }
+    .keyboard div { display: flex; justify-content: center; gap: 5px; }
+    .keyboard i { flex: 1; max-width: 42px; height: 42px; border-radius: 5px; background: #2e3238; }
+    .keyboard div:last-child i:nth-child(2) { flex: 4; max-width: none; }
+    .subtitle { font: 13px 'Geist Mono',monospace; color: #9b9fa6; padding: 0 6px 6px; }
+    .option { display: flex; gap: 14px; align-items: center; min-height: 52px; padding: 8px 12px; border-radius: 14px; font-size: 17px; text-align: left; }
+    .option > span:last-child:not(:first-child) { margin-left: auto; font: 13px 'Geist Mono',monospace; color: #9b9fa6; overflow-wrap: anywhere; }
+    .option.red, .red { color: #fb7185; }
+    .option.on, [aria-pressed="true"] { background: #2e3238; box-shadow: inset 0 0 0 1.5px #a3e63573; }
+    .shelf-row { display: flex; gap: 3px; }
+    .shelf-row .option { flex: 1; min-width: 0; }
+    .shelf-row .edit { width: 42px; flex: none; display: grid; place-items: center; color: #9b9fa6; border-radius: 50%; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label, .label { font: 12px 'Geist Mono',monospace; color: #9b9fa6; padding: 6px 6px 0; }
+    .field input { height: 52px; width: 100%; min-width: 0; border: 1px solid #2c3036; border-radius: 999px; padding: 0 16px; background: #0e0f11; font-size: 17px; }
+    input::placeholder { color: #6e737b; }
+    .go { min-height: 52px; border-radius: 999px; background: #a3e635; color: #0e0f11; font-size: 17px; font-weight: 600; margin-top: 8px; }
+    .go:disabled { background: #1c1f23; color: #6e737b; border: 1px solid #2c3036; cursor: default; }
+    .go.danger { background: #fb7185; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 0; }
+    .chip { min-height: 32px; border-radius: 999px; border: 1px solid #33373e; padding: 5px 12px; background: #1c1f23; color: #c8cbd0; font-size: 14px; }
+    .colors { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 6px; }
+    .color { width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent; }
+    .color[aria-pressed="true"] { border-color: #f1f2f3; box-shadow: 0 0 0 2px #16181b inset; }
+    .icons { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; padding: 8px 0; }
+    .icons button { height: 46px; border-radius: 12px; display: grid; place-items: center; background: #1c1f23; }
+    .icons .glyph { width: 26px; height: 26px; }
+    .mini { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; overflow: hidden; flex: none; color: #15171a; }
+    .mini img { width: 100%; height: 100%; object-fit: cover; }
+    .hint { font: 12px/1.5 'Geist Mono',monospace; color: #9b9fa6; margin: 4px 6px; }
+    .confirm-copy { font-size: 17px; line-height: 1.45; color: #c8cbd0; margin: 10px 6px; }
+    .confirm-actions { display: flex; gap: 8px; }
+    .confirm-actions button { flex: 1; }
+    .keep { background: #2e3238; color: #f1f2f3; }
+    .toast { position: absolute; z-index: 2; bottom: 104px; left: 20px; right: 20px; min-height: 44px; display: flex; gap: 8px; align-items: center; padding: 8px 14px; background: #23262b; border: 1px solid #33373e; border-radius: 999px; font-size: 14px; }
+    .toast button { margin-left: auto; color: #a3e635; }
+    aside { display: grid; gap: 8px; width: 180px; }
+    select { width: 100%; padding: 8px; background: #1c1f23; border: 1px solid #33373e; border-radius: 8px; font-size: 12px; }
+    output { line-height: 1.5; min-height: 36px; }
+    [hidden] { display: none !important; }
+    @keyframes arrive { from { opacity: 0; transform: translate(-20px,-40px) scale(.6); } to { opacity: 1; transform: none; } }
+    @keyframes sheet-in { from { transform: translateY(30px); opacity: .4; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    :root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before { animation: none !important; transition: none !important; }
+    @media (max-width: 650px) { .preview { flex-direction: column; align-items: start; } aside { width: 100%; max-width: 360px; grid-template-columns: 1fr 1fr; align-items: center; } output { grid-column: 1/-1; } }
+
+
+
+.dkh { position:absolute; left:20px; right:12px; top:48px; display:flex; align-items:center; gap:8px; }
+.dkh .t { font-size:26px; font-weight:600; letter-spacing:-0.02em; color:#F1F2F3; }
+.dkh .on { width:9px; height:9px; border-radius:50%; background:#A3E635; }
+.dkh .on.off { background:transparent; box-shadow:inset 0 0 0 1.5px #6E737B; }
+.dkh .ib { margin-left:auto; width:40px; height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; }
+.pcc { display:grid; grid-template-columns:48px 1fr auto; column-gap:12px; align-items:center; }
+.pcc .ti { width:48px; height:48px; border-radius:15px; background:#16181B; display:flex; align-items:center; justify-content:center; }
+.pcc .l1 { font-family:'Geist Mono',monospace; font-size:12px; color:#C8CBD0; display:flex; align-items:center; gap:6px; white-space:nowrap; overflow:hidden; }
+.pcc .l1 i { width:7px; height:7px; border-radius:50%; background:#A3E635; }
+.pcc .l2 { font-family:'Geist Mono',monospace; font-size:12px; color:#9B9FA6; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pcc>span:nth-child(2) { min-width:0; }
+.pcc .wt { height:40px; padding:0 14px; border-radius:999px; background:#1C1F23; border:1px solid #33373E; box-sizing:border-box; display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:#F1F2F3; }
+.pcc .wt.off { opacity:.4; }
+.slots { display:flex; align-items:center; gap:8px; font-family:'Geist Mono',monospace; font-size:12px; color:#9B9FA6; white-space:nowrap; }
+.slots .s4 { display:flex; gap:4px; }
+.slots .s4 i { width:18px; height:8px; border-radius:4px; background:#23262B; }
+.slots .s4 i.on { background:#A3E635; }
+.slots .cm { margin-left:auto; display:flex; align-items:center; gap:4px; color:#C8CBD0; }
+.figs2 { display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; padding:2px 2px 4px; }
+.figs2 span { display:flex; flex-direction:column; gap:5px; font-family:'Geist Mono',monospace; font-size:11px; color:#9B9FA6; }
+.figs2 b { font-family:'Geist',sans-serif; font-size:18px; font-weight:600; color:#F1F2F3; }
+.figs2 .mb2 { height:4px; border-radius:2px; background:#1C1F23; overflow:hidden; }
+.figs2 .mb2 i { display:block; height:100%; background:#C8CBD0; border-radius:2px; }
+.tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.tl4 { height:72px; border-radius:16px; background:#16181B; display:flex; flex-direction:column; justify-content:center; gap:8px; padding:0 12px; box-sizing:border-box; font-family:'Geist Mono',monospace; font-size:12.5px; color:#F1F2F3; }
+.tl4.run { box-shadow:inset 0 0 0 1.5px rgba(163,230,53,.45); background:#1C1F23; }
+.lr4 { display:grid; grid-template-columns:24px 1fr auto; column-gap:10px; align-items:center; padding:10px 4px 10px 4px; }
+.lr4 .tt4 { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.lr4 .tt4 b { font-weight:500; font-size:15px; color:#F1F2F3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lr4 .tt4 span { font-family:'Geist Mono',monospace; font-size:12px; color:#9B9FA6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lr4 .bt4 { height:34px; padding:0 13px; border-radius:999px; background:#1C1F23; border:1px solid #33373E; box-sizing:border-box; display:flex; align-items:center; gap:5px; font-size:13.5px; font-weight:600; color:#F1F2F3; }
+.lr4 .bt4.lm { background:#A3E635; border-color:#A3E635; color:#0E0F11; }
+.lr4.off { opacity:.45; }
+.note2 { font-family:'Geist Mono',monospace; font-size:12px; line-height:1.5; color:#9B9FA6; padding:2px 4px; }
+.shot { border-radius:14px; background:linear-gradient(135deg,#1B2333,#141922 60%,#1E1A2B); aspect-ratio:16/10; position:relative; overflow:hidden; border:1px solid #24272C; }
+.shot::before { content:""; position:absolute; left:8%; top:10%; width:30%; height:70%; border-radius:6px; background:#23262B; }
+.shot::after { content:""; position:absolute; left:42%; top:10%; width:50%; height:30%; border-radius:6px; background:#1E2A22; }
+.frame { border-radius:16px; border:1px solid #2C3036; overflow:hidden; background:#121316; }
+.frame .ub { height:34px; display:flex; align-items:center; gap:8px; padding:0 12px; background:#16181B; font-family:'Geist Mono',monospace; font-size:12px; color:#C8CBD0; }
+.frame .pg { height:260px; background:linear-gradient(180deg,#0E0F11,#141619); }
+.vf { position:absolute; left:50%; top:300px; width:240px; height:240px; margin:-120px 0 0 -120px; border-radius:28px; }
+.vf i { position:absolute; width:44px; height:44px; border-color:#A3E635; border-style:solid; border-width:0; }
+.vf i:nth-child(1) { left:0; top:0; border-left-width:4px; border-top-width:4px; border-top-left-radius:26px; }
+.vf i:nth-child(2) { right:0; top:0; border-right-width:4px; border-top-width:4px; border-top-right-radius:26px; }
+.vf i:nth-child(3) { left:0; bottom:0; border-left-width:4px; border-bottom-width:4px; border-bottom-left-radius:26px; }
+.vf i:nth-child(4) { right:0; bottom:0; border-right-width:4px; border-bottom-width:4px; border-bottom-right-radius:26px; }
+.vf .ln3 { position:absolute; left:18px; right:18px; top:50%; height:2px; background:#A3E635; opacity:.7; box-shadow:0 0 12px #A3E635; }
+.code6 { display:flex; gap:8px; justify-content:center; }
+.code6>span { width:40px; height:54px; border-radius:12px; background:#16181B; border:1px solid #2C3036; display:flex; align-items:center; justify-content:center; font-family:'Geist Mono',monospace; font-size:22px; color:#F1F2F3; }
+.code6>span.f { border-color:rgba(163,230,53,.6); }
+.isl2 .d.lit { background:#2E3238; box-shadow:inset 0 0 0 1px rgba(163,230,53,.35); }
+.isl2 .d .arc { position:absolute; inset:-1px; }
+.isl2 .d .wd { position:absolute; right:6px; top:6px; width:8px; height:8px; border-radius:50%; background:#FBBF24; border:2px solid #1C1F23; }
+.lsc { position:absolute; left:0; top:0; width:780px; height:360px; background:#000; transform-origin:0 0; overflow:hidden; }
+.lsc .scrn { position:absolute; left:118px; top:8px; width:544px; height:340px; border-radius:10px; overflow:hidden; background:linear-gradient(135deg,#1B2333,#141922 60%,#1E1A2B); }
+.lsc .scrn.ctl { box-shadow:0 0 0 2px #A3E635; }
+.lsc .scrn .w1 { position:absolute; left:24px; top:22px; width:300px; height:250px; border-radius:8px; background:#16181B; border:1px solid #2C3036; }
+.lsc .scrn .w1::before { content:""; position:absolute; left:0; right:0; top:0; height:20px; background:#1C1F23; border-radius:8px 8px 0 0; }
+.lsc .scrn .w1 i { position:absolute; left:14px; height:5px; border-radius:3px; background:#2E3238; }
+.lsc .scrn .w2 { position:absolute; left:340px; top:40px; width:180px; height:150px; border-radius:8px; background:#1E2A22; border:1px solid #2C3036; }
+.lsc .scrn .tb { position:absolute; left:0; right:0; bottom:0; height:22px; background:rgba(14,15,17,.85); display:flex; align-items:center; justify-content:center; gap:8px; }
+.lsc .scrn .tb i { width:12px; height:12px; border-radius:3px; background:#2E3238; }
+.lsc .scrn .cur { position:absolute; left:250px; top:150px; }
+.lsc .rail { position:absolute; top:0; bottom:0; width:118px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+.lsc .rail.l { left:0; }
+.lsc .rail.r { right:0; }
+.lsc .rb5 { width:44px; height:44px; border-radius:999px; background:#1C1F23; border:1px solid #2C3036; box-sizing:border-box; display:flex; align-items:center; justify-content:center; }
+.lsc .rb5.on { background:#2E3238; box-shadow:inset 0 0 0 1.5px rgba(163,230,53,.45); }
+.lsc .rb5.lm { background:#A3E635; border-color:#A3E635; }
+.lsc .rb5.rd { border-color:rgba(251,113,133,.6); }
+.lsc .lab5 { font-family:'Geist Mono',monospace; font-size:11px; color:#9B9FA6; text-align:center; line-height:1.4; }
+.lsc .pill5 { position:absolute; left:50%; top:16px; transform:translateX(-50%); height:28px; padding:0 12px; border-radius:999px; background:rgba(14,15,17,.85); border:1px solid rgba(163,230,53,.45); display:flex; align-items:center; gap:6px; font-family:'Geist Mono',monospace; font-size:11.5px; color:#A3E635; white-space:nowrap; }
+.lsc .keys { position:absolute; left:118px; right:118px; bottom:0; height:150px; background:#16181B; border-top:1px solid #2C3036; display:flex; flex-direction:column; gap:6px; padding:8px 10px; box-sizing:border-box; }
+.lsc .keys .mods { display:flex; gap:6px; }
+.lsc .keys .mods span { height:30px; padding:0 10px; border-radius:9px; background:#23262B; display:flex; align-items:center; font-family:'Geist Mono',monospace; font-size:12px; color:#F1F2F3; }
+.lsc .keys .mods span.on { background:#2E3238; box-shadow:inset 0 0 0 1.5px rgba(163,230,53,.45); }
+.lsc .keys .kr { display:flex; gap:4px; flex:1; }
+.lsc .keys .kr i { flex:1; border-radius:6px; background:#23262B; }
+.lsc .pad5 { position:absolute; left:118px; right:118px; bottom:0; height:130px; background:rgba(22,24,27,.92); border-top:1px solid #2C3036; display:flex; align-items:center; justify-content:center; font-family:'Geist Mono',monospace; font-size:12px; color:#9B9FA6; }
+.big8 .pcc .l1,.big8 .pcc .l2,.big8 .lr4 .tt4 span { font-size:14px; }
+.big8 .tiles { grid-template-columns:repeat(2,1fr); }
+.big8 .tl4 { font-size:16px; height:80px; }
+.big8 .slots { font-size:14px; }
+.big8 .lr4 .tt4 b { font-size:19px; }
+.big8 .shx { font-size:18px; }
+
+
+    .desk-head { position:absolute; top:44px; left:20px; right:12px; height:48px; display:flex; align-items:center; gap:8px; z-index:2; background:#0e0f11; }
+    .pc-name { display:flex; gap:8px; align-items:center; min-width:0; text-align:left; }
+    .pc-name b { font-size:26px; font-weight:600; letter-spacing:-.02em; overflow:hidden; text-overflow:ellipsis; }
+    .pc-name .glyph { width:14px; height:14px; color:#9b9fa6; }
+    .online-dot { width:9px; height:9px; border-radius:50%; background:#a3e635; flex:none; }
+    .online-dot.off { background:transparent; border:1.5px solid #6e737b; }
+    .head-more { margin-left:auto; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; flex:none; }
+    .compact .pc-name b { font-size:20px; }
+    .desk-scroll { position:absolute; inset:104px 0 104px; overflow-y:auto; scrollbar-width:thin; }
+    .desk-content { padding:0 20px 20px; display:flex; flex-direction:column; gap:14px; }
+    .pcc .l2 { display:block; white-space:normal; }
+    .pcc .wt { padding:0 10px; gap:5px; }
+    .pcc .wt .glyph { width:16px; height:16px; }
+    .pcc .ti { color:#c8cbd0; }
+    .slots { flex-wrap:wrap; gap:6px; }
+    .slots .s4 { gap:3px; }
+    .slots .s4 i { width:18px; }
+    .slots .cm { min-height:30px; font:11.5px 'Geist Mono',monospace; }
+    .slots .cm .glyph { width:12px; height:12px; }
+    .section-head { display:flex; align-items:center; min-height:32px; gap:9px; margin-bottom:6px; }
+    .section-head h2 { font-size:15px; font-weight:600; margin:0; }
+    .section-head span { font:12px 'Geist Mono',monospace; color:#9b9fa6; }
+    .section-head .right { margin-left:auto; }
+    .project-chips { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 10px; }
+    .project-chips button { display:flex; align-items:center; gap:6px; min-height:30px; padding:4px 10px; border:1px solid #33373e; border-radius:999px; background:#1c1f23; color:#c8cbd0; font-size:13px; }
+    .project-chips .swatch { width:14px; height:14px; border-radius:4px; }
+    .project-chips .glyph { width:14px; height:14px; }
+    .tl4 { text-align:left; align-items:flex-start; border:0; }
+    .tl4 .glyph { width:18px; height:18px; color:#c8cbd0; }
+    .lr4 .glyph { width:18px; height:18px; color:#c8cbd0; }
+    .lr4 .tt4 span { white-space:normal; overflow-wrap:anywhere; line-height:1.4; }
+    .waiting-line { display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:12px; color:#fbbf24; background:#fbbf240a; font-size:12px; }
+    .waiting-line .glyph { width:15px; height:15px; flex:none; }
+    .waiting-line span { flex:1; }
+    .waiting-line button { min-height:28px; font-size:12px; font-weight:600; }
+    .trust-folder { display:flex; align-items:center; gap:8px; font-size:14px; color:#c8cbd0; padding:12px 4px; }
+    .trust-folder .glyph { width:15px; height:15px; }
+    .nav .desk { position:relative; background:#2e3238; box-shadow:inset 0 0 0 1px #a3e63559; }
+    .nav .desk.dashed { border-style:dashed; box-shadow:none; }
+    .island-arc { position:absolute; inset:-2px; width:56px; height:56px; color:#a3e635; fill:none; stroke:currentColor; stroke-width:2; pointer-events:none; }
+    .waiting-dot { position:absolute; top:6px; right:6px; width:8px; height:8px; background:#fbbf24; border:2px solid #1c1f23; border-radius:50%; }
+    .spin { animation:spin 1.1s linear infinite; transform-origin:center; }
+    .job-arrive { animation:job-in 200ms ease-out; }
+    .overlay { z-index:20; }
+    .sheet pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:12px; border-radius:12px; border:1px solid #24272c; background:#0e0f11; color:#c8cbd0; font:12px/1.65 'Geist Mono',monospace; }
+    .sheet pre em { font-style:normal; color:#fb7185; }
+    .receipt { border:1px solid #2c3036; border-radius:16px; overflow:hidden; background:#121316; }
+    .receipt header { padding:12px; margin:0; display:block; font:12px/1.6 'Geist Mono',monospace; background:#16181b; }
+    .receipt .step { display:flex; align-items:center; gap:8px; padding:10px 12px; font-size:14px; }
+    .receipt .step .glyph { color:#a3e635; width:15px; height:15px; }
+    .receipt .step span:last-child { margin-left:auto; color:#9b9fa6; font:11px 'Geist Mono',monospace; }
+    .empty-desk { display:flex; flex-direction:column; gap:16px; align-items:center; text-align:center; padding:100px 8px 20px; }
+    .empty-tile { width:72px; height:72px; border:1.5px dashed #33373e; border-radius:22px; display:grid; place-items:center; color:#9b9fa6; }
+    .empty-tile .glyph { width:32px; height:32px; }
+    .empty-desk h2 { margin:0; font-size:20px; font-weight:600; }
+    .empty-desk p { margin:0; font-size:14.5px; line-height:1.5; color:#9b9fa6; }
+    .empty-desk .go { width:100%; display:flex; align-items:center; justify-content:center; gap:8px; }
+    .text-button { min-height:34px; color:#c8cbd0; font-size:14px; text-decoration:underline; text-underline-offset:4px; }
+    .special-view { position:absolute; inset:44px 0 0; background:#0e0f11; z-index:5; overflow:auto; padding:12px 20px 24px; }
+    .special-head { display:flex; align-items:center; gap:9px; min-height:40px; margin-bottom:16px; }
+    .special-head b { flex:1; font-size:16px; font-weight:600; }
+    .round { width:36px; height:36px; background:#1c1f23; border:1px solid #2c3036; border-radius:50%; display:grid; place-items:center; flex:none; }
+    .scan-region { position:relative; height:350px; background:linear-gradient(135deg,#141619,#1c1f23); border-radius:20px; }
+    .scan-region .vf { top:170px; }
+    .vf .ln3 { animation:scan 1.6s ease-in-out infinite alternate; }
+    .scan-copy { text-align:center; color:#c8cbd0; font-size:15px; line-height:1.5; margin:22px 10px 12px; }
+    .simulation-note { font:11px/1.5 'Geist Mono',monospace; color:#6e737b; text-align:center; }
+    .pair-center { display:flex; flex-direction:column; align-items:center; gap:16px; margin-top:100px; text-align:center; }
+    .pair-center h2 { font-size:22px; margin:0; font-weight:600; }
+    .pair-center p { font-size:14.5px; line-height:1.5; color:#9b9fa6; margin:0; }
+    .pair-center .glyph { width:48px; height:48px; color:#a3e635; }
+    .pair-center.expired .glyph { color:#fb7185; }
+    .pair-code { position:relative; width:280px; height:54px; }
+    .pair-code input { position:absolute; inset:0; width:100%; height:100%; opacity:.02; font-size:22px; caret-color:transparent; color:transparent; border:0; background:none; letter-spacing:20px; }
+    .pair-code:focus-within .code6 { outline:1px solid #a3e63580; outline-offset:5px; border-radius:12px; }
+    .code6 { gap:8px; }
+    .code6 > span { flex:none; }
+    .pair-error { color:#fb7185 !important; min-height:18px; font:12px 'Geist Mono',monospace !important; }
+    .special-view .go { width:100%; }
+    .viewer-shot { min-height:220px; width:100%; position:relative; touch-action:none; }
+    .viewer-shot.controlled { outline:2px solid #a3e635; }
+    .fake-window { position:absolute; left:8%; top:12%; width:48%; height:70%; border-radius:8px; background:#16181b; border:1px solid #2c3036; z-index:1; padding:22px 12px 12px; display:flex; flex-direction:column; gap:8px; }
+    .fake-window i { height:5px; border-radius:3px; background:#2e3238; flex:none; }
+    .pointer { position:absolute; color:#f1f2f3; z-index:3; pointer-events:none; }
+    .viewer-tools { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:16px 0; }
+    .viewer-tools button { display:flex; flex-direction:column; align-items:center; gap:5px; font:10.5px 'Geist Mono',monospace; color:#9b9fa6; }
+    .viewer-tools .round { color:#f1f2f3; }
+    .viewer-tools .give-back { border-color:#fb718580; color:#fb7185; }
+    .view-status { display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; text-align:center; font:11.5px/1.6 'Geist Mono',monospace; color:#9b9fa6; margin:12px 0; }
+    .view-status.controlled { color:#a3e635; }
+    .consent { border:1px solid #fbbf2459; border-radius:14px; padding:12px; text-align:center; color:#fbbf24; font-size:14px; line-height:1.5; }
+    .remote-keys { display:flex; flex-wrap:wrap; gap:5px; padding:12px 0; }
+    .remote-keys button { min-width:32px; min-height:34px; padding:0 9px; border-radius:9px; background:#23262b; font:12px 'Geist Mono',monospace; }
+    .trackpad { min-height:150px; border:1px solid #2c3036; background:#16181beb; border-radius:12px; display:grid; place-items:center; padding:16px; color:#9b9fa6; font:12px/1.6 'Geist Mono',monospace; text-align:center; touch-action:none; }
+    .landscape { width:780px; height:360px; }
+    .landscape .special-view { inset:0; padding:8px 64px; overflow:hidden; }
+    .landscape .special-head { position:absolute; left:8px; top:10px; flex-direction:column; width:44px; }
+    .landscape .special-head b { display:none; }
+    .landscape .viewer-shot { width:100%; height:285px; min-height:0; }
+    .landscape .viewer-tools { position:absolute; right:8px; top:8px; bottom:8px; width:44px; padding:0; flex-direction:column; flex-wrap:nowrap; justify-content:center; gap:5px; }
+    .landscape .viewer-tools button > span:last-child { display:none; }
+    .landscape .view-status { margin:8px 0; }
+    .landscape .remote-keys, .landscape .trackpad { position:absolute; bottom:0; left:64px; right:64px; z-index:4; background:#16181bf2; }
+    .landscape .remote-keys { min-height:110px; }
+    .landscape .trackpad { min-height:110px; }
+    .phone-mirror { width:180px; height:310px; margin:auto; border:1px solid #33373e; border-radius:20px; background:#121316; position:relative; overflow:hidden; }
+    .phone-mirror::before { content:''; position:absolute; left:14px; right:14px; top:50px; height:110px; border-radius:14px; background:#1e2a22; }
+    .phone-mirror::after { content:''; position:absolute; left:18px; right:30px; top:178px; height:10px; border-radius:6px; background:#2e3238; box-shadow:0 24px #23262b; }
+    .large .tiles { grid-template-columns:repeat(2,1fr); }
+    .large .tl4 { height:80px; font-size:16px; }
+    .large .pcc { grid-template-columns:48px 1fr; row-gap:8px; }
+    .large .pcc .wt { grid-column:2; width:max-content; }
+    .large .pcc .l1, .large .pcc .l2, .large .lr4 .tt4 span { font-size:14px; white-space:normal; }
+    .large .lr4 .tt4 b { font-size:19px; white-space:normal; overflow-wrap:anywhere; }
+    .large .section-head h2 { font-size:18px; }
+    .large .slots { font-size:14px; }
+    @keyframes scan { from { transform:translateY(-80px); } to { transform:translateY(80px); } }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @keyframes job-in { from { opacity:0; transform:translateY(-12px); } }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><symbol id="i-p-cap" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"></path><path d="M6.5 11.5V16c3 2.5 8 2.5 11 0v-4.5M21.5 9.5V14"></path></symbol>
+<symbol id="i-p-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5M12 12v9"></path></symbol>
+<symbol id="i-p-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"></path></symbol>
+<symbol id="i-p-house" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20H4z"></path><path d="M10 20v-5h4v5"></path></symbol>
+<symbol id="i-p-layers" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"></path><path d="M4 12l8 4 8-4M4 16l8 4 8-4"></path></symbol>
+<symbol id="i-p-lidar" viewBox="0 0 24 24"><path d="M12 20L5 6M12 20l7-14M12 20V5"></path><circle cx="12" cy="20" r="1"></circle></symbol>
+<symbol id="i-p-note" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4M9 12h6M9 16h4"></path></symbol>
+<symbol id="i-p-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"></path></symbol>
+<symbol id="i-p-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><path d="M12 12l6-6"></path></symbol>
+<symbol id="i-p-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="13" width="16" height="7" rx="2"></rect><path d="M8 7.5h.01M8 16.5h.01"></path></symbol>
+<symbol id="i-p-sigma" viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"></path></symbol>
+<symbol id="i-p-sonar" viewBox="0 0 24 24"><path d="M4.5 9a10.5 10.5 0 0 1 15 0M7.8 12.4a6 6 0 0 1 8.4 0"></path><circle cx="12" cy="16.5" r="1.6"></circle></symbol>
+<symbol id="i-p-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"></path><path d="M18 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"></path></symbol>
+<symbol id="i-p-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></symbol>
+<symbol id="i-p-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3.5"></rect><path d="M7.5 10l2.5 2-2.5 2M12.5 15h4"></path></symbol>
+<symbol id="i-fopen" viewBox="0 0 24 24"><path d="M3 8V7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v1"></path><path d="M3.5 19l2.2-8h16l-2.2 8z"></path></symbol>
+<symbol id="i-mnorm" viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M10 18h7"></path><path d="M6 9v9h2M6 12h2"></path></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5"></rect><path d="M9 20h6M12 16v4"></path></symbol>
+<symbol id="i-dump" viewBox="0 0 24 24"><path d="M3 13h5l1.5 2h5L16 13h5v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 3v8M8.5 7.5L12 11l3.5-3.5"></path></symbol>
+<symbol id="i-proj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol>
+<symbol id="i-today" viewBox="0 0 24 24"><path d="M3 13l2.2-6.6A2 2 0 0 1 7.1 5h9.8a2 2 0 0 1 1.9 1.4L21 13v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M3 13h5l1.5 2h5L16 13h5"></path></symbol>
+<symbol id="i-chats" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="M20.5 16l-5-5L6 19"></path></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></symbol>
+<symbol id="i-chevl" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2.5V18h15.5"></path><path d="M2.5 6H18v15.5"></path></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v4.5M8 3.5h8l-1 6 3 3.5H6l3-3.5z"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+<symbol id="i-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></symbol>
+<symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M3 3l18 18"></path><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.6M14.5 10.6A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4.5-2.8M10 5.1A15 15 0 0 1 22 9.5"></path><path d="M12 20h.01"></path></symbol>
+<symbol id="i-later" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+<symbol id="i-arcs" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"></path></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7.5l8 5.5 8-5.5"></path></symbol>
+<symbol id="i-k-glitch" viewBox="0 0 24 24"><path d="M3 12h4.5l2-5 4 10 2-5H21"></path></symbol>
+<symbol id="i-k-removal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M8 12h8"></path></symbol>
+<symbol id="i-k-idea" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"></path><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"></path></symbol>
+<symbol id="i-k-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"></path></symbol>
+<symbol id="i-k-research" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol>
+<symbol id="i-k-copy" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"></path></symbol>
+<symbol id="i-k-design" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"></circle><rect x="12" y="12" width="8" height="8" rx="2"></rect></symbol>
+<symbol id="i-chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></symbol>
+<symbol id="i-copyi" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"></rect><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"></path></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6"></path><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5h6V7"></path></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"></path></symbol>
+<symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.4V19l-3.6-1.8v-4.8z"></path></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M10 13h6M13.5 10.5L16 13l-2.5 2.5"></path></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2"></circle><circle cx="6" cy="18.5" r="2"></circle><circle cx="18" cy="8" r="2"></circle><path d="M6 7.5v9M18 10c0 4-6 3-11 6.5"></path></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+<symbol id="i-newproj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 10v6M9 13h6"></path></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.5 3"></circle></symbol>
+<symbol id="i-circ" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"></circle></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4.5" rx="1.5"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"></path></symbol>
+<symbol id="i-imp-hi" viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"></path></symbol>
+<symbol id="i-imp-lo" viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5L12 18l5.5-5.5"></path></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.2-8.2a3.4 3.4 0 0 1 4.8 4.8l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"></path></symbol>
+<symbol id="i-v-state" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h14"></path></symbol>
+<symbol id="i-v-kind" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><circle cx="16.5" cy="7.5" r="3.5"></circle><path d="M4.5 20l3-5.5 3 5.5z"></path><path d="M14 14l5 5M19 14l-5 5"></path></symbol>
+<symbol id="i-v-days" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></symbol>
+<symbol id="i-v-board" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"></rect><path d="M9.3 4v16M14.7 4v16"></path></symbol>
+<symbol id="i-v-back" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4M9 13.5l2 2 4-4"></path></symbol>
+<symbol id="i-park" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M10 9v6M14 9v6"></path></symbol>
+<symbol id="i-fig" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"></path></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 8L5 12l5 4"></path><path d="M5 12h9a5 5 0 0 1 5 5v1"></path></symbol>
+<symbol id="i-state" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"></circle><circle cx="17" cy="17" r="3"></circle><path d="M10 7h4a3 3 0 0 1 3 3v4M7 10v4a3 3 0 0 0 3 3h4"></path></symbol>
+<symbol id="i-sortdn" viewBox="0 0 24 24"><path d="M4 6h9M4 12h6M4 18h3"></path><path d="M18 5v14M14.5 15.5L18 19l3.5-3.5"></path></symbol>
+<symbol id="i-sortup" viewBox="0 0 24 24"><path d="M4 6h3M4 12h6M4 18h9"></path><path d="M18 19V5M14.5 8.5L18 5l3.5 3.5"></path></symbol>
+<symbol id="i-sortkind" viewBox="0 0 24 24"><rect x="4" y="4.5" width="6" height="6" rx="1.6"></rect><rect x="4" y="13.5" width="6" height="6" rx="1.6"></rect><path d="M14 7.5h6M14 16.5h6"></path></symbol>
+<symbol id="i-fileto" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M10 13h6M13.5 10.5L16 13l-2.5 2.5"></path></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18"></path><path d="M8.5 8.6A7 7 0 0 0 6 14a4 4 0 0 0 4 4h7.5M12.5 6.1A6 6 0 0 1 18 11.5a3.5 3.5 0 0 1 2.4 5.4"></path></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5z"></path></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"></path><path d="M4 4.5V8h3.5M12 8v4.5l3 2"></path></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"></path><path d="M4 4.5V8h3.5"></path></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><path d="M8 12.5l3 3 5-6"></path></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"></rect></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"></path></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="M5 8l4 4-4 4M11 17h8"></path></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4"></path></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 3v5.5c0 4.2-3 7.4-7 8.5-4-1.1-7-4.3-7-8.5V6.5z"></path></symbol>
+<symbol id="i-slash" viewBox="0 0 24 24"><path d="M15 4L9 20"></path></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"></circle><path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.4 6.8"></path></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3.5v17M16 7.5c-.6-1.5-2.2-2.3-4-2.3-2.3 0-4 1.2-4 3s1.7 2.6 4 3.1 4 1.4 4 3.3-1.7 3.1-4 3.1c-1.9 0-3.5-.9-4-2.5"></path></symbol>
+<symbol id="i-newchat" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path><path d="M12 8v6M9 11h6"></path></symbol>
+<symbol id="i-race" viewBox="0 0 24 24"><path d="M5 20V5M5 5h10l-2 3 2 3H5"></path><path d="M19 20V11"></path></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"></path></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2"></circle><circle cx="6" cy="18.5" r="2"></circle><circle cx="18" cy="12" r="2"></circle><path d="M6 7.5v9M8 18.5c6 0 10-2 10-4.5"></path></symbol>
+<symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5.5 3.5l13 7.5-5.6 1.4-2.9 5.1z"></path></symbol>
+<symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"></path></symbol>
+<symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5"></rect><path d="M12 3v6.5M12 9.5h5.5"></path></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5"></path><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"></path></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"></path></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"></rect><path d="M3.5 15h17M12 15v4"></path></symbol>
+<symbol id="i-pair" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"></path></symbol>
+<symbol id="i-arc" viewBox="0 0 28 28"><path d="M14 1.5a12.5 12.5 0 0 1 12.5 12.5"></path></symbol>
+<symbol id="i-rebuild" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3.5h3.5"></path><path d="M4 13a8 8 0 0 0 14.6 4.5M20 20v-3.5h-3.5"></path></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8.5a4 4 0 0 1 0 9.5z"></path><path d="M12 15V10M9.5 12.5L12 10l2.5 2.5"></path></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"></rect><path d="M11 18h2"></path></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10 3.5v6L5 18.5a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9.5v-6"></path><path d="M7.5 14h9"></path></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"></path><path d="M4 12h16"></path></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"></rect><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"></path></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.5 6.5-6 6.5-2.5 0-4-1-5.5-3L3.8 14a1.5 1.5 0 0 1 2.4-1.8L8 14"></path></symbol></defs></svg>
+  <main>
+    <header><span class="reference">δ801–802</span><h1>desk · pairing</h1></header>
+    <div class="preview">
+      <section class="stage" id="stage" aria-label="Desk and pairing preview">
+        <div id="screen">
+          <div class="status-bar" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="desk-head" id="desk-head"></div>
+          <div class="desk-scroll" id="scroll"><div class="desk-content" id="content"></div></div>
+          <div class="special-view" id="special" hidden></div>
+          <nav class="nav" id="nav" aria-label="Main navigation"><button class="action" id="nav-action"></button><div class="nav-middle"><button data-nav="dump" aria-label="Dump"></button><button data-nav="proj" aria-label="Projects"></button><button data-nav="today" aria-label="Inbox"></button><button data-nav="chats" aria-label="Chats"></button></div><button class="desk" id="desk-island" aria-current="page"></button></nav>
+        </div>
+        <div class="toast" id="toast" role="status" hidden><span id="toast-text"></span></div>
+        <div class="overlay" id="overlay" hidden><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></section></div>
+      </section>
+      <aside>
+        <label for="scenario">desk example</label><select id="scenario"><option value="default">Desk · same Wi-Fi</option><option value="away">Over the internet</option><option value="offline">PC offline</option><option value="quiet">Paired · quiet</option><option value="running">Command running</option><option value="failed">Failed test</option><option value="worktree">Worktree preview</option><option value="phone">Test phone attached</option><option value="unpaired">No paired PC</option></select>
+        <label for="response">simulated PC response</label><select id="response" disabled><option value="waiting">No request pending</option></select>
+        <label for="text-size">text size</label><select id="text-size"><option value="normal">Normal</option><option value="large">Large</option></select>
+        <label for="motion">preview motion</label><select id="motion"><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select>
+        <output id="status" aria-live="polite">Local simulation · no real PC commands or camera access.</output>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const byId = id => document.getElementById(id);
+    const esc = value => String(value ?? '').replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const icon = (name,extra = '') => `<svg class="glyph ${extra}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+    const folderSeed = [{path:'~/dev/brief',name:'brief'},{path:'~/dev/solar',name:'solar'},{path:'~/mods/create',name:'create mod'}];
+    const pcSeed = [{id:'michu',name:'michu-pc',os:'windows 11',online:true,agents:['claude','codex','antigravity'],folders:folderSeed,access:'full'},{id:'studio',name:'studio-mac',os:'macOS',online:false,agents:['claude','codex'],folders:[],access:'ask'}];
+    const jobSeed = [{id:'test-saved',command:'test',project:'brief',status:'passed',detail:'1m · 42 passed · 1 skipped'},{id:'deploy-saved',command:'deploy',project:'brief web',status:'receipt',detail:'3m · receipt'}];
+    const commandIcons = {rebuild:'rebuild',preview:'eye',deploy:'share',apk:'phone',test:'check',run:'play'};
+    const state = {scenario:'default',pcs:structuredClone(pcSeed),selected:'michu',project:'brief',jobs:structuredClone(jobSeed),figures:false,view:'desk',request:null,control:'watch',tool:'touch',landscape:false,usedCodes:[],code:'',codeEnds:0,pointer:{x:50,y:50},heldKeys:[],phoneRotation:false};
+    let returnFocus,toastTimer,pairTimer;
+    const pc = () => state.pcs.find(item => item.id === state.selected);
+    const online = () => !!pc()?.online && state.scenario !== 'offline';
+    const local = () => online() && state.scenario !== 'away';
+    const runningJobs = () => state.jobs.filter(job => job.status === 'running');
+    function save() { try { state.jobsByPc ||= {}; if (state.selected) state.jobsByPc[state.selected] = state.jobs; localStorage.setItem('r81-desk-preview',JSON.stringify({pcs:state.pcs,selected:state.selected,project:state.project,jobs:state.jobs,jobsByPc:state.jobsByPc,usedCodes:state.usedCodes})); localStorage.setItem('desk-preview-selected-pc',JSON.stringify(pc() || null)); } catch { byId('status').textContent = 'Browser storage unavailable; changes stay in this preview.'; } }
+    function toast(text) { clearTimeout(toastTimer); byId('toast-text').textContent = text; byId('toast').hidden = false; toastTimer = setTimeout(() => byId('toast').hidden = true,4000); }
+    function section(title,count,body,right = '') { return `<section><div class="section-head"><h2>${title}</h2>${count !== null ? `<span>${count}</span>` : ''}${right ? `<span class="right">${right}</span>` : ''}</div>${body}</section>`; }
+    function row(glyph,title,detail,button = '',extra = '') { return `<div class="lr4 ${extra}">${icon(glyph)}<span class="tt4"><b>${esc(title)}</b><span>${esc(detail)}</span></span>${button || '<span></span>'}</div>`; }
+    function setRequest(type,extra = {}) {
+      state.request = {type,...extra};
+      const choices = {pair:[['accepted','Code accepted'],['expired','Code expired']],control:[['allow','Allow control'],['deny','Deny control']],folder:[['allow','Trust folder'],['deny','Deny folder']],job:[['pass','Job passed'],['fail','Job failed']]};
+      byId('response').innerHTML = '<option value="waiting">Waiting on PC</option>' + (choices[type] || []).map(([value,label]) => `<option value="${value}">${label}</option>`).join('');
+      byId('response').disabled = false; byId('response').value = 'waiting';
+    }
+    function clearRequest() { state.request = null; byId('response').disabled = true; byId('response').innerHTML = '<option value="waiting">No request pending</option>'; }
+    function showSheet(title,html,focus) {
+      if (byId('overlay').hidden) returnFocus = document.activeElement;
+      byId('screen').inert = true; byId('overlay').hidden = false;
+      byId('sheet').innerHTML = `<span class="grabber" aria-hidden="true"></span><h2 id="sheet-title">${esc(title)}</h2>${html}`;
+      (focus ? byId(focus) : byId('sheet').querySelector('button,input,select'))?.focus({preventScroll:true});
+    }
+    function closeSheet() { byId('overlay').hidden = true; byId('screen').inert = false; if (returnFocus?.isConnected) returnFocus.focus({preventScroll:true}); }
+    function render() {
+      const host = pc(), slots = online() ? Math.min(4,(state.scenario === 'quiet' ? 0 : 2)+runningJobs().length) : 0;
+      byId('desk-head').innerHTML = `<button class="pc-name" data-action="pcs"><b>${esc(host?.name || 'desk')}</b>${host ? `<span class="online-dot ${online() ? '' : 'off'}" aria-hidden="true"></span>${icon('chevd')}` : ''}</button><button class="head-more" data-action="settings" aria-label="PC settings">${icon('more')}</button>`;
+      byId('desk-head').hidden = state.view !== 'desk'; byId('scroll').hidden = state.view !== 'desk'; byId('nav').hidden = state.view !== 'desk';
+      byId('special').hidden = state.view === 'desk';
+      byId('stage').classList.toggle('landscape',state.landscape && ['watch','phone','local'].includes(state.view));
+      if (!host) byId('content').innerHTML = `<div class="empty-desk"><span class="empty-tile">${icon('desk')}</span><h2>pair with your pc</h2><p>open brief on the pc, go to this pc from its tray, and scan the code it shows.</p><button class="go" data-action="scan">${icon('scan')}scan the code</button><button class="text-button" data-action="type">or type the code instead</button></div>`;
+      else {
+        const connection = !online() ? 'offline · seen 20m ago' : local() ? 'online · same wi-fi' : 'online · over the internet';
+        const card = `<div class="pcc" aria-label="${esc(host.name)}, ${connection}, ${esc(host.os)}, ${host.agents.length} agents"><span class="ti">${icon('desk')}</span><span><span class="l1">${esc(connection)}</span><span class="l2">${esc(host.os)} · ${host.agents.length} agents</span></span><button class="wt ${local() ? '' : 'off'}" data-action="watch" aria-disabled="${!local()}">${icon('eye')}screen</button></div>`;
+        const slotRow = `<div class="slots"><span class="s4" aria-hidden="true">${[0,1,2,3].map(index => `<i class="${index < slots ? 'on' : ''}"></i>`).join('')}</span><span>${slots} of 4 slots</span><button class="cm" data-action="figures" aria-expanded="${state.figures}">${icon('cpu')}cpu &amp; memory${icon(state.figures ? 'chevd' : 'chev')}</button></div>`;
+        const figures = state.figures ? '<div class="figs2">' + [['cpu','23%',23],['memory','11.4 / 32 GB',36],['gpu','8%',8],['disk','412 GB free',57]].map(([label,value,width]) => `<span>${label}<b>${online() ? value : '—'}</b><span class="mb2"><i style="width:${online() ? width : 0}%"></i></span></span>`).join('') + '</div>' : '';
+        const waiting = !online() ? '<div class="note2">commands and jobs wait until ' + esc(host.name) + ' is back</div>' : state.scenario === 'default' ? `<div class="waiting-line">${icon('shield')}<span>1 run waits on you at the pc</span><button data-action="waiting-chat">open</button></div>` : '';
+        const chips = `<div class="project-chips">${[['brief','#a3e635'],['solar','#8b5cf6'],['home server',null]].map(([name,color]) => `<button data-project="${name}" aria-pressed="${state.project === name}">${color ? `<span class="swatch" style="background:${color}"></span>` : icon('proj')}${name}</button>`).join('')}</div>`;
+        const tiles = `<div class="tiles">${Object.entries(commandIcons).map(([command,glyph]) => { const busy = state.jobs.some(job => job.command === command && job.project === state.project && ['running','queued'].includes(job.status)); return `<button class="tl4 ${busy ? 'run' : ''}" data-command="${command}" aria-label="$${command} in ${state.project}${busy ? ', ' + (online() ? 'running' : 'queued') : ''}">${icon(busy && online() ? 'arcs' : glyph,busy && online() ? 'spin' : '')}$${command}</button>`; }).join('')}</div>`;
+        const jobs = state.jobs.map(job => row(job.status === 'running' ? 'arcs' : job.status === 'failed' ? 'fail' : job.status === 'queued' ? 'later' : 'check','$' + job.command,job.project + ' · ' + job.detail,`<button class="bt4" data-job="${job.id}">${job.status === 'receipt' ? 'receipt' : job.status === 'preview' ? 'open' : 'output'}</button>`,Date.now()-job.created < 400 ? 'job-arrive' : '')).join('');
+        const look = local() ? row('eye','the screen','a live picture of the main display, a few frames a second','<button class="bt4" data-action="watch">watch</button>') + row('link','localhost:3000','next dev · brief web','<button class="bt4" data-port="3000">preview</button>') + row('link','localhost:8081','expo · metro','<button class="bt4" data-port="8081">preview</button>') + (state.scenario === 'phone' ? row('phone','pixel 8','on ' + host.name + ' · usb','<button class="bt4" data-action="phone">mirror</button>') : '') : `<p class="note2">on the same wi-fi as ${esc(host.name)} you can watch its screen, open its local pages and install its builds</p>`;
+        const builds = local() ? section('builds to install',1,row('phone','brief 1.4.0','38 MB · built 2h ago','<button class="bt4 lm" data-action="install">install</button>')) : '';
+        const folders = host.folders.map(folder => row('proj',folder.path,folder.name + ' · trusted')).join('') + `<button class="trust-folder" data-action="trust-folder">${icon('plus')}trust another folder</button>`;
+        byId('content').innerHTML = card + slotRow + figures + waiting + section('commands',esc(state.project),chips+tiles) + section('jobs',state.jobs.length,jobs) + section('look at the pc',null,look,local() ? 'same wi-fi' : '') + builds + section('folders claude may use',host.folders.length,folders);
+      }
+      const waiting = online() && state.scenario === 'default', spinning = online() && (runningJobs().length || state.scenario === 'running');
+      byId('desk-island').classList.toggle('dashed',!online()); byId('desk-island').innerHTML = icon('desk') + (spinning ? '<svg class="island-arc spin" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 1a27 27 0 0 1 27 27"></path></svg>' : '') + (waiting ? '<i class="waiting-dot" aria-hidden="true"></i>' : '');
+      byId('desk-island').setAttribute('aria-label',host ? `Desk, ${host.name}, ${!online() ? 'offline' : waiting ? '1 run waiting' : spinning ? 'running' : 'quiet'}` : 'Desk, no paired PC');
+      byId('nav-action').innerHTML = icon(host ? 'newchat' : 'scan'); byId('nav-action').setAttribute('aria-label',host ? 'New chat' : 'Pair a PC');
+      if (state.view !== 'desk') renderSpecial();
+    }
+    function pcSheet() { showSheet('your pcs',state.pcs.map(host => `<button class="option ${host.id === state.selected ? 'on' : ''}" data-pc="${host.id}">${icon('desk')}${esc(host.name)}<span>${host.online ? 'online' : 'offline · 2d'}</span></button>`).join('') + `<button class="option" data-action="pair-another">${icon('plus')}pair another pc</button><p class="hint">the pc picked here is where every new chat and send to agent goes; existing chats stay on their pc</p>`); }
+    function settingsSheet() {
+      if (!pc()) { beginPair('scan'); return; }
+      showSheet(pc().name,`<button class="option" data-action="rename">${icon('pencil')}rename</button><button class="option" data-action="agents">${icon('arcs')}agents<span>${pc().agents.join(' · ')}</span></button><button class="option" data-action="folders">${icon('proj')}folders<span>${pc().folders.length} trusted</span></button><button class="option" data-action="access">${icon('shield')}default access<span>${pc().access}</span></button><button class="option red" data-action="forget">${icon('x')}forget this pc</button>`);
+    }
+    function startJob(command) {
+      const existing = state.jobs.find(job => job.command === command && job.project === state.project && ['running','queued'].includes(job.status));
+      if (existing) { openJob(existing.id); return; }
+      const job = {id:'job-' + Date.now() + '-' + Math.random().toString(36).slice(2,6),created:Date.now(),command,project:state.project,status:online() ? 'running' : 'queued',detail:online() ? 'now · ' + (command === 'test' ? 'auth.spec.ts' : 'running') : 'queued · waiting for ' + pc().name};
+      state.jobs.unshift(job); if (online()) setRequest('job',{id:job.id}); render(); save(); toast(online() ? '$' + command + ' started (simulation)' : '$' + command + ' saved · waits for the pc');
+    }
+    function finishJob(job,result) {
+      if (!job || job.status !== 'running') return;
+      job.status = result === 'fail' ? 'failed' : job.command === 'deploy' ? 'receipt' : job.command === 'preview' ? 'preview' : 'passed';
+      job.detail = job.status === 'failed' ? '1m · 1 failed' : job.status === 'receipt' ? '3m · receipt' : job.status === 'preview' ? 'rail-icons worktree · localhost:3001' : job.command === 'test' ? '1m · 42 passed · 1 skipped' : '1m · completed';
+      clearRequest(); render(); save();
+    }
+    function openJob(id) {
+      const job = state.jobs.find(item => item.id === id); if (!job) return;
+      if (job.status === 'preview') { showLocal('3001'); return; }
+      if (job.status === 'receipt') {
+        showSheet('$deploy · ' + job.project,`<div class="receipt"><header>3m · receipt</header>${[['build','48 s'],['upload 214 files','22 s'],['live at brief.app','1 s']].map(([label,time]) => `<div class="step">${icon('check')}<span>${label}</span><span>${time}</span></div>`).join('')}<p class="hint">kept on ${esc(pc().name)} · durable</p></div><button class="option" data-action="open-live">open brief.app ›</button>`);
+      } else {
+        const failed = job.status === 'failed', pending = ['running','queued'].includes(job.status);
+        const output = pending ? esc(job.detail) : job.command === 'test' ? `› vitest run auth\n<span style="color:#a3e635">✓ session › refreshes once</span>\n${failed ? '<em>✕ auth › callback redirects once\n  expected 1 call, got 2\n  at src/routes/auth.spec.ts:41</em>\ntests 41 passed · 1 failed' : '✓ auth › callback redirects once\ntests 42 passed · 1 skipped'}` : '$' + esc(job.command) + '\ncompleted';
+        showSheet('$' + job.command + ' · ' + job.project + ' · raw output',`<pre>${output}</pre><button class="go keep" data-action="close">close</button>`);
+        if (job.status === 'running') setRequest('job',{id:job.id});
+      }
+    }
+    function beginPair(view) {
+      closeSheet(); state.control = 'watch'; state.landscape = false; state.view = view; state.code = ''; state.codeEnds = Date.now()+252000; state.expectedCode = 'K74Q2' + String.fromCharCode(77 + state.usedCodes.length % 14);
+      clearInterval(pairTimer); setRequest('pair'); render();
+      byId('status').textContent = 'Pairing simulation · example code ' + state.expectedCode + '. No camera access.';
+      if (view === 'type') byId('pair-code')?.focus();
+      pairTimer = setInterval(() => { if (!['scan','type'].includes(state.view)) return; if (Date.now() >= state.codeEnds) { state.view = 'expired'; clearRequest(); render(); } else if (byId('code-time')) byId('code-time').textContent = timeLeft(); },1000);
+    }
+    function timeLeft() { const seconds = Math.max(0,Math.ceil((state.codeEnds-Date.now())/1000)); return `valid for ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`; }
+    function pairSuccess() {
+      if (Date.now() >= state.codeEnds || state.usedCodes.includes(state.expectedCode)) { state.view = 'expired'; clearRequest(); render(); return; }
+      state.usedCodes.push(state.expectedCode); if (!state.pcs.some(host => host.id === 'michu')) state.pcs.push(structuredClone(pcSeed[0]));
+      state.selected = 'michu'; state.jobs = state.jobsByPc?.michu || structuredClone(jobSeed); state.scenario = 'default'; byId('scenario').value = 'default'; state.view = 'paired'; clearInterval(pairTimer); clearRequest(); render(); save();
+    }
+    function enterCode(value) {
+      state.code = value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6); byId('pair-code').value = state.code;
+      byId('code-boxes').innerHTML = Array.from({length:6},(_,index) => `<span class="${index === state.code.length ? 'f' : ''}">${state.code[index] || ''}</span>`).join('');
+      if (state.code.length === 6) { if (state.code === state.expectedCode) pairSuccess(); else byId('code-error').textContent = 'code not recognised · check the six characters on the pc'; }
+      else byId('code-error').textContent = '';
+    }
+    function watchScreen() { if (!local()) { toast('the screen needs the same wi-fi as ' + pc().name); return; } closeSheet(); state.view = 'watch'; state.control = 'watch'; state.tool = 'touch'; state.heldKeys = []; state.landscape = false; clearRequest(); render(); byId('status').textContent = 'Screen simulation · no real remote connection.'; }
+    function showLocal(port) { if (!local()) { toast('local previews need the same wi-fi'); return; } closeSheet(); state.view = 'local'; state.port = port; state.landscape = false; state.control = 'watch'; render(); byId('status').textContent = 'Local page simulation · no actual page loaded.'; }
+    function closeSpecial() { clearInterval(pairTimer); state.view = 'desk'; state.control = 'watch'; state.heldKeys = []; state.landscape = false; clearRequest(); render(); byId('status').textContent = 'Local simulation · no real PC commands or camera access.'; }
+    function fakeScreen() { return `<div class="shot viewer-shot ${state.control === 'allowed' ? 'controlled' : ''}" id="viewer-shot" role="img" aria-label="Simulated picture of PC screen, not a real remote connection"><div class="fake-window">${[75,50,88,38,68,82,28,58,80,44].map(width => `<i style="width:${width}%"></i>`).join('')}</div>${state.control === 'allowed' ? `<span class="pointer" id="pointer" style="left:${state.pointer.x}%;top:${state.pointer.y}%">${icon('cursor')}</span>` : ''}</div>`; }
+    function renderSpecial() {
+      const close = `<button class="round" data-action="close-special" aria-label="Back to desk">${icon('back')}</button>`;
+      const head = title => `<div class="special-head">${close}<b>${esc(title)}</b>${['watch','phone','local'].includes(state.view) ? `<button class="round" data-action="rotate-view" aria-label="Rotate preview">${icon('rotate')}</button>` : ''}</div>`;
+      let html = '';
+      if (state.view === 'scan') html = head('scan the pc’s code') + `<div class="scan-region"><div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="ln3"></span></div></div><p class="scan-copy">point at the code in brief's tray on your pc</p><button class="text-button" data-action="type">type the code instead</button><p class="simulation-note">Scanner preview · use simulated PC response to scan.</p>`;
+      if (state.view === 'type') html = head('type the code') + `<div class="pair-center"><h2>type the code</h2><p>the six characters under the code on the pc</p><div class="pair-code"><div class="code6" id="code-boxes" aria-hidden="true">${Array.from({length:6},(_,index) => `<span class="${index === state.code.length ? 'f' : ''}">${state.code[index] || ''}</span>`).join('')}</div><input id="pair-code" aria-label="Six-character pairing code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${state.code}"></div><span class="hint" id="code-time">${timeLeft()}</span><p class="pair-error" id="code-error" role="alert"></p></div>`;
+      if (state.view === 'paired') html = head('desk') + `<div class="pair-center">${icon('check')}<h2>${esc(pc().name)} is paired</h2><p>it found claude, codex and antigravity, and the folders claude may use.</p><button class="go" data-action="close-special">open the desk</button><p class="hint">windows 11 · same wi-fi · 3 folders trusted</p></div>`;
+      if (state.view === 'expired') html = head('pairing') + `<div class="pair-center expired">${icon('fail')}<h2>this code has expired</h2><p>show a new one on the pc:<br>tray → this pc → pair a phone</p><button class="text-button" data-action="type">type the code instead</button></div>`;
+      if (state.view === 'watch') {
+        const controls = state.control === 'allowed';
+        html = head(pc().name) + fakeScreen() + `<div class="view-status ${controls ? 'controlled' : ''}">${controls ? 'controlling ' + esc(pc().name) + ' · it shows on its screen' : '4 fps · same wi-fi · simulated picture'}</div>`;
+        if (state.control === 'waiting') html += '<div class="consent">allow it on ' + esc(pc().name) + ' · it asks on its screen<br><button class="text-button" data-action="cancel-control">cancel</button></div>';
+        else if (!controls) html += '<div class="viewer-tools"><button data-action="ask-control"><span class="round">' + icon('hand') + '</span><span>ask to control</span></button></div><p class="simulation-note">turn the phone sideways for the whole screen</p>';
+        else html += `<div class="viewer-tools">${[['touch','cursor','touch'],['trackpad','pad','trackpad'],['keyboard','kbd','keyboard'],['right-click','mouse','right click'],['scroll','scroll','scroll'],['give-back','hand','give back']].map(([action,glyph,label]) => `<button data-control="${action}"><span class="round ${action === 'give-back' ? 'give-back' : ''}" ${state.tool === action ? 'style="box-shadow:inset 0 0 0 1px #a3e635"' : ''}>${icon(glyph)}</span><span>${label}</span></button>`).join('')}</div>`;
+        if (controls && state.tool === 'keyboard') html += `<div class="remote-keys">${['esc','tab','ctrl','alt','win','⇧','←','↑','↓','→'].map(key => `<button data-key="${key}" aria-pressed="${state.heldKeys.includes(key)}">${key}</button>`).join('')}</div>`;
+        if (controls && state.tool === 'trackpad') html += '<div class="trackpad" id="trackpad">trackpad · drag to move · tap to click · two fingers to scroll</div>';
+      }
+      if (state.view === 'local') html = head('localhost:' + state.port) + `<div class="frame"><div class="ub">${icon('link')}localhost:${state.port} · ${state.port === '8081' ? 'expo · metro' : state.port === '3001' ? 'rail-icons worktree' : 'next dev'}</div><div class="pg" role="img" aria-label="Local page placeholder"></div></div><p class="note2">sized to the phone and checked before it opens; rotate for the desktop layout</p><p class="simulation-note">Local preview simulation · no page loaded, no page animation.</p>`;
+      if (state.view === 'phone') html = head('pixel 8 · ' + pc().name + ' · usb') + `<div class="phone-mirror" style="${state.phoneRotation ? 'transform:rotate(90deg);margin:60px auto' : ''}" data-phone-touch role="img" aria-label="Simulated attached Pixel 8 screen"></div><div class="viewer-tools">${[['back','back'],['home','circ'],['recents','box'],['rotate-phone','rotate'],['install','phone']].map(([action,glyph]) => `<button data-phone="${action}"><span class="round">${icon(glyph)}</span><span>${action === 'rotate-phone' ? 'rotate' : action}</span></button>`).join('')}</div><p class="view-status controlled">you're controlling it · touches pass through (simulation)</p>`;
+      byId('special').innerHTML = html;
+    }
+    function trustFolderSheet() { if (!online()) { toast('the pc must be online to confirm a folder'); return; } showSheet('trust another folder',`<div class="field"><label for="folder-path">path on ${esc(pc().name)}</label><input id="folder-path" placeholder="~/Downloads/scratch"></div><p class="hint">claude can only use folders the pc trusts. confirm on its screen.</p><button class="go" data-action="request-folder" id="request-folder" disabled>ask ${esc(pc().name)}</button>`,'folder-path'); }
+    function setScenario(name,restore = false) {
+      const queued = name === 'default' && state.scenario === 'offline' ? state.jobs.filter(job => job.status === 'queued') : [];
+      state.scenario = name; state.pcs = structuredClone(pcSeed); state.selected = 'michu'; state.project = 'brief'; state.figures = false; state.jobs = structuredClone(jobSeed); state.jobsByPc = {}; state.view = 'desk'; state.control = 'watch'; state.landscape = false;
+      if (['offline','away'].includes(name)) state.jobs = state.jobs.slice(0,1);
+      if (name === 'unpaired') { state.pcs = []; state.selected = null; }
+      if (name === 'running') state.jobs.unshift({id:'test-running',command:'test',project:'brief',status:'running',detail:'40s · auth.spec.ts'});
+      if (name === 'failed') state.jobs.unshift({id:'test-failed',command:'test',project:'brief',status:'failed',detail:'1m · 1 failed'});
+      if (name === 'worktree') state.jobs.unshift({id:'worktree-preview',command:'preview',project:'rail-icons worktree',status:'preview',detail:'localhost:3001'});
+      for (const job of queued) { job.status = 'running'; job.detail = 'now · running'; state.jobs.unshift(job); }
+      if (restore) { try { const saved = JSON.parse(localStorage.getItem('r81-desk-preview') || 'null'); if (saved) Object.assign(state,saved); } catch {} }
+      closeSheet(); clearRequest(); if (runningJobs().length) setRequest('job',{id:runningJobs()[0].id}); byId('scroll').scrollTop = 0; render();
+    }
+    function action(name) {
+      if (name === 'pcs') pcSheet();
+      if (name === 'settings') settingsSheet();
+      if (name === 'figures') { state.figures = !state.figures; render(); }
+      if (name === 'watch') watchScreen();
+      if (name === 'phone') { state.view = 'phone'; state.control = 'watch'; render(); }
+      if (name === 'scan' || name === 'type') beginPair(name);
+      if (name === 'pair-another') beginPair('scan');
+      if (name === 'close-special') closeSpecial();
+      if (name === 'close') closeSheet();
+      if (name === 'waiting-chat') { sessionStorage.setItem('chat-preview-context',JSON.stringify({from:'chats',id:'redirect',title:'fix the redirect loop',agent:'claude',project:'brief',approval:true})); location.href = './R61-chat.html'; }
+      if (name === 'rename') showSheet('rename pc',`<div class="field"><label for="pc-name">name</label><input id="pc-name" value="${esc(pc().name)}"></div><button class="go" data-action="save-name" id="save-name">save</button>`,'pc-name');
+      if (name === 'save-name') { const name = byId('pc-name').value.trim(); if (!name) return; pc().name = name; closeSheet(); render(); save(); }
+      if (name === 'agents') showSheet('agents',pc().agents.map(agent => `<div class="option">${icon('arcs')}${agent}</div>`).join('') + '<button class="go keep" data-action="settings">back</button>');
+      if (name === 'folders') { closeSheet(); byId('content').querySelector('section:last-child')?.scrollIntoView({block:'end',behavior:document.documentElement.dataset.motion === 'reduced' ? 'auto' : 'smooth'}); }
+      if (name === 'access') showSheet('default access',['read','ask','full'].map(access => `<button class="option ${pc().access === access ? 'on' : ''}" data-access="${access}">${icon('shield')}${access}</button>`).join(''));
+      if (name === 'forget') showSheet(`forget ${pc().name}?`,`<p class="confirm-copy">it leaves your account: this phone, the web and the desktop app. its chats stay saved and readable. to send to it again, pair by scanning its code.</p><div class="confirm-actions"><button class="go keep" data-action="close" id="keep-pc">keep it</button><button class="go danger" data-action="confirm-forget">forget</button></div>`,'keep-pc');
+      if (name === 'confirm-forget') { state.jobsByPc[state.selected] = state.jobs; state.pcs = state.pcs.filter(host => host.id !== state.selected); state.selected = state.pcs[0]?.id || null; state.jobs = state.jobsByPc[state.selected] || []; closeSheet(); clearRequest(); render(); save(); toast('PC forgotten (simulation) · chats stay saved'); }
+      if (name === 'trust-folder') trustFolderSheet();
+      if (name === 'request-folder') { const path = byId('folder-path').value.trim(); if (!path) return; setRequest('folder',{path,pc:state.selected}); showSheet('confirm on ' + pc().name,`<p class="confirm-copy">${esc(path)}</p><p class="hint">waiting for the pc to trust this folder…</p><button class="go keep" data-action="cancel-request">cancel</button>`); }
+      if (name === 'cancel-request') { clearRequest(); closeSheet(); }
+      if (name === 'install') { if (local()) toast('downloading brief 1.4.0 · 38 MB (simulation)'); else toast('builds need the same wi-fi'); }
+      if (name === 'open-live') { byId('status').textContent = 'Receipt destination: https://brief.app · external-site handoff'; closeSheet(); }
+      if (name === 'rotate-view') { state.landscape = !state.landscape; render(); }
+      if (name === 'ask-control') { if (!local()) return; state.control = 'waiting'; setRequest('control',{pc:state.selected}); renderSpecial(); }
+      if (name === 'cancel-control') { state.control = 'watch'; clearRequest(); renderSpecial(); }
+    }
+    document.addEventListener('click',event => {
+      const button = event.target.closest('button'); if (!button) return;
+      if (button.dataset.action) action(button.dataset.action);
+      if (button.dataset.project) { state.project = button.dataset.project; render(); save(); }
+      if (button.dataset.command) startJob(button.dataset.command);
+      if (button.dataset.job) openJob(button.dataset.job);
+      if (button.dataset.port) showLocal(button.dataset.port);
+      if (button.dataset.pc) { state.jobsByPc[state.selected] = state.jobs; state.selected = button.dataset.pc; state.jobs = state.jobsByPc[state.selected] || []; state.control = 'watch'; clearRequest(); closeSheet(); render(); save(); }
+      if (button.dataset.access) { pc().access = button.dataset.access; closeSheet(); save(); }
+      if (button.dataset.control && state.control === 'allowed') { if (button.dataset.control === 'give-back') { state.control = 'watch'; state.heldKeys = []; state.tool = 'touch'; } else if (['right-click','scroll'].includes(button.dataset.control)) toast(button.dataset.control + ' sent (simulation)'); else state.tool = button.dataset.control; renderSpecial(); }
+      if (button.dataset.key && state.control === 'allowed') { const key = button.dataset.key, index = state.heldKeys.indexOf(key); if (index >= 0) state.heldKeys.splice(index,1); else state.heldKeys.push(key); renderSpecial(); }
+      if (button.dataset.phone) { if (button.dataset.phone === 'rotate-phone') { state.phoneRotation = !state.phoneRotation; renderSpecial(); } else if (button.dataset.phone === 'install') action('install'); else toast(button.dataset.phone + ' · pixel 8 (simulation)'); }
+      if (button.dataset.nav) { const routes = {dump:'./R21-dump-field.html',proj:'./R31-projects.html',today:'./R41-inbox.html',chats:'./R71-chats.html'}; save(); location.href = routes[button.dataset.nav]; }
+    });
+    byId('nav-action').addEventListener('click',() => { if (pc()) { save(); location.href = './R72-new-chat.html'; } else beginPair('scan'); });
+    byId('desk-island').addEventListener('click',() => { byId('scroll').scrollTop = 0; });
+    document.querySelectorAll('[data-nav]').forEach(button => button.innerHTML = icon(button.dataset.nav));
+    byId('special').addEventListener('input',event => { if (event.target.id === 'pair-code') enterCode(event.target.value); });
+    byId('special').addEventListener('pointermove',event => {
+      if (state.view !== 'watch' || state.control !== 'allowed' || !event.buttons) return;
+      const target = event.target.closest('#viewer-shot,#trackpad'); if (!target) return;
+      const rect = target.getBoundingClientRect(); state.pointer = {x:Math.max(0,Math.min(95,(event.clientX-rect.left)/rect.width*100)),y:Math.max(0,Math.min(95,(event.clientY-rect.top)/rect.height*100))};
+      const pointer = byId('pointer'); if (pointer) { pointer.style.left = state.pointer.x+'%'; pointer.style.top = state.pointer.y+'%'; }
+    });
+    byId('sheet').addEventListener('input',event => { if (event.target.id === 'folder-path') byId('request-folder').disabled = !event.target.value.trim(); if (event.target.id === 'pc-name') byId('save-name').disabled = !event.target.value.trim(); });
+    byId('sheet').addEventListener('keydown',event => {
+      if (event.key === 'Escape') { event.preventDefault(); closeSheet(); }
+      if (event.key === 'Enter' && event.target.matches('input')) { event.preventDefault(); byId('sheet').querySelector('.go:not(:disabled)')?.click(); }
+      if (event.key === 'Tab') { const controls = [...byId('sheet').querySelectorAll('button:not(:disabled),input')]; if (event.shiftKey && document.activeElement === controls[0]) { event.preventDefault(); controls.at(-1)?.focus(); } else if (!event.shiftKey && document.activeElement === controls.at(-1)) { event.preventDefault(); controls[0]?.focus(); } }
+    });
+    byId('overlay').addEventListener('click',event => { if (event.target === byId('overlay')) closeSheet(); });
+    byId('scroll').addEventListener('scroll',() => byId('desk-head').classList.toggle('compact',byId('scroll').scrollTop > 40));
+    byId('response').addEventListener('change',() => {
+      const request = state.request, value = byId('response').value; if (!request || value === 'waiting') return;
+      if (request.type === 'pair') { if (value === 'accepted') pairSuccess(); else { state.view = 'expired'; clearRequest(); render(); } }
+      if (request.type === 'job') finishJob(state.jobs.find(job => job.id === request.id),value);
+      if (request.type === 'control') { state.control = value === 'allow' && request.pc === state.selected && local() ? 'allowed' : 'watch'; state.heldKeys = []; clearRequest(); renderSpecial(); }
+      if (request.type === 'folder') { if (value === 'allow' && request.pc === state.selected && online()) { if (!pc().folders.some(folder => folder.path === request.path)) pc().folders.push({path:request.path,name:request.path.split(/[\\/]/).at(-1)}); toast('folder trusted (simulation)'); } else toast('folder not trusted'); clearRequest(); closeSheet(); render(); save(); }
+    });
+    byId('scenario').addEventListener('change',() => setScenario(byId('scenario').value));
+    byId('text-size').addEventListener('change',() => byId('stage').classList.toggle('large',byId('text-size').value === 'large'));
+    byId('motion').value = sessionStorage.getItem('nav-preview-motion') || 'full';
+    function setMotion() { document.documentElement.dataset.motion = byId('motion').value; sessionStorage.setItem('nav-preview-motion',byId('motion').value); }
+    byId('motion').addEventListener('change',setMotion);
+    setMotion(); setScenario(new URLSearchParams(location.search).get('pair') === '1' ? 'unpaired' : 'default',!location.search);
+  </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>δ1201–1202 · hold menus</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"><style>.hm12{position:absolute;left:0;right:0;bottom:0;z-index:8;background:#16181B;border-top:1px solid #2C3036;border-radius:22px 22px 0 0;padding:24px 14px 26px;display:flex;flex-direction:column;gap:2px}
+.hm12 .grb{position:absolute;left:50%;top:9px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#33373E}
+.hm12 .mh12{display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:4px 6px 12px;margin-bottom:6px;border-bottom:1px solid #24272C}
+.hm12 .mh12 .mi{width:40px;height:40px;border-radius:12px;background:#23262B;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hm12 .mh12 b{display:block;font-size:16px;font-weight:600;color:#F1F2F3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm12 .mh12 .mm{display:block;font-family:'Geist Mono',monospace;font-size:12px;color:#9B9FA6;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm12 .mh12 .bk{width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.hm12 .mo{display:flex;align-items:center;gap:14px;min-height:50px;padding:0 10px;border-radius:14px;font-size:16.5px;color:#F1F2F3}
+.hm12 .mo .r{margin-left:auto;display:flex;align-items:center;gap:6px;font-family:'Geist Mono',monospace;font-size:12.5px;color:#9B9FA6}
+.hm12 .mo.red{color:#FB7185}
+.hm12 .mo.off{color:#6E737B}
+.hm12 .mo.off .r{color:#FBBF24}
+.hm12 .mo.on{background:#2E3238;box-shadow:inset 0 0 0 1.5px rgba(163,230,53,.45)}
+.hm12 .mo.press{background:#23262B}
+.hm12 .sep{height:1px;background:#24272C;margin:5px 10px}
+.lift12{position:relative;z-index:9;background:#1C1F23 !important;border-radius:16px;transform:scale(1.025);box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(163,230,53,.45)}
+.nm12{position:absolute;z-index:9;height:32px;padding:0 12px;border-radius:999px;background:#F1F2F3;color:#0E0F11;display:flex;align-items:center;gap:6px;font-family:'Geist Mono',monospace;font-size:12.5px;white-space:nowrap}
+.nm12.rt::after{left:auto;right:18px;margin-left:0}
+.nm12::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:#F1F2F3;transform:rotate(45deg);border-radius:2px}
+.sel12{background:rgba(163,230,53,.28);border-radius:3px;box-shadow:0 0 0 2px rgba(163,230,53,.28)}
+.sb12{position:absolute;z-index:9;height:42px;border-radius:14px;background:#2E3238;border:1px solid #3A3F46;display:flex;align-items:center;padding:0 4px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.sb12 span{height:34px;padding:0 11px;display:flex;align-items:center;font-size:14px;color:#F1F2F3;border-radius:10px;white-space:nowrap}
+.sb12 span+span{border-left:1px solid #3A3F46;border-radius:0}
+.sb12 span.lm{color:#A3E635}
+.hd12{position:absolute;width:8px;height:22px}
+.big12 .hm12 .mo{font-size:20px;min-height:58px}.big12 .hm12 .mh12 b{font-size:19px}.big12 .hm12 .mh12 .mm{font-size:14px}.big12 .hm12 .mo .r{font-size:14px}
+
+:root{color-scheme:dark;background:#0e0f11;color:#f1f2f3;font-family:Geist,system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;padding:32px 12px}main{width:fit-content;max-width:100%;margin:auto}header{display:flex;gap:12px;align-items:baseline;margin-bottom:20px}h1{margin:0;font-size:24px;font-weight:500}.reference,aside label,.note{font:11px/1.5 'Geist Mono',monospace;color:#9b9fa6}.preview{display:flex;align-items:center;gap:24px}.stage{position:relative;width:360px;max-width:calc(100vw - 24px);height:780px;overflow:hidden;background:#0e0f11}button,input,textarea,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #a3e635;outline-offset:3px}[hidden]{display:none!important}svg{flex:none}.sb{position:absolute;top:14px;left:22px;right:22px;display:flex;justify-content:space-between;font:13px 'Geist Mono',monospace;color:#9b9fa6}.example{position:absolute;inset:52px 20px 20px}.example h2{font-size:24px;margin:0 0 24px}.held-item{display:flex;align-items:center;gap:12px;min-height:86px;padding:12px 6px;border-radius:16px;user-select:none;touch-action:pan-y}.held-item .art{width:40px;height:40px;border-radius:12px;background:#23262b;display:grid;place-items:center;flex:none}.held-item .text{min-width:0;display:flex;flex-direction:column;gap:5px;flex:1}.held-item .text b{font-size:16px;font-weight:500;line-height:1.35}.held-item .text span{font:12px/1.45 'Geist Mono',monospace;color:#9b9fa6}.more{width:36px;height:40px;display:grid;place-items:center;flex:none}.example .picture{height:210px;background:linear-gradient(#1b2333,#141922 60%,#1e1a2b);border-radius:14px;margin-top:15px}.example p{font-size:15px;line-height:1.5}.example pre{font:12px/1.6 'Geist Mono',monospace;white-space:pre-wrap;background:#16181b;border-radius:14px;padding:12px;color:#c8cbd0}.example .note{font-size:12px}.example textarea{width:100%;min-height:160px;background:none;border:0;resize:vertical;font-size:21px;line-height:1.4}.format{display:flex;align-items:center;gap:0;border-radius:14px;border:1px solid #3a3f46;background:#2e3238;width:fit-content}.format button{height:40px;padding:0 13px;font-size:14px}.format button+button{border-left:1px solid #3a3f46}#dim{position:absolute;inset:0;background:#0009;z-index:7}#menu .hm12{max-height:calc(100% - 50px);overflow:auto;scrollbar-width:thin;animation:rise 200ms ease both}#menu .hm12>*{flex-shrink:0}.hm12 .mo{width:100%;text-align:left}.hm12 .mo.off{cursor:default}.hm12 .mo .r{max-width:50%;white-space:normal;text-align:right;line-height:1.4}.hm12 .mo svg{flex:none}.hm12 .mh12 .mi img{width:100%;height:100%;object-fit:cover}.big12 .hm12 .mh12 b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.big12 .hm12 .mh12 .mm{white-space:normal}.subpage .hm12{animation:slide 180ms ease both!important}.hm12 input,.hm12 textarea{background:#0e0f11;border:1px solid #33373e;border-radius:12px;padding:12px;min-width:0;width:100%;font-size:16px}.hm12 textarea{min-height:80px;resize:vertical}.save{margin-top:12px;min-height:46px;border-radius:999px;background:#a3e635;color:#0e0f11;font-size:16px;font-weight:600}.colours{display:flex;gap:14px;padding:15px}.colours button{width:36px;height:36px;border-radius:50%}.confirm{position:absolute;bottom:0;left:0;right:0;z-index:8;background:#16181b;border-top:1px solid #2c3036;border-radius:22px 22px 0 0;padding:30px 20px;display:flex;flex-direction:column;gap:10px;animation:rise 200ms ease}.confirm>b{font-size:18px}.confirm p{font-size:14px;line-height:1.5;color:#c8cbd0;margin:0}.confirm>div{display:flex;gap:10px;margin-top:10px}.confirm button{flex:1;height:50px;border-radius:999px;font-size:16px;font-weight:600}.keep{background:#1c1f23;border:1px solid #33373e}.danger{background:#fb7185;color:#0e0f11}.toast{position:absolute;bottom:22px;left:20px;right:20px;z-index:12;background:#24272c;border:1px solid #33373e;border-radius:18px;padding:13px 14px;display:flex;gap:10px;align-items:center;font-size:14px;pointer-events:auto}.toast span{flex:1}.toast button{color:#a3e635}aside{width:180px;display:flex;flex-direction:column;gap:8px}aside select{min-height:36px;background:#1c1f23;border:1px solid #33373e;border-radius:8px;padding:0 8px;font-size:12px}@keyframes rise{from{transform:translateY(55px);opacity:0}}@keyframes slide{from{transform:translateX(50px);opacity:0}}@media(max-width:600px){body{padding:16px 8px}.preview{flex-direction:column;gap:16px}aside{width:100%}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.reduced *{animation:none!important;transition:none!important}.diff{font:12px/1.7 'Geist Mono',monospace;white-space:pre-wrap;padding:14px;background:#0e0f11;border-radius:12px}.crop-preview{position:relative;height:220px;overflow:hidden;border-radius:14px;background:linear-gradient(#1b2333,#141922 60%,#1e1a2b)}.crop-frame{position:absolute;inset:20px;border:1px solid #a3e635;box-shadow:0 0 0 30px #0005}.crop-preview:after{content:'';position:absolute;inset:70px 35px;background:#2e3238;border-radius:12px}input[type=range]{padding:0!important;border:0!important} </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-p-cap" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"></path><path d="M6.5 11.5V16c3 2.5 8 2.5 11 0v-4.5M21.5 9.5V14"></path></symbol>
+<symbol id="i-p-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5M12 12v9"></path></symbol>
+<symbol id="i-p-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"></path></symbol>
+<symbol id="i-p-house" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20H4z"></path><path d="M10 20v-5h4v5"></path></symbol>
+<symbol id="i-p-layers" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"></path><path d="M4 12l8 4 8-4M4 16l8 4 8-4"></path></symbol>
+<symbol id="i-p-lidar" viewBox="0 0 24 24"><path d="M12 20L5 6M12 20l7-14M12 20V5"></path><circle cx="12" cy="20" r="1"></circle></symbol>
+<symbol id="i-p-note" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4M9 12h6M9 16h4"></path></symbol>
+<symbol id="i-p-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"></path></symbol>
+<symbol id="i-p-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><path d="M12 12l6-6"></path></symbol>
+<symbol id="i-p-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="13" width="16" height="7" rx="2"></rect><path d="M8 7.5h.01M8 16.5h.01"></path></symbol>
+<symbol id="i-p-sigma" viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"></path></symbol>
+<symbol id="i-p-sonar" viewBox="0 0 24 24"><path d="M4.5 9a10.5 10.5 0 0 1 15 0M7.8 12.4a6 6 0 0 1 8.4 0"></path><circle cx="12" cy="16.5" r="1.6"></circle></symbol>
+<symbol id="i-p-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"></path><path d="M18 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"></path></symbol>
+<symbol id="i-p-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></symbol>
+<symbol id="i-p-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3.5"></rect><path d="M7.5 10l2.5 2-2.5 2M12.5 15h4"></path></symbol>
+<symbol id="i-fopen" viewBox="0 0 24 24"><path d="M3 8V7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v1"></path><path d="M3.5 19l2.2-8h16l-2.2 8z"></path></symbol>
+<symbol id="i-mnorm" viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M10 18h7"></path><path d="M6 9v9h2M6 12h2"></path></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5"></rect><path d="M9 20h6M12 16v4"></path></symbol>
+<symbol id="i-dump" viewBox="0 0 24 24"><path d="M3 13h5l1.5 2h5L16 13h5v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 3v8M8.5 7.5L12 11l3.5-3.5"></path></symbol>
+<symbol id="i-proj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol>
+<symbol id="i-today" viewBox="0 0 24 24"><path d="M3 13l2.2-6.6A2 2 0 0 1 7.1 5h9.8a2 2 0 0 1 1.9 1.4L21 13v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M3 13h5l1.5 2h5L16 13h5"></path></symbol>
+<symbol id="i-chats" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="M20.5 16l-5-5L6 19"></path></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></symbol>
+<symbol id="i-chevl" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2.5V18h15.5"></path><path d="M2.5 6H18v15.5"></path></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v4.5M8 3.5h8l-1 6 3 3.5H6l3-3.5z"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+<symbol id="i-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></symbol>
+<symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M3 3l18 18"></path><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.6M14.5 10.6A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4.5-2.8M10 5.1A15 15 0 0 1 22 9.5"></path><path d="M12 20h.01"></path></symbol>
+<symbol id="i-later" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+<symbol id="i-arcs" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"></path></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7.5l8 5.5 8-5.5"></path></symbol>
+<symbol id="i-k-glitch" viewBox="0 0 24 24"><path d="M3 12h4.5l2-5 4 10 2-5H21"></path></symbol>
+<symbol id="i-k-removal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M8 12h8"></path></symbol>
+<symbol id="i-k-idea" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"></path><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"></path></symbol>
+<symbol id="i-k-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"></path></symbol>
+<symbol id="i-k-research" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol>
+<symbol id="i-k-copy" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"></path></symbol>
+<symbol id="i-k-design" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"></circle><rect x="12" y="12" width="8" height="8" rx="2"></rect></symbol>
+<symbol id="i-chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></symbol>
+<symbol id="i-copyi" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"></rect><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"></path></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6"></path><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5h6V7"></path></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"></path></symbol>
+<symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.4V19l-3.6-1.8v-4.8z"></path></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M10 13h6M13.5 10.5L16 13l-2.5 2.5"></path></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2"></circle><circle cx="6" cy="18.5" r="2"></circle><circle cx="18" cy="8" r="2"></circle><path d="M6 7.5v9M18 10c0 4-6 3-11 6.5"></path></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+<symbol id="i-newproj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 10v6M9 13h6"></path></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.5 3"></circle></symbol>
+<symbol id="i-circ" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"></circle></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4.5" rx="1.5"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"></path></symbol>
+<symbol id="i-imp-hi" viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"></path></symbol>
+<symbol id="i-imp-lo" viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5L12 18l5.5-5.5"></path></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.2-8.2a3.4 3.4 0 0 1 4.8 4.8l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"></path></symbol>
+<symbol id="i-v-state" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h14"></path></symbol>
+<symbol id="i-v-kind" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><circle cx="16.5" cy="7.5" r="3.5"></circle><path d="M4.5 20l3-5.5 3 5.5z"></path><path d="M14 14l5 5M19 14l-5 5"></path></symbol>
+<symbol id="i-v-days" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></symbol>
+<symbol id="i-v-board" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"></rect><path d="M9.3 4v16M14.7 4v16"></path></symbol>
+<symbol id="i-v-back" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4M9 13.5l2 2 4-4"></path></symbol>
+<symbol id="i-park" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M10 9v6M14 9v6"></path></symbol>
+<symbol id="i-fig" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"></path></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 8L5 12l5 4"></path><path d="M5 12h9a5 5 0 0 1 5 5v1"></path></symbol>
+<symbol id="i-state" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"></circle><circle cx="17" cy="17" r="3"></circle><path d="M10 7h4a3 3 0 0 1 3 3v4M7 10v4a3 3 0 0 0 3 3h4"></path></symbol>
+<symbol id="i-sortdn" viewBox="0 0 24 24"><path d="M4 6h9M4 12h6M4 18h3"></path><path d="M18 5v14M14.5 15.5L18 19l3.5-3.5"></path></symbol>
+<symbol id="i-sortup" viewBox="0 0 24 24"><path d="M4 6h3M4 12h6M4 18h9"></path><path d="M18 19V5M14.5 8.5L18 5l3.5 3.5"></path></symbol>
+<symbol id="i-sortkind" viewBox="0 0 24 24"><rect x="4" y="4.5" width="6" height="6" rx="1.6"></rect><rect x="4" y="13.5" width="6" height="6" rx="1.6"></rect><path d="M14 7.5h6M14 16.5h6"></path></symbol>
+<symbol id="i-fileto" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M10 13h6M13.5 10.5L16 13l-2.5 2.5"></path></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18"></path><path d="M8.5 8.6A7 7 0 0 0 6 14a4 4 0 0 0 4 4h7.5M12.5 6.1A6 6 0 0 1 18 11.5a3.5 3.5 0 0 1 2.4 5.4"></path></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5z"></path></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"></path><path d="M4 4.5V8h3.5M12 8v4.5l3 2"></path></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"></path><path d="M4 4.5V8h3.5"></path></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><path d="M8 12.5l3 3 5-6"></path></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"></rect></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"></path></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="M5 8l4 4-4 4M11 17h8"></path></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4"></path></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 3v5.5c0 4.2-3 7.4-7 8.5-4-1.1-7-4.3-7-8.5V6.5z"></path></symbol>
+<symbol id="i-slash" viewBox="0 0 24 24"><path d="M15 4L9 20"></path></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"></circle><path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.4 6.8"></path></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3.5v17M16 7.5c-.6-1.5-2.2-2.3-4-2.3-2.3 0-4 1.2-4 3s1.7 2.6 4 3.1 4 1.4 4 3.3-1.7 3.1-4 3.1c-1.9 0-3.5-.9-4-2.5"></path></symbol>
+<symbol id="i-newchat" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path><path d="M12 8v6M9 11h6"></path></symbol>
+<symbol id="i-race" viewBox="0 0 24 24"><path d="M5 20V5M5 5h10l-2 3 2 3H5"></path><path d="M19 20V11"></path></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"></path></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2"></circle><circle cx="6" cy="18.5" r="2"></circle><circle cx="18" cy="12" r="2"></circle><path d="M6 7.5v9M8 18.5c6 0 10-2 10-4.5"></path></symbol>
+<symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5.5 3.5l13 7.5-5.6 1.4-2.9 5.1z"></path></symbol>
+<symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"></path></symbol>
+<symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5"></rect><path d="M12 3v6.5M12 9.5h5.5"></path></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5"></path><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"></path></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"></path></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"></rect><path d="M3.5 15h17M12 15v4"></path></symbol>
+<symbol id="i-pair" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"></path></symbol>
+<symbol id="i-arc" viewBox="0 0 28 28"><path d="M14 1.5a12.5 12.5 0 0 1 12.5 12.5"></path></symbol>
+<symbol id="i-rebuild" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3.5h3.5"></path><path d="M4 13a8 8 0 0 0 14.6 4.5M20 20v-3.5h-3.5"></path></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8.5a4 4 0 0 1 0 9.5z"></path><path d="M12 15V10M9.5 12.5L12 10l2.5 2.5"></path></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"></rect><path d="M11 18h2"></path></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10 3.5v6L5 18.5a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9.5v-6"></path><path d="M7.5 14h9"></path></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"></path><path d="M4 12h16"></path></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"></rect><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"></path></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.5 6.5-6 6.5-2.5 0-4-1-5.5-3L3.8 14a1.5 1.5 0 0 1 2.4-1.8L8 14"></path></symbol>
+<symbol id="i-aa" viewBox="0 0 24 24"><path d="M3.5 18L8 6l4.5 12M5.2 13.5h5.6"></path><path d="M20.5 18v-5.2a2.8 2.8 0 0 0-5.3-1.2M20.5 15.2c-1-.6-2-.8-3-.8-1.6 0-2.7.8-2.7 2s1 1.8 2.3 1.8c1.6 0 3.4-1 3.4-3"></path></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"></path><path d="M12 13l3.5-3.5"></path><circle cx="12" cy="13" r="1.2"></circle></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h9.5"></path></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l8.5-8.5M16 7l2.5 2.5M14 9l1.8 1.8"></path></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4.5H7A2.5 2.5 0 0 0 4.5 7v10A2.5 2.5 0 0 0 7 19.5h7"></path><path d="M16 8l4 4-4 4M20 12H10"></path></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="4"></rect><path d="M12 4.5V8M9.5 13h.01M14.5 13h.01"></path></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"></path></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></symbol>
+<symbol id="i-gg" viewBox="0 0 24 24"><path d="M20.5 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.6-3.9 2.6-6.6z"></path><path d="M12 21c2.4 0 4.5-.8 5.9-2.2L15 16.6c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0 0 12 21z"></path><path d="M7 13.8a5.4 5.4 0 0 1 0-3.6V7.9H4a9 9 0 0 0 0 8.2z"></path><path d="M12 6.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 4 7.9l3 2.3c.7-2.1 2.7-3.6 5-3.6z"></path></symbol>
+<symbol id="i-hap" viewBox="0 0 24 24"><rect x="8" y="3.5" width="8" height="17" rx="2.5"></rect><path d="M4.5 8.5v7M19.5 8.5v7M2 10.5v3M22 10.5v3"></path></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"></rect><rect x="14" y="4" width="6" height="6" rx="1.5"></rect><rect x="4" y="14" width="6" height="6" rx="1.5"></rect><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"></path></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol></svg><main><header><span class="reference">δ1201–1202</span><h1>hold · menus</h1></header><div class="preview"><section class="stage" id="stage" aria-label="Hold menu preview"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="example" id="example"></div><div id="dim" hidden></div><div id="menu" hidden></div><div class="toast" id="toast" role="status" hidden></div></section><aside><label for="target">held thing</label><select id="target"><option value="chat">Chat</option><option value="project">Project</option><option value="folder">Folder</option><option value="line">Your line</option><option value="doc">Doc or link</option><option value="picture">Picture</option><option value="message">Your message</option><option value="agent">Agent message</option><option value="code">Code block</option><option value="command">Command</option><option value="desk">Desk island</option><option value="brief-list">Brief in list</option><option value="project-chip">Project chip</option><option value="written-text">Written text</option><option value="icon">Icon button</option></select><label for="connection">PC presence</label><select id="connection"><option value="online">michu-pc online</option><option value="offline">michu-pc offline</option></select><label for="text-size">preview text size</label><select id="text-size"><option value="normal">Normal</option><option value="large">Large</option></select><label for="motion">preview motion</label><select id="motion"><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select><p class="note">Hold 400 ms or use visible more button. PC commands and destructive actions change this preview only.</p></aside></div></main><script src="hold-menu-data.js"></script><script>
+    const $ = id => document.getElementById(id);
+    const esc = text => String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const icon = (name,size=19,color='#c8cbd0',stroke=1.9) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+    const names={chat:['rail icons at 20 px','brief · codex · rail-icons · 14m','chats'],project:['brief','apps · 24 briefs · pinned','p-term'],folder:['ping','folder · 4 projects · apps','proj'],line:['only on the web build; android is fine','your line · 09:20','k-idea'],doc:['Redirect loops in OAuth callbacks','auth0.com · a link','link'],picture:['the login screen, before','your picture · 09:12 · 1 of 1','image'],message:['it loops only on web. check the session refresh.','your words · turn 2','chats'],agent:['Found it. The callback checks the session…','claude · turn 2','bot'],code:['src/lib/session.ts','a change · +1 −1','file'],command:['$deploy','brief · firebase deploy · never at night','cloud'],desk:['your pcs','long-press desk to switch pcs','desk'],'brief-list':['which auth provider?','brief · needs you','k-question'],'project-chip':['brief','file it · apps','p-term'],'written-text':['rail icons look blurry at 20 px','on the web build only','pencil'],icon:['inbox · 9','hold to show name','today']};
+    const state={target:'chat',page:null,open:false,pinned:true,renamed:{},removed:new Set(),pc:'michu-pc',stopped:false,undo:null};
+    let holdTimer,toastTimer,held=false,returnFocus,confirmAction,selection={start:0,end:0};
+    const offline=()=>$('connection').value==='offline';
+    function title(){return state.renamed[state.target]||names[state.target][0];}
+    function renderExample(){
+      const [name,detail,glyph]=names[state.target];
+      let content=state.target==='code'?'<pre>// the guard ran this a second time\n- if (!session) await refreshSession()\n+ if (!session && !isCallback) await refreshSession()</pre>':state.target==='picture'?'<div class="picture"></div>':state.target==='agent'?'<p>Found it. The callback checks the <b>session twice</b>: once in useSession and again in the route guard.</p>':'';
+      if(state.target==='written-text'){ $('example').innerHTML=`<h2>dump</h2><p class="note">Select words to format them.</p><textarea id="written" aria-label="Your words">rail icons look blurry at 20 px\non the web build only\nthe outline ones</textarea><div class="format" id="format"><button data-format="bold" aria-label="Bold"><b>B</b></button><button data-format="italic" aria-label="Italic"><i>I</i></button><button data-format="copy">copy</button><button data-format="more" aria-label="More text actions">···</button></div>`;return;}
+      $('example').innerHTML=`<h2>${state.target==='chat'?'chats':state.target==='project'||state.target==='folder'?'apps':state.target==='command'?'commands':'brief'}</h2><div class="held-item" id="held-item" tabindex="0" aria-label="${esc(title())}, hold for actions"><span class="art" style="${state.target==='project'?'background:#a3e635;color:#15171a':''}">${icon(glyph,25,state.target==='project'?'#15171a':'#c8cbd0')}</span><span class="text"><b>${esc(title())}</b><span>${esc(detail)}</span></span><button class="more" id="more" aria-label="More actions for ${esc(title())}">${icon('more',22,'#c8cbd0',3)}</button></div>${content}${state.removed.has(state.target)?'<p class="note">removed from this preview</p>':''}<p class="note" id="instruction">${state.target==='brief-list'?'Hold selects several briefs.':state.target==='project-chip'?'Hold picks several projects.':state.target==='icon'?'Hold shows its name above your thumb.':'Hold item or tap ···'}</p>`;
+    }
+    function menuHead(text,detail,glyph='chats'){return `<div class="mh12"><span class="mi">${icon(glyph,22)}</span><span><b>${esc(text)}</b><span class="mm">${esc(detail)}</span></span>${state.page?'<button class="bk" data-action="back" aria-label="Back">'+icon('back',19,'#f1f2f3',2.1)+'</button>':''}</div>`;}
+    function row(label,action,glyph='chev',detail='',red=false,disabled=false){return `<button class="mo ${red?'red':''} ${disabled?'off':''}" data-custom="${action}" ${disabled?'aria-disabled="true"':''}>${icon(glyph,19,red?'#fb7185':disabled?'#6e737b':'#c8cbd0')}<span>${esc(label)}</span>${detail?`<span class="r">${esc(detail)}</span>`:''}</button>`;}
+    function shell(body){return '<div class="hm12" role="dialog" aria-modal="true" aria-label="Hold menu"><span class="grb"></span>'+body+'</div>';}
+    function openMenu(page=null){
+      if(!state.open)returnFocus=document.activeElement;
+      state.open=true;state.page=page;$('menu').hidden=false;$('dim').hidden=false;$('example').inert=true;
+      let html;
+      if(page==='worktree'||page==='restore')html=holdMenuTemplates[page];
+      else if(page==='move')html=shell(menuHead('move to a shelf','the projects stay together','proj')+['apps','home','mods'].map(name=>row(name,'shelf:'+name,'proj')).join(''));
+      else if(page==='take-out')html=shell(menuHead('take a project out','ping · 4 projects','proj')+['radar','sonar','lidar','ping'].map(name=>row(name,'take:'+name,'proj')).join(''));
+      else if(page==='history')html=shell(menuHead('past runs','$deploy · 3 runs','cloud')+['today · done','yesterday · failed','3d ago · done'].map((name,index)=>row(name,'run:'+index,'hist')).join(''));
+      else if(page==='rename'||page==='edit')html=shell(menuHead(page==='rename'?'rename':'edit',title(),'pencil')+`<textarea id="edit-value" aria-label="${page==='rename'?'Name':'Line text'}">${esc(title())}</textarea><button class="save" data-custom="save-edit">save</button>`);
+      else if(page==='appearance')html=shell(menuHead('icon and colour',title(),'image')+`<div class="colours">${['#a3e635','#8b5cf6','#3b82f6','#22d3ee'].map(color=>`<button style="background:${color}" data-colour="${color}" aria-label="Colour ${color}"></button>`).join('')}</div><button class="save" data-custom="appearance-done">done</button>`);
+      else if(page==='repo')html=shell(menuHead('repo & path',title(),'branch')+'<label class="note">remote</label><input id="repo-value" value="MichalDakowicz/brief" aria-label="Remote"><label class="note">path on PC</label><input value="~/dev/brief" aria-label="Path"><button class="save" data-custom="repo-save">save</button>');
+      else if(page==='diff')html=shell(menuHead('the whole diff','src/lib/session.ts · +1 −1','file')+'<pre class="diff">// the guard ran this a second time\n<span style="color:#fb7185">- if (!session) await refreshSession()</span>\n<span style="color:#a3e635">+ if (!session &amp;&amp; !isCallback) await refreshSession()</span></pre><button class="save" data-action="back">back</button>');
+     else if(page==='crop'||page==='view')html=shell(menuHead(page==='crop'?'crop':'the login screen, before','your picture · 1 of 1','image')+'<div class="crop-preview"><div class="crop-frame"></div></div>'+(page==='crop'?'<label class="note">zoom<input type="range" id="crop-zoom" min="1" max="3" step="0.1" value="1"></label><button class="save" data-custom="crop-save">save crop</button>':'<button class="save" data-action="back">back</button>'));
+     else if(page==='text-more')html=shell(menuHead('text','your words','pencil')+row('cut','cut','pencil')+row('paste','paste','copyi')+row('select all','select-all','pencil'));
+      else if(state.target==='message')html=shell(menuHead(title(),'your words · turn 2')+row('copy','copy','copyi')+row('new brief from it','new-brief','dump')+row('edit from here','restore','v-back','›')+'<span class="sep"></span>'+row('delete from here on','delete-turn','bin','',true));
+      else if(state.target==='desk')html=shell(menuHead('your pcs','long-press the desk island from anywhere','desk')+row('michu-pc','pc:michu-pc','desk','online')+row('studio-mac','pc:studio-mac','desk','offline · 2d')+row('pair another pc','pair','plus'));
+      else html=holdMenuTemplates[state.target==='chat'&&offline()?'offline':state.target]||holdMenuTemplates.chat;
+      $('menu').innerHTML=html;
+      if(offline() && (state.target==='code'||state.target==='command') && !state.page){const index=state.target==='code'?1:0;const button=$('menu').querySelector('[data-menu-action="'+index+'"]');if(button){button.classList.add('off');button.setAttribute('aria-disabled','true');const detail=button.querySelector('.r');if(detail)detail.textContent='michu-pc is offline';else button.insertAdjacentHTML('beforeend','<span class="r">michu-pc is offline</span>');}}
+      if(state.page&&state.page!=='worktree'&&state.page!=='restore')$('menu').classList.add('subpage');else $('menu').classList.toggle('subpage',!!state.page);
+      if(state.target==='project'&&!state.page){const pin=$('menu').querySelector('[data-menu-action="1"]');if(pin&&!state.pinned)pin.innerHTML=icon('pin')+'pin to the front';}
+      if(!state.page){const heading=$('menu').querySelector('.mh12 b');if(heading)heading.textContent=title();}
+      $('menu').querySelector('button:not([aria-disabled="true"]),textarea')?.focus({preventScroll:true});
+    }
+    function closeMenu(){state.open=false;state.page=null;$('menu').hidden=true;$('dim').hidden=true;$('example').inert=false;$('held-item')?.classList.remove('lift12');returnFocus?.focus({preventScroll:true});}
+    function toast(text,undo){clearTimeout(toastTimer);state.undo=undo;$('toast').innerHTML=`<span>${esc(text)}</span>${undo?'<button data-action="undo">undo</button>':''}`;$('toast').hidden=false;if(!(undo&&state.target==='line'))toastTimer=setTimeout(()=>$('toast').hidden=true,6000);}
+    function confirm(label,detail,action){confirmAction=action;state.open=true;$('menu').hidden=false;$('dim').hidden=false;$('example').inert=true;$('menu').innerHTML=`<div class="confirm" role="dialog" aria-modal="true" aria-label="${esc(label)}"><span class="grb"></span><b>${esc(label)}</b><p>${esc(detail)}</p><div><button class="keep" data-action="keep">keep it</button><button class="danger" data-action="confirm">${label.startsWith('stop')?'stop':label.startsWith('detach')?'detach':label.startsWith('remove')?'remove':label.startsWith('ungroup')?'ungroup':'delete'}</button></div></div>`;$('menu').querySelector('.keep').focus({preventScroll:true});}
+    function remove(label,detail,allowUndo=true){const target=state.target;confirm(label,detail,()=>{state.removed.add(target);closeMenu();renderExample();toast(label.replace('?','')+' · preview',allowUndo?()=>{state.removed.delete(target);renderExample();}:null);});}
+    async function copy(text=title()){try{await navigator.clipboard.writeText(text);closeMenu();toast('copied');}catch{toast('clipboard unavailable · text stays selectable');}}
+    function custom(action){
+      if(action==='crop-save'){closeMenu();toast('crop saved · source placeholder');return;}
+      if(action==='rename'||action==='edit'||action==='restore')return openMenu(action);
+      if(action==='copy')return copy();
+      if(action==='save-edit'){state.renamed[state.target]=$('edit-value').value;closeMenu();renderExample();toast('saved');return;}
+      if(action==='repo-save'||action==='appearance-done'){closeMenu();toast('saved · preview');return;}
+      if(action.startsWith('shelf:')||action.startsWith('take:')){closeMenu();toast(action.startsWith('shelf:')?'moved to '+action.slice(6):action.slice(5)+' stays on apps',()=>toast('move undone'));return;}
+      if(action.startsWith('pc:')){state.pc=action.slice(3);localStorage.setItem('desk-preview-selected-pc',JSON.stringify({id:state.pc==='michu-pc'?'michu':'studio',name:state.pc,online:state.pc==='michu-pc'}));closeMenu();toast(state.pc+' selected');return;}
+      if(action==='pair'){location.href='R81-desk.html?pair=1';return;}
+      if(action==='new-brief'){sessionStorage.setItem('new-brief-menu-preview',JSON.stringify({text:title()}));location.href='R21-dump-field.html?menu=1';return;}
+      if(action==='delete-turn')return remove('delete from here on?','your words and the turns after them leave the chat; the code stays.',false);
+      if(action==='quote'){sessionStorage.setItem('hold-menu-quote',title());location.href='R61-chat.html?quote=1';return;}
+      if(action==='open'&&state.target==='picture'){openMenu('view');return;}
+      if(action==='open'){const routes={project:'R32-project.html',folder:'R31-projects.html',chat:'R61-chat.html',line:'R51-brief-top.html',doc:'R51-brief-top.html',picture:'R51-brief-top.html',agent:'R61-chat.html',code:'R61-chat.html'};location.href=routes[state.target]||'R81-desk.html';return;}
+      if(action==='cut'||action==='select-all'||action==='paste'){const text=$('written');if(action==='cut'){text.value=text.value.slice(0,selection.start)+text.value.slice(selection.end);}if(action==='select-all'){text.focus();text.select();}if(action==='paste'){toast('use system paste in the text field');}closeMenu();return;}
+      if(action.startsWith('run:')){openMenu('history');toast('past run · '+action.slice(4)+' · simulation');return;}
+      closeMenu();toast(action+' · preview');
+    }
+    function menuAction(index){
+      const target=state.target,page=state.page;
+      if(page==='restore'){const choice=index===0?'chat and code':'chat only';confirm('restore turn 2?',choice==='chat and code'?'chat and code return to turn 2; agent stays codex.':'chat returns to turn 2; code stays; agent stays codex.',()=>{closeMenu();toast(choice+' restored · preview');});return;}
+      if(page==='worktree'){if(index===3)return remove('remove the worktree?','rail-icons and its unmerged changes leave this preview.',false);if(index===0){openMenu('diff');return;}closeMenu();toast(index===1?'worktree kept for later':'folder opened on PC · simulation');return;}
+      const maps={chat:['open','rename','worktree','copy-link','stop','delete-chat'],project:['open','pin','rename','appearance','move','repo','delete-project'],folder:['open','rename','move','take-out','ungroup'],line:['copy','edit','quote','remove-line'],doc:['open','copy-link','rename','new-brief','detach'],picture:['open','crop','first','save-picture','remove-picture'],agent:['copy','markdown','quote','new-brief'],code:['copy-code','open-file','diff','new-brief'],command:['run','night','copy-command','keys','history']};
+      const action=maps[target]?.[index];
+      if(['worktree','appearance','move','repo','take-out','history'].includes(action)){openMenu(action);return;}
+      if(action==='pin'){state.pinned=!state.pinned;openMenu();toast(state.pinned?'pinned':'unpinned',()=>{state.pinned=!state.pinned;openMenu();});return;}
+      if(['copy-link','copy-code','copy-command','markdown'].includes(action)){copy(action==='copy-link'?'brief://'+target+'/example':action==='copy-command'?'firebase deploy':action==='copy-code'?'if (!session && !isCallback) await refreshSession()':title());return;}
+      if(action==='stop'){if(offline())return;confirm('stop the run?','the chat and its work stay.',()=>{state.stopped=true;closeMenu();toast('run stopped · preview');});return;}
+      if(action==='delete-chat')return remove('delete this chat?','the brief stays; the chat, its history and its worktree go. it can’t come back.',false);
+      if(action==='delete-project')return remove('delete the project?','its 24 briefs move to to brief; no brief is lost.');
+      if(action==='ungroup')return remove('ungroup ping?','its four projects stay on the apps shelf.');
+      if(action==='remove-line')return remove('remove the line?','the line leaves this brief; undo stays until you leave.');
+      if(action==='detach')return remove('detach this link?','takes it off this brief only.');
+      if(action==='remove-picture')return remove('remove the picture?','takes it off this brief only.');
+      if(action==='night'){toast('never at night');return;}
+      if(action==='keys'){location.href='R91-settings.html?section=keys';return;}
+      if(action==='run'){if(offline()){toast('michu-pc is offline');return;}confirm('run $deploy?','firebase deploy on michu-pc · local simulation.',()=>{closeMenu();toast('$deploy started · simulation');});return;}
+      if(action==='diff'||action==='crop'){openMenu(action);return;}
+      if(action==='open-file'||action==='save-picture'||action==='first'){closeMenu();toast(({ 'open-file':'src/lib/session.ts opened on PC','diff':'whole diff · +1 −1',crop:'picture crop belongs to brief picture editor','save-picture':'picture save · source placeholder',first:'picture is first'})[action]+' · preview');return;}
+      custom(action);
+    }
+    function hold(){held=true;const target=state.target;if(target==='brief-list'){location.href='R32-project.html?hold=auth';return;}if(target==='project-chip'){location.href='R21-dump-field.html?multi=brief';return;}if(target==='icon'){$('example').insertAdjacentHTML('beforeend','<span class="nm12" style="left:100px;top:190px">inbox · 9</span>');return;}$('held-item')?.classList.add('lift12');openMenu();}
+    $('target').addEventListener('change',()=>{closeMenu();state.target=$('target').value;state.undo=null;$('toast').hidden=true;renderExample();});
+    $('connection').addEventListener('change',()=>{if(state.open)openMenu(state.page);});
+    $('text-size').addEventListener('change',()=>$('stage').classList.toggle('big12',$('text-size').value==='large'));
+    $('motion').addEventListener('change',()=>$('stage').classList.toggle('reduced',$('motion').value==='reduced'));
+    document.addEventListener('pointerdown',event=>{if(!event.target.closest('#held-item')||event.target.closest('#more'))return;held=false;holdTimer=setTimeout(hold,400);});
+    for(const type of ['pointermove','pointercancel'])document.addEventListener(type,()=>clearTimeout(holdTimer));
+    document.addEventListener('pointerup',event=>{clearTimeout(holdTimer);if(held&&state.open){const item=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-menu-action]');if(item&&item.getAttribute('aria-disabled')!=='true')menuAction(Number(item.dataset.menuAction));}});
+    document.addEventListener('contextmenu',event=>{if(event.target.closest('#held-item')){event.preventDefault();hold();}});
+    document.addEventListener('click',event=>{const button=event.target.closest('button');if(!button){if(event.target===$('dim'))closeMenu();return;}if(button.id==='more'){hold();return;}if(button.dataset.menuAction!==undefined){if(button.getAttribute('aria-disabled')==='true'){toast(button.innerText+' · unavailable');return;}menuAction(Number(button.dataset.menuAction));return;}if(button.dataset.custom){custom(button.dataset.custom);return;}if(button.dataset.colour){$('held-item .art').style.background=button.dataset.colour;toast('colour picked');return;}const action=button.dataset.action;if(action==='back')openMenu();if(action==='keep')openMenu(state.page);if(action==='confirm')confirmAction?.();if(action==='undo'){const undo=state.undo;state.undo=null;$('toast').hidden=true;undo?.();}if(button.dataset.format){const text=$('written');if(!text)return;const start=text.selectionStart,end=text.selectionEnd;selection={start,end};const selected=text.value.slice(start,end);if(button.dataset.format==='more'){openMenu('text-more');return;}if(button.dataset.format==='copy'){copy(selected);return;}if(start===end){toast('select some words first');return;}const wrap=button.dataset.format==='bold'?'**':'*';text.setRangeText(wrap+selected+wrap,start,end,'select');text.focus();}});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();if(event.shiftKey&&event.key==='Enter'&&event.target.id==='held-item'){event.preventDefault();hold();}if(event.key==='Tab'&&state.open){const buttons=[...$('menu').querySelectorAll('button,input,textarea')].filter(node=>node.getAttribute('aria-disabled')!=='true'),first=buttons[0],last=buttons.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}});
+    renderExample();
+</script></body></html>

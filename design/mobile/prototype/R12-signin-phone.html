@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>δ102–103 · sign-in &amp; email</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <style>
+    :root { color-scheme: dark; background: #0e0f11; color: #f1f2f3; font-family: Geist, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 12px; }
+    main { width: fit-content; max-width: 100%; margin: auto; }
+    header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.6px; }
+    .reference, label, output { font: 11px 'Geist Mono', monospace; color: #9b9fa6; }
+    .preview { display: flex; align-items: center; gap: 24px; }
+    .stage { position: relative; width: 360px; max-width: calc(100vw - 24px); height: 620px; overflow: hidden; background: #0e0f11; }
+    .lockup { position: absolute; top: 158px; left: 50%; transform: translate(-50%,-50%) scale(.84); display: flex; flex-direction: column; align-items: center; gap: 14px; width: 280px; }
+    .logo-line { display: flex; align-items: center; gap: 14px; }
+    .mark { width: 60px; height: 60px; overflow: visible; }
+    .mark path { fill: none; stroke: currentColor; stroke-width: 9; stroke-linecap: butt; }
+    .mark .sheet { stroke-linejoin: round; }
+    .corner { stroke-linejoin: miter; transform-box: view-box; transform-origin: 108px 12px; transform: translate(-56px,50px) rotate(45deg); }
+    .word { font: 500 34px/1 'Geist Mono', monospace; letter-spacing: -.03em; white-space: nowrap; }
+    .caret { display: inline-block; width: .06em; height: .92em; margin-left: .05em; vertical-align: -.1em; background: #a3e635; border-radius: 1px; animation: blink 1.06s steps(1) infinite; }
+    .busy .caret { animation-duration: .53s; }
+    .tagline { font-size: 13px; line-height: 1.5; color: #9b9fa6; text-align: center; }
+    .options { position: absolute; left: 24px; right: 24px; bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+    button, select { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; -webkit-touch-callout: none; }
+    .option { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 24px; border: 1px solid #33373e; border-radius: 999px; background: #1c1f23; font-size: 14px; line-height: 1.4; font-weight: 600; transition: opacity 160ms; }
+    .option.google { background: #f1f2f3; color: #0e0f11; border: none; }
+    .option.email { background: transparent; }
+    .option.scan { min-height: 44px; border: none; background: transparent; font-weight: 500; color: #c8cbd0; }
+    .option:active { background: #2e3238; }
+    .option.google:active { background: #d8dade; }
+    .option:disabled { cursor: default; }
+    .option.dimmed { opacity: .42; }
+    .provider-mark { width: 18px; height: 18px; border: 1.5px dashed currentColor; border-radius: 5px; opacity: .5; }
+    .dot { position: absolute; right: 18px; top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: #a3e635; }
+    .glyph { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .legal { font: 9.5px/1.5 'Geist Mono', monospace; color: #6e737b; text-align: center; }
+    .waiting { position: absolute; bottom: 48px; left: 24px; right: 24px; text-align: center; font: 13px/1.5 'Geist Mono', monospace; color: #c8cbd0; }
+    .waiting small { display: block; margin-top: 6px; font-size: 11px; color: #9b9fa6; }
+    .toast { position: absolute; left: 24px; right: 24px; bottom: 298px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 0 0 14px; border: 1px solid #33373e; border-radius: 999px; background: #23262b; font-size: 14px; animation: fade-in 160ms ease-out; touch-action: none; }
+    .toast .message { flex: 1; padding-block: 8px; }
+    .toast .lead { color: #fb7185; }
+    .retry { width: 44px; height: 44px; display: grid; place-items: center; border: none; background: transparent; border-radius: 50%; }
+    .retry span { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #2e3238; }
+    .hold-label { position: absolute; right: 0; bottom: calc(100% + 8px); padding: 5px 9px; border-radius: 10px; background: #23262b; font-size: 13px; font-weight: 500; white-space: nowrap; }
+    .camera { position: absolute; inset: 0; background: #191b1e; }
+    .back { position: absolute; z-index: 2; left: 16px; top: 16px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: none; background: rgb(14 15 17 / 70%); }
+    .viewfinder { position: absolute; left: 50%; top: 40%; width: 180px; height: 180px; transform: translate(-50%,-50%); }
+    .viewfinder i { position: absolute; width: 35px; height: 35px; border: 0 solid #f1f2f3; }
+    .viewfinder .a { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; border-top-left-radius: 18px; }
+    .viewfinder .b { right: 0; top: 0; border-right-width: 3px; border-top-width: 3px; border-top-right-radius: 18px; }
+    .viewfinder .c { left: 0; bottom: 0; border-left-width: 3px; border-bottom-width: 3px; border-bottom-left-radius: 18px; }
+    .viewfinder .d { right: 0; bottom: 0; border-right-width: 3px; border-bottom-width: 3px; border-bottom-right-radius: 18px; }
+    .viewfinder.found i { border-color: #a3e635; }
+    .scanline { position: absolute; left: 12px; right: 12px; height: 2px; background: #a3e635cc; animation: scan 2.2s ease-in-out infinite alternate; }
+    .check { position: absolute; left: calc(50% - 22px); top: calc(50% - 22px); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #a3e635; color: #0e0f11; }
+    .qr-pattern { position: absolute; inset: 30px; opacity: .55; background: repeating-linear-gradient(90deg,#3a3f46 0 6px,transparent 6px 10px),repeating-linear-gradient(0deg,#3a3f46 0 5px,transparent 5px 9px); }
+    .camera-copy { position: absolute; left: 24px; right: 24px; bottom: 24px; text-align: center; display: grid; gap: 8px; }
+    .camera-copy strong { font-size: 15px; font-weight: 600; }
+    .camera-copy small { font: 11px/1.5 'Geist Mono', monospace; color: #9b9fa6; }
+    .denied-copy { position: absolute; left: 24px; right: 24px; top: 34%; transform: translateY(-50%); display: grid; justify-items: center; gap: 12px; text-align: center; }
+    .denied-copy .glyph { width: 30px; height: 30px; color: #9b9fa6; }
+    .denied-copy strong { font-size: 15px; }
+    .denied-copy p { margin: 0; font-size: 13px; color: #9b9fa6; }
+    .camera .toast { bottom: 118px; }
+    .camera .toast .lead { color: #c8cbd0; }
+    .prototype-note { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 24px; text-align: center; }
+    .prototype-note small { font: 11px 'Geist Mono', monospace; color: #9b9fa6; }
+    .stage.large .option { font-size: 20px; min-height: 60px; }
+    .stage.large .tagline { font-size: 17px; }
+    .stage.large .toast { bottom: 330px; }
+    .stage.large .legal { font-size: 11px; }
+    aside { display: grid; gap: 8px; width: 190px; }
+    aside .control { display: grid; gap: 8px; }
+    select { width: 100%; padding: 8px; border: 1px solid #33373e; border-radius: 8px; background: #1c1f23; font-size: 12px; }
+    output { min-height: 32px; line-height: 1.5; }
+    button:focus-visible, select:focus-visible { outline: 2px solid #a3e635; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+    @keyframes scan { from { top: 16px; } to { top: 162px; } }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    .tucking .corner { animation: tuck 800ms cubic-bezier(.2,.7,.3,1); }
+    @keyframes tuck { from { transform: translate(0,0) rotate(0); stroke: #a3e635; } to { transform: translate(-56px,50px) rotate(45deg); stroke: currentColor; } }
+    :root[data-motion="reduced"] .caret { animation: none; }
+    :root[data-motion="reduced"] .scanline { animation: none; top: 90px; }
+    :root[data-motion="reduced"] .corner, :root[data-motion="reduced"] .toast { animation: none; }
+    @media (max-width: 620px) { .preview { flex-direction: column; align-items: flex-start; gap: 18px; } }
+    .email-screen { position: absolute; inset: 0; --keyboard-height: 180px; }
+    .email-screen.leaving { opacity: 0; transition: opacity 160ms; }
+    .email-screen.keyboard-hidden { --keyboard-height: 0px; }
+    .email-screen .back { background: #1c1f23; }
+    .mode-toggle { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); display: flex; height: 36px; padding: 3px; border: 1px solid #33373e; border-radius: 999px; background: #1c1f23; }
+    .mode-toggle::before { content: ''; position: absolute; left: 3px; top: 3px; width: 76px; height: 28px; border-radius: 999px; background: #2e3238; box-shadow: inset 0 0 0 1px #a3e63559; transition: transform 180ms cubic-bezier(.2,.7,.3,1); }
+    .mode-toggle.create::before { transform: translateX(76px); }
+    .mode-toggle button { position: relative; width: 76px; border: 0; border-radius: 999px; background: transparent; font-size: 13px; color: #9b9fa6; }
+    .mode-toggle button[aria-selected="true"] { color: #f1f2f3; }
+    .email-title { position: absolute; top: 28px; left: 72px; margin: 0; font-size: 17px; font-weight: 600; }
+    .email-fields { position: absolute; top: 92px; left: 24px; right: 24px; bottom: calc(var(--keyboard-height) + 88px); display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding: 2px; }
+    .field { display: flex; flex: none; align-items: center; min-height: 52px; background: #16181b; border: 1px solid #2c3036; border-radius: 999px; transition: border-color 120ms; }
+    .field:focus-within { border-color: #a3e63599; }
+    .field.invalid { border-color: #fb7185; }
+    .field input { min-width: 0; flex: 1; width: 100%; height: 50px; padding: 0 16px; color: #f1f2f3; caret-color: #a3e635; background: transparent; border: none; outline: none; font: 14px Geist, system-ui, sans-serif; border-radius: 999px; }
+    .field input::placeholder { color: #6e737b; }
+    .field:has(input:disabled) { opacity: .5; }
+    .eye { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: transparent; border: none; border-radius: 50%; color: #9b9fa6; }
+    .email-hint { padding: 0 12px; font-size: 13px; line-height: 1.45; color: #9b9fa6; }
+    .email-hint.error { color: #fb7185; }
+    .email-hint.met { color: #a3e635; }
+    .inline-link { padding: 0; border: 0; background: none; color: #a3e635; font-size: inherit; font-weight: 600; }
+    .forgot { align-self: flex-end; margin-right: 12px; color: #c8cbd0; font-size: 13px; font-weight: 500; }
+    .email-submit { position: absolute; left: 24px; right: 24px; bottom: calc(var(--keyboard-height) + 12px); min-height: 52px; border: none; border-radius: 999px; background: #a3e635; color: #0e0f11; font-size: 14px; font-weight: 600; }
+    .email-submit:active { background: #b6ee60; }
+    .email-submit:disabled { border: 1px solid #2c3036; background: #1c1f23; color: #6e737b; cursor: default; }
+    .email-submit.loading:disabled { background: #a3e635; color: #0e0f11; }
+    .mini-lockup { display: inline-flex; align-items: center; gap: 5px; }
+    .mini-lockup .mark { width: 20px; height: 20px; }
+    .mini-lockup .word { font-size: 12px; color: inherit; }
+    .mini-lockup .caret { background: currentColor; animation-duration: .53s; }
+    .keyboard-preview { position: absolute; left: 0; right: 0; bottom: 0; height: var(--keyboard-height); display: grid; grid-template-rows: repeat(4,1fr); gap: 7px; padding: 10px 6px; border-top: 1px solid #2c3036; background: #1c1f23; }
+    .keyboard-preview .key-row { display: flex; gap: 4px; }
+    .keyboard-preview i { flex: 1; border-radius: 4px; background: #2e3238; }
+    .keyboard-preview .key-row:nth-child(2) { padding: 0 12px; }
+    .keyboard-preview .key-row:last-child i:nth-child(2) { flex: 5; }
+    .keyboard-preview .key-row:last-child i:last-child { background: #a3e635; }
+    .email-screen .toast { bottom: calc(var(--keyboard-height) + 76px); }
+    .inbox-message { position: absolute; top: 40%; left: 24px; right: 24px; transform: translateY(-50%); display: grid; justify-items: center; gap: 12px; text-align: center; }
+    .inbox-message .glyph { width: 32px; height: 32px; }
+    .inbox-message strong { font-size: 17px; }
+    .inbox-message p { margin: 0; color: #9b9fa6; font-size: 14px; line-height: 1.5; }
+    .inbox-email { font-family: 'Geist Mono', monospace; color: #c8cbd0; overflow-wrap: anywhere; }
+    .resend { background: none; border: none; min-height: 44px; color: #c8cbd0; font-size: 13px; }
+    .resend:disabled { opacity: .42; }
+    .stage.large .field input, .stage.large .email-submit { font-size: 18px; }
+    .stage.large .email-hint { font-size: 16px; }
+    :root[data-motion="reduced"] .mode-toggle::before, :root[data-motion="reduced"] .field { transition: none; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle><path d="M4 4l16 16"></path></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7.5l8 5.5 8-5.5"></path></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"></rect><rect x="14" y="4" width="6" height="6" rx="1.5"></rect><rect x="4" y="14" width="6" height="6" rx="1.5"></rect><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"></path></symbol>
+<symbol id="i-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6l2.5 2.5"></path><path d="M20.5 3.5V8.5h-5"></path></symbol>
+<symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M3 3l18 18"></path><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.6M14.5 10.6A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4.5-2.8M10 5.1A15 15 0 0 1 22 9.5"></path><path d="M12 20h.01"></path></symbol>
+<symbol id="i-later" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+<symbol id="i-camoff" viewBox="0 0 24 24"><path d="M3 3l18 18"></path><path d="M9.5 5h5l1.5 2h3a2 2 0 0 1 2 2v8.5M17 19H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1"></path><path d="M10 10.2a3 3 0 0 0 4 4.1"></path></symbol>
+</svg>
+  <main>
+    <header><span class="reference">δ102–103</span><h1>sign-in &amp; email</h1></header>
+    <div class="preview">
+      <section class="stage" id="stage" aria-label="Sign-in preview"></section>
+      <aside>
+        <div class="control" id="auth-control" hidden>
+          <label for="response">simulated provider response</label>
+          <select id="response"><option value="pending">Browser sheet open</option><option value="cancel">Cancelled</option><option value="failed">Failed</option><option value="signing">Signing you in</option><option value="new">Making your account</option><option value="ready">Session ready</option></select>
+        </div>
+        <div class="control" id="scan-control" hidden>
+          <label for="scan-state">simulated scanner state</label>
+          <select id="scan-state"><option value="camera">Camera scanning</option><option value="found">Code found</option><option value="approved">Approved</option><option value="expired">Code ran out</option><option value="denied">No camera access</option><option value="ready">Session ready</option></select>
+        </div>
+        <div class="control" id="email-control" hidden>
+          <label for="email-response">simulated email response</label>
+          <select id="email-response"><option value="pending">Waiting for response</option><option value="wrong">Wrong password</option><option value="unknown">No account</option><option value="taken">Email already taken</option><option value="limited">Too many tries</option><option value="success">Success</option><option value="confirmed">Confirmation link opened</option><option value="reset-link">Reset link opened</option></select>
+          <label for="keyboard-state">keyboard preview</label>
+          <select id="keyboard-state"><option value="shown">Shown</option><option value="hidden">Hidden</option></select>
+        </div>
+        <label for="network">connection</label>
+        <select id="network"><option value="online">Online</option><option value="offline">Offline</option></select>
+        <label for="last-used">last used on this phone</label>
+        <select id="last-used"><option value="">None</option><option value="google">Google</option><option value="github">GitHub</option><option value="email">Email</option></select>
+        <label for="text-size">text size</label>
+        <select id="text-size"><option value="normal">Normal</option><option value="large">Large</option></select>
+        <label for="motion">preview motion</label>
+        <select id="motion"><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select>
+        <output id="status" aria-live="polite"></output>
+      </aside>
+    </div>
+  </main>
+  <template id="lockup">
+    <div class="lockup"><div class="logo-line">
+      <svg class="mark" width="60" height="60" viewBox="0 0 120 120" aria-hidden="true" style="color: #F1F2F3"><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><path class="corner" d="M84 12H108V36"></path><path class="cursor " pathLength="100" d="M62 79H88"></path></svg>
+      <span class="word">brief<span class="caret" aria-hidden="true"></span></span>
+    </div><div class="tagline">catch it, brief it, ship it.</div></div>
+  </template>
+  <script>
+    const byId = id => document.getElementById(id);
+    const icon = name => `<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-${name}"></use></svg>`;
+    const state = { screen: 'options', provider: null, phase: 'idle', firstRun: false };
+    const emailState = { mode: 'signin', address: '', password: '', visible: false, busy: false, error: '', mailFor: '', resendAt: 0, limitedUntil: 0, resetSent: false };
+    let handoffTimer;
+
+    function lockup() {
+      byId('stage').append(byId('lockup').content.cloneNode(true));
+    }
+
+    function toast(message, glyph, retry = false) {
+      return `<div class="toast" role="status"><span class="lead">${icon(glyph)}</span><span class="message">${message}</span>${retry ? `<button class="retry" aria-label="Retry"><span>${icon('retry')}</span></button>` : ''}</div>`;
+    }
+
+    function render() {
+      clearTimeout(handoffTimer);
+      byId('stage').replaceChildren();
+      byId('stage').classList.toggle('busy', ['pending', 'signing', 'new'].includes(state.phase));
+      byId('auth-control').hidden = state.screen !== 'options' || !state.provider;
+      byId('scan-control').hidden = state.screen !== 'scanner';
+      byId('email-control').hidden = state.screen !== 'email';
+      if (state.screen === 'email') return renderEmail();
+      if (state.screen === 'handoff') {
+        byId('stage').innerHTML = `<div class="prototype-note"><small>Prototype note · sign-in complete</small><span>${state.firstRun ? 'Opens dump in its first-run state.' : 'Opens dump.'}</span></div>`;
+        return;
+      }
+      if (state.screen === 'scanner') return renderScanner();
+      lockup();
+      const waiting = ['signing', 'new'].includes(state.phase);
+      if (waiting) {
+        byId('stage').insertAdjacentHTML('beforeend', `<div class="waiting" role="status">${state.phase === 'new' ? 'making your account<small>→ dump, first run</small>' : 'signing you in'}</div>`);
+        return;
+      }
+      const offline = byId('network').value === 'offline';
+      const lastUsed = byId('last-used').value;
+      const options = ['google', 'github', 'email', 'scan'].map(method => {
+        const dimmed = (offline && method !== 'scan') || (state.phase === 'pending' && method !== state.provider);
+        const disabled = offline && method !== 'scan' || state.phase === 'pending';
+        const label = method === 'scan' ? 'scan a code' : method;
+        const glyph = ['google', 'github'].includes(method) ? '<span class="provider-mark" aria-hidden="true"></span>' : icon(method === 'email' ? 'mail' : 'qr');
+        return `<button class="option ${method} ${dimmed ? 'dimmed' : ''}" data-method="${method}" ${disabled ? 'disabled' : ''} aria-label="${label}${lastUsed === method ? ' · last used' : ''}">${glyph}${label}${lastUsed === method ? '<span class="dot" aria-hidden="true"></span>' : ''}</button>`;
+      }).join('');
+      byId('stage').insertAdjacentHTML('beforeend', `<div class="options">${options}<span class="legal">continuing means you accept the terms and privacy</span></div>`);
+      if (offline) byId('stage').insertAdjacentHTML('beforeend', toast('you’re offline', 'wifioff'));
+      else if (state.phase === 'failed') byId('stage').insertAdjacentHTML('beforeend', toast(`${state.provider} sign-in failed`, 'fail', true));
+      const currentToast = byId('stage').querySelector('.toast');
+      if (currentToast) currentToast.style.bottom = `${byId('stage').querySelector('.options').offsetHeight + 24}px`;
+      byId('stage').querySelectorAll('[data-method]').forEach(button => {
+        attachHold(button);
+        button.addEventListener('click', () => chooseMethod(button.dataset.method));
+      });
+      const retry = byId('stage').querySelector('.retry');
+      if (retry) retry.addEventListener('click', () => beginProvider(state.provider));
+    }
+
+    function chooseMethod(method) {
+      byId('status').textContent = '';
+      if (method === 'scan') {
+        state.screen = 'scanner';
+        state.phase = 'idle';
+        state.provider = null;
+        state.firstRun = false;
+        byId('scan-state').value = 'camera';
+        render();
+        byId('stage').querySelector('.back').focus({ preventScroll: true });
+      } else if (method === 'email') {
+        state.screen = 'email';
+        state.provider = null;
+        state.phase = 'idle';
+        emailState.mode = 'signin';
+        emailState.visible = false;
+        emailState.busy = false;
+        emailState.error = '';
+        byId('keyboard-state').value = 'shown';
+        render();
+        byId('email-address').focus({ preventScroll: true });
+      } else beginProvider(method);
+    }
+
+    function beginProvider(provider) {
+      state.provider = provider;
+      state.phase = 'pending';
+      state.firstRun = false;
+      byId('response').value = 'pending';
+      byId('status').textContent = `Prototype · ${provider} browser sheet open`;
+      render();
+    }
+
+    function providerResponse() {
+      const response = byId('response').value;
+      if (response === 'cancel') {
+        state.provider = null;
+        state.phase = 'idle';
+        byId('status').textContent = '';
+      } else if (response === 'ready') return completeSignIn();
+      else {
+        state.phase = response;
+        if (response === 'new') state.firstRun = true;
+        byId('status').textContent = '';
+      }
+      render();
+    }
+
+    function completeSignIn() {
+      state.phase = 'signing';
+      if (state.provider) byId('last-used').value = state.provider;
+      byId('stage').replaceChildren();
+      lockup();
+      byId('stage').classList.add('busy', 'tucking');
+      byId('stage').insertAdjacentHTML('beforeend', '<div class="waiting">signing you in</div>');
+      handoffTimer = setTimeout(() => {
+        byId('stage').classList.remove('tucking');
+        state.screen = 'handoff';
+        byId('status').textContent = state.firstRun ? '→ dump, first run' : '→ dump';
+        render();
+      }, byId('motion').value === 'reduced' ? 200 : 800);
+    }
+
+    function renderScanner() {
+      const scan = byId('scan-state').value;
+      if (scan === 'approved') {
+        lockup();
+        byId('stage').classList.add('busy');
+        byId('stage').insertAdjacentHTML('beforeend', '<div class="waiting" role="status">approved · signing you in</div>');
+        return;
+      }
+      const found = scan === 'found';
+      byId('stage').innerHTML = `<div class="camera"><button class="back" aria-label="Back to sign-in options">${icon('back')}</button>${scan === 'denied' ? `<div class="denied-copy">${icon('camoff')}<strong>brief needs the camera to read the code</strong><p>it's only used on this screen</p></div><div class="options"><button class="option" id="settings">open settings</button></div>` : `<div class="viewfinder ${found ? 'found' : ''}">${found ? '<span class="qr-pattern" aria-hidden="true"></span>' : ''}<i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i>${found ? `<span class="check">${icon('check')}</span>` : '<span class="scanline" aria-hidden="true"></span>'}</div><div class="camera-copy"><strong>${found ? 'found michu’s phone' : 'point at the code on your other phone'}</strong><small>${found ? 'approve it there' : 'there: you · sign in a device'}</small></div>${scan === 'expired' ? toast('that code ran out', 'later') : ''}`}</div>`;
+      byId('stage').querySelector('.back').addEventListener('click', backToOptions);
+      if (scan === 'denied') byId('settings').addEventListener('click', () => { byId('status').textContent = 'Prototype · camera settings handoff'; });
+    }
+
+    function backToOptions() {
+      state.screen = 'options';
+      state.phase = 'idle';
+      state.provider = null;
+      state.firstRun = false;
+      byId('status').textContent = '';
+      render();
+      byId('stage').querySelector('[data-method="scan"]').focus({ preventScroll: true });
+    }
+
+    function attachHold(button) {
+      let timer;
+      let held = false;
+      button.addEventListener('contextmenu', event => event.preventDefault());
+      button.addEventListener('pointerdown', () => {
+        held = false;
+        timer = setTimeout(() => {
+          held = true;
+          const label = document.createElement('span');
+          label.className = 'hold-label';
+          label.textContent = button.getAttribute('aria-label');
+          button.append(label);
+          setTimeout(() => label.remove(), 1400);
+        }, 500);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(event => button.addEventListener(event, () => clearTimeout(timer)));
+      button.addEventListener('click', event => { if (held) { event.stopImmediatePropagation(); held = false; } }, true);
+    }
+
+    function emailBack() {
+      emailState.visible = false;
+      emailState.busy = false;
+      emailState.error = '';
+      emailState.resetSent = false;
+      if (['reset', 'newpassword', 'inbox'].includes(emailState.mode)) {
+        emailState.mode = emailState.mode === 'inbox' ? 'create' : 'signin';
+        render();
+      } else {
+        emailState.password = '';
+        backToOptions();
+        byId('stage').querySelector('[data-method="email"]').focus({ preventScroll: true });
+      }
+    }
+
+    function setEmailMode(mode) {
+      const previousMode = emailState.mode;
+      emailState.mode = mode;
+      emailState.error = '';
+      emailState.busy = false;
+      emailState.resetSent = false;
+      emailState.visible = false;
+      byId('email-response').value = 'pending';
+      render();
+      const toggle = byId('stage').querySelector('.mode-toggle');
+      if (toggle && ['signin', 'create'].includes(previousMode)) {
+        toggle.classList.toggle('create', previousMode === 'create');
+        void toggle.offsetHeight;
+        toggle.classList.toggle('create', mode === 'create');
+      }
+    }
+
+    function renderEmail() {
+      const mode = emailState.mode;
+      const inbox = mode === 'inbox';
+      const offline = byId('network').value === 'offline';
+      const limited = emailState.limitedUntil > Date.now();
+      const keyboard = !inbox && !emailState.busy && !limited && byId('keyboard-state').value === 'shown';
+      const tabs = ['signin', 'create'].includes(mode);
+      const needsEmail = mode !== 'newpassword';
+      const needsPassword = mode !== 'reset';
+      const action = { signin: 'sign in', create: 'create account', reset: 'send link', newpassword: 'save and sign in' }[mode];
+      const fieldError = emailState.error;
+      const emailError = ['unknown', 'taken'].includes(fieldError);
+      const passwordError = fieldError === 'wrong';
+      const errorCopy = {
+        unknown: 'no account for this email · <button type="button" class="inline-link" data-mode="create">create one</button>',
+        taken: 'this email has an account · <button type="button" class="inline-link" data-mode="signin">sign in</button>',
+        wrong: 'that password doesn’t match · <button type="button" class="inline-link" data-mode="reset">forgot?</button>'
+      };
+      byId('stage').innerHTML = `<div class="email-screen ${keyboard ? '' : 'keyboard-hidden'}">
+        <button class="back" id="email-back" aria-label="${tabs ? 'Back to sign-in options' : 'Back to email sign-in'}">${icon('back')}</button>
+        ${inbox ? '' : tabs ? `<div class="mode-toggle ${mode === 'create' ? 'create' : ''}" role="tablist" aria-label="Email account mode"><button type="button" role="tab" data-mode="signin" aria-selected="${mode === 'signin'}" ${emailState.busy ? 'disabled' : ''}>sign in</button><button type="button" role="tab" data-mode="create" aria-selected="${mode === 'create'}" ${emailState.busy ? 'disabled' : ''}>create</button></div>` : `<h2 class="email-title">${mode === 'reset' ? 'reset password' : 'new password'}</h2>`}
+        ${inbox ? `<div class="inbox-message">${icon('mail')}<strong>check your inbox</strong><p>we sent a link to <span class="inbox-email" id="inbox-email"></span>; open it on this phone</p></div><div class="options"><button class="option" id="open-mail">open mail</button><button class="resend" id="resend">resend</button></div>` : `
+        <form id="email-form" novalidate>
+          <div class="email-fields">
+            ${needsEmail ? `<div class="field ${emailError ? 'invalid' : ''}"><input id="email-address" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="email" aria-label="Email" aria-invalid="${emailError}" aria-describedby="email-error" enterkeyhint="${needsPassword ? 'next' : 'go'}" ${emailState.busy ? 'disabled' : ''}></div><div class="email-hint error" id="email-error" role="status" ${emailError ? '' : 'hidden'}>${emailError ? errorCopy[fieldError] : ''}</div>` : ''}
+            ${needsPassword ? `<div class="field ${passwordError ? 'invalid' : ''}" id="password-field"><input id="email-password" name="password" type="${emailState.visible ? 'text' : 'password'}" autocomplete="${mode === 'signin' ? 'current-password' : 'new-password'}" placeholder="${mode === 'signin' ? 'password' : 'new password'}" aria-label="${mode === 'signin' ? 'Password' : 'New password'}" aria-invalid="${passwordError}" aria-describedby="password-hint" enterkeyhint="go" ${emailState.busy ? 'disabled' : ''}><button class="eye" type="button" id="password-eye" aria-label="${emailState.visible ? 'Hide password' : 'Show password'}" aria-pressed="${emailState.visible}" ${emailState.busy ? 'disabled' : ''}>${icon(emailState.visible ? 'eyeoff' : 'eye')}</button></div><div class="email-hint ${passwordError ? 'error' : ''}" id="password-hint" role="status">${passwordError ? errorCopy.wrong : ''}</div>${mode === 'signin' && !passwordError ? '<button type="button" class="inline-link forgot" data-mode="reset">forgot?</button>' : ''}` : '<div class="email-hint">we’ll send a link to set a new one</div>'}
+          </div>
+          <button class="email-submit ${emailState.busy ? 'loading' : ''}" id="email-submit" type="submit" aria-label="${emailState.busy ? 'Signing in' : action}">${action}</button>
+        </form>
+        ${keyboard ? `<div class="keyboard-preview" aria-hidden="true">${[10,9,9,3].map(count => `<div class="key-row">${'<i></i>'.repeat(count)}</div>`).join('')}</div>` : ''}`}
+        ${offline ? toast('you’re offline', 'wifioff') : limited ? toast('too many tries · wait a minute', 'fail') : emailState.resetSent ? toast('reset link sent', 'check') : ''}
+      </div>`;
+      byId('email-back').addEventListener('click', emailBack);
+      byId('stage').querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setEmailMode(button.dataset.mode)));
+      if (inbox) {
+        byId('inbox-email').textContent = emailState.address;
+        byId('open-mail').addEventListener('click', () => { byId('status').textContent = 'Prototype · mail app handoff. Use confirmation link simulation to continue.'; });
+        byId('resend').addEventListener('click', () => {
+          emailState.resendAt = Date.now() + 30000;
+          byId('status').textContent = 'Prototype · confirmation link resent';
+          updateEmailTimers();
+        });
+        updateEmailTimers();
+        return;
+      }
+      if (needsEmail) {
+        byId('email-address').value = emailState.address;
+        byId('email-address').addEventListener('input', event => { emailState.address = event.target.value; clearEmailError(); updateEmailValidity(); });
+        byId('email-address').addEventListener('keydown', event => {
+          if (event.key === 'Enter' && needsPassword) { event.preventDefault(); byId('email-password').focus(); }
+        });
+      }
+      if (needsPassword) {
+        byId('email-password').value = emailState.password;
+        byId('email-password').addEventListener('input', event => { emailState.password = event.target.value; clearEmailError(); updateEmailValidity(); });
+        byId('password-eye').addEventListener('click', () => {
+          emailState.visible = !emailState.visible;
+          byId('email-password').type = emailState.visible ? 'text' : 'password';
+          byId('password-eye').setAttribute('aria-label', emailState.visible ? 'Hide password' : 'Show password');
+          byId('password-eye').setAttribute('aria-pressed', String(emailState.visible));
+          byId('password-eye').innerHTML = icon(emailState.visible ? 'eyeoff' : 'eye');
+        });
+      }
+      byId('email-form').addEventListener('submit', submitEmail);
+      if (emailState.busy) {
+        const mini = document.createElement('span');
+        mini.className = 'mini-lockup';
+        mini.innerHTML = byId('lockup').content.querySelector('.logo-line').innerHTML;
+        byId('email-submit').replaceChildren(mini);
+      }
+      updateEmailValidity();
+    }
+
+    function clearEmailError() {
+      if (!emailState.error) return;
+      emailState.error = '';
+      byId('stage').querySelectorAll('.field.invalid').forEach(field => field.classList.remove('invalid'));
+      byId('stage').querySelectorAll('[aria-invalid]').forEach(input => input.setAttribute('aria-invalid', 'false'));
+      if (byId('email-error')) byId('email-error').hidden = true;
+      if (byId('password-hint')) {
+        byId('password-hint').textContent = '';
+        byId('password-hint').classList.remove('error');
+      }
+    }
+
+    function updateEmailValidity() {
+      const mode = emailState.mode;
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailState.address.trim());
+      const passwordValid = emailState.password.length >= (mode === 'signin' ? 1 : 8);
+      const valid = (mode === 'newpassword' || emailValid) && (mode === 'reset' || passwordValid);
+      const submit = byId('email-submit');
+      if (submit) submit.disabled = !valid || emailState.busy || byId('network').value === 'offline' || emailState.limitedUntil > Date.now();
+      if (['create', 'newpassword'].includes(mode) && byId('password-hint') && !emailState.error) {
+        byId('password-hint').textContent = passwordValid ? '✓ 8 or more characters' : '8 or more characters';
+        byId('password-hint').classList.toggle('met', passwordValid);
+      }
+      updateEmailTimers();
+    }
+
+    function submitEmail(event) {
+      event.preventDefault();
+      if (byId('email-submit').disabled) return;
+      emailState.address = emailState.address.trim().toLowerCase();
+      emailState.visible = false;
+      emailState.busy = true;
+      emailState.error = '';
+      emailState.resetSent = false;
+      byId('email-response').value = 'pending';
+      byId('status').textContent = 'Prototype · waiting for simulated email response';
+      render();
+    }
+
+    function emailResponse() {
+      const response = byId('email-response').value;
+      if (state.screen !== 'email') return;
+      if (response === 'reset-link') {
+        setEmailMode('newpassword');
+        emailState.password = '';
+        render();
+        byId('email-password').focus({ preventScroll: true });
+        return;
+      }
+      if (response === 'confirmed' && emailState.mode === 'inbox') {
+        state.firstRun = true;
+        return finishEmailSignIn();
+      }
+      if (!emailState.busy || response === 'pending') return;
+      emailState.busy = false;
+      byId('status').textContent = '';
+      if (response === 'success') {
+        if (emailState.mode === 'create') {
+          emailState.mode = 'inbox';
+          emailState.password = '';
+          emailState.resendAt = Date.now() + 30000;
+        } else if (emailState.mode === 'reset') {
+          emailState.resetSent = true;
+          setTimeout(() => {
+            emailState.resetSent = false;
+            const doneToast = byId('stage').querySelector('.email-screen .toast');
+            if (doneToast?.querySelector('.message')?.textContent === 'reset link sent') doneToast.remove();
+          }, 3000);
+        } else {
+          state.firstRun = false;
+          return finishEmailSignIn();
+        }
+      } else if (response === 'limited') {
+        emailState.limitedUntil = Date.now() + 42000;
+      } else if (['wrong', 'unknown', 'taken'].includes(response)) {
+        emailState.mode = response === 'taken' ? 'create' : 'signin';
+        emailState.error = response;
+      }
+      render();
+      if (emailState.error) {
+        const field = byId(emailState.error === 'wrong' ? 'email-password' : 'email-address');
+        field?.focus({ preventScroll: true });
+      }
+    }
+
+    function finishEmailSignIn() {
+      state.provider = 'email';
+      emailState.password = '';
+      emailState.visible = false;
+      byId('stage').querySelector('.email-screen')?.classList.add('leaving');
+      handoffTimer = setTimeout(completeSignIn, 160);
+    }
+
+    function timeLabel(milliseconds) {
+      const seconds = Math.ceil(Math.max(0, milliseconds) / 1000);
+      return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+    }
+
+    function updateEmailTimers() {
+      if (state.screen !== 'email') return;
+      const remaining = emailState.limitedUntil - Date.now();
+      if (remaining > 0 && byId('email-submit')) byId('email-submit').textContent = `wait ${timeLabel(remaining)}`;
+      if (emailState.limitedUntil && remaining <= 0) {
+        emailState.limitedUntil = 0;
+        render();
+        return;
+      }
+      if (byId('resend')) {
+        const resendRemaining = emailState.resendAt - Date.now();
+        byId('resend').disabled = resendRemaining > 0 || byId('network').value === 'offline';
+        byId('resend').textContent = resendRemaining > 0 ? `resend in ${timeLabel(resendRemaining)}` : 'resend';
+      }
+    }
+
+    byId('email-response').addEventListener('change', emailResponse);
+    byId('keyboard-state').addEventListener('change', render);
+    setInterval(updateEmailTimers, 1000);
+    byId('response').addEventListener('change', providerResponse);
+    byId('scan-state').addEventListener('change', () => {
+      if (byId('scan-state').value === 'ready') completeSignIn();
+      else render();
+    });
+    byId('network').addEventListener('change', () => {
+      if (state.screen === 'handoff') state.screen = 'options';
+      if (byId('network').value === 'offline') { state.phase = 'idle'; state.provider = null; }
+      if (byId('network').value === 'offline' && state.screen === 'email') emailState.busy = false;
+      render();
+    });
+    byId('last-used').addEventListener('change', render);
+    byId('text-size').addEventListener('change', () => {
+      byId('stage').classList.toggle('large', byId('text-size').value === 'large');
+      render();
+    });
+    byId('motion').value = sessionStorage.getItem('nav-preview-motion') === 'full' || !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'full' : 'reduced';
+    function renderMotion() { document.documentElement.dataset.motion = byId('motion').value; }
+    byId('motion').addEventListener('change', renderMotion);
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (state.screen === 'email') emailBack();
+      else if (state.screen === 'scanner') backToOptions();
+      else if (state.phase === 'pending') { byId('response').value = 'cancel'; providerResponse(); }
+    });
+    renderMotion();
+    render();
+  </script>
+</body>
+</html>

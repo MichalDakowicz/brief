@@ -37,6 +37,11 @@ I ask for more, so I can review the approach before it is applied to the rest.
 - Leave the source templates unchanged. Check the prototype's appearance and
   interactions in the Codex browser, keep the preview visible while working,
   refresh it after changes, and leave it open for review.
+- Once all designs in the selected `design/<type>/` folder have completed
+  prototypes, create an implementation task list in that folder. Base it on
+  the finished prototypes and review decisions, linking each task to the
+  relevant designs and prototypes and covering the required states,
+  interactions, and integration work.
 
 Treat the source as the visual reference and these instructions as the scope
 for the prototype. Prefer the smallest faithful implementation.

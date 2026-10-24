@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>δ901–903 · settings</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <style>
+    :root { color-scheme: dark; background: #0e0f11; color: #f1f2f3; font-family: Geist, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 12px; }
+    main { width: fit-content; max-width: 100%; margin: auto; }
+    header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.6px; }
+    .reference, aside label, output { font: 11px 'Geist Mono', monospace; color: #9b9fa6; }
+    .preview { display: flex; align-items: center; gap: 24px; }
+    .stage { position: relative; width: 360px; max-width: calc(100vw - 24px); height: 780px; overflow: hidden; background: #0e0f11; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    button { border: 0; background: transparent; padding: 0; }
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid #a3e635; outline-offset: 3px; }
+    button:active { filter: brightness(1.15); }
+    .glyph { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .status-bar { position: absolute; left: 22px; right: 22px; top: 14px; display: flex; justify-content: space-between; font: 13px 'Geist Mono', monospace; color: #9b9fa6; }
+    .nav { position: absolute; bottom: 30px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; align-items: center; }
+    .action, .desk { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+    .action { background: #a3e635; color: #0e0f11; box-shadow: 0 6px 20px #a3e6354d; }
+    .desk { background: #1c1f23; border: 1px solid #33373e; color: #c8cbd0; }
+    .nav-middle { display: flex; gap: 2px; padding: 5px; border: 1px solid #33373e; border-radius: 999px; background: #1c1f23; }
+    .nav-middle button { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; color: #c8cbd0; }
+    .nav-middle [aria-current] { color: #f1f2f3; background: #2e3238; box-shadow: inset 0 0 0 1px #a3e63559; }
+    .overlay { position: absolute; inset: 0; z-index: 3; background: #0009; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: calc(100% - 50px); overflow-y: auto; background: #16181b; border-top: 1px solid #2c3036; border-radius: 22px 22px 0 0; padding: 26px 20px 30px; display: flex; flex-direction: column; gap: 6px; animation: sheet-in 220ms ease-out; }
+    .grabber { position: absolute; top: 9px; left: calc(50% - 18px); width: 36px; height: 4px; background: #33373e; border-radius: 2px; }
+    .sheet h2 { font-size: 22px; font-weight: 600; margin: 0 6px; overflow-wrap: anywhere; }
+    .overlay.writing .sheet { bottom: 290px; left: 10px; right: 10px; border: 1px solid #2c3036; border-radius: 22px; max-height: calc(100% - 330px); }
+    .keyboard { display: none; position: absolute; bottom: 0; left: 0; right: 0; height: 280px; padding: 12px 7px 32px; background: #1c1f23; border-top: 1px solid #2c3036; flex-direction: column; justify-content: center; gap: 9px; }
+    .overlay.writing .keyboard { display: flex; }
+    .keyboard div { display: flex; justify-content: center; gap: 5px; }
+    .keyboard i { flex: 1; max-width: 42px; height: 42px; border-radius: 5px; background: #2e3238; }
+    .keyboard div:last-child i:nth-child(2) { flex: 4; max-width: none; }
+    .subtitle { font: 13px 'Geist Mono',monospace; color: #9b9fa6; padding: 0 6px 6px; }
+    .option { display: flex; gap: 14px; align-items: center; min-height: 52px; padding: 8px 12px; border-radius: 14px; font-size: 17px; text-align: left; }
+    .option > span:last-child:not(:first-child) { margin-left: auto; font: 13px 'Geist Mono',monospace; color: #9b9fa6; overflow-wrap: anywhere; }
+    .option.red, .red { color: #fb7185; }
+    .option.on, [aria-pressed="true"] { background: #2e3238; box-shadow: inset 0 0 0 1.5px #a3e63573; }
+    .shelf-row { display: flex; gap: 3px; }
+    .shelf-row .option { flex: 1; min-width: 0; }
+    .shelf-row .edit { width: 42px; flex: none; display: grid; place-items: center; color: #9b9fa6; border-radius: 50%; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label, .label { font: 12px 'Geist Mono',monospace; color: #9b9fa6; padding: 6px 6px 0; }
+    .field input { height: 52px; width: 100%; min-width: 0; border: 1px solid #2c3036; border-radius: 999px; padding: 0 16px; background: #0e0f11; font-size: 17px; }
+    input::placeholder { color: #6e737b; }
+    .go { min-height: 52px; border-radius: 999px; background: #a3e635; color: #0e0f11; font-size: 17px; font-weight: 600; margin-top: 8px; }
+    .go:disabled { background: #1c1f23; color: #6e737b; border: 1px solid #2c3036; cursor: default; }
+    .go.danger { background: #fb7185; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 0; }
+    .chip { min-height: 32px; border-radius: 999px; border: 1px solid #33373e; padding: 5px 12px; background: #1c1f23; color: #c8cbd0; font-size: 14px; }
+    .colors { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 6px; }
+    .color { width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent; }
+    .color[aria-pressed="true"] { border-color: #f1f2f3; box-shadow: 0 0 0 2px #16181b inset; }
+    .icons { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; padding: 8px 0; }
+    .icons button { height: 46px; border-radius: 12px; display: grid; place-items: center; background: #1c1f23; }
+    .icons .glyph { width: 26px; height: 26px; }
+    .mini { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; overflow: hidden; flex: none; color: #15171a; }
+    .mini img { width: 100%; height: 100%; object-fit: cover; }
+    .hint { font: 12px/1.5 'Geist Mono',monospace; color: #9b9fa6; margin: 4px 6px; }
+    .confirm-copy { font-size: 17px; line-height: 1.45; color: #c8cbd0; margin: 10px 6px; }
+    .confirm-actions { display: flex; gap: 8px; }
+    .confirm-actions button { flex: 1; }
+    .keep { background: #2e3238; color: #f1f2f3; }
+    .toast { position: absolute; z-index: 2; bottom: 104px; left: 20px; right: 20px; min-height: 44px; display: flex; gap: 8px; align-items: center; padding: 8px 14px; background: #23262b; border: 1px solid #33373e; border-radius: 999px; font-size: 14px; }
+    .toast button { margin-left: auto; color: #a3e635; }
+    aside { display: grid; gap: 8px; width: 180px; }
+    select { width: 100%; padding: 8px; background: #1c1f23; border: 1px solid #33373e; border-radius: 8px; font-size: 12px; }
+    output { line-height: 1.5; min-height: 36px; }
+    [hidden] { display: none !important; }
+    @keyframes arrive { from { opacity: 0; transform: translate(-20px,-40px) scale(.6); } to { opacity: 1; transform: none; } }
+    @keyframes sheet-in { from { transform: translateY(30px); opacity: .4; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    :root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before { animation: none !important; transition: none !important; }
+    @media (max-width: 650px) { .preview { flex-direction: column; align-items: start; } aside { width: 100%; max-width: 360px; grid-template-columns: 1fr 1fr; align-items: center; } output { grid-column: 1/-1; } }
+
+
+
+.sh9 { position:absolute; left:8px; right:12px; top:46px; height:44px; display:flex; align-items:center; gap:4px; }
+.sh9 .bk9 { width:40px; height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; flex:none; }
+.sh9 .t9 { font-size:24px; font-weight:600; letter-spacing:-0.02em; color:#F1F2F3; white-space:nowrap; }
+.sh9.np { left:20px; }
+.sh9 .rx9 { margin-left:auto; display:flex; align-items:center; gap:6px; }
+.sb9 { position:absolute; left:20px; right:24px; top:94px; font-family:'Geist Mono',monospace; font-size:12.5px; line-height:1.45; color:#9B9FA6; }
+.sm9 { position:absolute; left:0; right:0; top:0; height:92px; background:#0E0F11; border-bottom:1px solid #1C1F23; z-index:3; }
+.sm9 .sh9 { top:42px; }
+.sm9 .t9 { font-size:17px; font-weight:600; }
+.g9 { display:flex; flex-direction:column; }
+.gh9 { display:flex; align-items:center; gap:7px; height:30px; font-family:'Geist Mono',monospace; font-size:12px; color:#9B9FA6; }
+.gh9 .rg { margin-left:auto; display:flex; align-items:center; gap:6px; }
+.gh9 .ok9 { width:7px; height:7px; border-radius:50%; background:#A3E635; }
+.gh9 .of9 { width:7px; height:7px; border-radius:50%; box-shadow:inset 0 0 0 1.5px #6E737B; }
+.gh9 .pcn { color:#F1F2F3; display:flex; align-items:center; gap:5px; }
+.r9 { display:grid; grid-template-columns:30px minmax(0,1fr) auto; column-gap:10px; align-items:center; padding:12px 2px 13px; }
+.r9.ni { grid-template-columns:minmax(0,1fr) auto; }
+.r9+.r9,.lc9+.r9,.r9+.lc9,.lc9+.lc9 { border-top:1px solid #1C1F23; }
+.r9 .ri9 { width:30px; height:30px; display:flex; align-items:center; justify-content:flex-start; align-self:start; margin-top:1px; }
+.r9 .rt9 { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.r9 .rt9 b { font-size:16px; font-weight:500; color:#F1F2F3; line-height:1.3; }
+.r9 .rs9 { font-family:'Geist Mono',monospace; font-size:12px; line-height:1.45; color:#9B9FA6; }
+.r9 .rr9 { display:flex; align-items:center; gap:6px; font-family:'Geist Mono',monospace; font-size:13px; color:#C8CBD0; white-space:nowrap; }
+.r9.dis { opacity:.42; }
+.r9.red .rt9 b { color:#FB7185; }
+.r9.amb .rs9 { color:#FBBF24; }
+.r9.sel9 { background:#2E3238; box-shadow:inset 0 0 0 1.5px rgba(163,230,53,.45); border-radius:14px; padding-left:8px; padding-right:8px; margin:0 -8px; }
+.lc9 { display:flex; flex-direction:column; gap:10px; padding:12px 2px 14px; }
+.lc9>b { font-size:16px; font-weight:500; color:#F1F2F3; display:flex; align-items:center; gap:8px; }
+.lc9>b .rgt { margin-left:auto; font-family:'Geist Mono',monospace; font-size:12.5px; font-weight:400; color:#C8CBD0; }
+.ht9 { font-family:'Geist Mono',monospace; font-size:12px; line-height:1.5; color:#9B9FA6; }
+.ht9 b { color:#F1F2F3; font-weight:500; }
+.ht9.amb { color:#FBBF24; }
+.ht9.red { color:#FB7185; }
+.sw9 { position:relative; width:46px; height:28px; border-radius:999px; background:#2E3238; flex:none; box-sizing:border-box; }
+.sw9 i { position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; background:#9B9FA6; }
+.sw9.on { background:#A3E635; }
+.sw9.on i { left:21px; background:#0E0F11; }
+.sw9.no { opacity:.38; }
+.sw9.bz i { background:transparent; border:2px solid #0E0F11; border-top-color:transparent; box-sizing:border-box; animation:spin 0.9s linear infinite; }
+.sg9 { display:flex; gap:2px; padding:3px; height:42px; box-sizing:border-box; border-radius:999px; background:#1C1F23; border:1px solid #33373E; }
+.sg9 span { flex:1; height:34px; display:flex; align-items:center; justify-content:center; gap:5px; border-radius:999px; font-size:14px; color:#9B9FA6; white-space:nowrap; }
+.sg9 span.on { background:#2E3238; color:#F1F2F3; box-shadow:inset 0 0 0 1.5px rgba(163,230,53,.45); }
+.sg9.sm { height:36px; }
+.sg9.sm span { height:28px; font-size:13px; }
+.tp9 { display:flex; align-items:center; gap:10px; }
+.tp9 i { font-style:normal; font-family:'Geist Mono',monospace; font-size:12px; color:#9B9FA6; }
+.tb9 { height:48px; padding:0 16px; border-radius:14px; background:#16181B; border:1px solid #2C3036; display:flex; align-items:center; font-family:'Geist Mono',monospace; font-size:20px; color:#F1F2F3; box-sizing:border-box; }
+.tb9.f { border-color:rgba(163,230,53,.6); }
+.tb9.bad { border-color:rgba(251,113,133,.7); }
+.cl9 { display:flex; align-items:center; gap:8px; height:48px; border-radius:14px; background:#16181B; border:1px solid #24272C; padding:0 6px 0 14px; box-sizing:border-box; }
+.cl9 .cm9 { flex:1; min-width:0; font-family:'Geist Mono',monospace; font-size:12.5px; color:#C8CBD0; white-space:nowrap; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,#000 80%,transparent); mask-image:linear-gradient(90deg,#000 80%,transparent); }
+.cl9 .cm9 em { font-style:normal; color:#A3E635; }
+.cl9 .cb9 { height:36px; padding:0 13px; border-radius:999px; background:#2E3238; display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:#F1F2F3; flex:none; }
+.cl9 .cb9.lm { background:#A3E635; color:#0E0F11; }
+.cl9.big { height:auto; align-items:flex-start; padding:12px 6px 12px 14px; }
+.cl9.big .cm9 { white-space:normal; word-break:break-all; line-height:1.5; -webkit-mask-image:none; mask-image:none; }
+.mt9 { display:flex; flex-direction:column; gap:7px; }
+.mt9 .ml9 { display:flex; align-items:baseline; gap:8px; font-family:'Geist Mono',monospace; font-size:12px; color:#9B9FA6; }
+.mt9 .ml9 b { font-family:'Geist',sans-serif; font-size:15px; font-weight:500; color:#F1F2F3; }
+.mt9 .ml9 .pc9 { margin-left:auto; color:#F1F2F3; }
+.mt9 .br9 { height:6px; border-radius:3px; background:#1C1F23; overflow:hidden; }
+.mt9 .br9 i { display:block; height:100%; border-radius:3px; background:#C8CBD0; }
+.mt9.amb .br9 i { background:#FBBF24; }
+.mt9.amb .ml9 .pc9 { color:#FBBF24; }
+.tk9 { display:inline-flex; align-items:center; height:24px; padding:0 8px; border-radius:8px; background:#1C1F23; border:1px solid #2C3036; box-sizing:border-box; font-family:'Geist Mono',monospace; font-size:12px; color:#F1F2F3; white-space:nowrap; }
+.tks9 { display:flex; flex-wrap:wrap; gap:6px; }
+.you9 { display:grid; grid-template-columns:56px minmax(0,1fr) auto; column-gap:14px; align-items:center; padding:4px 2px 0; }
+.you9 .av9 { width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,#3A3F46,#23262B); box-shadow:0 0 0 1px #33373E; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:600; color:#F1F2F3; }
+.you9 .av9.xl { width:84px; height:84px; font-size:32px; }
+.you9 b { display:block; font-size:20px; font-weight:600; letter-spacing:-0.01em; color:#F1F2F3; }
+.you9 .em9 { display:flex; align-items:center; gap:6px; margin-top:4px; font-family:'Geist Mono',monospace; font-size:12.5px; color:#9B9FA6; white-space:nowrap; overflow:hidden; }
+.yf9 { font-family:'Geist Mono',monospace; font-size:12px; color:#9B9FA6; padding:2px 2px 0 72px; }
+.yf9 b { color:#F1F2F3; font-weight:500; }
+.pv9 { position:relative; border-radius:22px; background:#1C1F23; border:1px solid #2C3036; padding:12px 14px 12px; display:flex; flex-direction:column; gap:6px; }
+.pv9 .ph9 { display:flex; align-items:center; gap:7px; font-family:'Geist Mono',monospace; font-size:11.5px; color:#9B9FA6; }
+.pv9 .ph9 .ap9 { width:18px; height:18px; border-radius:5px; background:#0E0F11; display:flex; align-items:center; justify-content:center; }
+.pv9 .ph9 .tm { margin-left:auto; }
+.pv9 b { font-size:15px; font-weight:600; color:#F1F2F3; }
+.pv9 .bd9 { font-size:14px; line-height:1.4; color:#C8CBD0; }
+.pv9 .bd9 code { font-family:'Geist Mono',monospace; font-size:12.5px; color:#F1F2F3; }
+.pv9 .ac9 { display:flex; gap:6px; margin-top:4px; }
+.pv9 .ac9 span { flex:1; height:36px; border-radius:999px; background:#2E3238; display:flex; align-items:center; justify-content:center; font-size:13.5px; font-weight:600; color:#F1F2F3; }
+.pv9 .ac9 span.lm { background:#A3E635; color:#0E0F11; }
+.pv9.amb { border-color:rgba(251,191,36,.45); }
+.wall9 { position:absolute; inset:0; background:radial-gradient(ellipse at 30% 10%,#1F2A3A,#0B0C0E 70%); }
+.clock9 { position:absolute; left:0; right:0; top:96px; text-align:center; font-size:64px; font-weight:300; letter-spacing:-0.03em; color:#F1F2F3; }
+.clock9 span { display:block; font-family:'Geist Mono',monospace; font-size:13px; font-weight:400; letter-spacing:0; color:#C8CBD0; margin-top:2px; }
+.num9 { position:absolute; left:0; right:0; bottom:0; height:250px; background:#1C1F23; border-top:1px solid #2C3036; display:grid; grid-template-columns:repeat(3,1fr); gap:7px; padding:10px 8px 12px; box-sizing:border-box; }
+.num9 i { border-radius:9px; background:#2E3238; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:20px; color:#F1F2F3; }
+.rc9 { display:grid; grid-template-columns:1fr; gap:0; }
+.rk9 { display:grid; grid-template-columns:30px minmax(0,1fr) auto; column-gap:10px; align-items:center; padding:10px 2px; }
+.rk9+.rk9 { border-top:1px solid #1C1F23; }
+.rk9 .kc9 { width:28px; height:28px; border-radius:9px; background:#1C1F23; display:flex; align-items:center; justify-content:center; font-family:'Geist Mono',monospace; font-size:15px; color:#F1F2F3; }
+.rk9 .kc9.fx { background:transparent; box-shadow:inset 0 0 0 1px #2C3036; color:#9B9FA6; }
+.rk9 b { font-size:15px; font-weight:500; color:#F1F2F3; }
+.rk9 .rs9 { display:block; font-family:'Geist Mono',monospace; font-size:12px; color:#9B9FA6; margin-top:2px; }
+.pr9 { font-family:'Geist Mono',monospace; font-size:12.5px; line-height:1.55; color:#C8CBD0; background:#16181B; border:1px solid #24272C; border-radius:14px; padding:11px 13px; }
+.pr9 em { font-style:normal; color:#A3E635; }
+.rl9 { display:grid; grid-template-columns:62px minmax(0,1fr); column-gap:12px; align-items:start; padding:9px 2px; }
+.rl9+.rl9 { border-top:1px solid #1C1F23; }
+.rl9>span:first-child { font-family:'Geist Mono',monospace; font-size:12px; color:#9B9FA6; padding-top:3px; }
+.rl9>span:last-child { font-size:15px; line-height:1.45; color:#F1F2F3; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.fl9 { height:50px; border-radius:999px; background:#0E0F11; border:1px solid #2C3036; display:flex; align-items:center; gap:8px; padding:0 16px; font-size:16px; color:#F1F2F3; box-sizing:border-box; }
+.fl9.f { border-color:rgba(163,230,53,.6); }
+.fl9 .ph2 { color:#6E737B; }
+.fl9.bad { border-color:rgba(251,113,133,.7); }
+.go9 { height:50px; border-radius:999px; background:#A3E635; color:#0E0F11; font-size:16px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:8px; }
+.go9.off { background:#1C1F23; color:#6E737B; border:1px solid #2C3036; box-sizing:border-box; }
+.go9.gh { background:#1C1F23; color:#F1F2F3; border:1px solid #33373E; box-sizing:border-box; }
+.lp9 { display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 12px; border-radius:999px; background:#1C1F23; border:1px solid #33373E; box-sizing:border-box; font-family:'Geist',sans-serif; font-size:13.5px; font-weight:600; color:#F1F2F3; }
+.lp9.lm { background:#A3E635; border-color:#A3E635; color:#0E0F11; }
+.dg9 { display:flex; align-items:flex-end; gap:8px; height:84px; padding:0 2px; }
+.dg9 span { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; font-family:'Geist Mono',monospace; font-size:11px; color:#9B9FA6; }
+.dg9 i { display:block; width:100%; border-radius:6px; background:#2E3238; }
+.dg9 i.to { background:#C8CBD0; }
+.big9 .r9 .rt9 b { font-size:20px; }
+.big9 .r9 .rs9 { font-size:14.5px; }
+.big9 .gh9 { font-size:14px; height:36px; }
+.big9 .you9 b { font-size:24px; }
+.big9 .you9 .em9 { font-size:14px; }
+.big9 .yf9 { font-size:14px; }
+.big9 .ri9 svg { width:23px; height:23px; }
+.big9 .ht9 { font-size:14px; }
+.big9 .lc9>b { font-size:20px; }
+.big9 .sg9 { height:48px; }
+.big9 .sg9 span { height:40px; font-size:17px; }
+.big9 .chp { font-size:17px; height:38px; }
+.big9 .cl9 .cm9 { font-size:14px; }
+
+
+    .settings-head { position:absolute; top:44px; left:8px; right:12px; min-height:48px; display:flex; align-items:center; gap:4px; z-index:2; background:#0e0f11; }
+    .back-button { width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:50%; }
+    .settings-head h2 { font-size:24px; font-weight:600; letter-spacing:-.02em; margin:0; line-height:1.25; }
+    .page-subtitle { position:absolute; top:94px; left:20px; right:24px; margin:0; font:12.5px/1.45 'Geist Mono',monospace; color:#9b9fa6; }
+    .settings-scroll { position:absolute; inset:150px 0 16px; overflow-y:auto; scrollbar-width:thin; }
+    .settings-body { padding:0 20px 20px; display:flex; flex-direction:column; gap:18px; }
+    .compact .settings-head h2 { font-size:17px; }
+    .compact .page-subtitle { display:none; }
+    .compact .settings-scroll { top:96px; }
+    .r9 { width:100%; text-align:left; font:inherit; background:none; border-radius:0; }
+    .r9 .glyph { width:19px; height:19px; stroke-width:1.8; color:#c8cbd0; }
+    .r9 .rr9 .glyph { width:16px; height:16px; stroke-width:2.2; color:#6e737b; }
+    .r9 .rr9 .glyph[data-icon="check"] { stroke-width:2.4; color:#a3e635; }
+    .r9 .rr9 .glyph[data-icon="lock"] { width:15px; height:15px; stroke-width:2; }
+    .back-button .glyph { width:20px; height:20px; stroke-width:2.1; color:#f1f2f3; }
+    .group-label .glyph { stroke-width:2.2; color:#9b9fa6; }
+    .you9 .glyph { width:16px; height:16px; stroke-width:2.2; }
+    .r9[data-action="pair"] .ri9 .glyph { color:#a3e635; }
+    .r9[data-action="add-rule"] .ri9 .glyph { width:15px; height:15px; stroke-width:2.2; }
+    .value-action { display:flex; align-items:center; gap:6px; min-height:32px; padding:0 11px; border-radius:999px; background:#1c1f23; }
+    .value-action.lime { color:#0e0f11; background:#a3e635; }
+    .r9 .rr9 .value-action .glyph { width:14px; height:14px; color:inherit; }
+    .r9 .rr9 .value-action .glyph[data-icon="scan"] { stroke-width:2.1; }
+    .r9:has(.update-action) .ri9 .glyph { color:#a3e635; }
+    .r9.version-row .rr9 button { height:30px; min-height:30px; padding:0 12px; font-size:13.5px; font-weight:600; color:#f1f2f3; }
+    .r9.version-row .rr9 button.lm { background:#a3e635; border-color:#a3e635; color:#0e0f11; }
+    .r9.version-row .rr9 button .glyph { width:14px; height:14px; stroke-width:2.2; color:inherit; }
+    .sheet .option > .glyph { width:19px; height:19px; stroke-width:1.8; color:#c8cbd0; }
+    .sheet .option.on > .glyph { color:#f1f2f3; }
+    .sheet .option[data-action="pair"] > .glyph { stroke-width:2; color:#9b9fa6; }
+    .r9 .rr9 button { min-height:34px; padding:0 10px; border-radius:999px; background:#1c1f23; border:1px solid #33373e; font-size:13px; }
+    .r9 .rr9 .lime { background:#a3e635; color:#0e0f11; }
+    .r9:disabled { cursor:default; opacity:.42; }
+    .r9.red .glyph { color:#fb7185; }
+    .r9.amb .rs9 { color:#fbbf24; }
+    .ri9 { color:#c8cbd0; }
+    .sw9 { display:inline-block; }
+    .sw9 i { transition:left 140ms,background 140ms; }
+    .sw9.bz i { animation:spin .9s linear infinite; }
+    .sg9 { height:auto; min-height:42px; align-items:stretch; }
+    .sg9 button { flex:1; min-width:0; min-height:34px; border-radius:999px; padding:4px 5px; font-size:14px; color:#9b9fa6; }
+    .sg9 button[aria-pressed="true"] { color:#f1f2f3; }
+    .settings-chips { display:flex; flex-wrap:wrap; gap:7px; }
+    .settings-chips button { display:flex; align-items:center; gap:6px; min-height:32px; border-radius:999px; border:1px solid #33373e; background:#1c1f23; padding:5px 11px; font-size:14px; color:#c8cbd0; }
+    .settings-chips .glyph { width:15px; height:15px; stroke-width:1.9; color:#9b9fa6; }
+    .settings-chips [aria-pressed="true"] .glyph { color:#f1f2f3; }
+    .settings-chips [data-placeholder] .glyph { width:12px; height:12px; stroke-width:2.2; }
+    .settings-chips .number { font:11px 'Geist Mono',monospace; color:#9b9fa6; }
+    .group { display:flex; flex-direction:column; }
+    .group-label { display:flex; align-items:center; gap:7px; min-height:30px; font:12px 'Geist Mono',monospace; color:#9b9fa6; }
+    .group-label > button { display:flex; gap:5px; align-items:center; color:#f1f2f3; }
+    .group-label .glyph { width:12px; height:12px; }
+    .group-label .right { margin-left:auto; }
+    .pc-dot { width:7px; height:7px; border-radius:50%; background:#a3e635; }
+    .pc-dot.off { background:none; border:1.5px solid #6e737b; }
+    .you9 { width:100%; text-align:left; }
+    .you9 .em9 { white-space:normal; overflow-wrap:anywhere; }
+    .you9 .glyph { width:16px; height:16px; stroke-width:2.2; color:#6e737b; }
+    .yf9 { padding-left:2px; margin-top:12px; line-height:1.6; }
+    .lc9 { border-bottom:1px solid #1c1f23; }
+    .lc9:last-child { border-bottom:0; }
+    .lc9 > label { font-size:16px; font-weight:500; }
+    .group .ht9 { margin:4px 0 0; }
+    .value { font:13px 'Geist Mono',monospace; color:#c8cbd0; white-space:nowrap; display:flex; gap:5px; align-items:center; }
+    .copy-line { min-height:48px; display:flex; align-items:center; gap:8px; border:1px solid #24272c; border-radius:14px; background:#16181b; padding:6px 6px 6px 14px; }
+    .copy-line code { flex:1; min-width:0; white-space:nowrap; overflow:hidden; mask-image:linear-gradient(90deg,#000 85%,transparent); font:12px/1.5 'Geist Mono',monospace; color:#c8cbd0; }
+    .copy-line.token code { white-space:normal; overflow-wrap:anywhere; mask-image:none; color:#fbbf24; }
+    .copy-line.token code { animation:token-in 500ms steps(16) both; }
+    .copy-line button { min-height:36px; flex:none; padding:0 12px; border-radius:999px; background:#2e3238; font-size:13px; font-weight:600; }
+    .copy-line button { display:flex; align-items:center; gap:6px; }
+    .copy-line button .glyph { width:15px; height:15px; stroke-width:2; }
+    .copy-line button.lime { background:#a3e635; color:#0e0f11; }
+    .pv9 .ph9 .ap9 .glyph { width:11px; height:11px; stroke-width:2.2; color:#a3e635; }
+    .full-field { width:100%; min-height:50px; border:1px solid #2c3036; border-radius:999px; padding:12px 16px; background:#0e0f11; font:16px Geist,system-ui,sans-serif; color:#f1f2f3; }
+    textarea.full-field { border-radius:16px; min-height:140px; resize:vertical; line-height:1.5; }
+    .times { display:flex; align-items:center; gap:10px; }
+    .times input { width:110px; min-width:0; height:48px; border:1px solid #2c3036; border-radius:14px; background:#16181b; color:#f1f2f3; text-align:center; font:20px 'Geist Mono',monospace; }
+    .times span { color:#9b9fa6; font:12px 'Geist Mono',monospace; }
+    .times .bad { border-color:#fbbf24; }
+    .number-pad { position:absolute; left:0; right:0; bottom:0; height:250px; padding:10px 8px 12px; background:#1c1f23; border-top:1px solid #2c3036; display:grid; grid-template-columns:repeat(3,1fr); gap:7px; z-index:3; }
+    .number-pad button { background:#2e3238; border-radius:9px; font-size:20px; }
+    .number-pad .done { grid-column:1/-1; font-size:13px; color:#a3e635; min-height:28px; }
+    .notification-extra { display:contents; border:0; margin:0; padding:0; min-width:0; }
+    .notification-extra[disabled] > * { opacity:.42; }
+    .pad-open .settings-scroll { bottom:260px; }
+    .rule-number, .key-box { width:28px; height:28px; border:1px solid #2c3036; border-radius:9px; display:grid; place-items:center; font:14px 'Geist Mono',monospace; }
+    .key-box.custom { background:#1c1f23; border:0; }
+    .key-box { font-size:15px; }
+    .rule-diff { border-radius:14px; background:#16181b; border:1px solid #24272c; padding:12px; }
+    .rule-diff h3 { margin:0 0 8px; font:12px 'Geist Mono',monospace; }
+    .rule-diff pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font:11.5px/1.7 'Geist Mono',monospace; color:#9b9fa6; }
+    .rule-diff .added { color:#a3e635; }
+    .recipe-fields .settings-chips { gap:6px; }
+    .recipe-fields .settings-chips button { height:32px; min-height:32px; padding:0 12px; box-sizing:border-box; white-space:nowrap; }
+    .recipe-fields .settings-chips button[aria-pressed="true"] { background:#2e3238; color:#f1f2f3; border-color:#33373e; box-shadow:inset 0 0 0 1.5px rgba(163,230,53,.45); }
+    .recipe-fields .sg9 { width:100%; height:36px; min-height:36px; }
+    .recipe-fields .sg9 button { height:28px; min-height:28px; padding:0; font-size:13px; }
+    .recipe-fields .tk9 { min-height:24px; }
+    .recipe-fields .tk9.add { border-style:dashed; color:#9b9fa6; }
+    .recipe-fields .pr9 { position:relative; width:100%; box-sizing:border-box; padding-right:34px; text-align:left; }
+    .recipe-fields .pr9 > .glyph { position:absolute; right:10px; top:10px; width:15px; height:15px; stroke-width:2; color:#9b9fa6; }
+    .large .recipe-fields .settings-chips button { height:38px; font-size:17px; }
+    .prompt { padding:11px 13px; border:1px solid #24272c; border-radius:14px; background:#16181b; font:12.5px/1.55 'Geist Mono',monospace; color:#c8cbd0; text-align:left; width:100%; }
+    .pending-note { padding:9px 10px; border-radius:12px; background:#fbbf240a; font:11.5px/1.6 'Geist Mono',monospace; color:#fbbf24; }
+    .meter { display:flex; flex-direction:column; gap:7px; margin:10px 0 16px; }
+    .meter label { display:flex; gap:6px; font:12px 'Geist Mono',monospace; color:#9b9fa6; align-items:baseline; }
+    .meter label b { font:500 15px Geist,sans-serif; color:#f1f2f3; }
+    .meter label span:last-child { margin-left:auto; color:#f1f2f3; }
+    .meter progress { appearance:none; width:100%; height:6px; border:0; border-radius:3px; overflow:hidden; background:#1c1f23; }
+    .meter progress::-webkit-progress-bar { background:#1c1f23; }
+    .meter progress::-webkit-progress-value { background:#c8cbd0; border-radius:3px; }
+    .meter.amber progress::-webkit-progress-value { background:#fbbf24; }
+    .meter.amber label span:last-child { color:#fbbf24; }
+    .meter progress { animation:meter-in 450ms ease-out both; transform-origin:left; }
+    .week-bars { display:flex; align-items:flex-end; gap:8px; min-height:105px; }
+    .week-bars span { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; font:11px 'Geist Mono',monospace; color:#9b9fa6; }
+    .week-bars i { width:100%; display:block; background:#2e3238; border-radius:6px; }
+    .lock-screen { position:absolute; inset:0; z-index:5; background:radial-gradient(ellipse at 30% 10%,#1f2a3a,#0b0c0e 70%); overflow-y:auto; padding:44px 16px 20px; }
+    .settings-scroll:has(.lock-screen) { inset:0; z-index:4; }
+    .status-bar { z-index:6; pointer-events:none; }
+    .lock-close { width:36px; height:36px; border-radius:50%; background:#1c1f23; display:grid; place-items:center; }
+    .clock { margin:8px 0 22px; font-size:64px; font-weight:300; letter-spacing:-.03em; text-align:center; }
+    .clock small { display:block; font:12px 'Geist Mono',monospace; color:#c8cbd0; }
+    .banners { display:flex; flex-direction:column; gap:12px; }
+    .pv9 { animation:banner-in 260ms ease-out both; animation-delay:calc(var(--i)*80ms); }
+    .pv9 .ac9 button { flex:1; min-height:36px; border-radius:999px; background:#2e3238; font-size:13.5px; font-weight:600; }
+    .pv9 .ac9 .lime { background:#a3e635; color:#0e0f11; }
+    .signout { background:#e0203a !important; color:#fff !important; }
+    .update-fill { height:4px; background:#1c1f23; border-radius:2px; overflow:hidden; margin:4px 0; }
+    .update-fill i { display:block; width:0; height:100%; background:#a3e635; transition:width 200ms linear; }
+    .overlay { z-index:10; }
+    .sheet .go { flex:none; }
+    .toast { bottom:20px; z-index:15; }
+    .sheet .answer-options { display:flex; flex-direction:column; gap:5px; }
+    .answer-choice { display:flex; gap:10px; text-align:left; padding:10px; border-radius:12px; background:#1c1f23; font-size:14px; }
+    .answer-choice .number { width:24px; height:24px; display:grid; place-items:center; border-radius:7px; border:1px solid #33373e; font:12px 'Geist Mono',monospace; flex:none; }
+    .answer-choice[aria-checked="true"] .number { background:#a3e635; color:#0e0f11; }
+    .answer-note textarea { width:100%; min-height:70px; background:#0e0f11; color:#f1f2f3; border:1px solid #33373e; border-radius:12px; padding:10px; font:14px Geist,sans-serif; }
+    .answer-actions { display:flex; flex-wrap:wrap; gap:7px; }
+    .answer-actions button { flex:1; min-height:38px; border-radius:999px; padding:7px 12px; background:#2e3238; font-size:13px; }
+    .answer-actions .go { background:#a3e635; }
+    .answer-question { font-size:18px; line-height:1.4; margin:8px 0; }
+    .answer-pager { display:flex; gap:8px; align-items:center; font:12px 'Geist Mono',monospace; }
+    .answer-meta { color:#9b9fa6; }
+    .large .r9 .rt9 b, .large .lc9 > b, .large .lc9 > label { font-size:20px; }
+    .large .r9 .ri9 .glyph { width:23px; height:23px; }
+    .large .rs9, .large .ht9, .large .yf9, .large .group-label { font-size:14px; }
+    .large .settings-chips button { font-size:17px; min-height:38px; }
+    .large .sg9 button { font-size:16px; min-height:40px; white-space:normal; }
+    .large .you9 b { font-size:24px; }
+    .large .you9 .em9 { font-size:14px; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @keyframes token-in { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+    @keyframes meter-in { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+    @keyframes banner-in { from { opacity:0; transform:translateY(-15px); } }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><symbol id="i-p-cap" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"></path><path d="M6.5 11.5V16c3 2.5 8 2.5 11 0v-4.5M21.5 9.5V14"></path></symbol>
+<symbol id="i-p-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5M12 12v9"></path></symbol>
+<symbol id="i-p-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"></path></symbol>
+<symbol id="i-p-house" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20H4z"></path><path d="M10 20v-5h4v5"></path></symbol>
+<symbol id="i-p-layers" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"></path><path d="M4 12l8 4 8-4M4 16l8 4 8-4"></path></symbol>
+<symbol id="i-p-lidar" viewBox="0 0 24 24"><path d="M12 20L5 6M12 20l7-14M12 20V5"></path><circle cx="12" cy="20" r="1"></circle></symbol>
+<symbol id="i-p-note" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4M9 12h6M9 16h4"></path></symbol>
+<symbol id="i-p-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"></path></symbol>
+<symbol id="i-p-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><path d="M12 12l6-6"></path></symbol>
+<symbol id="i-p-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="13" width="16" height="7" rx="2"></rect><path d="M8 7.5h.01M8 16.5h.01"></path></symbol>
+<symbol id="i-p-sigma" viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"></path></symbol>
+<symbol id="i-p-sonar" viewBox="0 0 24 24"><path d="M4.5 9a10.5 10.5 0 0 1 15 0M7.8 12.4a6 6 0 0 1 8.4 0"></path><circle cx="12" cy="16.5" r="1.6"></circle></symbol>
+<symbol id="i-p-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"></path><path d="M18 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"></path></symbol>
+<symbol id="i-p-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></symbol>
+<symbol id="i-p-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3.5"></rect><path d="M7.5 10l2.5 2-2.5 2M12.5 15h4"></path></symbol>
+<symbol id="i-fopen" viewBox="0 0 24 24"><path d="M3 8V7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v1"></path><path d="M3.5 19l2.2-8h16l-2.2 8z"></path></symbol>
+<symbol id="i-mnorm" viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M10 18h7"></path><path d="M6 9v9h2M6 12h2"></path></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5"></rect><path d="M9 20h6M12 16v4"></path></symbol>
+<symbol id="i-dump" viewBox="0 0 24 24"><path d="M3 13h5l1.5 2h5L16 13h5v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 3v8M8.5 7.5L12 11l3.5-3.5"></path></symbol>
+<symbol id="i-proj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol>
+<symbol id="i-today" viewBox="0 0 24 24"><path d="M3 13l2.2-6.6A2 2 0 0 1 7.1 5h9.8a2 2 0 0 1 1.9 1.4L21 13v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M3 13h5l1.5 2h5L16 13h5"></path></symbol>
+<symbol id="i-chats" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="M20.5 16l-5-5L6 19"></path></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></symbol>
+<symbol id="i-chevl" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2.5V18h15.5"></path><path d="M2.5 6H18v15.5"></path></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v4.5M8 3.5h8l-1 6 3 3.5H6l3-3.5z"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+<symbol id="i-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></symbol>
+<symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M3 3l18 18"></path><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.6M14.5 10.6A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4.5-2.8M10 5.1A15 15 0 0 1 22 9.5"></path><path d="M12 20h.01"></path></symbol>
+<symbol id="i-later" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+<symbol id="i-arcs" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"></path></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7.5l8 5.5 8-5.5"></path></symbol>
+<symbol id="i-k-glitch" viewBox="0 0 24 24"><path d="M3 12h4.5l2-5 4 10 2-5H21"></path></symbol>
+<symbol id="i-k-removal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M8 12h8"></path></symbol>
+<symbol id="i-k-idea" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"></path><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"></path></symbol>
+<symbol id="i-k-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"></path></symbol>
+<symbol id="i-k-research" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol>
+<symbol id="i-k-copy" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"></path></symbol>
+<symbol id="i-k-design" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"></circle><rect x="12" y="12" width="8" height="8" rx="2"></rect></symbol>
+<symbol id="i-chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></symbol>
+<symbol id="i-copyi" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"></rect><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"></path></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6"></path><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5h6V7"></path></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"></path></symbol>
+<symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.4V19l-3.6-1.8v-4.8z"></path></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M10 13h6M13.5 10.5L16 13l-2.5 2.5"></path></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2"></circle><circle cx="6" cy="18.5" r="2"></circle><circle cx="18" cy="8" r="2"></circle><path d="M6 7.5v9M18 10c0 4-6 3-11 6.5"></path></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+<symbol id="i-newproj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 10v6M9 13h6"></path></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.5 3"></circle></symbol>
+<symbol id="i-circ" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"></circle></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4.5" rx="1.5"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"></path></symbol>
+<symbol id="i-imp-hi" viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"></path></symbol>
+<symbol id="i-imp-lo" viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5L12 18l5.5-5.5"></path></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.2-8.2a3.4 3.4 0 0 1 4.8 4.8l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"></path></symbol>
+<symbol id="i-v-state" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h14"></path></symbol>
+<symbol id="i-v-kind" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><circle cx="16.5" cy="7.5" r="3.5"></circle><path d="M4.5 20l3-5.5 3 5.5z"></path><path d="M14 14l5 5M19 14l-5 5"></path></symbol>
+<symbol id="i-v-days" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></symbol>
+<symbol id="i-v-board" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"></rect><path d="M9.3 4v16M14.7 4v16"></path></symbol>
+<symbol id="i-v-back" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4M9 13.5l2 2 4-4"></path></symbol>
+<symbol id="i-park" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M10 9v6M14 9v6"></path></symbol>
+<symbol id="i-fig" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"></path></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 8L5 12l5 4"></path><path d="M5 12h9a5 5 0 0 1 5 5v1"></path></symbol>
+<symbol id="i-state" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"></circle><circle cx="17" cy="17" r="3"></circle><path d="M10 7h4a3 3 0 0 1 3 3v4M7 10v4a3 3 0 0 0 3 3h4"></path></symbol>
+<symbol id="i-sortdn" viewBox="0 0 24 24"><path d="M4 6h9M4 12h6M4 18h3"></path><path d="M18 5v14M14.5 15.5L18 19l3.5-3.5"></path></symbol>
+<symbol id="i-sortup" viewBox="0 0 24 24"><path d="M4 6h3M4 12h6M4 18h9"></path><path d="M18 19V5M14.5 8.5L18 5l3.5 3.5"></path></symbol>
+<symbol id="i-sortkind" viewBox="0 0 24 24"><rect x="4" y="4.5" width="6" height="6" rx="1.6"></rect><rect x="4" y="13.5" width="6" height="6" rx="1.6"></rect><path d="M14 7.5h6M14 16.5h6"></path></symbol>
+<symbol id="i-fileto" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M10 13h6M13.5 10.5L16 13l-2.5 2.5"></path></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18"></path><path d="M8.5 8.6A7 7 0 0 0 6 14a4 4 0 0 0 4 4h7.5M12.5 6.1A6 6 0 0 1 18 11.5a3.5 3.5 0 0 1 2.4 5.4"></path></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5z"></path></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"></path><path d="M4 4.5V8h3.5M12 8v4.5l3 2"></path></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"></path><path d="M4 4.5V8h3.5"></path></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><path d="M8 12.5l3 3 5-6"></path></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"></rect></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"></path></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="M5 8l4 4-4 4M11 17h8"></path></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4"></path></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 3v5.5c0 4.2-3 7.4-7 8.5-4-1.1-7-4.3-7-8.5V6.5z"></path></symbol>
+<symbol id="i-slash" viewBox="0 0 24 24"><path d="M15 4L9 20"></path></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"></circle><path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.4 6.8"></path></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3.5v17M16 7.5c-.6-1.5-2.2-2.3-4-2.3-2.3 0-4 1.2-4 3s1.7 2.6 4 3.1 4 1.4 4 3.3-1.7 3.1-4 3.1c-1.9 0-3.5-.9-4-2.5"></path></symbol>
+<symbol id="i-newchat" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path><path d="M12 8v6M9 11h6"></path></symbol>
+<symbol id="i-race" viewBox="0 0 24 24"><path d="M5 20V5M5 5h10l-2 3 2 3H5"></path><path d="M19 20V11"></path></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"></path></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2"></circle><circle cx="6" cy="18.5" r="2"></circle><circle cx="18" cy="12" r="2"></circle><path d="M6 7.5v9M8 18.5c6 0 10-2 10-4.5"></path></symbol>
+<symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5.5 3.5l13 7.5-5.6 1.4-2.9 5.1z"></path></symbol>
+<symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"></path></symbol>
+<symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5"></rect><path d="M12 3v6.5M12 9.5h5.5"></path></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5"></path><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"></path></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"></path></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"></rect><path d="M3.5 15h17M12 15v4"></path></symbol>
+<symbol id="i-pair" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"></path></symbol>
+<symbol id="i-arc" viewBox="0 0 28 28"><path d="M14 1.5a12.5 12.5 0 0 1 12.5 12.5"></path></symbol>
+<symbol id="i-rebuild" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3.5h3.5"></path><path d="M4 13a8 8 0 0 0 14.6 4.5M20 20v-3.5h-3.5"></path></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8.5a4 4 0 0 1 0 9.5z"></path><path d="M12 15V10M9.5 12.5L12 10l2.5 2.5"></path></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"></rect><path d="M11 18h2"></path></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10 3.5v6L5 18.5a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9.5v-6"></path><path d="M7.5 14h9"></path></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"></path><path d="M4 12h16"></path></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"></rect><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"></path></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.5 6.5-6 6.5-2.5 0-4-1-5.5-3L3.8 14a1.5 1.5 0 0 1 2.4-1.8L8 14"></path></symbol>
+<symbol id="i-aa" viewBox="0 0 24 24"><path d="M3.5 18L8 6l4.5 12M5.2 13.5h5.6"></path><path d="M20.5 18v-5.2a2.8 2.8 0 0 0-5.3-1.2M20.5 15.2c-1-.6-2-.8-3-.8-1.6 0-2.7.8-2.7 2s1 1.8 2.3 1.8c1.6 0 3.4-1 3.4-3"></path></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"></path><path d="M12 13l3.5-3.5"></path><circle cx="12" cy="13" r="1.2"></circle></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h9.5"></path></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l8.5-8.5M16 7l2.5 2.5M14 9l1.8 1.8"></path></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4.5H7A2.5 2.5 0 0 0 4.5 7v10A2.5 2.5 0 0 0 7 19.5h7"></path><path d="M16 8l4 4-4 4M20 12H10"></path></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="4"></rect><path d="M12 4.5V8M9.5 13h.01M14.5 13h.01"></path></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"></path></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></symbol>
+<symbol id="i-gg" viewBox="0 0 24 24"><path d="M20.5 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.6-3.9 2.6-6.6z"></path><path d="M12 21c2.4 0 4.5-.8 5.9-2.2L15 16.6c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0 0 12 21z"></path><path d="M7 13.8a5.4 5.4 0 0 1 0-3.6V7.9H4a9 9 0 0 0 0 8.2z"></path><path d="M12 6.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 4 7.9l3 2.3c.7-2.1 2.7-3.6 5-3.6z"></path></symbol>
+<symbol id="i-hap" viewBox="0 0 24 24"><rect x="8" y="3.5" width="8" height="17" rx="2.5"></rect><path d="M4.5 8.5v7M19.5 8.5v7M2 10.5v3M22 10.5v3"></path></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"></rect><rect x="14" y="4" width="6" height="6" rx="1.5"></rect><rect x="4" y="14" width="6" height="6" rx="1.5"></rect><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"></path></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></symbol></defs></svg>
+  <main>
+    <header><span class="reference">δ901–903</span><h1>settings</h1></header>
+    <div class="preview">
+      <section class="stage" id="stage" aria-label="Settings, phone, agents and PC preview">
+        <div id="screen">
+          <div class="status-bar" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="settings-head" id="head"><button id="back" class="back-button" aria-label="Back"></button><h2 id="page-title">settings</h2></div>
+          <p class="page-subtitle" id="subtitle"></p>
+          <div class="settings-scroll" id="scroll"><div class="settings-body" id="content"></div></div>
+          <div class="number-pad" id="number-pad" hidden></div>
+        </div>
+        <div class="toast" id="toast" hidden role="status"><span id="toast-text"></span><button id="undo" hidden>undo</button></div>
+        <div class="overlay" id="overlay" hidden><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></section></div>
+      </section>
+      <aside>
+        <label for="example">external state</label><select id="example"><option value="online">PC online</option><option value="offline">PC offline</option><option value="none">No paired PC</option><option value="blocked">Notifications blocked</option><option value="update">Update ready</option><option value="empty-usage">Usage not reported</option><option value="plan-out">Claude plan ran out</option></select>
+        <label for="text-size">preview text size</label><select id="text-size"><option value="normal">Normal</option><option value="large">Large</option></select>
+        <label for="motion">preview motion</label><select id="motion"><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select>
+        <output id="status" aria-live="polite">Local simulation · account, tokens, notifications and PC actions change this preview only.</output>
+      </aside>
+    </div>
+  </main>
+  <script src="./answer-sheet.js"></script>
+  <script>
+    const byId = id => document.getElementById(id);
+    const esc = value => String(value ?? '').replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const icon = (name,extra = '') => `<svg class="glyph ${extra}" data-icon="${name}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+    const kinds = ['glitch','removal','idea','question','research','copy','design'];
+    const pcSeed = {id:'michu',name:'michu-pc',online:true,access:'full',agents:['claude','codex','antigravity'],folders:[{path:'~/dev/brief'},{path:'~/dev/solar'},{path:'~/mods/create'}]};
+    const defaults = {raw:true,remember:true,kind:'glitch',projectView:'state',density:'roomy',textSize:'normal',haptics:true,glyphs:true,order:'newest',fold:true,opensOn:'dump',kindOrder:[...kinds],pings:true,approvals:true,questions:true,finished:true,failed:true,plan:true,crash:true,everyTurn:false,quietFrom:'23:00',quietTo:'07:00',nudges:true,nudgeAge:'7d',nudgeCount:'2',agent:'claude',access:'edit',shell:'windows',snippets:true,pastRuns:true,git:true,links:true,phoneTest:false,planAction:'ask me',holdAt:'90%',reserve:'20%',pingAt:'80%',chatMeter:true};
+    const recipeSeed = Object.fromEntries(kinds.map(kind => [kind,{agent:['glitch','removal'].includes(kind) ? 'claude' : kind === 'research' ? 'codex' : 'project default',access:['glitch','removal','copy','design'].includes(kind) ? 'edit' : 'ask',loads:kind === 'glitch' ? ['/debug','@src/routes'] : kind === 'research' ? ['/research'] : [],after:['glitch','removal'].includes(kind) ? ['$test'] : [],prompt:'pick up brief {brief} in {project}. reproduce it first, then fix it. lines: {lines} · files: {files}'}]));
+    const state = {page:'index',history:[],example:'online',host:{...pcSeed},prefs:structuredClone(defaults),recipes:structuredClone(recipeSeed),rules:[{id:'no-main',text:'never push to main',projects:['brief','solar','home server']},{id:'test-first',text:'run $test before you say done',projects:['brief','solar']}],tokens:[{id:'pc',name:'michu-pc',minted:'2 sep',used:'4 m ago'},{id:'laptop',name:'laptop',minted:'3 oct',used:'2 h ago'},{id:'old',name:'old work pc',minted:'12 aug',used:'not used in 30 days',unused:true}],recipeKind:'glitch',fresh:null,pending:{},saving:new Set(),update:'current',version:'1.4.0',approval:null,questionDone:false,github:false,passwordSet:false,account:'claude max',ruleDraft:null,activeTime:null};
+    const pages = {index:['settings','brief, your pc and your account'],account:['account','how you sign in, and what lives in it'],dump:['dump','how a thought is caught, and where it lands'],display:['display','how lists look, and where brief opens'],notifications:['notifications','what pings you, and where — one device at a time'],agents:['agents','claude code, codex and the rest — what a new chat starts with'],recipes:['recipes and rules','what an agent does when you hand it a brief, and what it always follows'],keys:['keys','@ files · $ brief and its commands · / agent skills — # is for colours'],devices:['devices and pairing','your pc, this phone, and other devices signed in'],night:['night shift','briefs marked tonight run while you sleep; a digest waits in the morning'],usage:['usage and accounts','per agent · what each provider reports'],accounts:['usage and accounts','accounts and limits'],rule:['a new rule','one line and where it applies'],diff:['the diff','a new rule · review each managed block'],preview:['notifications','a preview · from your live runs']};
+    let returnFocus,toastTimer,undoAction,updateTimer;
+    const hostName = () => state.host?.name || 'your pc';
+    const online = () => !!state.host && state.host.online !== false && state.example !== 'offline';
+    const blocked = () => state.example === 'blocked';
+    function save(pcChange = false,key = state.page) {
+      if (pcChange && !online()) state.pending[state.host?.id || 'none'] = [...new Set([...(state.pending[state.host?.id || 'none'] || []),key])];
+      try {
+        const {prefs,recipes,rules,tokens,pending,version,github,passwordSet,account} = state;
+        localStorage.setItem('r91-settings-preview',JSON.stringify({prefs,recipes,rules,tokens,pending,version,github,passwordSet,account}));
+        localStorage.setItem('brief-agent-defaults',JSON.stringify({agent:prefs.agent,access:prefs.access}));
+        localStorage.setItem('brief-phone-preferences',JSON.stringify(prefs));
+      } catch { byId('status').textContent = 'Browser storage unavailable; edits stay in this preview.'; }
+    }
+    function toast(text,undo = null) { clearTimeout(toastTimer); undoAction = undo; byId('toast-text').textContent = text; byId('undo').hidden = !undo; byId('toast').hidden = false; toastTimer = setTimeout(() => { byId('toast').hidden = true; undoAction = null; },5000); }
+    function closePad() { state.activeTime = null; byId('number-pad').hidden = true; byId('stage').classList.remove('pad-open'); }
+    function go(page) { if (state.page !== page) state.history.push(state.page); state.fresh = null; state.page = page; closePad(); closeSheet(); byId('scroll').scrollTop = 0; byId('stage').classList.remove('compact'); render(); }
+    function back() { if (state.fresh) state.fresh = null; closePad(); if (state.history.length) { state.page = state.history.pop(); closeSheet(); byId('scroll').scrollTop = 0; render(); } else location.href = './R21-dump-field.html'; }
+    function group(title,html,right = '') { return `<section class="group"><div class="group-label">${title}${right ? `<span class="right">${right}</span>` : ''}</div>${html}</section>`; }
+    function hint(text,extra = '') { return `<p class="ht9 ${extra}">${text}</p>`; }
+    function row(glyph,label,detail = '',attributes = '',right = icon('chev'),extra = '') { return `<button class="r9 ${extra} ${glyph === null ? 'ni' : ''}" ${attributes}>${glyph === null ? '' : `<span class="ri9">${glyph ? icon(glyph) : ''}</span>`}<span class="rt9"><b>${label}</b>${detail ? `<span class="rs9">${detail}</span>` : ''}</span><span class="rr9">${right}</span></button>`; }
+    function toggle(key,label,detail = '',glyph = 'check',pcSetting = false,disabled = false) {
+      const on = !!state.prefs[key], busy = state.saving.has(key);
+      return row(glyph,label,busy && pcSetting ? online() ? 'saving to ' + esc(hostName()) + '…' : 'saved here · syncs when it’s back' : detail,`role="switch" aria-checked="${on}" data-toggle="${key}" ${pcSetting ? 'data-pc-setting="true"' : ''} ${disabled ? 'disabled' : ''}`,`<span class="sw9 ${on ? 'on' : ''} ${busy ? 'bz' : ''}" aria-hidden="true"><i></i></span>`);
+    }
+    function segment(key,values,label,h = '') { return `<div class="lc9"><b>${label}</b><div class="sg9" role="group" aria-label="${label}">${values.map(value => `<button data-setting="${key}" data-value="${value}" aria-pressed="${state.prefs[key] === value}">${value}</button>`).join('')}</div>${h ? hint(h) : ''}</div>`; }
+    function chips(key,values,label,recipe = false) { return `<div class="settings-chips" role="group" aria-label="${label}">${values.map(value => `<button ${recipe ? 'data-recipe-setting' : 'data-setting'}="${key}" data-value="${value}" aria-pressed="${(recipe ? state.recipes[state.recipeKind] : state.prefs)[key] === value}">${kinds.includes(value) ? icon('k-' + value) : key === 'agent' ? icon('bot') : ''}${value}</button>`).join('')}</div>`; }
+    function copyLine(text,what = 'setup',token = false) { return `<div class="copy-line ${token ? 'token' : ''}"><code>${esc(text)}</code><button class="${state.fresh && what === 'setup' ? 'lime' : ''}" data-copy="${what}" aria-label="Copy ${what}">${icon('copyi')}copy</button></div>`; }
+    function skillLine() { return state.prefs.shell === 'windows' ? 'irm brief.app/skill | iex' : 'curl -fsSL https://brief.app/skill | sh'; }
+    function setupLine() { const token = state.fresh?.value || 'brf_demo_token'; return state.prefs.shell === 'windows' ? 'irm brief.app/setup | iex; brief-setup ' + token : 'curl -fsSL https://brief.app/setup | sh; brief-setup ' + token; }
+    function profile(link = true) { return `${link ? '<button class="you9" data-go="account">' : '<div class="you9">'}<span class="av9">m</span><span><b>michu</b><span class="em9">michu@example.com · google</span></span>${link ? icon('chev') : ''}${link ? '</button>' : '</div>'}`; }
+    function pcNotice() { return !state.host ? '<p class="pending-note">pair a pc to use this section</p>' : !online() ? `<p class="pending-note">${esc(hostName())} is offline · last known 20 m ago${state.pending[state.host.id]?.length ? '<br>edits saved here · syncs when it’s back' : ''}</p>` : ''; }
+    function renderVersion() {
+      const ready = state.update === 'ready', downloading = state.update === 'downloading', checking = state.update === 'checking';
+      const title = ready ? 'brief 1.4.1 is ready' : 'brief ' + state.version;
+      const detail = ready ? '12 MB · what’s new: the queue tray, voice' : downloading ? 'downloading update…' : checking ? 'checking for updates…' : 'up to date · checked 2 h ago';
+      const label = ready ? icon('dl') + 'update' : downloading ? '<span id="update-percent">0%</span>' : checking ? 'checking…' : 'check';
+      return `<div class="r9 version-row"><span class="ri9">${icon('p-term')}</span><span class="rt9"><b>${title}</b><span class="rs9">${detail}</span></span><span class="rr9"><button class="lp9 ${ready ? 'lm update-action' : ''}" data-action="update" ${checking || downloading ? 'disabled' : ''}>${label}</button></span></div>${downloading ? '<div class="update-fill"><i id="update-progress"></i></div>' : ''}`;
+    }
+    function renderIndex() {
+      const pcHeading = state.host ? `<button data-action="pcs">${esc(hostName())}${icon('chevd')}</button><span class="pc-dot ${online() ? '' : 'off'}"></span><span>${online() ? 'online' : 'offline · seen 20 m ago'}</span>` : 'your pc';
+      return `<div>${profile()}<div class="yf9"><b>142</b> briefs · <b>23</b> open · <b>9</b> projects</div></div>` +
+        group('on this phone',row('dump','dump','raw by default, the last project, the default kind, how a project opens','data-go="dump"') + row('aa','display','density, text size, haptics, where brief opens','data-go="display"') + row('bell','notifications','what pings you, where, quiet hours, nudges','data-go="notifications"')) +
+        group('agents',row('bot','agents','claude code, codex · the default agent and access · tokens','data-go="agents"') + row('book','recipes and rules','what an agent does with each kind, and what it must follow','data-go="recipes"') + row('at','keys','@ files · $ commands · / skills, and your own','data-go="keys"')) +
+        group(pcHeading,(state.host ? row('desk','devices and pairing','your pc, this phone, other devices','data-go="devices"') : row('pair','pair with your pc','scan the code brief shows in its tray','data-action="pair"',`<span class="value-action lime">${icon('scan')}scan</span>`)) + row('moon','night shift',!state.host ? 'runs on a paired pc' : !online() ? '01:00 – 06:00 · last known' : '01:00 – 06:00 · digest at 07:30',`data-go="night" ${state.host ? '' : 'disabled'}`) + row('gauge','usage and accounts',!state.host ? 'comes from the agents on a paired pc' : !online() ? 'last known 20 m ago · changes wait for it' : 'claude 42% of 5 h · codex 12%',`data-go="usage" ${state.host ? '' : 'disabled'}`)) +
+        `<section>${renderVersion()}${row('logout','sign out','','data-action="signout"','', 'red')}</section>`;
+    }
+    function renderAccount() {
+      return profile(false) + group('signed in with',row('gg','google','michu@example.com · in use','data-action="google"',icon('check')) + row('gh','github',state.github ? 'linked · sign in with either' : 'link it to sign in with either','data-action="github"',state.github ? 'linked' : 'link') + row('mail','email and password',state.passwordSet ? 'agent tools sign in with it · set' : 'agent tools sign in with it · not set yet','data-action="password"',state.passwordSet ? 'change' : 'set')) + group('your briefs',row('dump','142 briefs · 23 open','9 projects · 4 folders · 31 archived','data-action="brief-counts"','') + hint('nothing is ever deleted to make room. archived briefs stay searchable and come back in one tap.')) + row('logout','sign out','','data-action="signout"','', 'red');
+    }
+    function renderDump() { return group('',toggle('raw','raw dump by default','dump opens in many-lines mode, one brief per line','dump') + toggle('remember','remember the last project','the project you filed to stays picked for the next drop','pin') + `<div class="lc9"><b>default kind</b>${chips('kind',kinds,'Default kind')}${hint('what a fresh brief starts as; the chip in dump still changes it')}</div>` + segment('projectView',['state','kind','days','board'],'how a project opens','the view a project shows first: by state, by kind, by days, or as a board')) + group('outside the app',row('dump','dump widget','on your home screen: dump in one tap, and what needs you','data-action="widget-add"','<span class="lp9">add</span>') + row('p-term','quick tile','in quick settings: dump over whatever you’re in','data-action="tile-add"','<span class="lp9">add</span>')); }
+    function renderDisplay() {
+      const changed = JSON.stringify(state.prefs.kindOrder) !== JSON.stringify(kinds);
+      return group('rows',segment('density',['roomy','compact'],'row density') + segment('textSize',['small','normal','large'],'text size') + toggle('haptics','haptics','a tap under the thumb when a hold starts and when a brief lands','hap') + toggle('glyphs','kind glyphs in the gutter','the column of marks that makes a list scan like a ledger','k-glitch')) + group('inside a project',segment('order',['newest','oldest','yours'],'order inside a section') + toggle('fold','fold finished','done, parked and archive start folded under finished, one tap from open','archive') + row('dump','opens on','the tab brief opens to from cold','data-action="opens-on"',esc(state.prefs.opensOn)+icon('chev'))) + group('kind order',`<div class="settings-chips">${state.prefs.kindOrder.map((kind,index) => `<button data-kind-first="${kind}" aria-label="${kind}, ${index+1} of seven">${icon('k-'+kind)}<span class="number">${index+1}</span>${kind}</button>`).join('')}</div>` + hint('tap a kind to put it first; dump’s chips, a project’s kind groups and the board follow'),changed ? '<button data-action="reset-kind-order">reset</button>' : '');
+    }
+    const pingRules = [{when:'quiet hours',where:'only approvals and questions, to the phone'},{when:'brief open on the pc',where:'the desk only'},{when:'not answered on the pc in 2 min',where:'moves to the phone'},{when:'idle 5 min, locked or away',where:'the phone'}];
+    function renderNotifications() {
+      const disabled = blocked() || !state.prefs.pings;
+      const phoneSwitch = blocked() ? row('bell','pings on this phone','android is blocking notifications for brief — tap to open its settings','aria-label="Pings off, blocked by Android. Open notification settings." data-action="android-settings"','<span class="sw9 no" aria-hidden="true"><i></i></span>','amb') : toggle('pings','pings on this phone','banners, with actions you can answer from the shade','bell');
+      return phoneSwitch + group('what pings',[['approvals','approvals','an agent wants to run something'],['questions','questions','an agent asks, with its choices'],['finished','run finished','with the debrief’s first line'],['failed','checks failed',''],['plan','plan ran out',''],['crash','crash filed',''],['everyTurn','every turn','each reply in a running chat · noisy']].map(([key,label,detail]) => toggle(key,label,detail,({approvals:'shield',questions:'k-question',finished:'check',failed:'fail',plan:'gauge',crash:'clip',everyTurn:'chats'})[key],false,disabled)).join('')) +
+        `<fieldset class="notification-extra" ${disabled ? 'disabled' : ''}><div class="lc9"><b>quiet hours</b><div class="times"><input id="quiet-from" data-time="quietFrom" aria-label="Quiet hours start" inputmode="numeric" maxlength="5" value="${state.prefs.quietFrom}" ${disabled ? 'disabled' : ''}><span>to</span><input id="quiet-to" data-time="quietTo" aria-label="Quiet hours end" inputmode="numeric" maxlength="5" value="${state.prefs.quietTo}" ${disabled ? 'disabled' : ''}></div><p class="ht9 amb" id="time-error" role="status">${state.prefs.quietFrom === state.prefs.quietTo ? 'quiet hours off · the times are the same' : ''}</p>${hint('approvals and questions still reach the phone; the rest waits for morning. the same time twice turns it off.')}</div>` +
+        group('where pings go · first match wins',pingRules.map((rule,index) => row('',rule.when,state.prefs['pingRule'+index] || rule.where,`data-rule-route="${index}"`).replace('<span class="ri9"></span>',`<span class="rule-number">${index+1}</span>`)).join('') + row('eye','see what they look like','built from your live runs and waiting questions','data-go="preview"')) + group('nudges',toggle('nudges','nudge me about old briefs','a quiet banner when a brief sits untouched, unfiled ones first','later',false,disabled) + segment('nudgeAge',['3d','7d','14d','30d'],'untouched for') + segment('nudgeCount',['1','2','3','5'],'nudges a day','more than that go out as one')) + '</fieldset>';
+    }
+    function renderAgents() {
+      const tokenRows = state.tokens.map(token => `<div class="r9 ${token.unused ? 'amb' : ''}"><span class="ri9">${icon('key')}</span><span class="rt9"><b>${esc(token.name)}</b><span class="rs9">minted ${token.minted} · ${token.used}</span></span><span class="rr9"><button data-revoke="${token.id}">revoke</button></span></div>`).join('');
+      return group('default agent and access',`<div class="lc9">${chips('agent',['claude','codex','antigravity'],'Default agent')}</div>` + segment('access',['ask','edit','full'],'how much it may do',({ask:'ask reads and plans; it asks before changing anything.',edit:'edit changes files in the project and asks before it runs a command.',full:'full may change files and run commands in the project.'})[state.prefs.access] + ' a new chat starts with these; change them before its first message, then the agent stays.')) + group('set an agent up',segment('shell',['windows','mac + linux'],'shell') + copyLine(skillLine(),'skill install') + hint('installs the skill only: claim a brief before working on it, ask when it’s too thin, report back in one line. mint a token below for the whole setup.')) + group('agent access',hint('a token lets an agent read and work your briefs through brief’s server, with the same access you have. revoking one stops it on its next call.') + '<input class="full-field" id="token-name" aria-label="Token name" placeholder="what it’s for — laptop, work pc"><button class="go" id="mint-token" data-action="mint" disabled>mint a token</button>' + tokenRows);
+    }
+    function renderRecipes() {
+      const rows = kinds.map(kind => { const recipe = state.recipes[kind]; return row('k-'+kind,kind,[recipe.agent,recipe.access,...recipe.loads,recipe.after.length ? 'then '+recipe.after.join(' ') : kind === 'question' ? 'answers only' : ''].filter(Boolean).map(esc).join(' · '),`data-recipe="${kind}"`); }).join('');
+      return pcNotice() + group('recipes · one per kind',rows) + group('rules → AGENTS.md and CLAUDE.md',state.rules.map(rule => row(rule.id === 'no-main' ? 'shield' : rule.id === 'test-first' ? 'flask' : 'book',esc(rule.text),rule.projects.length === 3 ? 'every repo' : rule.projects.join(', '),`data-edit-rule="${rule.id}"`)).join('') + row('plus','add a rule','','data-action="add-rule"','') + hint('brief keeps them in a block it manages in each repo’s instruction files, and shows every change as a diff first.'));
+    }
+    function renderRecipe() {
+      const recipe = state.recipes[state.recipeKind];
+      const field = (label,content) => `<div class="rl9"><span>${label}</span><span>${content}</span></div>`;
+      const tags = (items,attribute,action,label) => `<span class="tks9">${items.map((item,index) => `<button class="tk9" data-${attribute}="${index}" aria-label="Remove ${esc(item)}">${esc(item)}</button>`).join('')}</span><button class="tk9 add" data-action="${action}" aria-label="${label}">+</button>`;
+      const access = `<div class="sg9 sm" role="group" aria-label="Recipe access">${['ask','edit','full'].map(value => `<button data-recipe-setting="access" data-value="${value}" aria-pressed="${recipe.access === value}">${value}</button>`).join('')}</div>`;
+      const prompt = esc(recipe.prompt).replace(/\{(?:brief|project|lines|files)\}/g,placeholder => `<em>${placeholder}</em>`);
+      return pcNotice() + `<div class="recipe-fields">` +
+        field('agent',chips('agent',['claude','codex','antigravity','project default'],'Recipe agent',true)) +
+        field('may',access) +
+        field('loads',tags(recipe.loads,'remove-load','add-load','Add skill or file')) +
+        field('prompt',`<button class="pr9" data-action="edit-prompt" aria-label="Edit recipe prompt">${prompt}${icon('pencil')}</button>`) +
+        field('after',tags(recipe.after,'remove-after','add-after','Add command')) +
+        field('then',state.recipeKind === 'question' ? 'answers only' : 'moves to done with a debrief; a failed $test sends it back to you') + '</div>';
+    }
+    function renderKeys() {
+      const fixed = [['@','files','the project’s files and folders'],['$','commands','brief and the project’s commands'],['/','skills','the agent’s skills, and your own'],['#','colours','kept for colours']];
+      return group('fixed',fixed.map(([key,title,line]) => `<div class="r9"><span class="key-box">${key}</span><span class="rt9"><b>${title}</b><span class="rs9">${line}</span></span><span></span></div>`).join('')) + group('your own keys',[['snippets','! snippets','searches your snippets · !intro'],['pastRuns','~ past runs','searches past chats · ~redirect'],['git','^ git','branches and commits · ^main'],['links','% links','saved links · %auth0']].map(([key,label,detail]) => toggle(key,label.slice(2),detail,'').replace('<span class="ri9"></span>',`<span class="key-box custom">${label[0]}</span>`)).join('')) + group('project commands · brief',[['$rebuild','npm run build'],['$preview','next dev · localhost:3000'],['$deploy','firebase deploy · never at night']].map(([command,detail]) => row(({'$rebuild':'rebuild','$preview':'eye','$deploy':'cloud'})[command],command,detail,'data-action="command-settings"')).join(''));
+    }
+    function renderDevices() { return group('your pc',state.host ? row('desk',esc(hostName()),online() ? 'online · same wi-fi · windows 11' : 'offline · last known 20 m ago','data-action="desk"','open the desk') + row('cpu','slots','4 at once · change it in brief on ' + esc(hostName()),'data-action="locked"',icon('lock')) + row('x','forget ' + esc(hostName()) + ' on this phone','','data-action="forget-pc"','', 'red') : row('pair','pair with your pc','scan the code brief shows in its tray','data-action="pair"',`<span class="value-action lime">${icon('scan')}scan</span>`)) + group('this phone',toggle('phoneTest','let agents test on my phone','an agent may install the app over adb, open it and drive it to check its work, without asking','phone',true,!state.host)) + group('other devices',row('qr','show a code','sign in a browser or a tablet by scanning it','data-action="show-code"') + row('scan','scan a code','sign in brief on the web from the code it shows','data-action="scan-code"') + row('eye','show a sample desk','fills the desk with sample runs and commands, on this phone only','data-action="sample-desk"')); }
+    function renderNight() { return pcNotice() + group('tonight',`<div class="lc9"><b>window</b><span class="ht9">01:00 – 06:00<br>runs on ${esc(hostName())}, if it’s awake</span></div><div class="lc9"><b>never</b><div class="tks9"><span class="tk9">$deploy</span><span class="tk9">$apk</span></div>${hint('anything that ships')}</div><div class="lc9"><b>stops when</b>${hint('20% of the week is left on its account')}</div><div class="lc9"><b>digest</b>${hint('07:30, to this phone')}</div><button class="go" data-action="night-queue" ${state.host ? '' : 'disabled'}>open the night queue</button>${hint('each queue’s window, run cap and reserve are set on the night queue. ' + esc(hostName()) + ' has to stay awake and signed in.')}`); }
+    function meter(agent,label,value,reset) { return `<div class="meter ${value >= 80 ? 'amber' : ''}"><label><b>${label}</b><span>resets ${reset}</span><span>${value}%</span></label><progress max="100" value="${value}" aria-label="${agent}, ${label}, ${value} percent, resets ${reset}"></progress></div>`; }
+    function renderUsage() {
+      if (!state.host) return pcNotice();
+      if (state.example === 'empty-usage') return group('claude · your plan',hint('the 5-hour and weekly numbers show once claude reports them on ' + esc(hostName()) + '.')) + group('codex · your plan',hint('codex hasn’t run on ' + esc(hostName()) + ' yet.')) + group('accounts',hint('subscriptions, team seats and api keys come with the numbers.'));
+      return pcNotice() + group('claude · your plan',meter('claude','5 hours',state.example === 'plan-out' ? 100 : 42,'14:20') + meter('claude','this week',state.example === 'plan-out' ? 64 : 61,'mon 09:00')) + group('codex · your plan',meter('codex','5 hours',12,'16:05') + meter('codex','this week',86,'tue 08:00')) + hint('numbers come from each agent where it reports them; ≈ marks brief’s own estimate.') + group('this week by day',`<div class="week-bars">${['mon','tue','wed','thu','fri','sat','sun'].map((day,index) => `<span><i style="height:${[32,50,66,44,73,18,12][index]}px"></i>${day}</span>`).join('')}</div>`) + row(null,'accounts and limits','accounts, plan fallback and four limits','data-go="accounts"') + (state.example === 'plan-out' ? '<button class="go" data-action="plan-out">claude · 5 hours ran out</button>' : '');
+    }
+    function renderAccounts() { return pcNotice() + group('accounts · claude',row('bot','claude max','michu@example.com · 42% of 5 h','data-account="claude max"',state.account === 'claude max' ? 'in use' : 'use this') + row('bot','claude team seat','work · 8% of 5 h','data-account="claude team seat"',state.account === 'claude team seat' ? 'in use' : 'use this')) + group('when a plan runs out mid-run',`<div class="settings-chips">${['ask me','next account','the api key','wait for the reset'].map(value => `<button data-setting="planAction" data-value="${value}" aria-pressed="${state.prefs.planAction === value}">${value}</button>`).join('')}</div>` + hint('for accounts you own; switching never signs the agent’s other windows out. a chat keeps its agent, so it never hands over to another.')) + group('limits',row(null,'hold new runs at','running ones finish; new ones wait for the reset','data-limit="holdAt"',state.prefs.holdAt+' of 5 hours') + row(null,'keep for daytime','night shift and races stop before they use it','data-limit="reserve"',state.prefs.reserve+' of the week') + row(null,'ping my phone at','once per window, not per run','data-limit="pingAt"',state.prefs.pingAt) + toggle('chatMeter','the meter in chat and on the desk','context, 5 hours and week in one small pill',null,true)); }
+    function renderRule() { const draft = state.ruleDraft; return `<input class="full-field" id="rule-text" aria-label="Rule text" placeholder="keep pull requests under 400 lines" value="${esc(draft.text)}"><div class="lc9"><b>where it applies</b><div class="settings-chips">${['every repo','brief','solar','home server'].map(project => `<button data-rule-project="${project}" aria-pressed="${project === 'every repo' ? draft.projects.length === 3 : draft.projects.includes(project)}">${project}</button>`).join('')}</div></div><button class="go" id="see-diff" data-action="see-diff" ${!draft.text.trim() || !draft.projects.length ? 'disabled' : ''}>see the diff ›</button>`; }
+    function ruleProjects() {
+      const previous = state.rules.find(rule => rule.id === state.ruleDraft.id);
+      return [...new Set([...(previous?.projects || []),...state.ruleDraft.projects])];
+    }
+    function renderDiff() {
+      const draft = state.ruleDraft, previous = state.rules.find(rule => rule.id === draft.id), projects = ruleProjects();
+      return projects.flatMap(project => ['AGENTS.md','CLAUDE.md'].map(file => {
+        const unchanged = state.rules.filter(rule => rule.id !== draft.id && rule.projects.includes(project)).map(rule => '- ' + esc(rule.text)).join('\n');
+        const removed = previous?.projects.includes(project) ? '<span style="color:#fb7185">- - ' + esc(previous.text) + '</span>\n' : '';
+        const added = draft.projects.includes(project) ? '<span class="added">+ - ' + esc(draft.text) + '</span>\n' : '';
+        return '<section class="rule-diff"><h3>' + esc(project) + ' · ' + file + '</h3><pre>&lt;!-- brief:rules --&gt;\n' + unchanged + '\n' + removed + added + '&lt;!-- /brief:rules --&gt;</pre></section>';
+      })).join('') + hint('only the block brief manages changes; the rest of each file stays yours.') + '<div class="confirm-actions"><button class="go keep" data-action="back">back</button><button class="go" data-action="write-rule">write to ' + projects.length*2 + ' files</button></div>';
+    }
+    function renderPreview() { return `<div class="lock-screen"><button class="lock-close" data-action="back" aria-label="Close notification preview">${icon('x')}</button><div class="clock">9:41<small>thursday 15 october</small></div><div class="banners"><article class="pv9 amb" style="--i:0"><div class="ph9"><span class="ap9">${icon('p-term')}</span>brief · claude · ${esc(hostName())}<span class="tm">now</span></div><b>wants to run a command</b><div class="bd9"><code>rm -rf .next &amp;&amp; npm run build</code><br>in brief</div>${state.approval ? hint('command ' + state.approval) : '<div class="ac9"><button data-ping-approval="denied">deny</button><button class="lime" data-ping-approval="allowed once">allow once</button></div>'}</article><article class="pv9 amb" style="--i:1"><div class="ph9"><span class="ap9">${icon('p-term')}</span>brief · claude · ${esc(hostName())}<span class="tm">2 m</span></div><b>which auth provider?</b><div class="bd9">google first · github first · both, then email · or a note</div>${state.questionDone ? hint('answer saved') : '<div class="ac9"><button data-action="answer-ping">answer</button></div>'}</article><article class="pv9" style="--i:2"><div class="ph9"><span class="ap9">${icon('p-term')}</span>brief · codex · ${esc(hostName())}<span class="tm">12 m</span></div><b>fix the redirect loop · done</b><div class="bd9">the session check ran twice; it runs once now · 2 files</div></article></div><p class="simulation-note ht9" style="text-align:center;margin-top:18px">a preview · from your live runs · tap close to leave</p></div>`; }
+    function render() {
+      const title = state.page === 'recipe' ? state.recipeKind : pages[state.page]?.[0] || 'settings';
+      const subtitle = state.page === 'recipe' ? (!online() ? hostName() + ' is offline · edits wait for it' : 'the recipe for a ' + state.recipeKind + ' brief · changes sync to ' + hostName()) : pages[state.page]?.[1] || '';
+      byId('page-title').textContent = title; byId('subtitle').textContent = subtitle;
+      byId('stage').classList.toggle('large',byId('text-size').value === 'large' || state.prefs.textSize === 'large');
+      const renderers = {index:renderIndex,account:renderAccount,dump:renderDump,display:renderDisplay,notifications:renderNotifications,agents:renderAgents,recipes:renderRecipes,recipe:renderRecipe,keys:renderKeys,devices:renderDevices,night:renderNight,usage:renderUsage,accounts:renderAccounts,rule:renderRule,diff:renderDiff,preview:renderPreview};
+      byId('content').innerHTML = (renderers[state.page] || renderIndex)();
+    }
+    function showSheet(title,html,focus) {
+      closePad(); if (byId('overlay').hidden) returnFocus = document.activeElement;
+      byId('screen').inert = true; byId('overlay').hidden = false;
+      byId('sheet').innerHTML = `<span class="grabber" aria-hidden="true"></span><h2 id="sheet-title">${esc(title)}</h2>${html}`;
+      (focus ? byId(focus) : byId('sheet').querySelector('button,input,textarea'))?.focus({preventScroll:true});
+    }
+    function closeSheet() { byId('overlay').hidden = true; byId('screen').inert = false; if (returnFocus?.isConnected) returnFocus.focus({preventScroll:true}); }
+    function changeSetting(key,value,pcChange = false) {
+      state.prefs[key] = value; save(pcChange,key); render();
+      if (key === 'shell' && state.fresh) freshSheet();
+    }
+    function flip(key,pcChange) {
+      state.prefs[key] = !state.prefs[key]; state.saving.add(key); save(pcChange,key); render();
+      if (byId('motion').value === 'full') document.querySelector(`[data-toggle="${key}"] .sw9 i`)?.animate([{transform:`translateX(${state.prefs[key] ? -18 : 18}px)`},{transform:'translateX(0)'}],{duration:140,easing:'ease'});
+      setTimeout(() => { state.saving.delete(key); document.querySelector(`[data-toggle="${key}"] .sw9`)?.classList.remove('bz'); },350);
+    }
+    function pcSheet() {
+      let hosts = [{...pcSeed},{id:'studio',name:'studio-mac',online:false}];
+      try { const desk = JSON.parse(localStorage.getItem('r81-desk-preview') || 'null'); if (desk?.pcs) hosts = desk.pcs; } catch {}
+      state.availablePcs = hosts;
+      showSheet('your pcs',hosts.map(host => `<button class="option ${state.host?.id === host.id ? 'on' : ''}" data-pc="${host.id}">${icon('desk')}${esc(host.name)}<span>${host.online ? 'online' : 'offline · 2d'}</span></button>`).join('') + `<button class="option" data-action="pair">${icon('plus')}pair another pc</button>` + hint('the pc picked here is the one these settings and every new chat follow'));
+    }
+    function passwordSheet() { showSheet('a password for agent tools','<input class="full-field" id="password" type="password" minlength="6" autocomplete="off" aria-label="Demo password, six characters or more" placeholder="six characters or more"><button class="go" data-action="set-password" id="set-password" disabled>set the password</button>' + hint('agent tools have no browser, so they sign in with michu@example.com and this. google keeps working.'),'password'); }
+    function signoutSheet() { showSheet('sign out?',hint('every brief stays in your account. sign back in with google, github or email any time.') + '<div class="confirm-actions"><button class="go keep" data-action="close" id="stay">stay</button><button class="go signout" data-action="confirm-signout">sign out</button></div>','stay'); }
+    async function mintToken() {
+      const name = byId('token-name').value.trim(); if (!name || state.minting) return;
+      state.minting = true; byId('mint-token').disabled = true;
+      try {
+        const value = 'brf_demo_' + crypto.randomUUID().replaceAll('-','');
+        const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+        const hash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2,'0')).join('');
+        const id = 'token-' + crypto.randomUUID();
+        state.tokens.unshift({id,name,minted:'now',used:'not used yet',unused:true,hash});
+        state.fresh = {id,name,value}; save(); render(); freshSheet();
+      } finally { state.minting = false; }
+    }
+    function freshSheet() { showSheet('a fresh token · ' + state.fresh.name,copyLine(state.fresh.value,'token',true) + '<div class="confirm-actions"><button class="go keep" data-copy="token">copy the token</button><button class="go keep" data-copy="config">copy the config</button></div>' + hint('only a hash is kept, so this is the one time you can copy it.') + '<div class="label">the whole setup, in one line</div>' + segment('shell',['windows','mac + linux'],'shell') + copyLine(setupLine(),'setup') + hint('paste it into a terminal on the machine the agent runs on: it takes the token, registers brief’s server and installs the skill. your old config is kept beside it.') + '<button class="go" data-action="close-fresh">done</button>'); }
+    async function copyValue(what) {
+      const text = what === 'token' ? state.fresh?.value : what === 'config' ? JSON.stringify({mcpServers:{brief:{url:'https://brief.app/mcp',headers:{Authorization:'Bearer '+state.fresh?.value}}}},null,2) : what === 'setup' ? setupLine() : skillLine();
+      if (!text || ['token','config'].includes(what) && !state.fresh) return;
+      try { await navigator.clipboard.writeText(text); toast(what + ' copied · ' + state.prefs.shell); } catch { toast('clipboard unavailable in this preview'); }
+    }
+    function recipeChange(key,value) { state.recipes[state.recipeKind][key] = value; save(true,'recipe:'+state.recipeKind); render(); toast(online() ? 'recipe saved · ' + hostName() + ' has it' : 'saved here · syncs when it’s back'); }
+    function editPrompt() { showSheet('prompt · ' + state.recipeKind,`<textarea class="full-field" id="recipe-prompt" aria-label="Recipe prompt">${esc(state.recipes[state.recipeKind].prompt)}</textarea><div class="settings-chips">${['brief','project','lines','files'].map(name => `<button data-placeholder="{${name}}">${icon('plus')}{${name}}</button>`).join('')}</div><button class="go" data-action="save-prompt">save the recipe</button>`,'recipe-prompt'); }
+    function planSheet(choice = 'claude team seat') { state.planChoice = choice; showSheet('claude · 5 hours ran out',hint('fix the redirect loop stopped mid-turn') + hint('it picks up from its last checkpoint on the account you choose.') + ['claude team seat','the api key','wait for the reset'].map(value => `<button class="option ${choice === value ? 'on' : ''}" data-plan-choice="${value}">${icon(value === 'claude team seat' ? 'bot' : value === 'the api key' ? 'key' : 'later')}${value}<span>${value === 'claude team seat' ? '8% used' : value === 'the api key' ? 'pay per token' : '14:20'}</span></button>`).join('') + `<button class="go" data-action="resume-plan">${choice === 'wait for the reset' ? 'wait until 14:20' : choice === 'the api key' ? 'go on, with the api key' : 'go on, on the team seat'}</button>`); }
+    function validateTimes() {
+      const from = byId('quiet-from').value, to = byId('quiet-to').value, valid = value => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+      byId('quiet-from').classList.toggle('bad',!valid(from)); byId('quiet-to').classList.toggle('bad',!valid(to));
+      if (!valid(from) || !valid(to)) { byId('time-error').textContent = 'use hh:mm, 00:00 to 23:59'; return false; }
+      state.prefs.quietFrom = from; state.prefs.quietTo = to; save(); byId('time-error').textContent = from === to ? 'quiet hours off · the times are the same' : ''; return true;
+    }
+    function showPad(key) { state.activeTime = key; byId('stage').classList.add('pad-open'); byId('number-pad').hidden = false; byId('number-pad').innerHTML = ['1','2','3','4','5','6','7','8','9',':','0','⌫'].map(value => `<button data-time-key="${value}">${value}</button>`).join('') + '<button class="done" data-action="close-pad">done</button>'; }
+    function moveKindFirst(kind) {
+      const previous = [...state.prefs.kindOrder], positions = new Map([...document.querySelectorAll('[data-kind-first]')].map(button => [button.dataset.kindFirst,button.getBoundingClientRect()]));
+      state.prefs.kindOrder = [kind,...previous.filter(item => item !== kind)]; save(); render();
+      if (byId('motion').value === 'full') document.querySelectorAll('[data-kind-first]').forEach(button => { const before = positions.get(button.dataset.kindFirst), after = button.getBoundingClientRect(); if (before) button.animate([{transform:`translate(${before.left-after.left}px,${before.top-after.top}px)`},{transform:'none'}],{duration:220,easing:'ease-out'}); });
+      toast(kind + ' goes first',() => { state.prefs.kindOrder = previous; save(); render(); });
+    }
+    const pingQuestion = {id:'settings-auth',title:'fix the redirect loop',project:'brief',agent:'claude',age:'2m',questions:[{id:'auth-provider',text:'which auth provider?',options:['google first','github first','both, then email'],status:'pending'}]};
+    const answers = new BriefAnswerSheet({sheet:byId('sheet'),escape:esc,online,motion:() => byId('motion').value === 'full',keyboard:() => {},save:() => {},open:(title,html) => showSheet(title,html),close:closeSheet,settled:() => { state.questionDone = true; render(); toast('answer saved (simulation)'); }});
+    function action(name) {
+      if (name === 'back') back();
+      if (name === 'close') { state.fresh = null; closeSheet(); }
+      if (name === 'pcs') pcSheet();
+      if (name === 'pair') location.href = './R81-desk.html?pair=1';
+      if (name === 'desk' || name === 'sample-desk') location.href = './R81-desk.html';
+      if (name === 'signout') signoutSheet();
+      if (name === 'confirm-signout') { closeSheet(); location.href = './R12-signin-phone.html'; }
+      if (name === 'password') passwordSheet();
+      if (name === 'set-password') { if (byId('password').value.length < 6) return; byId('password').value = ''; state.passwordSet = true; save(); closeSheet(); render(); toast('password set (simulation)'); }
+      if (name === 'google') toast('google is in use');
+      if (name === 'github') { state.github = !state.github; save(); render(); toast(state.github ? 'github linked (simulation)' : 'github unlinked (simulation)'); }
+      if (name === 'brief-counts') toast('142 briefs · 23 open · nothing deleted to make room');
+      if (name === 'opens-on') showSheet('opens on',['dump','projects','inbox','chats','desk'].map(value => `<button class="option ${state.prefs.opensOn === value ? 'on' : ''}" data-open-tab="${value}">${icon(({dump:'dump',projects:'proj',inbox:'today',chats:'chats',desk:'desk'})[value])}${value}</button>`).join('') + hint('a share, a ping or a link still opens where it points'));
+      if (name === 'reset-kind-order') { const previous = [...state.prefs.kindOrder]; state.prefs.kindOrder = [...kinds]; save(); render(); toast('kind order reset',() => { state.prefs.kindOrder = previous; save(); render(); }); }
+      if (name === 'android-settings') showSheet('android notification settings',hint('android is blocking notifications for brief. allow them in android’s settings to enable these switches.') + '<button class="go keep" data-action="close">back to brief</button>' + hint('OS settings handoff · this preview does not change system permissions.'));
+      if (name === 'close-pad') closePad();
+      if (name === 'mint') mintToken().catch(() => toast('token could not be minted in this preview'));
+      if (name === 'close-fresh') { state.fresh = null; closeSheet(); }
+      if (name === 'edit-prompt') editPrompt();
+      if (name === 'save-prompt') { const prompt = byId('recipe-prompt').value.trim(); if (!prompt) return; closeSheet(); recipeChange('prompt',prompt); }
+      if (name === 'add-load') showSheet('load a skill or file','<input class="full-field" id="recipe-load" aria-label="Skill or file" placeholder="/debug or @src/routes"><button class="go" data-action="save-load">add</button>','recipe-load');
+      if (name === 'add-after') showSheet('after the work','<input class="full-field" id="recipe-after" aria-label="Command after work" placeholder="$test"><button class="go" data-action="save-after">add</button>','recipe-after');
+      if (name === 'save-load' || name === 'save-after') { const key = name === 'save-load' ? 'loads' : 'after', value = byId(name === 'save-load' ? 'recipe-load' : 'recipe-after').value.trim(); if (!value) return; closeSheet(); recipeChange(key,[...new Set([...state.recipes[state.recipeKind][key],value])]); }
+      if (name === 'add-rule') { state.ruleDraft = {id:null,text:'',projects:['brief','solar','home server']}; go('rule'); }
+      if (name === 'see-diff') { if (!state.ruleDraft.text.trim() || !state.ruleDraft.projects.length) return; go('diff'); }
+      if (name === 'write-rule') { if (state.page !== 'diff') return; const draft = state.ruleDraft, record = {...draft,id:draft.id || 'rule-'+Date.now()}; const index = state.rules.findIndex(rule => rule.id === record.id); if (index < 0) state.rules.push(record); else state.rules[index] = record; save(true,'rules'); state.history = state.history.filter(page => !['rule','diff'].includes(page)); state.page = 'recipes'; render(); toast(online() ? 'rule saved to the pc (simulation)' : 'saved here · syncs when it’s back'); }
+      if (name === 'locked') toast('change this in brief on ' + hostName());
+      if (name === 'command-settings') showSheet('project commands',hint('these commands are configured in brief on ' + esc(hostName()) + '. they are read here.') + '<button class="go keep" data-action="close">done</button>');
+      if (name === 'forget-pc') showSheet('forget ' + hostName() + '?',hint('it leaves your account: this phone, the web and the desktop app. its chats stay saved and readable. pair again to send to it.') + '<div class="confirm-actions"><button class="go keep" data-action="close" id="keep-pc">keep it</button><button class="go signout" data-action="confirm-forget">forget</button></div>','keep-pc');
+      if (name === 'confirm-forget') { const id = state.host?.id; state.host = null; try { const desk = JSON.parse(localStorage.getItem('r81-desk-preview') || 'null'); if (desk) { desk.pcs = desk.pcs.filter(pc => pc.id !== id); desk.selected = null; localStorage.setItem('r81-desk-preview',JSON.stringify(desk)); } localStorage.setItem('desk-preview-selected-pc','null'); } catch {} closeSheet(); render(); toast('pc forgotten (simulation) · chats stay saved'); }
+      if (name === 'show-code') showSheet('sign in another device',`<div style="border:2px dashed #a3e635;border-radius:20px;padding:30px;text-align:center">${icon('qr')}<p style="font:22px 'Geist Mono',monospace">K74Q2M</p></div>` + hint('show this code to brief on the other device. simulated code · no real sign-in.') + '<button class="go keep" data-action="close">done</button>');
+      if (name === 'scan-code') showSheet('scan a browser code',`<div style="height:240px;border:4px solid #a3e635;border-radius:26px;display:grid;place-items:center;background:#121316">${icon('scan')}</div>` + hint('point at the code brief shows in the browser to sign that browser in.') + hint('Scanner preview · no camera access or real sign-in.') + '<button class="go keep" data-action="close">back</button>');
+      if (name === 'night-queue') location.href = './R71-chats.html?example=night';
+      if (name === 'plan-out') planSheet();
+      if (name === 'resume-plan') { state.account = state.planChoice === 'claude team seat' ? 'claude team seat' : state.account; save(true,'account'); closeSheet(); toast(state.planChoice === 'wait for the reset' ? 'chat waits for 14:20' : 'claude resumes from its checkpoint (simulation)'); }
+      if (name === 'widget-add' || name === 'tile-add') location.href = 'R113-widget.html?add=' + (name === 'widget-add' ? 'widget' : 'tile');
+      if (name === 'answer-ping') answers.open(pingQuestion);
+      if (name === 'update') {
+        if (state.update === 'downloading') return;
+        if (state.update !== 'ready') { state.update = 'checking'; render(); setTimeout(() => { state.update = 'current'; render(); toast('brief is up to date'); },450); return; }
+        state.update = 'downloading'; render(); let percent = 0;
+        clearInterval(updateTimer); updateTimer = setInterval(() => { percent += 20; const bar = byId('update-progress'), label = byId('update-percent'); if (bar) bar.style.width = percent+'%'; if (label) label.textContent = percent+'%'; if (percent >= 100) { clearInterval(updateTimer); state.version = '1.4.1'; state.update = 'current'; save(); render(); toast('brief updated (simulation)'); } },250);
+      }
+    }
+    document.addEventListener('click',event => {
+      const button = event.target.closest('button'); if (!button) return;
+      if (button.closest('#sheet') && (button.dataset.answerAction || button.dataset.answerChoice !== undefined)) return;
+      if (button.dataset.go) go(button.dataset.go);
+      if (button.dataset.action) action(button.dataset.action);
+      if (button.dataset.toggle) flip(button.dataset.toggle,!!button.dataset.pcSetting);
+      if (button.dataset.setting) changeSetting(button.dataset.setting,button.dataset.value,['planAction'].includes(button.dataset.setting));
+      if (button.dataset.recipeSetting) recipeChange(button.dataset.recipeSetting,button.dataset.value);
+      if (button.dataset.kindFirst) moveKindFirst(button.dataset.kindFirst);
+      if (button.dataset.openTab) { state.prefs.opensOn = button.dataset.openTab; save(); closeSheet(); render(); }
+      if (button.dataset.copy) copyValue(button.dataset.copy);
+      if (button.dataset.pc) {
+        state.host = {...state.availablePcs.find(host => host.id === button.dataset.pc)};
+        try { localStorage.setItem('desk-preview-selected-pc',JSON.stringify(state.host)); const desk = JSON.parse(localStorage.getItem('r81-desk-preview') || 'null'); if (desk) { desk.jobsByPc ||= {}; desk.jobsByPc[desk.selected] = desk.jobs; desk.selected = state.host.id; desk.jobs = desk.jobsByPc[desk.selected] || []; localStorage.setItem('r81-desk-preview',JSON.stringify(desk)); } } catch {}
+        closeSheet(); render();
+      }
+      if (button.dataset.revoke) { const token = state.tokens.find(token => token.id === button.dataset.revoke); state.revokeId = token.id; showSheet('revoke ' + token.name + '?',hint('any agent using it stops on its next call. mint a new token to set it up again.') + '<div class="confirm-actions"><button class="go keep" data-action="close" id="keep-token">keep it</button><button class="go signout" data-confirm-revoke>revoke</button></div>','keep-token'); }
+      if (button.hasAttribute('data-confirm-revoke')) { state.tokens = state.tokens.filter(token => token.id !== state.revokeId); if (state.fresh?.id === state.revokeId) state.fresh = null; save(); closeSheet(); render(); toast('token revoked (simulation)'); }
+      if (button.dataset.recipe) { state.recipeKind = button.dataset.recipe; go('recipe'); }
+      if (button.dataset.removeLoad !== undefined) recipeChange('loads',state.recipes[state.recipeKind].loads.filter((_,index) => index !== Number(button.dataset.removeLoad)));
+      if (button.dataset.removeAfter !== undefined) recipeChange('after',state.recipes[state.recipeKind].after.filter((_,index) => index !== Number(button.dataset.removeAfter)));
+      if (button.dataset.placeholder) { const field = byId('recipe-prompt'), start = field.selectionStart, end = field.selectionEnd, text = button.dataset.placeholder; field.value = field.value.slice(0,start)+text+field.value.slice(end); field.focus(); field.setSelectionRange(start+text.length,start+text.length); }
+      if (button.dataset.editRule) { state.ruleDraft = structuredClone(state.rules.find(rule => rule.id === button.dataset.editRule)); go('rule'); }
+      if (button.dataset.ruleProject) { const project = button.dataset.ruleProject, draft = state.ruleDraft; draft.projects = project === 'every repo' ? ['brief','solar','home server'] : draft.projects.length === 3 ? [project] : draft.projects.includes(project) ? draft.projects.filter(item => item !== project) : [...draft.projects,project]; render(); }
+      if (button.dataset.ruleRoute !== undefined) { state.editPingRule = Number(button.dataset.ruleRoute); showSheet(pingRules[state.editPingRule].when,['the phone','the desk only','both devices'].map(route => `<button class="option" data-ping-route="${route}">${route}</button>`).join('')); }
+      if (button.dataset.pingRoute) { state.prefs['pingRule'+state.editPingRule] = button.dataset.pingRoute; save(); closeSheet(); render(); }
+      if (button.dataset.limit) { state.limitKey = button.dataset.limit; const values = {holdAt:['80%','90%','95%'],reserve:['10%','20%','30%'],pingAt:['70%','80%','90%']}[state.limitKey]; showSheet('limit',values.map(value => `<button class="option ${state.prefs[state.limitKey] === value ? 'on' : ''}" data-limit-value="${value}">${value}</button>`).join('')); }
+      if (button.dataset.limitValue) { state.prefs[state.limitKey] = button.dataset.limitValue; save(true,'limits'); closeSheet(); render(); }
+      if (button.dataset.account) { state.account = button.dataset.account; save(true,'account'); render(); toast('account picked (simulation)'); }
+      if (button.dataset.planChoice) planSheet(button.dataset.planChoice);
+      if (button.dataset.pingApproval) { state.approval = button.dataset.pingApproval; render(); }
+      if (button.dataset.timeKey) {
+        const field = byId(state.activeTime === 'quietFrom' ? 'quiet-from' : 'quiet-to'), key = button.dataset.timeKey;
+        const start = field.selectionStart, end = field.selectionEnd;
+        field.value = key === '⌫' ? field.value.slice(0,start === end ? Math.max(0,start-1) : start)+field.value.slice(end) : (field.value.slice(0,start)+key+field.value.slice(end)).slice(0,5);
+        const caret = Math.max(0,start + (key === '⌫' ? -1 : 1)); field.focus(); field.setSelectionRange(caret,caret); validateTimes();
+      }
+    });
+    document.addEventListener('input',event => {
+      if (event.target.id === 'token-name') byId('mint-token').disabled = !event.target.value.trim();
+      if (event.target.id === 'password') byId('set-password').disabled = event.target.value.length < 6;
+      if (event.target.id === 'rule-text') { state.ruleDraft.text = event.target.value; byId('see-diff').disabled = !event.target.value.trim() || !state.ruleDraft.projects.length; }
+      if (event.target.dataset.time) validateTimes();
+    });
+    document.addEventListener('focusin',event => { if (event.target.dataset.time) showPad(event.target.dataset.time); });
+    byId('sheet').addEventListener('pointerdown',event => { if (event.target.closest('[data-placeholder]')) event.preventDefault(); });
+    byId('number-pad').addEventListener('pointerdown',event => event.preventDefault());
+    byId('sheet').addEventListener('keydown',event => {
+      if (event.key === 'Escape') { event.preventDefault(); state.fresh = null; closeSheet(); }
+      if (event.key === 'Tab') { const controls = [...byId('sheet').querySelectorAll('button:not(:disabled),input,textarea')]; if (event.shiftKey && document.activeElement === controls[0]) { event.preventDefault(); controls.at(-1)?.focus(); } else if (!event.shiftKey && document.activeElement === controls.at(-1)) { event.preventDefault(); controls[0]?.focus(); } }
+    });
+    byId('overlay').addEventListener('click',event => { if (event.target === byId('overlay')) { state.fresh = null; closeSheet(); } });
+    byId('scroll').addEventListener('scroll',() => byId('stage').classList.toggle('compact',byId('scroll').scrollTop > 60));
+    byId('back').innerHTML = icon('back'); byId('back').addEventListener('click',back);
+    byId('undo').addEventListener('click',() => { const undo = undoAction; undoAction = null; clearTimeout(toastTimer); byId('toast').hidden = true; undo?.(); });
+    byId('example').addEventListener('change',() => {
+      state.example = byId('example').value;
+      if (state.example === 'none') state.host = null; else if (!state.host) state.host = {...pcSeed};
+      if (state.example === 'online') { state.host.online = true; if (state.pending[state.host.id]?.length) { delete state.pending[state.host.id]; save(); toast('queued edits synced to ' + hostName() + ' (simulation)'); } }
+      if (state.example === 'update') { state.update = 'ready'; state.page = 'index'; }
+      if (['empty-usage','plan-out'].includes(state.example)) { state.page = 'usage'; if (state.example === 'plan-out') planSheet(); }
+      closePad(); render();
+    });
+    byId('text-size').addEventListener('change',render);
+    byId('motion').value = sessionStorage.getItem('nav-preview-motion') || 'full';
+    function setMotion() { document.documentElement.dataset.motion = byId('motion').value; sessionStorage.setItem('nav-preview-motion',byId('motion').value); }
+    byId('motion').addEventListener('change',setMotion);
+    try { const saved = JSON.parse(localStorage.getItem('r91-settings-preview') || 'null'); if (saved) { state.prefs = {...defaults,...saved.prefs}; for (const key of ['recipes','rules','tokens','pending','version','github','passwordSet','account']) if (saved[key] !== undefined) state[key] = saved[key]; } const host = localStorage.getItem('desk-preview-selected-pc'); if (host !== null) state.host = JSON.parse(host); } catch {}
+    setMotion(); render();
+    if (new URLSearchParams(location.search).get('section') === 'keys') { state.page='keys'; render(); }
+  </script>
+</body>
+</html>

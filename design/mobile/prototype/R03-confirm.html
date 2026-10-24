@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>δ003 · confirm sheet</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <style>
+    :root { color-scheme: dark; background: #0e0f11; color: #f1f2f3; font-family: Geist, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 40px 12px; }
+    main { width: fit-content; max-width: 100%; margin: auto; }
+    header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.6px; }
+    .reference, label { font: 11px 'Geist Mono', monospace; color: #9b9fa6; }
+    .preview { display: flex; align-items: center; gap: 24px; }
+    .stage { position: relative; width: 360px; max-width: calc(100vw - 24px); height: 360px; overflow: hidden; border: 1px solid #24272c; border-radius: 22px; background: #0e0f11; }
+    .line { position: absolute; left: 18px; top: 24px; width: 150px; height: 7px; border-radius: 3px; background: #24272c; }
+    .line.second { top: 110px; width: 190px; box-shadow: 0 20px #24272c; }
+    .row { position: absolute; top: 46px; left: 14px; right: 14px; height: 44px; display: flex; align-items: center; padding: 0 14px; background: #1c1f23; border-radius: 14px; font-size: 14px; }
+    .row.dropped { color: #6e737b; text-decoration: line-through; }
+    .backdrop { position: absolute; inset: 0; background: rgb(0 0 0 / 60%); opacity: 0; transition: opacity 220ms; }
+    .sheet { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px; border-top: 1px solid #2c3036; border-radius: 22px 22px 0 0; background: #16181b; transform: translateY(100%); transition: transform 220ms cubic-bezier(.2,.7,.3,1), opacity 220ms; }
+    .overlay.open .backdrop { opacity: 1; }
+    .overlay.open .sheet { transform: translateY(0); }
+    .overlay.closing .sheet, .overlay.closing .backdrop { transition-duration: 160ms; }
+    .grabber { position: absolute; top: 0; left: calc(50% - 30px); width: 60px; height: 22px; touch-action: none; }
+    .grabber::after { content: ''; position: absolute; top: 8px; left: 12px; width: 36px; height: 4px; border-radius: 2px; background: #33373e; }
+    h2 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
+    p { margin: 0; font-size: 14px; line-height: 1.45; color: #c8cbd0; }
+    .mono { font: 13px 'Geist Mono', monospace; color: #f1f2f3; }
+    .actions { display: flex; gap: 10px; margin-top: 20px; }
+    button, select { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    .pill { flex: 1; min-width: 0; min-height: 52px; padding: 10px; border-radius: 999px; border: 1px solid #33373e; background: #1c1f23; font-size: 14px; font-weight: 600; }
+    .pill:active { background: #16181b; }
+    .pill.destructive { background: #fb7185; color: #0e0f11; border: 0; }
+    .pill.destructive:active { background: #e5596d; }
+    .pill.signout { background: #e0203a; color: #fff; }
+    .pill.signout:active { background: #bf1830; }
+    button:focus-visible, select:focus-visible { outline: 2px solid #a3e635; outline-offset: 3px; }
+    .stage.large .actions { flex-direction: column-reverse; }
+    .stage.large h2 { font-size: 22px; }
+    .stage.large p, .stage.large .pill { font-size: 18px; }
+    .stage.large .mono { font-size: 17px; }
+    aside { display: grid; gap: 8px; width: 176px; }
+    select, .trigger { width: 100%; padding: 8px; border: 1px solid #33373e; border-radius: 8px; background: #1c1f23; font-size: 12px; }
+    .trigger { margin-bottom: 8px; }
+    .toast { position: absolute; bottom: 20px; left: 20px; right: 20px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding-left: 14px; border: 1px solid #33373e; border-radius: 999px; background: #23262b; font-size: 14px; animation: toast-rise 200ms ease-out; }
+    .toast-text { flex: 1; }
+    .glyph { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .undo { display: grid; place-items: center; width: 44px; height: 44px; border: none; background: none; border-radius: 50%; }
+    .undo span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #a3e635; color: #0e0f11; }
+    .countdown { position: absolute; bottom: 0; left: 20px; right: 20px; height: 2px; background: #a3e635; transform-origin: left; }
+    .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    [hidden] { display: none !important; }
+    @keyframes toast-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    :root[data-motion="reduced"] .sheet { transform: none; opacity: 0; }
+    :root[data-motion="reduced"] .overlay.open .sheet { opacity: 1; }
+    :root[data-motion="reduced"] .toast { animation: none; }
+    @media (max-width: 620px) { .preview { flex-direction: column; align-items: flex-start; gap: 18px; } }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="i-mnorm" viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M10 18h7"></path><path d="M6 9v9h2M6 12h2"></path></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5"></rect><path d="M9 20h6M12 16v4"></path></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6"></path><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5h6V7"></path></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></symbol>
+</svg>
+  <main>
+    <header><span class="reference">δ003</span><h1>confirm sheet</h1></header>
+    <div class="preview">
+      <section class="stage" id="stage" aria-label="Confirmation preview">
+        <div id="background" aria-hidden="true"><span class="line"></span><div class="row" id="row">fix the redirect</div><span class="line second"></span></div>
+        <div class="toast" id="toast" hidden><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bin"></use></svg><span class="toast-text" id="toast-text"></span><button class="undo" id="undo" aria-label="Undo"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-undo"></use></svg></span></button><span class="countdown" id="countdown" aria-hidden="true"></span></div>
+        <div class="overlay" id="overlay" hidden>
+          <div class="backdrop" id="backdrop"></div>
+          <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="title" aria-describedby="description">
+            <div class="grabber" id="grabber" aria-hidden="true"></div>
+            <h2 id="title"></h2><p id="description"></p>
+            <div class="actions"><button class="pill" id="keep"></button><button class="pill destructive" id="confirm"></button></div>
+          </section>
+        </div>
+        <div class="sr-only" id="status" role="status" aria-live="polite"></div>
+      </section>
+      <aside>
+        <label for="scenario">confirmation</label>
+        <select id="scenario"><option value="brief">Drop a brief</option><option value="project">Drop a project</option><option value="stop">Stop a run</option><option value="signout">Sign out</option><option value="draft">Discard a draft</option></select>
+        <button class="trigger" id="open">Open sheet</button>
+        <label for="text-size">text size</label>
+        <select id="text-size"><option value="normal">Normal</option><option value="large">Large</option></select>
+        <label for="motion">preview motion</label>
+        <select id="motion"><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const byId = id => document.getElementById(id);
+    const scenarios = {
+      brief: { title: 'drop this brief?', body: '"fix the redirect" goes for good once the undo runs out.', keep: 'keep', action: 'drop', item: 'fix the redirect', toast: 'dropped', undo: true },
+      project: { title: 'drop solar?', body: 'its <span class="mono">12</span> briefs stay; they just become unfiled.', keep: 'keep', action: 'drop project', item: 'solar', toast: 'dropped', undo: true },
+      stop: { title: 'stop the agent?', body: '<span class="mono">michu-pc · run 3</span> stops after the step it’s on.', keep: 'keep running', action: 'stop', item: 'michu-pc · run 3' },
+      signout: { title: 'sign out?', body: 'your briefs stay in your account; sign back in any time.', keep: 'stay', action: 'sign out', item: 'fix the redirect' },
+      draft: { title: 'throw this draft away?', body: 'what you typed in the composer is gone.', keep: 'keep editing', action: 'discard', item: 'fix the redirect' }
+    };
+    const state = { open: false, closing: false, remaining: 0, paused: false, lastTick: performance.now(), undoScenario: null };
+    let closeTimer;
+    let dragStart;
+
+    function renderScenario() {
+      const scenario = scenarios[byId('scenario').value];
+      byId('title').textContent = scenario.title;
+      byId('description').innerHTML = scenario.body;
+      byId('keep').textContent = scenario.keep;
+      byId('confirm').textContent = scenario.action;
+      byId('confirm').classList.toggle('signout', byId('scenario').value === 'signout');
+      byId('row').textContent = scenario.item;
+      byId('row').classList.remove('dropped');
+    }
+
+    function openSheet() {
+      clearTimeout(closeTimer);
+      state.closing = false;
+      byId('toast').hidden = true;
+      state.remaining = 0;
+      renderScenario();
+      const overlay = byId('overlay');
+      overlay.hidden = false;
+      overlay.classList.remove('closing');
+      // Commit the initial position before animating into view.
+      void overlay.offsetHeight;
+      overlay.classList.add('open');
+      if (!state.open) history.pushState({ confirmSheet: true }, '');
+      state.open = true;
+      byId('keep').focus({ preventScroll: true });
+    }
+
+    function finishClose(confirmed) {
+      if (!state.open || state.closing) return;
+      state.open = false;
+      state.closing = true;
+      byId('overlay').classList.remove('open');
+      byId('overlay').classList.add('closing');
+      const scenario = scenarios[byId('scenario').value];
+      closeTimer = setTimeout(() => {
+        byId('overlay').hidden = true;
+        state.closing = false;
+        byId('open').focus({ preventScroll: true });
+        if (confirmed) {
+          byId('status').textContent = `${scenario.action} confirmed`;
+          if (scenario.undo) showUndo(scenario);
+        }
+      }, 160);
+    }
+
+    function answer(confirmed) {
+      finishClose(confirmed);
+      if (history.state?.confirmSheet) history.back();
+    }
+
+    function showUndo(scenario) {
+      state.undoScenario = scenario;
+      state.remaining = 5000;
+      state.paused = false;
+      state.lastTick = performance.now();
+      byId('row').classList.add('dropped');
+      byId('toast-text').innerHTML = `${scenario.toast} <span class="mono">${scenario.item}</span>`;
+      byId('toast').hidden = false;
+      byId('undo').hidden = false;
+      byId('countdown').hidden = false;
+      byId('countdown').style.transform = 'scaleX(1)';
+      byId('status').textContent = `Dropped ${scenario.item}. Undo available.`;
+    }
+
+    function undo() {
+      byId('row').classList.remove('dropped');
+      byId('toast-text').textContent = 'restored';
+      byId('undo').hidden = true;
+      byId('countdown').hidden = true;
+      state.remaining = 1000;
+      state.paused = false;
+      byId('status').textContent = 'Restored';
+      byId('open').focus({ preventScroll: true });
+    }
+
+    function tick(now) {
+      const elapsed = now - state.lastTick;
+      state.lastTick = now;
+      if (state.remaining > 0 && !state.paused && !document.hidden) {
+        state.remaining = Math.max(0, state.remaining - elapsed);
+        byId('countdown').style.transform = `scaleX(${state.remaining / 5000})`;
+        if (!state.remaining) byId('toast').hidden = true;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    byId('scenario').addEventListener('change', () => { if (state.open) renderScenario(); else openSheet(); });
+    byId('open').addEventListener('click', openSheet);
+    byId('keep').addEventListener('click', () => answer(false));
+    byId('confirm').addEventListener('click', () => answer(true));
+    byId('backdrop').addEventListener('click', () => answer(false));
+    window.addEventListener('popstate', () => { if (state.open) finishClose(false); });
+    document.addEventListener('keydown', event => {
+      if (!state.open) return;
+      if (event.key === 'Escape') { event.preventDefault(); answer(false); }
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        (document.activeElement === byId('keep') ? byId('confirm') : byId('keep')).focus();
+      }
+    });
+    byId('sheet').addEventListener('pointerdown', event => {
+      if (event.target.closest('button')) return;
+      dragStart = event.clientY;
+      byId('sheet').setPointerCapture(event.pointerId);
+    });
+    byId('sheet').addEventListener('pointerup', event => {
+      if (dragStart !== undefined && event.clientY - dragStart > 44) answer(false);
+      dragStart = undefined;
+    });
+    byId('sheet').addEventListener('pointercancel', () => { dragStart = undefined; });
+    byId('undo').addEventListener('click', undo);
+    byId('toast').addEventListener('pointerdown', () => { state.paused = true; });
+    window.addEventListener('pointerup', () => { state.paused = false; state.lastTick = performance.now(); });
+    window.addEventListener('pointercancel', () => { state.paused = false; });
+    byId('toast').addEventListener('focusin', () => { state.paused = true; });
+    byId('toast').addEventListener('focusout', () => { state.paused = false; });
+    byId('text-size').addEventListener('change', () => { byId('stage').classList.toggle('large', byId('text-size').value === 'large'); });
+    byId('motion').value = sessionStorage.getItem('nav-preview-motion') === 'full' || !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'full' : 'reduced';
+    function renderMotion() { document.documentElement.dataset.motion = byId('motion').value; }
+    byId('motion').addEventListener('change', renderMotion);
+    renderMotion();
+    openSheet();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
