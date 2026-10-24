@@ -221,3 +221,11 @@
     monospace;
   color: #9b9fa6;
 }
+
+.hover-actions button {
+  color: #f1f2f3;
+}
+.hover-actions svg {
+  stroke-width: 2;
+  stroke-linecap: round;
+}

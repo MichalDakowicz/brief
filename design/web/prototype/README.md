@@ -403,3 +403,7 @@ Escape backs out; two-row file popover and undo; two-row drag to Brief pin and
 undo; newest/oldest/by-type ordering; arrival toast; inbox clear/restore; Delete
 confirmation with keep focused, Enter/drop/undo. Source icons resolve; browser
 console, JavaScript syntax, and whitespace checks pass. Source boards unchanged.
+
+Inbox hover review correction: Open uses the source external-arrow glyph,
+not the folder-open icon. Open/More use full foreground colour; ellipsis dots
+are explicit filled circles so they stay clear at 15 px. Browser checked.

@@ -42,7 +42,9 @@
     <path d="M16 16l4.5 4.5"></path>
   </symbol>
   <symbol id="i-more" viewBox="0 0 24 24">
-    <path d="M5.5 12h.01M12 12h.01M18.5 12h.01"></path>
+    <circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none" />
   </symbol>
   <symbol id="i-sortdn" viewBox="0 0 24 24">
     <path d="M4 6h9M4 12h6M4 18h3"></path>
@@ -55,4 +57,8 @@
     <path d="M3 13h5l1.5 2h5L16 13h5"></path>
   </symbol>
   <symbol id="i-v-state" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h14"></path></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24">
+    <path d="M14 4h6v6M20 4l-9 9"></path>
+    <path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path>
+  </symbol>
 </svg>
