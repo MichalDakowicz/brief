@@ -221,5 +221,5 @@ resolve. Full/reduced motion follows W001 preference or system setting.
 JavaScript syntax and whitespace checks pass.
 
 W201/W202 review correction: “to brief” uses a solid border. Thought notes use
-a continuous vertical stem with straight horizontal arms, matching the mobile
+a continuous vertical stem with rounded elbow arms, matching the mobile
 reference, including empty and wrapped note rows. Verified in the browser.

@@ -32,23 +32,24 @@
   position: absolute;
   left: 7px;
   top: -6px;
-  bottom: 0;
+  width: 11px;
+  height: calc(0.7em + 8px);
   border-left: 2px solid #33373e;
-}
-#editor > div:last-child::before,
-#editor > p:last-child::before {
-  bottom: calc(100% - 0.7em);
+  border-bottom: 2px solid #33373e;
+  border-bottom-left-radius: 6px;
 }
 #editor > div::after,
 #editor > p::after {
   content: '';
   position: absolute;
   left: 7px;
-  top: 0.7em;
-  width: 11px;
-  border-top: 2px solid #33373e;
+  top: calc(0.7em - 6px);
+  bottom: 0;
+  border-left: 2px solid #33373e;
 }
 #editor > [data-line]:first-child::after,
+#editor > div:last-child::after,
+#editor > p:last-child::after,
 #editor.raw > div::after {
   display: none;
 }
