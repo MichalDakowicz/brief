@@ -4,7 +4,7 @@ Review [W001-rail.html](W001-rail.html), based on
 [W001-rail.dc.html](../W001-rail.dc.html) and
 [the prototype prompt](../../PROTOTYPE-PROMPT.md).
 
-W001 rail, W002 palette, and W003 panes are ready for review. Continue one template at a time. Source templates remain unchanged. No implementation task list
+W001 rail, W002 palette, W003 panes, and W004 overlays are ready for review. Continue one template at a time. Source templates remain unchanged. No implementation task list
 is due until all web prototypes are complete.
 
 ## Scope
@@ -118,3 +118,37 @@ edge fixed while reviewing lower desk rows. Existing reviewer width persists.
 Browser checks: six status segments, two legend columns, six kind bars, five desk
 dots, all source icons resolved, exact padding and heading size, keyboard resize
 round trip, close/reopen, and content scrolling with a stationary resize edge.
+
+
+## W004 menus, dialogs, and toasts
+
+Review [W004-overlays.html](W004-overlays.html), based on
+[W004-overlays.dc.html](../W004-overlays.dc.html). Source rows provide minimal
+triggers for overlays without recreating the project or inbox screens.
+
+- Right-click a row, use its ellipsis, or press Shift+F10 for the context menu.
+  Arrow keys, Home/End, typeahead, and one-level submenus work; Escape closes
+  the top menu layer. Move and kind choices change local fixture rows.
+- The state chip opens view choices; the shelf chip opens shelves, counts,
+  edit pencils, and new shelf. Shelf editing/creation, filters, open/beside,
+  send-to-agent, copy, and bulk state actions emit prototype boundary events.
+  Their destination screens belong to later prototypes.
+- Click the auth question for its 560 px answer dialog. Pick any choices, edit
+  the note, wave off or send through local boundary events. Outside clicks
+  preserve written answers; Escape closes. Tab cycles within the dialog and
+  focus returns to its trigger. No answer leaves the browser.
+- Drop opens a 420 px confirm: keep focused by default, Escape keeps, Enter
+  drops local fixture rows. Ctrl-click/Shift-click selects multiple rows and
+  shows the source action bar. Escape releases selection.
+- Move/drop actions create six-second undo toasts. Up to three stack at the
+  bottom right; newest stays lowest. Undo button and Ctrl+Z restore local data.
+  Pointer/focus pauses expiry and countdown. Reload restores all fixture data.
+- Original templates remain unchanged. Motions follow the W001 review choice
+  or system preference: menu 120 ms, submenu 100 ms, dialog 140 ms, toast 180 ms.
+
+Browser verification: right-click/ellipsis/Shift+F10; move/kind submenus;
+ArrowRight and top-layer Escape; typeahead; view and shelf pick; confirm focus
+and Enter; single and three-row drop with undo; Ctrl+Z; answer choice toggles,
+written-note outside-click protection, focus trap/return; capped three-toast
+stack with 46 px rows; 16 px menu radius and 36 px menu rows; all icons resolve.
+JavaScript syntax and whitespace checks pass.

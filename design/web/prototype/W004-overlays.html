@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>W004 · web · menus, dialogs, toasts</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"
+    />
+    <link rel="stylesheet" href="W004-overlays.css" />
+    <link rel="stylesheet" href="W004-dialogs.css" />
+    <script type="module" src="W004-overlays.js"></script>
+  </head>
+  <body>
+    <main class="fixture" aria-label="Overlay triggers">
+      <header>
+        <button id="shelf" class="chip" aria-haspopup="menu" aria-expanded="false">
+          apps <span class="mono">24</span></button
+        ><button id="view" class="chip" aria-haspopup="menu" aria-expanded="false">state</button>
+      </header>
+      <div id="rows"></div>
+    </main>
+    <div id="menu" class="menu" role="menu" hidden></div>
+    <div id="submenu" class="menu submenu" role="menu" hidden></div>
+    <div id="selection-bar" class="selection-bar" aria-label="Picked briefs" hidden></div>
+    <div id="toasts" aria-label="Notifications"></div>
+    <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+    <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-copy">
+      <h2 id="confirm-title">drop this brief?</h2>
+      <p id="confirm-copy"></p>
+      <div class="confirm-actions">
+        <button id="keep" class="pill" autofocus>keep<kbd>esc</kbd></button
+        ><button id="drop" class="pill danger">drop<kbd>enter</kbd></button>
+      </div>
+    </dialog>
+    <dialog id="answer" aria-labelledby="answer-title" aria-describedby="question">
+      <header class="answer-head">
+        <h2 id="answer-title">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <use href="#i-k-question"></use></svg
+          >which auth provider?
+        </h2>
+        <span class="mono">claude asks · 2h · brief · pick any</span>
+        <p id="question">
+          which provider should sign-in support first? i can wire one now and the other later.
+        </p>
+      </header>
+      <div id="choices" class="choices" role="group" aria-label="Answer choices"></div>
+      <label class="note"
+        ><span class="mono">note</span
+        ><textarea id="answer-note" aria-label="note">google first, keep the email path</textarea>
+      </label>
+      <footer class="answer-actions">
+        <button id="wave-off" class="pill">wave off</button
+        ><button id="send" class="pill lime">send 1 · note</button>
+      </footer>
+    </dialog>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-k-question" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5"></circle>
+        <path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"></path>
+      </symbol>
+      <symbol id="i-k-glitch" viewBox="0 0 24 24">
+        <path d="M3 12h4.5l2-5 4 10 2-5H21"></path>
+      </symbol>
+      <symbol id="i-k-idea" viewBox="0 0 24 24">
+        <path d="M9.5 18h5M10.5 21h3"></path>
+        <path
+          d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"
+        ></path>
+      </symbol>
+      <symbol id="i-k-removal" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5"></circle>
+        <path d="M8 12h8"></path>
+      </symbol>
+      <symbol id="i-k-research" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="M16 16l4.5 4.5"></path>
+      </symbol>
+      <symbol id="i-k-copy" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"></path></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24">
+        <path d="M5.5 12h.01M12 12h.01M18.5 12h.01"></path>
+      </symbol>
+      <symbol id="i-dump" viewBox="0 0 24 24">
+        <path d="M3 13h5l1.5 2h5L16 13h5v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <path d="M12 3v8M8.5 7.5L12 11l3.5-3.5"></path>
+      </symbol>
+      <symbol id="i-v-board" viewBox="0 0 24 24">
+        <rect x="3.5" y="4" width="17" height="16" rx="3"></rect>
+        <path d="M9.3 4v16M14.7 4v16"></path>
+      </symbol>
+      <symbol id="i-desk" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="12" rx="2.5"></rect>
+        <path d="M9 20h6M12 16v4"></path>
+      </symbol>
+      <symbol id="i-move" viewBox="0 0 24 24">
+        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <path d="M10 13h6M13.5 10.5L16 13l-2.5 2.5"></path>
+      </symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></symbol>
+      <symbol id="i-copyi" viewBox="0 0 24 24">
+        <rect x="8.5" y="8.5" width="12" height="12" rx="2.5"></rect>
+        <path
+          d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"
+        ></path>
+      </symbol>
+      <symbol id="i-bin" viewBox="0 0 24 24">
+        <path d="M4 7h16M10 11v6M14 11v6"></path>
+        <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5h6V7"></path>
+      </symbol>
+      <symbol id="i-proj" viewBox="0 0 24 24">
+        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+      <symbol id="i-v-state" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h14"></path></symbol>
+      <symbol id="i-v-kind" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="7" height="7" rx="1.5"></rect>
+        <circle cx="16.5" cy="7.5" r="3.5"></circle>
+        <path d="M4.5 20l3-5.5 3 5.5z"></path>
+        <path d="M14 14l5 5M19 14l-5 5"></path>
+      </symbol>
+      <symbol id="i-v-days" viewBox="0 0 24 24">
+        <rect x="3.5" y="5" width="17" height="15" rx="3"></rect>
+        <path d="M3.5 10h17M8 3v4M16 3v4"></path>
+      </symbol>
+      <symbol id="i-funnel" viewBox="0 0 24 24">
+        <path d="M4 5h16l-6.2 7.4V19l-3.6-1.8v-4.8z"></path>
+      </symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24">
+        <path d="M4 20h4L19 9l-4-4L4 16z"></path>
+        <path d="M13.5 6.5l4 4"></path>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+      <symbol id="i-state" viewBox="0 0 24 24">
+        <circle cx="7" cy="7" r="3"></circle>
+        <circle cx="17" cy="17" r="3"></circle>
+        <path d="M10 7h4a3 3 0 0 1 3 3v4M7 10v4a3 3 0 0 0 3 3h4"></path>
+      </symbol>
+    </svg>
+  </body>
+</html>
