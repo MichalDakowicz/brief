@@ -1,0 +1,230 @@
+.sh {
+  width: 100%;
+  text-align: left;
+}
+.sh:hover {
+  background: #16181b;
+  border-radius: 12px;
+}
+.sh .count {
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+.br {
+  cursor: pointer;
+  min-height: 57px;
+  transition: background 80ms;
+}
+.br:hover,
+.br:focus-within,
+.br.picked {
+  background: #16181b;
+}
+.br:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: 2px;
+}
+.br .tx {
+  padding-right: 4px;
+}
+.br:hover .tx,
+.br:focus-within .tx {
+  padding-right: 105px;
+}
+.row-actions {
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+}
+.row-actions button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #23262b;
+}
+.row-actions button:first-child {
+  background: #a3e635;
+  color: #0e0f11;
+}
+.br:hover .row-actions,
+.br:focus-within .row-actions {
+  opacity: 1;
+}
+.br .g {
+  position: relative;
+}
+.row-pick {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #6e737b;
+  border-radius: 6px;
+  display: none;
+  place-items: center;
+}
+.br:hover .g > svg,
+.br:focus-within .g > svg,
+.br.picked .g > svg {
+  visibility: hidden;
+}
+.br:hover .row-pick,
+.br:focus-within .row-pick,
+.br.picked .row-pick {
+  display: grid;
+}
+.br.picked .row-pick {
+  background: #a3e635;
+  border-color: #a3e635;
+  color: #0e0f11;
+}
+.br.picked::after,
+.br.fresh::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-bottom-left-radius: 14px;
+  background: #2e3238;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.br.picked,
+.br.fresh {
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+}
+.br.fresh {
+  animation: project-arrival 200ms ease-out;
+}
+.grip {
+  position: absolute;
+  left: -22px;
+  top: 12px;
+  width: 16px;
+  height: 22px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  color: #9b9fa6;
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+}
+.br:hover .grip,
+.br:focus-within .grip {
+  opacity: 1;
+}
+.user-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #2e3238;
+  color: #f1f2f3;
+  font:
+    600 12px Geist,
+    sans-serif;
+  display: grid;
+  place-items: center;
+  margin-top: 2px;
+}
+.br:hover .user-avatar,
+.br:focus-within .user-avatar,
+.br:hover .debrief,
+.br:focus-within .debrief {
+  visibility: hidden;
+}
+.progress {
+  position: absolute;
+  left: 40px;
+  right: 10px;
+  bottom: 2px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #1c1f23;
+}
+.progress i {
+  position: absolute;
+  left: -40%;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, #a3e635, transparent);
+  animation: project-sweep 1.8s ease-in-out infinite;
+}
+.drag-source {
+  display: none;
+}
+.row-ghost {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  background: #23262b;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 18px 36px #0009;
+}
+.row-ghost .grip,
+.row-ghost .row-actions {
+  display: none;
+}
+.row-slot {
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 2px #a3e63580;
+}
+.state-target {
+  background: #a3e63514 !important;
+  box-shadow: inset 0 0 0 1.5px #a3e63599;
+  border-radius: 12px;
+  transition: background 120ms;
+  position: relative;
+}
+.drop-label {
+  margin-left: auto;
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: #a3e635;
+}
+.state-target .spacer,
+.state-target > svg:last-child {
+  display: none;
+}
+@keyframes project-sweep {
+  to {
+    left: 100%;
+  }
+}
+@keyframes project-arrival {
+  from {
+    opacity: 0.35;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.br > .g {
+  color: #9b9fa6;
+  padding-top: 2px;
+}
+.br:hover .thumb,
+.br:focus-within .thumb {
+  visibility: hidden;
+}
+
+.sh[data-section='on it'] > svg {
+  color: #a3e635;
+  animation: spin 1.1s linear infinite;
+}

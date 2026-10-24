@@ -281,3 +281,48 @@ Browser verification for the app-motion port: opening has staggered rotated
 front stays at 40/48 and previews stay hidden. Settled states remove flights and
 restore the appropriate front/preview state. Rapid toggle cleanup and reduced
 motion pass; no close × control remains and browser console stays clean.
+
+
+## W302 project
+
+Review [W302-project.html](W302-project.html), based on
+[W302-project.dc.html](../W302-project.dc.html). The project column is 640 px
+including its 20 px inner gutters. The 300 px figures side scrolls separately;
+header toggle, close, and F show/hide it. Source stacked state bar, legend,
+kind bars, and desk fixtures remain intact. State totals update with local edits.
+
+Rows expose hover plate, grip, agent/state/more actions, context menu, and
+roving focus. Arrows navigate; Enter opens, Ctrl+Enter opens beside,
+Ctrl/middle-click adds a background pane tab. S opens the state menu:
+Up Next, On It · you, Done, Parked. Needs You and Back are disabled choices
+with their agent-owned reason. Manual On It shows you without an agent sweep.
+X picks; Shift selection, copy, bulk state/agent/drop, Escape release, and
+confirmation with keep focused reuse the overlay interaction pattern.
+
+Up Next reorders with pointer or Alt+Up/Down. Dragging opens a lime slot,
+tilts the lifted row 1.5 degrees, and accepts On It or Finished headings.
+Finished chooses Done; Shift chooses Parked. Needs You and Back reject drops.
+Escape cancels drag. Reflow takes 200 ms; hover 80 ms; target 120 ms. Newly
+captured briefs fold their corner for 1.2 seconds. Undo restores local fixture
+changes for six seconds. Nothing is sent to an agent or backend.
+
+Click the prompt or press N to expand capture. The approved W201 editor
+provides thought/note geometry, connected rounded arms, Shift+Enter notes,
+Enter drop, bold/italic keys, selection toolbar, plain-text paste, and draft
+persistence. Kind is selectable; project is already brief. Drop lands atop
+Up Next; undo restores the expanded draft. Its HTML escaping helper is now
+pure so W302 can reuse editor functions without initializing W201 fixture UI.
+
+State, kind, and stream lists reuse the same fixture rows. Board, filters,
+finished contents, project options, answers, debriefs, brief interiors, and
+agent chat interiors emit prototype boundary events, remaining with their
+own templates. Sections fold through their headings. Source templates stay
+unchanged; local browser data persists and syncs across tabs.
+
+Browser checks: S menu and disabled agent choices; user-owned On It/counts;
+Parked shortcut; pointer Up Next reorder/undo; pointer drops to On It and
+Finished/undo; Alt-arrow reorder/undo; X multi-pick and confirmation Enter/drop/
+undo; capture thought/note, kind, drop and expanded draft undo; kind and stream
+views; F figures toggle; Ctrl-click background tab; resolved source icons;
+independent scroll geometry and W201 shared-editor regression load. Browser
+console, JavaScript syntax, and whitespace checks pass.

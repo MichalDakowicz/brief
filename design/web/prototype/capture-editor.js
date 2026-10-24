@@ -1,4 +1,4 @@
-import { escapeHtml } from './capture-state.js';
+import { escapeHtml } from './prototype-html.js';
 export function normalizeEditor(editor) {
   const selection = getSelection();
   const range =

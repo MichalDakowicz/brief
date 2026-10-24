@@ -1,0 +1,144 @@
+#project-figures {
+  border-left: 1px solid #24272c;
+  overflow: auto;
+  padding: 16px 20px;
+  background: #0e0f11;
+}
+#project-figures header {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+#project-figures header b {
+  font-size: 15px;
+  font-weight: 600;
+}
+#project-figures header span {
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+#close-project-figures {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+.figure-label {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+.state-bars {
+  display: flex;
+  border-radius: 5px;
+  overflow: hidden;
+  gap: 2px;
+}
+.state-bars > i {
+  display: block;
+  height: 10px;
+}
+.state-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  margin-top: 10px;
+}
+.state-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #c8cbd0;
+}
+.state-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  display: block;
+  flex: none;
+}
+.state-legend em {
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+  margin-left: auto;
+}
+.kind-label.figure-label {
+  margin-top: 14px;
+}
+.kind-stat {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  column-gap: 9px;
+  align-items: center;
+  padding: 5px 0;
+  color: #9b9fa6;
+}
+.kind-stat > span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13.5px;
+  color: #f1f2f3;
+}
+.kind-stat > span > i {
+  height: 3px;
+  border-radius: 2px;
+  background: #2e3238;
+}
+.kind-stat > span > i > i {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: #c8cbd0;
+}
+.kind-stat em {
+  font:
+    12px 'Geist Mono',
+    monospace;
+}
+.desk-stat {
+  display: grid;
+  grid-template-columns: 20px 1fr 7px;
+  gap: 9px;
+  padding: 8px 0;
+  align-items: center;
+  color: #9b9fa6;
+}
+.desk-stat > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.desk-stat b {
+  font:
+    13px Geist,
+    sans-serif;
+  color: #c8cbd0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.desk-stat small {
+  font:
+    10.5px 'Geist Mono',
+    monospace;
+  color: #6e737b;
+}
+.desk-stat > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
