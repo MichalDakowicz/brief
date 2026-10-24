@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W203 · web · lately</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"
+    />
+    <link rel="stylesheet" href="capture.css" />
+    <link rel="stylesheet" href="capture-crop.css" />
+    <script type="module" src="capture-app.js"></script>
+  </head>
+  <body>
+    <header class="capture-header">
+      <div id="opened-tabs" role="tablist" aria-label="Pane tabs">
+        <button role="tab" aria-selected="true">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="#i-dump"></use>
+          </svg>
+          dump
+        </button>
+      </div>
+    </header>
+    <main class="standalone-lately">
+      <section class="history" aria-label="Lately">
+        <div class="history-label">lately</div>
+        <div id="lately-list" role="listbox" aria-label="Lately" aria-multiselectable="true"></div>
+        <div id="history-empty" hidden>
+          nothing caught yet
+          <p>type on the left · drop when it's in</p>
+        </div>
+        <div id="history-bar" role="toolbar" hidden></div>
+      </section>
+    </main>
+    <aside id="pin-targets" aria-label="Pinned projects" hidden>
+      <span>apps</span><button data-pin="brief"><i style="background: #a3e635"></i>brief</button
+      ><button data-pin="solar"><i style="background: #8b5cf6"></i>solar</button
+      ><button data-pin="mathcoach"><i style="background: #f43f5e"></i>mathcoach</button>
+    </aside>
+    <aside class="simulation">
+      <label><input id="empty-history" type="checkbox" />first run</label>
+    </aside>
+    <div id="shelves" class="menu" role="menu" aria-label="Shelves" hidden></div>
+    <div id="history-menu" class="menu" role="menu" aria-label="Brief actions" hidden></div>
+    <div id="capture-toast" role="status" aria-live="polite" hidden>
+      <span></span><button id="undo">undo <kbd>ctrl z</kbd></button>
+    </div>
+    <dialog id="drop-confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">drop this brief?</h2>
+      <p id="confirm-copy"></p>
+      <div class="dialog-actions">
+        <button id="keep">keep <kbd>esc</kbd></button
+        ><button id="confirm-drop" class="danger">drop <kbd>enter</kbd></button>
+      </div>
+    </dialog>
+    <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+  </body>
+</html>

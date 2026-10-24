@@ -185,3 +185,37 @@ instant skip, email wrong password, create mode, visibility toggle, Enter,
 phone scan/pending/expire/renew/approve, provider failure/retry/Escape, provider
 success, local blocked-window redirect/return, signed-in short entry, reduced
 motion, and final dump focus. JavaScript syntax and whitespace checks pass.
+
+
+## W201–W203 capture, filing, and lately
+
+Review [W201-dump-field.html](W201-dump-field.html) for the combined capture
+region, [W202-file-it.html](W202-file-it.html) for filing alone, and
+[W203-lately.html](W203-lately.html) for history alone. Sources remain unchanged.
+All three share local browser fixture state and update across open tabs.
+
+W201 supports thought plus indented notes, raw lists, Enter/Ctrl+Enter drop,
+Shift+Enter notes, N focus, Escape blur, selection bold/italic/copy, pasted-list
+split/keep, and draft restoration. Pictures enter through picker, paste, or drag;
+the crop dialog supports free/fixed ratios, rotation, corner/frame dragging,
+keyboard nudges, Enter use, and Escape skip. Offline and first-run controls expose
+otherwise hidden states. Drop adds newest entries and offers six-second undo.
+
+W202 preserves source chip geometry and icons, guessed kind until explicit pick,
+project multi-pick with Ctrl/Shift, roving arrows, Space/Ctrl+Space, bracket shelf
+steps, horizontal wheel/swipe, and current shelf focus. Every-shelf separator,
+empty school shelf, shelf pencils, and new-shelf boundary are included.
+
+W203 supports hover actions, X/range selection, bulk copy/drop, keyboard row
+navigation, confirmation with keep focused, undo, and background pane tabs.
+Context menus support project and kind changes, copying text/link, and drop.
+Dragging to project pins moves local entries with undo. Open/beside/agent and
+shelf editing emit prototype boundary events; their destination screens remain
+owned by their respective templates. History is capped at twenty entries.
+
+Browser verification: thought/note sizing and line breaks; raw three-line count;
+drop/undo; pasted list Tab split; multi-project selection; empty shelf and cross-tab
+sync; history X/Shift+Down range; bulk confirmation Enter/drop/undo; kind submenu;
+Ctrl-click background tab; rotated square crop and attachment. Shared source icons
+resolve. Full/reduced motion follows W001 preference or system setting.
+JavaScript syntax and whitespace checks pass.

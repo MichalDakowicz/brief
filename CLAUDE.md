@@ -141,8 +141,8 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
-- Current prototype unit: W001 rail, W002 palette, W003 panes, W004 overlays and W101 login in `design/web/prototype/` on
-  `feat/web-prototypes`. Continue one template at a time for review, following
+- Current prototype unit: W001 rail, W002 palette, W003 panes, W004 overlays, W101 login, and W201–W203 capture/filing/lately in `design/web/prototype/` on
+  `feat/web-prototypes`. W201–W203 were built together at the user’s request. Continue review following
   `design/PROTOTYPE-PROMPT.md`; remaining web boards await review.
 
 

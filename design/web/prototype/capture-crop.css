@@ -1,0 +1,178 @@
+dialog {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 22px;
+  border: 1px solid #2c3036;
+  border-radius: 22px;
+  background: #16181b;
+  color: #f1f2f3;
+  box-shadow: 0 24px 60px #0009;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+dialog::backdrop {
+  background: rgb(5 6 7 / 62%);
+}
+dialog h2 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+dialog p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c8cbd0;
+}
+#crop {
+  width: 600px;
+}
+#crop header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#picture-meta {
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+.crop-stage {
+  display: grid;
+  place-items: center;
+  margin: 18px 0;
+  background: #0e0f11;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 140px;
+}
+#image-wrap {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+}
+#crop-image {
+  display: block;
+  width: 100%;
+}
+#crop-frame {
+  position: absolute;
+  border: 2px solid #f1f2f3;
+  box-shadow: 0 0 0 999px rgb(11 12 14 / 72%);
+  touch-action: none;
+  cursor: move;
+}
+#crop-frame > span {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #f1f2f3;
+  border-style: solid;
+}
+#crop-frame > [data-corner='nw'] {
+  top: -4px;
+  left: -4px;
+  border-width: 4px 0 0 4px;
+  cursor: nw-resize;
+}
+#crop-frame > [data-corner='ne'] {
+  top: -4px;
+  right: -4px;
+  border-width: 4px 4px 0 0;
+  cursor: ne-resize;
+}
+#crop-frame > [data-corner='sw'] {
+  bottom: -4px;
+  left: -4px;
+  border-width: 0 0 4px 4px;
+  cursor: sw-resize;
+}
+#crop-frame > [data-corner='se'] {
+  bottom: -4px;
+  right: -4px;
+  border-width: 0 4px 4px 0;
+  cursor: se-resize;
+}
+.crop-ratios {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.crop-ratios button {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #1c1f23;
+  border: 1px solid #33373e;
+}
+.crop-ratios button[aria-pressed='true'] {
+  background: #2e3238;
+  box-shadow: inset 0 0 0 1px var(--lime);
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+.dialog-actions button {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #1c1f23;
+  border: 1px solid #33373e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dialog-actions .primary {
+  background: #a3e635;
+  border: 0;
+  color: #0e0f11;
+}
+.dialog-actions .danger {
+  background: #fb7185;
+  border: 0;
+  color: #0e0f11;
+}
+.crop-help {
+  font:
+    11px/1.5 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+#drop-confirm {
+  width: 420px;
+}
+#drop-zone {
+  position: fixed;
+  inset: 0;
+  background: rgb(5 6 7 / 62%);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+#drop-zone > div {
+  width: 632px;
+  max-width: calc(100vw - 32px);
+  height: 214px;
+  border-radius: 22px;
+  border: 1.5px dashed #a3e635;
+  background: #16181b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 20px;
+}
+#drop-zone p {
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
