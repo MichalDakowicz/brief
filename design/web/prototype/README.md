@@ -104,3 +104,17 @@ control; figures pointer resize from 260 to 340 px; figures close/reopen;
 107 px figures scroll retained through swap; reply draft retained through swap;
 empty-pane actions; last-tab split closure; Ctrl+PageUp; tab-strip setting;
 URL reload. JavaScript syntax and whitespace checks pass.
+
+
+### W003 figures correction
+
+Replaced the incorrect large-number tiles and plain lists with the source's
+stacked status bar, six-item two-column color legend, kind icons and proportional
+bars, and desk rows with status dots. Restored the inline 15 px figures heading
+and project count, 16 by 20 px content padding, section spacing, original type
+sizes, and resize grip. A separate scrolling content container keeps the resize
+edge fixed while reviewing lower desk rows. Existing reviewer width persists.
+
+Browser checks: six status segments, two legend columns, six kind bars, five desk
+dots, all source icons resolved, exact padding and heading size, keyboard resize
+round trip, close/reopen, and content scrolling with a stationary resize edge.
