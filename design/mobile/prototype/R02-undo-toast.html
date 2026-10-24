@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>δ002 · undo bar &amp; toasts</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <style>
+    :root { color-scheme: dark; font-family: Geist, system-ui, sans-serif; color: #f1f2f3; background: #0e0f11; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 40px 12px; }
+    main { width: fit-content; max-width: 100%; margin: auto; }
+    header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+    h1 { font-size: 24px; font-weight: 500; letter-spacing: -.6px; margin: 0; }
+    label, .reference { font: 11px 'Geist Mono', monospace; color: #9b9fa6; }
+    .preview { display: flex; align-items: center; gap: 24px; }
+    .stage { position: relative; width: 360px; max-width: calc(100vw - 24px); height: 230px; overflow: hidden; border: 1px solid #24272c; border-radius: 22px; background: #131417; }
+    .placeholder { position: absolute; left: 16px; top: 22px; width: 150px; height: 5px; border-radius: 3px; background: #24272c; box-shadow: 0 18px #24272c; }
+    .owner { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); width: 298px; height: 54px; display: flex; gap: 8px; align-items: center; justify-content: center; }
+    .round, .island { display: flex; align-items: center; justify-content: center; height: 52px; border: 1px solid #33373e; background: #1c1f23; border-radius: 999px; }
+    .round { width: 52px; flex: none; }
+    .round.lime { background: #a3e635; color: #0e0f11; border: none; box-shadow: 0 6px 20px #a3e63552; }
+    .island { gap: 2px; padding: 5px; }
+    .slot { display: grid; place-items: center; width: 40px; height: 40px; }
+    .slot:first-child { background: #2e3238; border-radius: 50%; box-shadow: inset 0 0 0 1px #a3e63559; }
+    .glyph { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .owner .glyph { width: 20px; height: 20px; }
+    .composer { width: 100%; border: 1px solid #33373e; background: #1c1f23; border-radius: 18px; height: 54px; }
+    .keyboard { position: absolute; inset: auto 0 0; height: 66px; padding: 9px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; background: #1c1f23; border-top: 1px solid #33373e; }
+    .key { border-radius: 3px; background: #2e3238; }
+    .stack { position: absolute; bottom: 74px; width: 298px; max-width: calc(100% - 24px); left: 50%; transform: translateX(-50%); transition: bottom 200ms cubic-bezier(.2,.7,.3,1); }
+    .stage[data-edge="keyboard"] .stack { bottom: 74px; }
+    .stage[data-edge="composer"] .stack { bottom: 74px; }
+    .back { position: absolute; inset: -8px 10px 8px; background: #2a2d32; border: 1px solid #3a3f46; border-radius: 999px; }
+    .toast { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 0 0 14px; background: #23262b; border: 1px solid #33373e; border-radius: 24px; touch-action: none; user-select: none; animation: rise 200ms cubic-bezier(.2,.7,.3,1); }
+    .toast.leaving { opacity: 0; transform: translateY(8px); transition: opacity 160ms, transform 160ms; }
+    .message { font-size: 14px; line-height: 1.35; flex: 1; padding-block: 8px; }
+    .mono { font: 13px 'Geist Mono', monospace; color: #c8cbd0; }
+    .actions { display: flex; flex: none; }
+    button, select { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    .icon-button { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: none; border-radius: 50%; }
+    .button-face { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--action-color, #a3e635); color: var(--action-ink, #0e0f11); }
+    .icon-button:active .button-face { filter: brightness(1.2); }
+    button:focus-visible, select:focus-visible { outline: 2px solid #a3e635; outline-offset: 2px; }
+    .countdown { position: absolute; left: 20px; right: 20px; bottom: 0; height: 2px; border-radius: 2px; background: #a3e635; opacity: .8; transform-origin: left; }
+    .hold-label { position: absolute; bottom: calc(100% + 12px); right: 0; padding: 5px 9px; border-radius: 10px; background: #23262b; font-size: 13px; white-space: nowrap; }
+    .sync { position: absolute; bottom: 74px; right: 26px; border-radius: 999px; border: 1px solid #33373e; background: #1c1f23; padding: 5px 8px; font: 11px 'Geist Mono', monospace; }
+    .sync::before { content: ''; display: inline-block; width: 8px; height: 8px; border: 1.5px dashed #9b9fa6; border-radius: 50%; margin-right: 6px; }
+    aside { display: grid; gap: 8px; width: 176px; }
+    select, .trigger { border: 1px solid #33373e; border-radius: 8px; background: #1c1f23; padding: 8px; font-size: 12px; width: 100%; }
+    .trigger { margin-bottom: 8px; }
+    [hidden] { display: none !important; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    :root[data-motion="reduced"] .toast { animation-name: fade; }
+    :root[data-motion="reduced"] .toast.leaving { transform: none; }
+    :root[data-motion="reduced"] .stack { transition: none; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @media (max-width: 620px) { .preview { flex-direction: column; align-items: flex-start; gap: 18px; } }
+  </style>
+</head>
+<body>
+  <!-- Source symbols are inserted below, unchanged. -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="i-dump" viewBox="0 0 24 24"><path d="M3 13h5l1.5 2h5L16 13h5v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 3v8M8.5 7.5L12 11l3.5-3.5"></path></symbol>
+<symbol id="i-proj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol>
+<symbol id="i-today" viewBox="0 0 24 24"><path d="M3 13l2.2-6.6A2 2 0 0 1 7.1 5h9.8a2 2 0 0 1 1.9 1.4L21 13v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M3 13h5l1.5 2h5L16 13h5"></path></symbol>
+<symbol id="i-chats" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5"></rect><path d="M9 20h6M12 16v4"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+<symbol id="i-newchat" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path><path d="M12 8v6M9 11h6"></path></symbol>
+<symbol id="i-newproj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 10v6M9 13h6"></path></symbol>
+<symbol id="i-pair" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"></path></symbol>
+<symbol id="i-sortkind" viewBox="0 0 24 24"><rect x="4" y="4.5" width="6" height="6" rx="1.6"></rect><rect x="4" y="13.5" width="6" height="6" rx="1.6"></rect><path d="M14 7.5h6M14 16.5h6"></path></symbol>
+<symbol id="i-mnorm" viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M10 18h7"></path><path d="M6 9v9h2M6 12h2"></path></symbol>
+<symbol id="i-mraw" viewBox="0 0 24 24"><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path><path d="M9 6h11M9 12h11M9 18h11"></path></symbol>
+<symbol id="i-sortdn" viewBox="0 0 24 24"><path d="M4 6h9M4 12h6M4 18h3"></path><path d="M18 5v14M14.5 15.5L18 19l3.5-3.5"></path></symbol>
+<symbol id="i-sortup" viewBox="0 0 24 24"><path d="M4 6h3M4 12h6M4 18h9"></path><path d="M18 19V5M14.5 8.5L18 5l3.5 3.5"></path></symbol>
+<symbol id="i-arc" viewBox="0 0 28 28"><path d="M14 1.5a12.5 12.5 0 0 1 12.5 12.5"></path></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6l2.5 2.5"></path><path d="M20.5 3.5V8.5h-5"></path></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 16l-5-5 5-5"></path><path d="M4 11h10a6 6 0 0 1 6 6v2"></path></symbol>
+<symbol id="i-notes" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></symbol>
+<symbol id="i-later" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"></rect><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"></path></symbol>
+<symbol id="i-ask" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"></path></symbol>
+<symbol id="i-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></symbol>
+<symbol id="i-update" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 16V8.5M8.8 11.5L12 8.3l3.2 3.2"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+</svg>
+  <main>
+    <header><span class="reference">δ002</span><h1>undo bar &amp; toasts</h1></header>
+    <div class="preview">
+      <section class="stage" id="stage" aria-label="Toast preview">
+        <div class="placeholder" aria-hidden="true"></div>
+        <div class="owner" id="owner" aria-hidden="true"></div>
+        <div class="keyboard" id="keyboard" aria-hidden="true" hidden></div>
+        <div class="stack" id="stack"></div>
+        <button class="sync" id="sync" hidden>not syncing</button>
+        <div id="announcement" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+      </section>
+      <aside>
+        <label for="event">simulated event</label>
+        <select id="event">
+          <option value="undo">Filed to solar</option>
+          <option value="done">Sent to michu-pc</option>
+          <option value="question">Solar asks a question</option>
+          <option value="failed">Couldn't reach michu-pc</option>
+          <option value="update">Update ready · 1.17</option>
+        </select>
+        <button class="trigger" id="show">Trigger event</button>
+        <label for="edge">bottom edge</label>
+        <select id="edge"><option value="islands">Navigation islands</option><option value="composer">Chat composer</option><option value="keyboard">Keyboard</option></select>
+        <label for="connection">live connection</label>
+        <select id="connection"><option value="online">Syncing</option><option value="offline">Not syncing</option></select>
+        <label for="motion">preview motion</label>
+        <select id="motion"><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const byId = id => document.getElementById(id);
+    const icon = name => `<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-${name}"></use></svg>`;
+    const definitions = {
+      undo: { icon: 'proj', text: 'filed to <span class="mono">solar</span>', duration: 5000, actions: [['undo', 'Undo', 'undo']] },
+      done: { icon: 'check', color: '#a3e635', text: 'sent to <span class="mono">michu-pc</span>', duration: 3000 },
+      question: { icon: 'ask', color: '#fbbf24', text: 'solar asks a question', actions: [['answer', 'Answer in the chat', 'chats', '#fbbf24']] },
+      failed: { icon: 'fail', color: '#fb7185', text: 'couldn’t reach <span class="mono">michu-pc</span>', actions: [['retry', 'Retry', 'retry', '#2e3238', '#f1f2f3']] },
+      update: { icon: 'update', text: 'brief <span class="mono">1.17</span> is ready', actions: [['notes', 'Release notes', 'notes', '#2e3238', '#f1f2f3'], ['later', 'Later', 'later', 'transparent', '#9b9fa6']] },
+      restored: { icon: 'check', color: '#a3e635', text: 'restored · back in <span class="mono">dump</span>', duration: 1000 }
+    };
+    const state = { queue: [], paused: false, lastTick: performance.now(), leaving: false };
+    let releaseTimer;
+    let held = false;
+    let pointerStart;
+    let holdTimer;
+
+    function enqueue(type) {
+      if (type === 'update' && sessionStorage.getItem('toast-later-1.17')) return;
+      const previous = state.queue.filter(item => type !== 'undo' || item.type !== 'undo');
+      state.queue = [{ type, remaining: definitions[type].duration ?? Infinity }, ...previous].slice(0, 2);
+      render();
+    }
+
+    function render() {
+      clearTimeout(releaseTimer);
+      state.leaving = false;
+      state.paused = false;
+      held = false;
+      state.lastTick = performance.now();
+      const item = state.queue[0];
+      if (!item) { byId('stack').replaceChildren(); return; }
+      const toast = definitions[item.type];
+      const actions = (toast.actions ?? []).map(([action, label, glyph, color = '#a3e635', ink = '#0e0f11']) =>
+        `<button class="icon-button" data-action="${action}" aria-label="${label}" style="--action-color:${color};--action-ink:${ink}"><span class="button-face">${icon(glyph)}</span></button>`).join('');
+      byId('stack').innerHTML = `${state.queue.length > 1 ? '<div class="back" aria-hidden="true"></div>' : ''}<div class="toast" id="toast"><span style="color:${toast.color ?? '#c8cbd0'}">${icon(toast.icon)}</span><span class="message">${toast.text}</span><div class="actions">${actions}</div>${Number.isFinite(item.remaining) ? '<span class="countdown" aria-hidden="true"></span>' : ''}<span class="hold-label" id="hold-label" hidden></span></div>`;
+      byId('announcement').textContent = byId('toast').innerText;
+      attachInteractions();
+    }
+
+    function dismiss() {
+      if (state.leaving || !state.queue.length) return;
+      state.leaving = true;
+      byId('toast').classList.add('leaving');
+      releaseTimer = setTimeout(() => { state.queue.shift(); render(); }, 160);
+    }
+
+    function handleAction(action) {
+      if (action === 'undo') {
+        state.queue.shift();
+        enqueue('restored');
+      } else if (action === 'retry') {
+        state.queue.shift();
+        enqueue('done');
+      } else if (action === 'notes') {
+        // Release-note content belongs to its own surface; report the handoff only.
+        byId('announcement').textContent = 'Release notes requested for brief 1.17';
+        byId('hold-label').textContent = 'Release notes · 1.17';
+        byId('hold-label').hidden = false;
+      } else {
+        if (action === 'later') sessionStorage.setItem('toast-later-1.17', 'true');
+        if (action === 'answer') byId('announcement').textContent = 'Answer in the chat';
+        dismiss();
+      }
+    }
+
+    function attachInteractions() {
+      const toast = byId('toast');
+      toast.addEventListener('contextmenu', event => event.preventDefault());
+      toast.addEventListener('pointerdown', event => {
+        pointerStart = { x: event.clientX, y: event.clientY };
+        state.paused = true;
+        held = false;
+        const button = event.target.closest('button');
+        if (!button) toast.setPointerCapture(event.pointerId);
+        if (button) holdTimer = setTimeout(() => {
+          held = true;
+          byId('hold-label').textContent = button.getAttribute('aria-label');
+          byId('hold-label').hidden = false;
+        }, 500);
+      });
+      toast.addEventListener('pointerup', event => {
+        clearTimeout(holdTimer);
+        state.paused = false;
+        state.lastTick = performance.now();
+        if (pointerStart && (Math.abs(event.clientX - pointerStart.x) > 44 || event.clientY - pointerStart.y > 36)) {
+          held = true;
+          dismiss();
+        }
+        pointerStart = null;
+      });
+      toast.addEventListener('pointercancel', () => {
+        clearTimeout(holdTimer);
+        pointerStart = null;
+        state.paused = false;
+      });
+      toast.addEventListener('focusin', () => { state.paused = true; });
+      toast.addEventListener('focusout', event => {
+        if (!toast.contains(event.relatedTarget)) { state.paused = false; state.lastTick = performance.now(); }
+      });
+      toast.addEventListener('keydown', event => { if (event.key === 'Escape') dismiss(); });
+      toast.addEventListener('click', event => {
+        if (held) { held = false; event.preventDefault(); return; }
+        const button = event.target.closest('[data-action]');
+        if (button) handleAction(button.dataset.action);
+      });
+    }
+
+    function tick(now) {
+      const elapsed = now - state.lastTick;
+      state.lastTick = now;
+      const item = state.queue[0];
+      if (item && !state.paused && !state.leaving && !document.hidden && Number.isFinite(item.remaining)) {
+        item.remaining = Math.max(0, item.remaining - elapsed);
+        const line = document.querySelector('.countdown');
+        if (line) line.style.transform = `scaleX(${item.remaining / definitions[item.type].duration})`;
+        if (!item.remaining) dismiss();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function renderEdge() {
+      const edge = byId('edge').value;
+      byId('stage').dataset.edge = edge;
+      byId('owner').hidden = edge === 'keyboard';
+      byId('keyboard').hidden = edge !== 'keyboard';
+      byId('owner').innerHTML = edge === 'composer' ? '<div class="composer"></div>' : `<span class="round lime">${icon('mnorm')}</span><span class="island">${['dump','proj','today','chats'].map(name => `<span class="slot">${icon(name)}</span>`).join('')}</span><span class="round">${icon('desk')}</span>`;
+    }
+
+    byId('keyboard').innerHTML = '<span class="key"></span>'.repeat(30);
+    byId('show').addEventListener('click', () => enqueue(byId('event').value));
+    byId('edge').addEventListener('change', renderEdge);
+    byId('connection').addEventListener('change', () => { byId('sync').hidden = byId('connection').value === 'online'; });
+    byId('sync').addEventListener('click', () => {
+      byId('announcement').textContent = 'Not syncing · live changes are not getting through';
+      byId('sync').textContent = byId('sync').textContent === 'not syncing' ? 'live changes not getting through' : 'not syncing';
+    });
+    byId('motion').value = sessionStorage.getItem('nav-preview-motion') === 'full' || !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'full' : 'reduced';
+    function renderMotion() { document.documentElement.dataset.motion = byId('motion').value; }
+    byId('motion').addEventListener('change', renderMotion);
+    renderMotion();
+    renderEdge();
+    enqueue('undo');
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

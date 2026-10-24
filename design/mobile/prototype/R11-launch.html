@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>δ101 · launch &amp; entry</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <style>
+    .mk{display:block;overflow:visible}
+.mk path{fill:none;stroke:currentColor}
+.v4 .sheet{stroke-width:9px;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:0}
+.v4 .corner{stroke-width:9px;stroke-linecap:butt;stroke-linejoin:miter;transform-box:view-box;transform-origin:108px 12px;transform:translate(-56px,50px) rotate(45deg)}
+.v4 .cursor{stroke-width:9px;stroke-linecap:butt;stroke-dasharray:100;stroke-dashoffset:0}
+.word{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;letter-spacing:-0.03em;line-height:1;color:#F1F2F3;white-space:nowrap}
+.lc{display:inline-block;width:.06em;height:.92em;margin-left:.05em;background:#A3E635;border-radius:1px;vertical-align:-0.1em}
+.v4 .whole{stroke-width:9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:100;stroke-dashoffset:0;opacity:0}
+.v4 .ca{stroke-width:9px;stroke-linecap:butt;stroke-linejoin:miter;transform-box:fill-box;transform-origin:100% 0%;transform:rotate(45deg)}
+.v4 .cx{transform:translateX(-56px)}
+.v4 .cy{transform:translateY(50px)}
+.anim.v4 .whole{animation:v4whole 3.4s linear both}
+.anim.v4 .sheet{animation:v4swap 3.4s linear both}
+.anim.v4 .cx{animation:v4x 3.4s linear both}
+.anim.v4 .cy{animation:v4y 3.4s linear both}
+.anim.v4 .ca{animation:v4r 3.4s linear both}
+.anim.v4 .cursor{animation:v4cur 3.4s linear both}
+.live .anim-word .np-caret{animation:np-move 3.12s linear 3.4s both,np-blink 3.12s linear 3.4s forwards,idle 1.06s steps(1) 6.52s infinite}
+@keyframes idle{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes v4whole{0%{opacity:1;stroke-dashoffset:100;animation-timing-function:cubic-bezier(.5,0,.3,1)}38%{opacity:1;stroke-dashoffset:0}43.9%{opacity:1;stroke-dashoffset:0}44%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes v4swap{0%,43.9%{opacity:0}44%,100%{opacity:1}}
+@keyframes v4x{0%,43.9%{opacity:0;transform:translateX(0px)}44%{opacity:1;transform:translateX(0px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}54%{transform:translateX(4px);animation-timing-function:cubic-bezier(.45,0,.2,1)}82%,100%{opacity:1;transform:translateX(-56px)}}
+@keyframes v4y{0%,44%{transform:translateY(0px);animation-timing-function:cubic-bezier(.25,.6,.35,1)}62%{transform:translateY(-16px);animation-timing-function:cubic-bezier(.5,0,.75,1)}79%{transform:translateY(51.5px);animation-timing-function:cubic-bezier(.2,.6,.3,1)}86%,100%{transform:translateY(50px)}}
+@keyframes v4r{0%,44%{transform:rotate(0deg);stroke:currentColor}50%{transform:rotate(-6deg);animation-timing-function:cubic-bezier(.45,0,.25,1)}56%{stroke:#A3E635}80%{transform:rotate(50deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}86%{stroke:#A3E635}88%{transform:rotate(45deg)}100%{transform:rotate(45deg);stroke:currentColor}}
+@keyframes v4cur{0%,79.9%{opacity:0;stroke-dashoffset:100;stroke:#A3E635}80%{opacity:1;stroke-dashoffset:100;animation-timing-function:cubic-bezier(.3,0,.2,1)}85%{stroke-dashoffset:0}88%{opacity:1}89.5%{opacity:0}91.5%{opacity:0}93%{opacity:1}94.5%{opacity:0}96%{opacity:1;stroke:#A3E635}100%{opacity:1;stroke-dashoffset:0;stroke:currentColor}}
+.wd{position:relative;display:inline-flex}
+.np-l{position:relative;z-index:1;display:inline-block}
+.np-caret{position:absolute;top:6%;bottom:2%;left:0;width:.05em;margin-left:.02em;background:#A3E635;opacity:0}
+.anim-word .np-l{animation:np-in .01s linear both}
+.anim-word .np-caret{animation:np-move 3.12s linear 3.4s both,np-blink 3.12s linear 3.4s forwards}
+@keyframes np-in{from{opacity:0}to{opacity:1}}
+@keyframes np-move{0%,1.5%{left:0%}1.6%,3.1%{left:20%}3.2%,10.5%{left:40%}10.6%,12.1%{left:60%}12.2%,15.6%{left:80%}15.7%,100%{left:100%}}
+@keyframes np-blink{0%,32.6%{opacity:1}32.7%,49.6%{opacity:0}49.7%,66.6%{opacity:1}66.7%,83.6%{opacity:0}83.7%,98.9%{opacity:1}99%,100%{opacity:0}}
+.lk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.live .lk{animation:lkrise .45s cubic-bezier(.2,.7,.3,1) 6.5s both}
+@keyframes lkrise{from{transform:translate(-50%,-50%)}to{transform:translate(-50%,-50%) translateY(-122px) scale(.84)}}
+.live .fi{animation:fi .32s ease-out both}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    :root { color-scheme: dark; background: #0e0f11; color: #f1f2f3; font-family: Geist, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 12px; }
+    main { width: fit-content; max-width: 100%; margin: auto; }
+    header { display: flex; gap: 12px; align-items: baseline; margin-bottom: 20px; }
+    h1 { font-size: 24px; font-weight: 500; letter-spacing: -.6px; margin: 0; }
+    .reference, label, output { font: 11px 'Geist Mono', monospace; color: #9b9fa6; }
+    .preview { display: flex; align-items: center; gap: 24px; }
+    .stage { position: relative; width: 360px; max-width: calc(100vw - 24px); height: 560px; background: #0e0f11; overflow: hidden; }
+    .live { position: absolute; inset: 0; }
+    .lk { width: max-content; }
+    .logo-line { display: flex; align-items: center; gap: 14px; }
+    .word { font-size: 34px; }
+    .tagline { margin-top: 14px; text-align: center; font-size: 13px; color: #9b9fa6; animation-delay: .1s !important; }
+    .options { position: absolute; left: 24px; right: 24px; bottom: 16px; display: flex; flex-direction: column; gap: 9px; }
+    button, select { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    .option { min-height: 52px; border: none; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600; background: #1c1f23; }
+    .option.google { background: #f1f2f3; color: #0e0f11; }
+    .option.github { border: 1px solid #33373e; }
+    .option.email { background: transparent; border: 1px solid #33373e; }
+    .option.scan { background: transparent; color: #c8cbd0; font-weight: 500; }
+    .option:active { filter: brightness(.85); }
+    .provider-mark { width: 17px; height: 17px; border-radius: 5px; border: 1.5px dashed currentColor; opacity: .5; }
+    .glyph { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .terms { text-align: center; font: 9.5px 'Geist Mono', monospace; color: #6e737b; }
+    .waiting-note { position: absolute; bottom: 80px; left: 0; right: 0; text-align: center; font: 11px 'Geist Mono', monospace; color: #9b9fa6; }
+    .handoff-note { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 24px; text-align: center; }
+    .handoff-note p { margin: 0; font-size: 14px; line-height: 1.5; color: #c8cbd0; }
+    .handoff-note .note-label { font: 11px 'Geist Mono', monospace; color: #9b9fa6; }
+    .static .whole { display: none; }
+    .static .cx { transform: translateX(-56px); }
+    .static .cy { transform: translateY(50px); }
+    .static .ca { transform: rotate(45deg); }
+    .static .np-l { opacity: 1; }
+    .static .np-caret { left: 100%; opacity: 1; animation: idle 1.06s steps(1) infinite; }
+    .ready .lk { transform: translate(-50%,-50%) translateY(-122px) scale(.84); }
+    .ready .tagline, .ready .options > * { opacity: 1; }
+    .holding .np-caret { animation-duration: .53s; }
+    .short .word, .short .tagline { display: none; }
+    .short .lk { transform: translate(-50%,-50%); }
+    .short .cx { animation: short-x .8s cubic-bezier(.2,.7,.3,1) both; }
+    .short .cy { animation: short-y .8s cubic-bezier(.2,.7,.3,1) both; }
+    .short .ca { animation: short-r .8s cubic-bezier(.2,.7,.3,1) both; }
+    .short .cursor { animation: short-blink .8s steps(1) both; }
+    @keyframes short-x { from { transform: translateX(0); } to { transform: translateX(-56px); } }
+    @keyframes short-y { 0% { transform: translateY(0); } 30% { transform: translateY(-16px); } 85%,100% { transform: translateY(50px); } }
+    @keyframes short-r { from { transform: rotate(0); stroke: #a3e635; } to { transform: rotate(45deg); stroke: currentColor; } }
+    @keyframes short-blink { 0%,65% { opacity: 0; } 66%,80% { opacity: 1; } 81%,90% { opacity: 0; } 91%,100% { opacity: 1; } }
+    .reduced .np-caret { animation: none; }
+    .reduced { animation: fade-in 200ms ease-out; }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    aside { display: grid; gap: 8px; width: 176px; }
+    select, .trigger { width: 100%; padding: 8px; background: #1c1f23; border: 1px solid #33373e; border-radius: 8px; font-size: 12px; }
+    .trigger { margin-bottom: 8px; }
+    output { line-height: 1.5; min-height: 34px; }
+    button:focus-visible, select:focus-visible { outline: 2px solid #a3e635; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 620px) { .preview { flex-direction: column; align-items: flex-start; gap: 18px; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="i-mnorm" viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M10 18h7"></path><path d="M6 9v9h2M6 12h2"></path></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5"></rect><path d="M9 20h6M12 16v4"></path></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7.5l8 5.5 8-5.5"></path></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"></rect><rect x="14" y="4" width="6" height="6" rx="1.5"></rect><rect x="4" y="14" width="6" height="6" rx="1.5"></rect><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"></path></symbol>
+<symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11M12 10V8.5a1.5 1.5 0 0 1 3 0V11M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4 15a1.6 1.6 0 0 1 2.6-1.8L9 15.5"></path></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+<symbol id="i-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7.5l4-4 4 4"></path><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></symbol>
+</svg>
+  <main>
+    <header><span class="reference">δ101</span><h1>launch &amp; entry</h1></header>
+    <div class="preview">
+      <section class="stage" id="stage" tabindex="0" aria-label="Launch preview; tap or press any key to skip"></section>
+      <aside>
+        <label for="launch">launch state</label>
+        <select id="launch">
+          <option value="signedout">Signed out</option><option value="signedin">Signed in</option><option value="update">First open after update</option><option value="slow">Slow session check</option><option value="offline">Offline, signed in</option><option value="notification">From notification</option><option value="share">Shared into brief</option><option value="oauth">Back from Google/GitHub</option>
+        </select>
+        <button class="trigger" id="start">Launch</button>
+        <label for="session">session check</label>
+        <select id="session"><option value="pending">Pending</option><option value="signedout">Resolved · signed out</option><option value="signedin">Resolved · signed in</option></select>
+        <label for="motion">preview motion</label>
+        <select id="motion"><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select>
+        <output id="status" aria-live="polite"></output>
+      </aside>
+    </div>
+  </main>
+  <template id="lockup-template">
+    <div class="live">
+      <div class="lk">
+        <div class="logo-line">
+          <svg class="mk v4 anim" width="60" height="60" viewBox="0 0 120 120" role="img" aria-label="brief mark, tucked prompt" style="color: #F1F2F3"><path class="whole" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V12H84"></path><path class="sheet" pathLength="100" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path><g class="cx"><g class="cy"><path class="ca" d="M84 12H108V36"></path></g></g><path class="cursor" pathLength="100" d="M62 79H88"></path></svg>
+          <span class="word wd" role="img" aria-label="brief"><span class="np-caret"></span><span class="np-l" style="animation-delay:3.45s">b</span><span class="np-l" style="animation-delay:3.5s">r</span><span class="np-l" style="animation-delay:3.73s">i</span><span class="np-l" style="animation-delay:3.78s">e</span><span class="np-l" style="animation-delay:3.89s">f</span></span>
+        </div>
+        <div class="tagline">catch it, brief it, ship it.</div>
+      </div>
+      <div class="options" hidden>
+        <button class="option google" data-target="Google sign-in"><span class="provider-mark" aria-hidden="true"></span>google</button>
+        <button class="option github" data-target="GitHub sign-in"><span class="provider-mark" aria-hidden="true"></span>github</button>
+        <button class="option email" data-target="Email sign-in"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"></use></svg>email</button>
+        <button class="option scan" data-target="Scan a code"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-qr"></use></svg>scan a code</button>
+        <span class="terms">continuing means you accept the terms and privacy</span>
+      </div>
+      <div class="waiting-note" hidden></div>
+    </div>
+  </template>
+  <script>
+    const byId = id => document.getElementById(id);
+    const state = { playing: false, type: 'signedout', timer: null };
+    const reduced = () => byId('motion').value === 'reduced';
+
+    function mount() {
+      byId('stage').replaceChildren(byId('lockup-template').content.cloneNode(true));
+    }
+
+    function handoff(message) {
+      state.playing = false;
+      byId('stage').replaceChildren();
+      if (['notification', 'share'].includes(state.type)) {
+        const note = document.createElement('div');
+        note.className = 'handoff-note';
+        const label = document.createElement('p');
+        label.className = 'note-label';
+        label.textContent = 'Prototype note · no entry animation';
+        const destination = document.createElement('p');
+        destination.textContent = state.type === 'notification'
+          ? 'Opens directly in the chat linked by the notification.'
+          : 'Opens the capture sheet directly over dump.';
+        note.append(label, destination);
+        byId('stage').append(note);
+      }
+      byId('status').textContent = message;
+    }
+
+    function staticLockup({ ready = false, holding = false, short = false } = {}) {
+      const live = document.querySelector('.live');
+      live.className = `static ${ready ? 'ready' : ''} ${holding ? 'holding' : ''} ${reduced() ? 'reduced' : ''}`;
+      live.style.position = 'absolute';
+      live.style.inset = '0';
+      live.querySelector('.mk').classList.remove('anim');
+      live.querySelector('.word').classList.remove('anim-word');
+      live.querySelectorAll('.fi').forEach(element => element.classList.remove('fi'));
+      live.querySelector('.tagline').hidden = !ready;
+      live.querySelector('.options').hidden = !ready;
+      if (short) live.querySelector('.word').hidden = true;
+      return live;
+    }
+
+    function ready() {
+      state.playing = false;
+      const live = staticLockup({ ready: true });
+      live.querySelector('.options').inert = false;
+      live.querySelectorAll('.option').forEach(button => button.addEventListener('click', () => {
+        // Authentication forms and provider flows belong to R12/R13.
+        byId('status').textContent = `→ ${button.dataset.target}`;
+      }));
+      byId('status').textContent = 'Sign-in options ready';
+    }
+
+    function hold() {
+      state.playing = false;
+      const live = staticLockup({ holding: true });
+      const note = live.querySelector('.waiting-note');
+      note.hidden = false;
+      note.textContent = state.type === 'oauth' ? 'signing you in' : 'holding · session check';
+      byId('status').textContent = 'Waiting for session';
+      resolveSession();
+    }
+
+    function resolveSession() {
+      if (!['slow', 'oauth'].includes(state.type) || state.playing) return;
+      if (byId('session').value === 'signedin') handoff('→ dump');
+      if (byId('session').value === 'signedout') ready();
+    }
+
+    function finish() {
+      clearTimeout(state.timer);
+      if (state.type === 'slow' || state.type === 'oauth') hold();
+      else if (state.type === 'signedin') handoff('→ dump');
+      else if (state.type === 'offline') handoff('→ dump · not syncing');
+      else ready();
+    }
+
+    function launch() {
+      clearTimeout(state.timer);
+      state.type = byId('launch').value;
+      state.playing = true;
+      byId('stage').focus({ preventScroll: true });
+      byId('status').textContent = '';
+      if (state.type === 'notification') return handoff('→ notification chat');
+      if (state.type === 'share') return handoff('→ capture sheet over dump');
+      mount();
+      if (state.type === 'oauth') return hold();
+      if (reduced()) {
+        staticLockup({ ready: !['signedin','offline','slow'].includes(state.type), short: ['signedin','offline'].includes(state.type) });
+        state.timer = setTimeout(finish, 200);
+        return;
+      }
+      const live = document.querySelector('.live');
+      if (['signedin', 'offline'].includes(state.type)) {
+        staticLockup({ short: true });
+        live.classList.add('short');
+        state.timer = setTimeout(finish, 800);
+      } else {
+        live.querySelector('.mk').classList.add('anim');
+        live.querySelector('.word').classList.add('anim-word');
+        live.querySelector('.tagline').hidden = true;
+        state.timer = setTimeout(() => {
+          if (state.type === 'slow') return hold();
+          live.querySelector('.tagline').hidden = false;
+          live.querySelector('.tagline').classList.add('fi');
+          const options = live.querySelector('.options');
+          options.hidden = false;
+          options.inert = true;
+          options.querySelectorAll(':scope > *').forEach((element, index) => {
+            element.classList.add('fi');
+            element.style.animationDelay = `${.12 + index * .06}s`;
+          });
+          state.timer = setTimeout(ready, 700);
+        }, 6500);
+      }
+    }
+
+    byId('stage').addEventListener('click', () => { if (state.playing) finish(); });
+    document.addEventListener('keydown', event => {
+      if (!state.playing || event.target.closest('aside')) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      event.preventDefault();
+      finish();
+    });
+    byId('start').addEventListener('click', launch);
+    byId('launch').addEventListener('change', launch);
+    byId('session').addEventListener('change', resolveSession);
+    byId('motion').value = sessionStorage.getItem('nav-preview-motion') === 'full' || !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'full' : 'reduced';
+    byId('motion').addEventListener('change', launch);
+    launch();
+  </script>
+</body>
+</html>
