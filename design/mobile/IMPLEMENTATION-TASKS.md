@@ -2,6 +2,11 @@
 
 All mobile component designs now have prototypes. Combined prototypes cover the source boards listed below. R00 is the source catalog, not an additional product screen. This list records implementation work; checked prototypes do not imply production features are implemented.
 
+Implementation resumed 24 October 2026 with R01–R03 lifecycle fixes and the
+user-requested R112 crash-prompt correction. Verified changes and remaining
+acceptance: [lifecycle verification](../../docs_dev/mobile-foundation-lifecycle/verification.md).
+Whole-board checkboxes below remain open until their complete criteria pass.
+
 ## Foundations and navigation
 
 References: [R01](R01-nav-islands.dc.html), [prototype](prototype/R01-nav-islands.html); [R02](R02-undo-toast.dc.html), [prototype](prototype/R02-undo-toast.html); [R03](R03-confirm.dc.html), [prototype](prototype/R03-confirm.html).
@@ -109,6 +114,10 @@ References: [R111](R111-share.dc.html), [prototype](prototype/R111-share.html); 
 - [ ] Implement native share receiver for text/pictures, link extraction, original-word preservation, kind guess, manual project selection, picture paging, and chat handoff.
 - [ ] Persist up to ten pending shares; use stable filing/chat IDs and receipts to prevent duplication across retries/restarts. Preserve uncertain/signed-out captures, offline sync, source-app return, and undo.
 - [ ] Capture dev/release crash signatures/counts locally; defer until next start, show selectable evidence, and file once with screenshot, stack.txt, and app.log. Replace synthetic log and screenshot placeholder with actual captured evidence.
+
+  User override, 24 October 2026: later/back dismisses the same crash occurrence
+  durably instead of asking again each start. New occurrences may prompt again;
+  older installation/build records must not claim a fresh crash.
 - [ ] Build native Android AppWidgetProvider and TileService outside Expo, along with widget pin/add-tile requests and deep-link contracts.
 - [ ] Implement small/medium widgets, needs-you/to-brief counts, signed-out/stale snapshots, quick dump over source app, keyboard, drop/undo, answer-sheet deep link, and tile long-press to focused dump.
 

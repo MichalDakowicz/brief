@@ -8,6 +8,28 @@ Standalone database/auth and the mobile rewrite. This is an unfinished preview, 
 
 ## Verified
 
+### R01–R03 lifecycle and crash-prompt fix · 24 October 2026
+
+Toasts preserve remaining time across coverage/backgrounding and consume queue
+actions once. Shared display preferences reach overlays; confirmation uses the
+approved filled destructive color, keyboard dismissal and stronger nested focus
+handling. Pushed pages preserve scroll, and browser history follows app navigation.
+Native sheets start their entrance after Modal.onShow.
+
+At the user's request, R112 dismissal now persists per crash occurrence instead
+of reopening an old report each start. Build/install identity suppresses stale
+reports; newer genuine events remain eligible. Native recording installs once,
+and crash presentation waits for foreground dump without competing overlays.
+
+Workspace typecheck/lint, 45 tests, web export and standalone ARM64 APK build pass.
+The fresh build is installed. Native undo survived seven seconds in background
+and was used; the disposable capture stayed absent after restart. Three final
+cold starts opened dump without a crash prompt/backdrop; filtered process error
+logs were empty. New-event reporting and dismissal were checked with unit tests
+and an isolated real-component fixture, without inducing a fatal crash on the
+owner's phone. Detailed evidence and remaining acceptance:
+[lifecycle verification](../docs_dev/mobile-foundation-lifecycle/verification.md).
+
 ### R21 photo crop · 22 October 2026
 
 - Replaced native picker editing with Brief's full-screen crop screen: free, square,
