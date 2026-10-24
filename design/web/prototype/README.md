@@ -219,3 +219,7 @@ sync; history X/Shift+Down range; bulk confirmation Enter/drop/undo; kind submen
 Ctrl-click background tab; rotated square crop and attachment. Shared source icons
 resolve. Full/reduced motion follows W001 preference or system setting.
 JavaScript syntax and whitespace checks pass.
+
+W201/W202 review correction: “to brief” uses a solid border. Thought notes use
+a continuous vertical stem with straight horizontal arms, matching the mobile
+reference, including empty and wrapped note rows. Verified in the browser.

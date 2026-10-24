@@ -122,64 +122,6 @@ kbd {
 .field-region {
   position: relative;
 }
-#editor {
-  min-height: 120px;
-  font-size: 24px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
-  caret-color: var(--lime);
-  outline: none;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-#editor:empty::before {
-  content: attr(data-placeholder);
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #6e737b;
-  pointer-events: none;
-}
-#editor > div,
-#editor > p {
-  position: relative;
-  margin: 6px 0 0;
-  padding-left: 24px;
-  font-size: 17px;
-  line-height: 1.4;
-  color: #c8cbd0;
-}
-#editor > div::before,
-#editor > p::before {
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: -8px;
-  width: 11px;
-  height: calc(0.7em + 8px);
-  border-left: 2px solid #33373e;
-  border-bottom: 2px solid #33373e;
-  border-bottom-left-radius: 6px;
-}
-#editor.raw {
-  font-size: 20px;
-  padding-left: 22px;
-}
-#editor.raw > div {
-  font-size: 20px;
-  padding-left: 0;
-  color: var(--text);
-}
-#editor.raw > div::before {
-  left: -17px;
-  top: 0.6em;
-  width: 7px;
-  height: 7px;
-  border: 0;
-  border-radius: 50%;
-  background: #6e737b;
-}
 .hint-row {
   display: flex;
   align-items: center;

@@ -87,7 +87,7 @@
 }
 .chip.ghost {
   background: transparent;
-  border-style: dashed;
+  border-style: solid;
   color: var(--muted);
 }
 .project-color {
