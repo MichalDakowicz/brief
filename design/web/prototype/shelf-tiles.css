@@ -1,0 +1,198 @@
+@import './shelf-art.css';
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 18px;
+  grid-auto-rows: 170px;
+  align-items: start;
+  position: relative;
+}
+.pt {
+  min-width: 0;
+  position: relative;
+  transition: transform 200ms;
+  touch-action: pan-y;
+  container-type: inline-size;
+}
+.tile-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+  border-radius: 20px;
+  outline: none !important;
+}
+.pt .art {
+  display: flex;
+  width: 100%;
+  transition:
+    transform 100ms,
+    box-shadow 100ms;
+  color: #15171a;
+}
+.tile-main:hover .art {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px #0008;
+}
+.tile-main:focus-visible .art {
+  box-shadow:
+    0 0 0 2px #0e0f11,
+    0 0 0 4px #a3e635;
+}
+.tile-main .nm,
+.tile-main .mt {
+  display: block;
+  width: 100%;
+}
+.pt .nm {
+  font-size: 14px;
+}
+.pt .mt {
+  font-size: 11px;
+}
+.tile-more {
+  position: absolute;
+  right: 6px;
+  top: calc(100cqw - 34px);
+  bottom: auto;
+  width: 28px;
+  height: 28px;
+  background: #0e0f11;
+  color: #f1f2f3;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  z-index: 3;
+}
+.pt:hover .tile-more,
+.pt:focus-within .tile-more {
+  opacity: 1;
+}
+.close-folder {
+  position: absolute;
+  right: 4px;
+  bottom: 21px;
+  width: 22px;
+  height: 22px;
+  background: #23262b;
+  color: #c8cbd0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.folder-loop {
+  display: contents;
+}
+.folder-loop .pt {
+  height: 170px;
+}
+.pt.new .art {
+  clip-path: none;
+  overflow: hidden;
+}
+.pt.new .art::after,
+.pt.new .art::before {
+  width: 28px;
+  height: 28px;
+}
+.pt.new .art .gb {
+  right: 34px;
+}
+.pt.fold.open .fdf {
+  height: 40%;
+  background: #262a2f;
+}
+.pt.fold.open .fdt,
+.pt.fold.open .fdb {
+  opacity: 0.75;
+}
+.drop-target .art {
+  box-shadow:
+    inset 0 0 0 2px #a3e635,
+    0 0 0 6px #a3e632;
+  transition: box-shadow 120ms;
+}
+.drop-target .nm,
+#shelf-heading.drop-target {
+  color: #a3e635;
+}
+.drag-source {
+  display: none;
+}
+.drag-ghost {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  transform: rotate(-3deg) scale(1.05);
+}
+.drag-ghost .art {
+  box-shadow: 0 20px 40px #0009;
+}
+.drag-ghost .nm,
+.drag-ghost .mt,
+.drag-ghost .tile-more {
+  visibility: hidden;
+}
+.drop-slot {
+  border-radius: 20px;
+  border: 2px solid #a3e63580;
+  background: #a3e6350d;
+  aspect-ratio: 1/1;
+  max-height: 140px;
+}
+.new-project-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  aspect-ratio: 1/1;
+  border: 1.5px dashed #33373e;
+  border-radius: 20px;
+  color: #9b9fa6;
+  font:
+    11px 'Geist Mono',
+    monospace;
+}
+.shelf-pane:has(#folder-heading:not([hidden])) .pgrid {
+  animation: folder-page 240ms ease-out;
+}
+@keyframes folder-fan {
+  from {
+    opacity: 0.4;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes folder-page {
+  from {
+    opacity: 0.4;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pt .pn {
+  color: #f1f2f3;
+}
+.folder-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.folder-loop .art {
+  animation: folder-fan 200ms ease-out;
+}

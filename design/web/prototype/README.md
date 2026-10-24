@@ -223,3 +223,42 @@ JavaScript syntax and whitespace checks pass.
 W201/W202 review correction: “to brief” uses a solid border. Thought notes use
 a continuous vertical stem with rounded elbow arms, matching the mobile
 reference, including empty and wrapped note rows. Verified in the browser.
+
+
+## W301 shelf
+
+Review [W301-shelf.html](W301-shelf.html), based on
+[W301-shelf.dc.html](../W301-shelf.dc.html). The pane keeps source fitted tiles:
+112 px minimum, 18 px gaps, 170 px rows; at 1280 px the narrow-rail offset gives
+eight 127.75 px tiles. Only the rail's relevant new-project action is included.
+Source templates remain unchanged. The home folder uses existing fixture names
+from [R31-projects.dc.html](../../mobile/R31-projects.dc.html).
+
+Click or Space opens a folder inline, leaving its art empty and drawing a neutral
+loop around the actual cells. Enter opens its folder page; breadcrumb returns.
+Ctrl/middle-click opens a background pane tab. Project open/beside and search
+emit prototype boundary events; their interiors belong to later boards.
+
+Arrows move roving focus; Alt+Left/Right reorder within folder, pinned, or ordinary
+bands. Pointer dragging closes the original gap, shows a lime slot, and permits
+folder targets or the page breadcrumb to move projects in/out. New/moved tiles
+keep whole art with a 28 px inset fold. Reflow animates for 200 ms, hover for
+100 ms, targets for 120 ms, folder page for 240 ms. Reduced motion follows W001
+preference or system setting.
+
+Right-click, ellipsis, and Shift+F10 open project/folder menus. They support local
+pinning, shelf moves, edit, project creation, folder release, copying a prompt,
+and confirmation/undo for drop. E edits; Delete confirms. The 560 px new/edit
+dialog includes source colours and fifteen icons, shelf, optional repo/path,
+pinning, custom colour field/hue/hex, SVG tinting, and cropped pictures. SVGs
+join the icon row marked as custom. Look choices and fixture changes persist
+locally; shelf data updates across tabs. Bracket keys and heading switch shelves;
+school exposes the source empty state. Dialogs trap focus and return it on close.
+
+Browser checks: inline folder and folder page; source icons; custom colour/save;
+SVG upload and Enter creation; picture crop/nudge/save and focus return; pointer
+folder drop/undo; Alt-arrow reorder/undo; shelf move menu/undo; Delete/Enter drop
+and undo; empty school shelf; bracket switching; Ctrl-click background folder tab;
+breadcrumb drag out/undo; folder route reload; 1280 px eight-column and
+800 px five-column layouts. Browser console, JavaScript
+syntax, and whitespace checks pass. All data is a local review fixture.

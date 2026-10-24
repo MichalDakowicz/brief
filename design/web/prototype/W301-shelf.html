@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W301 · web · the shelf</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"
+    />
+    <link rel="stylesheet" href="shelf.css" />
+    <link rel="stylesheet" href="shelf-tiles.css" />
+    <link rel="stylesheet" href="shelf-dialog.css" />
+    <script type="module" src="shelf-app.js"></script>
+  </head>
+  <body>
+    <button id="new-project" aria-label="New project" title="new project"></button>
+    <header class="pane-strip">
+      <div id="shelf-tabs" role="tablist" aria-label="Pane tabs">
+        <button role="tab" aria-selected="true" id="pane-name">projects · apps</button>
+      </div>
+    </header>
+    <main class="shelf-pane">
+      <div class="shelf-heading">
+        <button id="shelf-heading" aria-haspopup="menu">apps</button
+        ><span id="shelf-picker-arrow" aria-hidden="true">⌄</span
+        ><span id="folder-heading" hidden></span><span id="shelf-count">24</span
+        ><button id="folder-options" class="icon-button" aria-label="Folder options" hidden></button
+        ><span class="spacer"></span
+        ><button id="shelf-search" class="icon-button" aria-label="Search projects"></button>
+      </div>
+      <div id="shelf-grid" class="pgrid" role="grid" aria-label="Projects"></div>
+      <div id="shelf-empty" hidden>
+        <span id="empty-icon"></span><b id="empty-name">nothing on school yet</b
+        ><span>the rail's new project starts one · <kbd>[</kbd><kbd>]</kbd> another shelf</span>
+      </div>
+    </main>
+    <div id="shelf-picker" class="menu" role="menu" aria-label="Shelves" hidden></div>
+    <div id="project-menu" class="menu" role="menu" aria-label="Project actions" hidden></div>
+    <dialog id="project-dialog" aria-labelledby="project-dialog-title">
+      <form id="project-form">
+        <div class="dialog-head">
+          <span id="project-preview"></span>
+          <div>
+            <b id="project-dialog-title">new project</b><span id="project-dialog-meta"></span>
+          </div>
+          <label class="pin-label"
+            >pinned<button
+              type="button"
+              id="project-pin"
+              role="switch"
+              aria-checked="false"
+              aria-label="Pinned"
+            >
+              <i></i></button
+          ></label>
+        </div>
+        <label class="field-label" for="project-name">name</label
+        ><input id="project-name" placeholder="what is it called?" autocomplete="off" required />
+        <div id="project-look">
+          <div class="two">
+            <div>
+              <span class="field-label">colour</span>
+              <div id="project-colours"></div>
+            </div>
+            <div>
+              <label class="field-label" for="project-shelf">shelf</label
+              ><select id="project-shelf">
+                <option>apps</option>
+                <option>minecraft mods</option>
+                <option>school</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-label icon-label">
+            icon <span id="icon-copy">an svg is drawn in one colour</span>
+          </div>
+          <div id="project-icons"></div>
+          <span class="field-label">repo &amp; path</span>
+          <div class="two">
+            <input
+              id="project-repo"
+              aria-label="Repository"
+              placeholder="optional · repository"
+            /><input id="project-path" aria-label="Local path" placeholder="where the code lives" />
+          </div>
+        </div>
+        <footer>
+          <button type="button" id="drop-from-edit" class="danger">drop project</button
+          ><span id="new-project-hint">a colour and an icon are picked for you</span
+          ><span class="spacer"></span
+          ><button type="button" id="cancel-project">cancel <kbd>esc</kbd></button
+          ><button type="submit" id="save-project" disabled>make it</button>
+        </footer>
+      </form>
+      <div id="colour-picker" hidden>
+        <div
+          id="colour-field"
+          tabindex="0"
+          role="slider"
+          aria-label="Colour saturation and brightness"
+        >
+          <i></i>
+        </div>
+        <input type="range" min="0" max="360" value="300" id="colour-hue" aria-label="Hue" />
+        <div class="hex-row">
+          <input id="colour-hex" aria-label="Hex colour" value="#D946EF" spellcheck="false" /><i
+            id="colour-preview"
+          ></i>
+        </div>
+        <span>yours</span>
+      </div>
+      <input
+        id="project-file"
+        type="file"
+        accept="image/svg+xml,image/png,image/jpeg,image/webp"
+        hidden
+      />
+    </dialog>
+    <dialog id="project-crop" aria-labelledby="crop-project-title">
+      <h2 id="crop-project-title">crop the picture</h2>
+      <div class="crop-wrap">
+        <img id="project-crop-image" alt="Picture to crop" />
+        <div id="project-crop-frame" tabindex="0" role="slider" aria-label="Square crop frame">
+          <i data-resize="true"></i>
+        </div>
+      </div>
+      <span class="field-label">drag the frame or its corner · arrows nudge it</span>
+      <footer>
+        <button id="skip-project-picture">cancel</button
+        ><button id="use-project-picture" class="primary">use it</button>
+      </footer>
+    </dialog>
+    <dialog id="drop-project" aria-labelledby="drop-title">
+      <h2 id="drop-title">drop this project?</h2>
+      <p id="drop-copy"></p>
+      <footer>
+        <button id="keep-project">keep <kbd>esc</kbd></button
+        ><button id="confirm-project-drop" class="danger">drop <kbd>enter</kbd></button>
+      </footer>
+    </dialog>
+    <div id="shelf-toast" role="status" hidden>
+      <span></span><button id="undo-shelf">undo <kbd>ctrl z</kbd></button>
+    </div>
+    <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+  </body>
+</html>
