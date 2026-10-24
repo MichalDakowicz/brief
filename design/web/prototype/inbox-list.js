@@ -131,7 +131,7 @@ export function initInboxList(filing, context) {
   });
   list.addEventListener('keydown', (event) => {
     const row = event.target.closest('[data-inbox-row]');
-    if (!row) return;
+    if (!row || event.target.closest('[data-answer]')) return;
     const id = row.dataset.inboxRow,
       rows = [...list.querySelectorAll('[data-inbox-row]')],
       index = rows.indexOf(row);

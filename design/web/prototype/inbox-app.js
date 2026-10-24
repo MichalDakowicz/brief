@@ -1,3 +1,4 @@
+import { initAnswer } from './inbox-answer.js';
 import { state, icon, update } from './inbox-state.js';
 import { initFiling } from './inbox-filing.js';
 import { initControls } from './inbox-controls.js';
@@ -23,3 +24,6 @@ if (new URLSearchParams(location.search).has('filing')) {
   const button = document.querySelector('[data-file]');
   if (button) filing.open([button.dataset.file], button);
 }
+
+const answer = initAnswer();
+if (new URLSearchParams(location.search).has('answer')) answer.open();

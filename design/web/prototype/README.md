@@ -407,3 +407,7 @@ console, JavaScript syntax, and whitespace checks pass. Source boards unchanged.
 Inbox hover review correction: Open uses the source external-arrow glyph,
 not the folder-open icon. Open/More use full foreground colour; ellipsis dots
 are explicit filled circles so they stay clear at 15 px. Browser checked.
+
+### W403 · answering
+
+Integrated into W401: open “4 choices” or press A on the needs-you row. Pick multiple answers with 1–8, Tab to the note, Ctrl+Enter to send, Escape to keep a saved draft. Wave-off requires confirmation. Question and PC-offline simulations expose the source pager, free-text and queued states. W403-answering.html opens the same sheet directly.
