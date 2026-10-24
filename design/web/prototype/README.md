@@ -4,7 +4,7 @@ Review [W001-rail.html](W001-rail.html), based on
 [W001-rail.dc.html](../W001-rail.dc.html) and
 [the prototype prompt](../../PROTOTYPE-PROMPT.md).
 
-W001 rail and W002 palette are ready for review. Continue one template at a time. Source templates remain unchanged. No implementation task list
+W001 rail, W002 palette, and W003 panes are ready for review. Continue one template at a time. Source templates remain unchanged. No implementation task list
 is due until all web prototypes are complete.
 
 ## Scope
@@ -68,3 +68,39 @@ Ctrl+Enter handoff, Escape, backdrop dismissal, Ctrl+K toggle, full-search link,
 slash handoff, focus restoration and Tab cycling. Query markup renders as text.
 The palette opening animation uses 140 ms; full-motion preference carries over.
 JavaScript syntax and whitespace checks pass.
+
+
+## W003 panes and tabs
+
+Review [W003-panes.html](W003-panes.html), based on
+[W003-panes.dc.html](../W003-panes.dc.html). The content shell owns tab strips,
+linked tabs, split/follow/swap/close controls, drag targets, dividers, empty
+panes, a preview surface, and project figures. Interior headings and a local
+reply field provide fixtures for follow and draft preservation; complete brief
+and chat interiors remain with their own prototypes.
+
+- Split button or Ctrl+\ toggles two panes at 1024 px and above. At 1440 px and
+  above, the second pane's preview button adds a third pane.
+- Pick a brief from the project fixture to follow its chat into the right pane.
+  Follow starts on; its tool toggles it. Drag tabs across pane boundaries.
+- Dividers drag and snap near one third, one half, and two thirds. Double-click
+  resets; arrow keys adjust and Home resets.
+- Figures resize from 260 to 440 px by dragging their edge or using its slider
+  keys. Close with x and reopen using the project head's figures button.
+- Display controls hide tab strips and figures. Chat activity simulates a
+  running spinner, an amber needs-you dot, and quiet tabs.
+- Layout ratios and figures width persist locally. The URL names active panes
+  and restores them on reload. Motion follows the W001 review preference.
+- An empty pane offers new chat (a W702 boundary event) and open dump. Closing
+  its last tab closes the split. No server, command, or remote preview is used.
+
+Implementation is split into small local modules for model, views, layout,
+pointer resizing, and keyboard controls, with no runtime dependencies.
+
+Browser verification (2026-10-24): one/two/three panes; 800 px narrow restriction
+and 1600 px preview; follow on/off; running/waiting signals; cross-pane tab drag;
+pointer divider snap to two thirds and double-click reset; keyboard divider
+control; figures pointer resize from 260 to 340 px; figures close/reopen;
+107 px figures scroll retained through swap; reply draft retained through swap;
+empty-pane actions; last-tab split closure; Ctrl+PageUp; tab-strip setting;
+URL reload. JavaScript syntax and whitespace checks pass.
