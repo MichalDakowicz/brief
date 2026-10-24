@@ -1,3 +1,4 @@
+import { initFolderMotion } from './shelf-folder-motion.js';
 import { paintFolderOutline } from './shelf-folder-outline.js';
 import {
   state,
@@ -20,39 +21,33 @@ export function projectArt(item, size = 32) {
   if (item.svg) return `<span class="custom-icon" style="--custom:url('${item.svg}')"></span>`;
   return icon(item.icon, size);
 }
-function folderArt(item, expanded) {
+function folderArt(item) {
   const preview = children(item.id);
   if (item.id === 'home')
     preview.sort(
       (a, b) =>
         ['server', 'notes', 'house'].indexOf(a.id) - ['server', 'notes', 'house'].indexOf(b.id),
     );
-  return `<span class="fdt"></span><span class="fdb"></span>${
-    expanded
-      ? ''
-      : preview
-          .slice(0, 3)
-          .map(
-            (child, index) =>
-              `<span class="fdp" style="left:${8 + index * 14}%;background:${child.color};transform:rotate(${[-7, 3, -2][index]}deg)">${projectArt(child, 17)}</span>`,
-          )
-          .join('')
-  }<span class="fdf">${children(item.id).length}</span>`;
+  return `<span class="fdt"></span><span class="fdb"></span>${preview
+    .slice(0, 3)
+    .map(
+      (child, index) =>
+        `<span class="fdp" style="left:${8 + index * 14}%;background:${child.color};transform:rotate(${[-7, 3, -2][index]}deg)">${projectArt(child, 17)}</span>`,
+    )
+    .join(
+      '',
+    )}<span class="fdf"></span><span class="folder-count">${children(item.id).length}</span>`;
 }
 function tile(item) {
   const expanded = state.expanded.includes(item.id);
-  return `<div class="pt ${item.folder ? 'fold' : ''} ${expanded ? 'open' : ''} ${state.fresh.includes(item.id) ? 'new' : ''}" data-id="${escapeHtml(item.id)}" role="gridcell"><button class="tile-main" data-tile="${escapeHtml(item.id)}" tabindex="-1" draggable="true" aria-label="${escapeHtml(item.name)}, ${item.folder ? 'folder, ' + children(item.id).length + ' projects' : item.briefs + ' briefs'}"${item.folder ? ` aria-expanded="${expanded}"` : ''}><span class="art" style="background:${item.color || 'transparent'}">${item.folder ? folderArt(item, expanded) : `${projectArt(item)}${item.pinned ? `<span class="pn">${icon('pin', 12)}</span>` : ''}${item.glitches ? `<span class="gb">${icon('k-glitch', 13)}${item.glitches}</span>` : ''}`}</span><span class="nm">${item.folder ? icon('proj', 13) : ''}${escapeHtml(item.name)}</span><span class="mt">${item.folder ? 'folder · ' + children(item.id).length : item.name.endsWith(' general') ? '' : item.briefs + ' briefs'}</span></button><button class="tile-more" data-more="${escapeHtml(item.id)}" aria-label="More: ${escapeHtml(item.name)}" tabindex="-1">${icon('more', 15)}</button>${expanded ? `<button class="close-folder" data-close="${escapeHtml(item.id)}" aria-label="Close ${escapeHtml(item.name)}">${icon('x', 13)}</button>` : ''}</div>`;
+  return `<div class="pt ${item.folder ? 'fold' : ''} ${expanded ? 'open' : ''} ${state.fresh.includes(item.id) ? 'new' : ''}" data-id="${escapeHtml(item.id)}" role="gridcell"><button class="tile-main" data-tile="${escapeHtml(item.id)}" tabindex="-1" draggable="true" aria-label="${escapeHtml(item.name)}, ${item.folder ? 'folder, ' + children(item.id).length + ' projects' : item.briefs + ' briefs'}"${item.folder ? ` aria-expanded="${expanded}"` : ''}><span class="art" style="background:${item.color || 'transparent'}">${item.folder ? folderArt(item) : `${projectArt(item)}${item.pinned ? `<span class="pn">${icon('pin', 12)}</span>` : ''}${item.glitches ? `<span class="gb">${icon('k-glitch', 13)}${item.glitches}</span>` : ''}`}</span><span class="nm">${item.folder ? icon('proj', 13) : ''}${escapeHtml(item.name)}</span><span class="mt">${item.folder ? 'folder · ' + children(item.id).length : item.name.endsWith(' general') ? '' : item.briefs + ' briefs'}</span></button><button class="tile-more" data-more="${escapeHtml(item.id)}" aria-label="More: ${escapeHtml(item.name)}" tabindex="-1">${icon('more', 15)}</button></div>`;
 }
 export function initGrid(edit, menu) {
   const grid = document.querySelector('#shelf-grid');
   let focusId;
+  const folderMotion = initFolderMotion(grid);
   function render() {
-    const previous = new Map(
-      [...grid.querySelectorAll('[data-id]')].map((node) => [
-        node.dataset.id,
-        node.getBoundingClientRect(),
-      ]),
-    );
+    const previous = folderMotion.capture();
     const focused = document.activeElement.closest('[data-id]')?.dataset.id;
     document.querySelector('#shelf-heading').textContent = state.shelf;
     const folder = find(state.folder);
@@ -74,38 +69,14 @@ export function initGrid(edit, menu) {
       rows
         .map((item) => {
           if (!item.folder || !state.expanded.includes(item.id)) return tile(item);
-          return `<div class="folder-loop" role="row" aria-label="${escapeHtml(item.name)} folder">${tile(item)}${children(item.id).map(tile).join('')}</div>`;
+          return `<div class="folder-loop" data-folder="${escapeHtml(item.id)}" role="row" aria-label="${escapeHtml(item.name)} folder">${tile(item)}${children(item.id).map(tile).join('')}</div>`;
         })
         .join('') +
       (folder
         ? `<div class="pt"><button class="new-project-tile" id="new-here">${icon('plus', 28)}<span>new project here</span></button></div>`
         : '');
     paintFolderOutline(grid);
-    const motion = document.body.dataset.motion;
-    if (
-      motion === 'full' ||
-      (motion !== 'reduced' && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-    ) {
-      grid.querySelectorAll('[data-id]').forEach((node) => {
-        const before = previous.get(node.dataset.id),
-          after = node.getBoundingClientRect();
-        if (before && (before.left !== after.left || before.top !== after.top))
-          node.animate(
-            [
-              {
-                transform:
-                  'translate(' +
-                  (before.left - after.left) +
-                  'px,' +
-                  (before.top - after.top) +
-                  'px)',
-              },
-              { transform: 'none' },
-            ],
-            { duration: 200, easing: 'ease-out' },
-          );
-      });
-    }
+    folderMotion.animate(previous);
     document.querySelector('#shelf-empty').hidden = rows.length > 0 || !!folder;
     document.querySelector('#empty-name').textContent = 'nothing on ' + state.shelf + ' yet';
     const buttons = [...grid.querySelectorAll('[data-tile]')];
@@ -133,8 +104,6 @@ export function initGrid(edit, menu) {
   grid.addEventListener('click', (event) => {
     const more = event.target.closest('[data-more]');
     if (more) return menu(more.dataset.more, more);
-    const close = event.target.closest('[data-close]');
-    if (close) return toggle(close.dataset.close);
     if (event.target.closest('#new-here')) return edit(null);
     const button = event.target.closest('[data-tile]');
     if (!button) return;

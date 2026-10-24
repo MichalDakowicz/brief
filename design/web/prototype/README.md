@@ -242,7 +242,7 @@ emit prototype boundary events; their interiors belong to later boards.
 Arrows move roving focus; Alt+Left/Right reorder within folder, pinned, or ordinary
 bands. Pointer dragging closes the original gap, shows a lime slot, and permits
 folder targets or the page breadcrumb to move projects in/out. New/moved tiles
-keep whole art with a 28 px inset fold. Reflow animates for 200 ms, hover for
+keep whole art with a 28 px inset fold. Non-folder reordering animates for 200 ms, hover for
 100 ms, targets for 120 ms, folder page for 240 ms. Reduced motion follows W001
 preference or system setting.
 
@@ -262,3 +262,22 @@ and undo; empty school shelf; bracket switching; Ctrl-click background folder ta
 breadcrumb drag out/undo; folder route reload; 1280 px eight-column and
 800 px five-column layouts. Browser console, JavaScript
 syntax, and whitespace checks pass. All data is a local review fixture.
+
+W301 review update: removed the folder close ×; click/Space toggles it. Folder
+motion now follows the current mobile app in the primary checkout
+(`C:/stuff/brief/mobile/src/features/projects/`), specifically `ShelfCell.tsx`,
+`FolderTile.tsx`, `FolderLoop.tsx`, and `shelfLayout.ts`, rather than design-board
+or mobile-prototype animation. Opening uses the actual folded origins, 0.58
+scale and −7°/3°/−2° rotations, 70 ms per-sheet stagger, 24 px lift over 120 ms,
+then 360 ms cubic-out flight. Closing flies back for 360 ms per staggered sheet;
+preview sheets return after `360 + (count - 1) * 70` ms and the front returns
+over 240 ms. The front scale is 40/48 about its bottom edge; its count stays
+unscaled. The neutral loop draws over 280 ms after `120 + count * 70` ms,
+using the app’s outline geometry and stroke. React Native’s default timing
+curve is sampled directly for lift/front motion. Reduced motion remains instant.
+
+Browser verification for the app-motion port: opening has staggered rotated
+0.58-scale sheets; closing retains four noninteractive flying sheets while the
+front stays at 40/48 and previews stay hidden. Settled states remove flights and
+restore the appropriate front/preview state. Rapid toggle cleanup and reduced
+motion pass; no close × control remains and browser console stays clean.

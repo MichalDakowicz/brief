@@ -70,18 +70,6 @@
 .pt:focus-within .tile-more {
   opacity: 1;
 }
-.close-folder {
-  position: absolute;
-  right: 4px;
-  bottom: 21px;
-  width: 22px;
-  height: 22px;
-  background: #23262b;
-  color: #c8cbd0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
 .folder-loop {
   display: contents;
 }
@@ -100,13 +88,17 @@
 .pt.new .art .gb {
   right: 34px;
 }
-.pt.fold.open .fdf {
-  height: 40%;
-  background: #262a2f;
+.pt.fold .fdf {
+  height: 48%;
+  transform-origin: bottom;
+  background: #2a2e34;
 }
-.pt.fold.open .fdt,
-.pt.fold.open .fdb {
-  opacity: 0.75;
+.pt.fold.open .fdf {
+  height: 48%;
+  transform: scaleY(0.8333333333333334);
+}
+.pt.fold.open .fdp {
+  opacity: 0;
 }
 .drop-target .art {
   box-shadow:
@@ -160,16 +152,6 @@
 .shelf-pane:has(#folder-heading:not([hidden])) .pgrid {
   animation: folder-page 240ms ease-out;
 }
-@keyframes folder-fan {
-  from {
-    opacity: 0.4;
-    transform: translateX(-12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 @keyframes folder-page {
   from {
     opacity: 0.4;
@@ -193,6 +175,26 @@
   pointer-events: none;
 }
 
-.folder-loop .art {
-  animation: folder-fan 200ms ease-out;
+.folder-count {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 4;
+  font:
+    12px Geist Mono,
+    monospace;
+  color: #c8cbd0;
+}
+.folder-flight {
+  touch-action: none;
+}
+
+.pt.fold {
+  z-index: 3;
+}
+.folder-loop .pt:not(.fold) {
+  z-index: 2;
+}
+.folder-outline {
+  z-index: 0;
 }
