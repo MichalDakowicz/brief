@@ -22,7 +22,7 @@ svg { flex: none; overflow: visible; pointer-events: none; }
   transition: width 200ms;
 }
 .rail > * { flex-shrink: 0; }
-.mark { width: 44px; height: 34px; display: flex; align-items: center; justify-content: center; }
+.mark { width: 44px; height: 34px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
 .logo path { fill: none; stroke: currentColor; stroke-width: 9px; stroke-linecap: butt; }
 .logo .sheet { stroke-linejoin: round; }
 .logo .corner { transform-origin: 108px 12px; transform: translate(-56px, 50px) rotate(45deg); }

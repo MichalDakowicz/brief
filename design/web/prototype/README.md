@@ -1,11 +1,10 @@
-# W001 web rail prototype
+# Web prototypes
 
 Review [W001-rail.html](W001-rail.html), based on
 [W001-rail.dc.html](../W001-rail.dc.html) and
 [the prototype prompt](../../PROTOTYPE-PROMPT.md).
 
-This is the first web prototype, held for review before applying the approach to
-other templates. Source templates remain unchanged. No implementation task list
+W001 rail and W002 palette are ready for review. Continue one template at a time. Source templates remain unchanged. No implementation task list
 is due until all web prototypes are complete.
 
 ## Scope
@@ -43,3 +42,29 @@ Badge entry also uses the board's 120 ms pop animation.
 Browser verification: full mode restores the 180 ms indicator transition and
 1.1 s running animation; intermediate indicator transforms and rotating spinner
 transforms were observed. Reduced mode disables both. Full mode survives reload.
+
+
+## W002 palette
+
+Review [W002-palette.html](W002-palette.html), based on
+[W002-palette.dc.html](../W002-palette.dc.html). One dialog switches among recent,
+grouped query results, dollar-prefixed commands, project matches, and no matches.
+Source fixtures include `redir`, `$`, `sol`, and `redirct auth`.
+
+Arrow keys select, Enter activates, Ctrl+Enter requests opening beside or running
+and watching. Ctrl+K toggles; Escape and backdrop click close. Focus returns to
+the search button. The combobox announces result counts and active options.
+The 140 ms opening follows the stored motion review choice from W001.
+
+Activation emits `prototype:navigate` with action, title, query, beside, and PC.
+Command execution, pane content, capture storage, and the full search page stay
+at these boundaries and belong to their own prototypes. No command is executed.
+
+W001 follow-up: brand button hover and pressed backgrounds now have 12 px corners.
+
+W002 browser verification (2026-10-24): recent items, `redir` groups and highlights,
+`$` commands, `sol` project matches, no-match capture, arrow selection,
+Ctrl+Enter handoff, Escape, backdrop dismissal, Ctrl+K toggle, full-search link,
+slash handoff, focus restoration and Tab cycling. Query markup renders as text.
+The palette opening animation uses 140 ms; full-motion preference carries over.
+JavaScript syntax and whitespace checks pass.
