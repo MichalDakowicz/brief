@@ -141,6 +141,11 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
+- Current prototype unit: W001 web rail in `design/web/prototype/` on
+  `feat/web-prototypes`. Start with this single template for review, following
+  `design/PROTOTYPE-PROMPT.md`; remaining web boards await review.
+
+
 - Current integration: merge committed mobile and web branches at the user's
   request. Keep documented mobile/web acceptance gaps open; integration is not
   acceptance of a finished rewrite. Web coverage: `docs/web-implementation.md`.

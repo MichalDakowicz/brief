@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>W001 · web · the rail</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="W001-rail.css">
+  <script src="W001-rail.js" defer></script>
+</head>
+<body>
+  <nav class="rail" aria-label="Primary navigation">
+    <button class="mark" aria-label="widen the rail" aria-expanded="false" data-key="ctrl b">
+      <svg class="logo" width="22" height="22" viewBox="0 0 120 120" aria-hidden="true">
+        <path class="sheet" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"></path>
+        <path class="corner" d="M84 12H108V36"></path><path d="M62 79H88"></path>
+      </svg>
+      <span class="label">brief</span><span class="key">ctrl b</span>
+    </button>
+    <button class="action" aria-label="new brief" data-key="n">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-plus"></use></svg><span class="label">new brief</span><span class="key">n</span>
+    </button>
+    <button class="slot search" aria-label="search" data-key="ctrl k · /" data-boundary="search palette · W002">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"></use></svg><span class="label">search</span><span class="number">ctrl k</span>
+    </button>
+    <span class="hairline" aria-hidden="true"></span>
+    <div class="group">
+      <span class="indicator" aria-hidden="true"></span>
+      <a class="slot" href="#dump" data-route="dump" data-key="1" aria-label="dump">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-dump"></use></svg><span class="label">dump</span><span class="number">24</span>
+      </a>
+      <a class="slot" href="#projects" data-route="projects" data-key="2" aria-label="projects">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-proj"></use></svg><span class="label">projects</span><span class="number">2</span>
+      </a>
+      <div class="pins">
+        <a class="shelf" href="#shelf" data-boundary="shelf list · W004" aria-label="shelf: apps, change it">apps<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevd"></use></svg><em>24</em></a>
+        <a href="#brief" data-project="brief" aria-label="project: brief, 24 briefs"><i style="--project-color: #a3e635"></i>brief<em>24</em></a>
+        <a href="#solar" data-project="solar" aria-label="project: solar, 9 briefs"><i style="--project-color: #8b5cf6"></i>solar<em>9</em></a>
+        <a href="#mathcoach" data-project="mathcoach" aria-label="project: mathcoach, 12 briefs"><i style="--project-color: #f43f5e"></i>mathcoach<em>12</em></a>
+      </div>
+      <a class="slot" href="#inbox" data-route="inbox" data-key="3" aria-label="inbox">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-today"></use></svg><span class="label">inbox</span><span class="count" aria-hidden="true">3</span>
+      </a>
+      <a class="slot" href="#chats" data-route="chats" data-key="4" aria-label="chats">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chats"></use></svg><span class="label">chats</span><span class="unread" aria-hidden="true"></span>
+      </a>
+    </div>
+    <span class="spacer"></span>
+    <a class="desk" href="#desk" data-route="desk" data-key="5" aria-label="desk, michu-pc, 2 running" data-state="running">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-desk"></use></svg><span class="desk-copy">desk<em>michu-pc · 2 running</em></span>
+      <svg class="arc" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <rect class="trace" x=".75" y=".75" width="42.5" height="42.5" rx="15.25" pathLength="100" stroke="#a3e635" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="22 78"></rect>
+      </svg>
+      <span class="spinner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arcs"></use></svg></span>
+      <span class="wait" hidden aria-hidden="true"></span><span class="offline" hidden aria-hidden="true"></span>
+    </a>
+    <a class="you" href="#settings" aria-label="michu, settings" data-boundary="settings · W901">
+      <span class="avatar">m</span><span class="you-copy">michu<em>settings</em></span>
+    </a>
+  </nav>
+  <aside class="simulator" aria-label="Simulated activity">
+    <label for="desk-state">desk state
+      <select id="desk-state">
+        <option value="running">running</option><option value="quiet">quiet</option>
+        <option value="waiting">waits on you</option><option value="offline">offline</option>
+        <option value="unpaired">no pc → pair</option>
+      </select>
+    </label>
+    <label for="inbox-count">needs you <input id="inbox-count" type="number" min="0" max="99" value="3"></label>
+    <label for="unread">unread debrief <input id="unread" type="checkbox" checked></label>
+  </aside>
+  <div class="tooltip" role="tooltip" hidden><span class="tip-label"></span><span class="key"></span></div>
+  <div class="sr-only" role="status" aria-live="polite"></div>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol>
+    <symbol id="i-dump" viewBox="0 0 24 24"><path d="M3 13h5l1.5 2h5L16 13h5v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 3v8M8.5 7.5L12 11l3.5-3.5"></path></symbol>
+    <symbol id="i-proj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><path d="M3 13l2.2-6.6A2 2 0 0 1 7.1 5h9.8a2 2 0 0 1 1.9 1.4L21 13v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M3 13h5l1.5 2h5L16 13h5"></path></symbol>
+    <symbol id="i-chats" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></symbol>
+    <symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5"></rect><path d="M9 20h6M12 16v4"></path></symbol>
+    <symbol id="i-pair" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"></path></symbol>
+    <symbol id="i-arcs" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"></path></symbol>
+    <symbol id="i-chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></symbol>
+    <symbol id="i-sortdn" viewBox="0 0 24 24"><path d="M4 6h9M4 12h6M4 18h3"></path><path d="M18 5v14M14.5 15.5L18 19l3.5-3.5"></path></symbol>
+    <symbol id="i-sortup" viewBox="0 0 24 24"><path d="M4 6h3M4 12h6M4 18h9"></path><path d="M18 19V5M14.5 8.5L18 5l3.5 3.5"></path></symbol>
+    <symbol id="i-sortkind" viewBox="0 0 24 24"><rect x="4" y="4.5" width="6" height="6" rx="1.6"></rect><rect x="4" y="13.5" width="6" height="6" rx="1.6"></rect><path d="M14 7.5h6M14 16.5h6"></path></symbol>
+  </svg>
+</body>
+</html>
