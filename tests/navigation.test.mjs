@@ -34,3 +34,14 @@ test('push, back and explicit root keep their existing navigation semantics', ()
   assert.deepEqual(navigationState(detail, { type: 'back' }), initial);
   assert.deepEqual(navigationState(detail, { type: 'root', route: { screen: 'desk', pair: true } }), { stack: [{ screen: 'desk', pair: true }], scrollRequest: 2 });
 });
+
+test('browser history restores original route instances without replaying old scroll requests', () => {
+  const list = { screen: 'search', projectId: 'p' }; const detail = { screen: 'brief', id: 'b' };
+  const current = { stack: [{ screen: 'dump' }], scrollRequest: 8 };
+  const back = navigationState(current, { type: 'restore', stack: [list] });
+  assert.equal(back.stack[0], list); assert.equal(back.scrollRequest, 8);
+  const forward = navigationState(back, { type: 'restore', stack: [list, detail] });
+  assert.equal(forward.stack[0], list); assert.equal(forward.stack[1], detail);
+  assert.equal(forward.scrollRequest, 8);
+  assert.equal(navigationState(current, { type: 'restore', stack: [] }), current);
+});

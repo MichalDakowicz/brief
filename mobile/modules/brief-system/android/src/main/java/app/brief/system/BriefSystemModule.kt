@@ -11,7 +11,6 @@ import expo.modules.kotlin.modules.ModuleDefinition
 import expo.modules.kotlin.functions.Queues
 import org.json.JSONArray
 import org.json.JSONObject
-import java.security.MessageDigest
 
 class BriefSystemModule : Module() {
   private val context: Context get() = requireNotNull(appContext.reactContext)
@@ -26,21 +25,7 @@ class BriefSystemModule : Module() {
       Prop("textScale") { view: BriefCaptureView, scale: Double -> view.setTextScale(scale.toFloat()) }
       AsyncFunction("focusEditor") { view: BriefCaptureView -> view.focusEditor() }.runOnQueue(Queues.MAIN)
     }
-    OnCreate {
-      val prefs = context.getSharedPreferences("brief-system", Context.MODE_PRIVATE)
-      val previous = Thread.getDefaultUncaughtExceptionHandler()
-      Thread.setDefaultUncaughtExceptionHandler { thread, error ->
-        try {
-          val stack = error.stackTraceToString().take(30000)
-          val signature = MessageDigest.getInstance("SHA-256").digest(stack.toByteArray()).joinToString("") { "%02x".format(it) }
-          val old = prefs.getString("crash", null)?.let { JSONObject(it) }
-          val count = if (old?.optString("signature") == signature) old.optInt("count", 1) + 1 else 1
-          prefs.edit().putString("crash", JSONObject().put("signature", signature).put("count", count).put("stack", stack).put("at", System.currentTimeMillis()).toString()).commit()
-        } finally {
-          previous?.uncaughtException(thread, error)
-        }
-      }
-    }
+    OnCreate { BriefCrashRecorder.install(context) }
     AsyncFunction("updateWidget") { snapshot: Map<String, Any?> ->
       context.getSharedPreferences("brief-system", Context.MODE_PRIVATE).edit()
         .putInt("unfiled", (snapshot["unfiled"] as? Number)?.toInt() ?: 0)
@@ -69,6 +54,7 @@ class BriefSystemModule : Module() {
       } else false
     }
     AsyncFunction("readCrash") { context.getSharedPreferences("brief-system", Context.MODE_PRIVATE).getString("crash", null) }
+    AsyncFunction("getCrashContext") { BriefCrashRecorder.buildContext(context) }
     AsyncFunction("clearCrash") {
       val prefs = context.getSharedPreferences("brief-system", Context.MODE_PRIVATE)
       prefs.getString("crash", null)?.let { raw ->
