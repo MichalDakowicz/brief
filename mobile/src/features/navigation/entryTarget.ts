@@ -3,15 +3,25 @@ import type { Route } from '../../lib/model';
 export type EntryTarget = { type: 'capture' } | { type: 'inbox' } | { type: 'question' | 'brief' | 'chat' | 'project'; id: string };
 const recordId = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
 
+function isBriefURL(url: URL) {
+  if (url.protocol !== 'brief:' || url.port.length > 0) return false;
+  if (url.username.length > 0) return false;
+  if (url.password.length > 0) return false;
+  return true;
+}
+
 export function bypassEntryURL(value: string) {
   if (parseEntryURL(value)) return true;
-  try { const url = new URL(value); return url.protocol === 'brief:' && !url.username && !url.password && !url.port && (url.hostname === 'reset' && !url.pathname || url.hostname === 'auth' && url.pathname === '/callback'); } catch { return false; }
+  try {
+    const url = new URL(value);
+    return isBriefURL(url) && (url.hostname === 'reset' && !url.pathname || url.hostname === 'auth' && url.pathname === '/callback');
+  } catch { return false; }
 }
 
 export function parseEntryURL(value: string): EntryTarget | undefined {
   try {
     const url = new URL(value);
-    if (url.protocol !== 'brief:' || url.username || url.password || url.port) return;
+    if (!isBriefURL(url)) return;
     const parts = [url.hostname, ...url.pathname.split('/').filter(Boolean)];
     const type = parts[0];
     if ((type === 'capture' || type === 'inbox') && parts.length === 1) return { type };
