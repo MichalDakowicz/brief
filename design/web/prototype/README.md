@@ -552,3 +552,5 @@ effort Escape, draft reload, voice stop/discard, and Ctrl+Enter from composer
 while approval stays pending. No missing SVG references, horizontal overflow or
 console errors in the reviewed viewport. Native OS drag was not exercised.
 Syntax, whitespace and 300-line limits pass; source boards remain unchanged.
+
+W602 queue review correction: tray now sits above the text box. Steer, edit, drop and more buttons remain visible, each with its icon. Browser checked tray geometry, icon presence, edit, drop and steer actions.

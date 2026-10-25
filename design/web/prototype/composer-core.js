@@ -15,7 +15,7 @@ export function initComposer(waiting) {
   field.insertAdjacentHTML('afterend', '<div id="composer-tokens" hidden></div>');
   composer.insertAdjacentHTML('beforebegin', '<div id="composer-popover" hidden></div>');
   composer.insertAdjacentHTML(
-    'afterend',
+    'beforebegin',
     '<div id="composer-queue" role="list" aria-label="Queued messages" hidden></div>',
   );
   field.setAttribute('aria-describedby', 'composer-key-help');
@@ -109,7 +109,7 @@ export function initComposer(waiting) {
     tray.innerHTML = queue
       .map(
         (item, i) =>
-          `<div class="queued-line" role="listitem"><span>${html(item.text || item.attachments.map((file) => file.name).join(', '))}</span><div><button data-queue-steer="${i}" title="steer · ctrl enter">steer</button><button data-queue-edit="${i}" aria-label="Edit queued message ${i + 1}">${icon('pencil', 13)}</button><button data-queue-drop="${i}" aria-label="Drop queued message ${i + 1}">${icon('bin', 13)}</button><button data-queue-more="${i}" aria-label="More queued message ${i + 1}">${icon('more', 13)}</button></div></div>`,
+          `<div class="queued-line" role="listitem"><span>${html(item.text || item.attachments.map((file) => file.name).join(', '))}</span><div><button data-queue-steer="${i}" title="steer · ctrl enter">${icon('send', 13)}steer</button><button data-queue-edit="${i}" title="edit queued message" aria-label="Edit queued message ${i + 1}">${icon('pencil', 13)}</button><button data-queue-drop="${i}" title="drop queued message" aria-label="Drop queued message ${i + 1}">${icon('bin', 13)}</button><button data-queue-more="${i}" title="more queued message actions" aria-label="More queued message ${i + 1}">${icon('more', 13)}</button></div></div>`,
       )
       .join('');
     sync();
