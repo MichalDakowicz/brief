@@ -556,3 +556,38 @@ Syntax, whitespace and 300-line limits pass; source boards remain unchanged.
 W602 queue review correction: tray now sits above the text box. Steer, edit, drop and more buttons remain visible, each with its icon. Browser checked tray geometry, icon presence, edit, drop and steer actions.
 W602 queue button review: uses the design's outlined 28 px action controls (8 px corners, #1C1F23 fill, #2C3036 border), source later/reply/bin/more glyphs and bordered Ctrl+Enter keycap on hover/focus. Actions remain visible as requested. Browser verified borders, glyphs and keyboard focus.
 W602 latest queue review: action borders removed; direct edit button removed. Steer, bin and more remain. Edit remains in more and the empty-field Up shortcut. Browser verified zero action border widths and no direct edit buttons.
+
+## W701 / W702 — chats sidebar and new chat
+
+Combined at W701-chats.html; W702-new-chat.html opens the same page. The 288 px
+sidebar keeps Needs You, On It and Lately beside the new-chat panel. Scope,
+search titles/messages, row keyboard navigation, context menu, stop-all dialog,
+hide/show memory and an unfocusable hidden list operate locally. Shift+A opens
+an answer popup without replacing the panel; Tab advances through waiting chats.
+The redirect fixture opens the reviewed W601/W602 approval view in the main pane.
+Other saved rows show their source title/status; their full histories remain
+outside these boards. Beside/worktree/review actions emit boundary events.
+
+The new-chat panel includes source greeting, project/folder pickers, model agent
+switching, favourites/search, effort and the shared reviewed composer. Project
+fills the folder. An unfamiliar folder asks first and remains amber until the
+PC-confirmation simulation. First send becomes the initial turn and adds an On It
+row. Offline text survives reload locally and resumes through PC-online simulation;
+attachment payload persistence is outside this fixture. Model names shown for
+Claude and Codex come from W702. Antigravity's list awaits paired-PC data rather
+than inventing models absent from the board.
+
+Small simulation selector covers offline/online, trusted folder, debrief arrival,
+from-brief split and race comparison. Race keep/undo changes only this local
+preview; no repository files, worktrees or remote chats are changed. Sidebar
+rename/archive/delete and answer/stop confirmations likewise use local fixtures.
+Voice retains W602's explicit simulation. No backend or agent commands run.
+
+Browser checked: project selection/no project; folder trust dialog and draft kept
+while pending; confirmation, Codex model selection and first-send row; answer
+popup pick/note/settle; stop-all Keep/Escape; title/message search after inserted
+rows; hide/show shortcut; redirect approval embedded in main pane; offline send,
+reload and reconnect; race keep/undo; from-brief split. Existing W601 queue still
+queues with no direct Edit button or action borders. Final layout has no missing
+SVG references, horizontal overflow or console errors. Syntax/whitespace and
+300-line module limits checked; source boards unchanged.

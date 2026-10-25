@@ -88,3 +88,12 @@ new ResizeObserver(
 ).observe(dockWrap);
 subscribe(render);
 update();
+
+const embedParams = new URLSearchParams(location.search);
+if (embedParams.has('embedded')) {
+  document.body.classList.add('chat-embedded');
+  if (embedParams.get('waiting') === 'approval') {
+    document.querySelector('#chat-scenario').value = 'approval';
+    document.querySelector('#chat-scenario').dispatchEvent(new Event('change'));
+  }
+}

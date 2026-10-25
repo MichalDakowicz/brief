@@ -3,7 +3,7 @@ import { initComposerPickers } from './composer-pickers.js';
 import { initComposerOptions } from './composer-options.js';
 import { initComposerMedia } from './composer-media.js';
 
-export function initComposer(waiting) {
+export function initComposer(waiting, config = {}) {
   const composer = document.querySelector('#chat-composer');
   const field = document.querySelector('#chat-reply');
   const tools = composer.querySelector('.composer-tools');
@@ -26,11 +26,12 @@ export function initComposer(waiting) {
   const tab = document.querySelector('.brief-tabs [role="tab"]');
   tab.insertAdjacentHTML('beforeend', '<span id="composer-draft-dot" aria-label="A draft" hidden></span>');
   const sendButton = document.querySelector('#chat-send');
-  const key = 'brief.prototype.w602.fix-redirect-loop.michu-pc';
+  const key = config.draftKey || 'brief.prototype.w602.fix-redirect-loop.michu-pc';
   const queue = [];
   let attachments = [],
     listening = false;
   const api = {
+    config,
     field,
     composer,
     queue,
@@ -96,11 +97,13 @@ export function initComposer(waiting) {
     tokens.innerHTML = lines.map((line) => `<div>${line}</div>`).join('');
     document.querySelector('#composer-hint').textContent = listening
       ? 'ctrl m stops · esc throws it away'
-      : chat.run === 'running'
-        ? queue.length && !field.value
-          ? '↑ edits the last one · enter queues'
-          : 'enter queues · ctrl enter steers it in now'
-        : 'enter sends · shift enter a new line';
+      : config.hint
+        ? config.hint()
+        : chat.run === 'running'
+          ? queue.length && !field.value
+            ? '↑ edits the last one · enter queues'
+            : 'enter queues · ctrl enter steers it in now'
+          : 'enter sends · shift enter a new line';
     pickers.inspect();
   }
   function renderQueue() {
@@ -115,11 +118,13 @@ export function initComposer(waiting) {
     sync();
   }
   function accepted(item, steer = false) {
+    if (config.onSend && config.newChat) return config.onSend(item);
     update({
       extraMessages: [...chat.extraMessages, item],
       ...(waiting.isWaiting() ? {} : { run: 'running', mode: 'run' }),
     });
-    document.querySelector('#chat-scenario').value = chat.mode;
+    const scenario = document.querySelector('#chat-scenario');
+    if (scenario) scenario.value = chat.mode;
     boundary(steer ? 'steer this turn · prototype' : 'send reply · prototype', {
       text: item.text,
       files: item.attachments.map(({ name, size, type }) => ({
@@ -132,11 +137,15 @@ export function initComposer(waiting) {
   function send(steer = false) {
     if (listening || (!field.value.trim() && !attachments.length)) return;
     const item = { text: field.value.trim(), attachments: [...attachments] };
+    const starting = config.newChat && config.onSend;
+    if (starting && config.onSend(item) === false) return;
     field.value = '';
     attachments = [];
     media.renderFiles();
     pickers.close();
-    if (chat.run === 'running' && !steer) {
+    if (starting) {
+      // The new-chat controller accepted this first message.
+    } else if (chat.run === 'running' && !steer) {
       queue.push(item);
       renderQueue();
       announce('queued for after this turn');

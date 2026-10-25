@@ -231,3 +231,6 @@
 #chat-scroll {
   scrollbar-gutter: stable both-edges;
 }
+
+.chat-embedded .brief-rail,.chat-embedded .brief-tabs,.chat-embedded .chat-simulation { display:none; }
+.chat-embedded .chat-workspace { inset:0; }

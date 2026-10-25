@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W701 / W702 · chats and new chat</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="project.css" />
+    <link rel="stylesheet" href="brief-top.css" />
+    <link rel="stylesheet" href="chat-layout.css" />
+    <link rel="stylesheet" href="chat-stream.css" />
+    <link rel="stylesheet" href="chat-waiting.css" />
+    <link rel="stylesheet" href="chat-dialogs.css" />
+    <link rel="stylesheet" href="composer.css" />
+    <link rel="stylesheet" href="composer-popovers.css" />
+    <script type="module" src="chats-app.js"></script>
+    <link rel="stylesheet" href="chats-layout.css" />
+    <link rel="stylesheet" href="new-chat.css" />
+    <link rel="stylesheet" href="chats-overlays.css" />
+  </head>
+  <body>
+    <aside class="brief-rail" aria-label="Chat navigation">
+      <button data-chats-boundary="rail · W001" aria-label="Rail">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 120 120"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="9"
+          aria-hidden="true"
+        >
+          <path
+            d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36M84 12H108V36M62 79H88"
+          />
+        </svg></button
+      ><button
+        class="active"
+        data-chats-boundary="new chat · W702"
+        aria-label="New chat"
+        data-icon="newchat"
+      ></button
+      ><button data-chats-boundary="search · W1001" aria-label="Search" data-icon="search"></button>
+      <hr />
+      <button data-chats-boundary="dump · W201" aria-label="Dump" data-icon="dump"></button
+      ><button data-chats-boundary="projects · W301" aria-label="Projects" data-icon="proj"></button
+      ><button data-chats-boundary="inbox · W401" aria-label="Inbox" data-icon="today"></button
+      ><button data-chats-boundary="chats · W701" aria-label="Chats" data-icon="chats"></button
+      ><span class="spacer"></span
+      ><button data-chats-boundary="desk · W801" aria-label="Desk" data-icon="desk"></button>
+    </aside>
+    <header class="brief-tabs">
+      <div role="tablist" aria-label="Pane tabs">
+        <div role="tab" aria-selected="true" tabindex="0">
+          <span data-icon="chats" data-size="13"></span><span class="tab-label">new chat</span
+          ><button
+            data-chats-boundary="close pane · W003"
+            aria-label="Close pane"
+            class="close-tab"
+            data-icon="x"
+            data-size="11"
+          ></button>
+        </div>
+      </div>
+      <button
+        data-chats-boundary="split pane · W003"
+        aria-label="Split pane"
+        data-icon="v-board"
+        data-size="15"
+      ></button>
+    </header>
+    <div class="chats-shell">
+      <nav id="chats-sidebar" aria-label="Chats list"></nav>
+      <main id="chats-main">
+        <button id="chats-show" aria-label="Show list, Ctrl Shift B" data-icon="sidebar"></button>
+        <section id="new-panel">
+          <header class="new-column new-head">
+            <h1 id="new-title">new chat</h1>
+            <span id="new-meta">michu-pc · ready</span
+            ><button id="new-run-stop" aria-label="Stop this run" hidden data-icon="stop"></button
+            ><button id="new-more" aria-label="More chat actions" data-icon="more"></button>
+          </header>
+          <div id="new-greeting"></div>
+          <div id="new-log" role="log" aria-live="polite" hidden></div>
+          <div class="new-column new-dock">
+            <div id="new-picker" hidden></div>
+            <div id="chat-dock-wrap">
+              <div id="new-context"></div>
+              <section id="chat-composer" aria-label="New chat composer">
+                <button id="new-attached-brief" hidden>fix the redirect loop</button
+                ><textarea
+                  id="chat-reply"
+                  rows="1"
+                  aria-label="What should the agent do?"
+                  placeholder="do anything, or type $ @ /"
+                ></textarea>
+                <div class="composer-tools"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+        <iframe id="chat-frame" title="Selected chat" hidden></iframe>
+        <section id="saved-panel" hidden></section>
+        <section id="race-panel" tabindex="0" hidden></section>
+        <aside id="brief-context-panel" hidden></aside>
+        <div id="chats-toast" role="status" hidden></div>
+      </main>
+    </div>
+    <dialog id="chats-dialog" aria-label="Chat confirmation"></dialog>
+    <div id="chats-menu" role="menu" hidden></div>
+    <div id="chat-status" role="status" aria-live="polite" class="sr-only"></div>
+    <div class="chat-simulation">
+      <label
+        >simulate
+        <select id="chats-simulation">
+          <option value="online">pc online</option>
+          <option value="offline">pc offline</option>
+          <option value="trusted">folder trusted</option>
+          <option value="debrief">debrief arrives</option>
+          <option value="from-brief">from a brief</option>
+          <option value="race">race compare</option>
+        </select></label
+      >
+    </div>
+  </body>
+</html>
