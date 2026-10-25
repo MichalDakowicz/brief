@@ -97,3 +97,21 @@ document.addEventListener('chats:brief-beside', () => {
 listen(() => document.body.classList.toggle('pc-offline', state.offline));
 const initial = new URLSearchParams(location.search).get('chat');
 if (initial) openChat({ id: initial });
+
+if (new URLSearchParams(location.search).has('fromJob')) {
+  try {
+    const context = JSON.parse(sessionStorage.getItem('brief.prototype.job-context') || 'null');
+    if (context) {
+      const field = document.querySelector('#chat-reply');
+      field.value = context.summary?.includes('failed') ? 'the callback test fails after the redirect fix' : '';
+      field.dispatchEvent(new Event('input'));
+      const attachment = document.querySelector('#new-attached-brief');
+      attachment.hidden = false;
+      attachment.textContent =
+        '$' + context.name + ' output · ' + (context.summary || '1 failed') + ' · ' + (context.lines || 13) + ' lines';
+      attachment.title = context.log;
+    }
+  } catch {
+    /* Local job context is optional. */
+  }
+}

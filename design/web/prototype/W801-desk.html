@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W801 / W802 / W803 · desk, look and pairing</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="project.css" />
+    <link rel="stylesheet" href="brief-top.css" />
+    <link rel="stylesheet" href="chat-dialogs.css" />
+    <link rel="stylesheet" href="desk-layout.css" />
+    <link rel="stylesheet" href="desk-overlays.css" />
+    <link rel="stylesheet" href="desk-look.css" />
+    <script type="module" src="desk-app.js"></script>
+  </head>
+  <body>
+    <aside class="brief-rail" aria-label="Chat navigation">
+      <button data-chats-boundary="rail · W001" aria-label="Rail">
+        <svg class="brief-brand" width="22" height="22" viewBox="0 0 120 120" aria-hidden="true">
+          <path class="brand-sheet" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36" />
+          <path class="brand-corner" d="M84 12H108V36" />
+          <path d="M62 79H88" />
+        </svg></button
+      ><button class="active" data-chats-boundary="new chat · W702" aria-label="New chat" data-icon="newchat"></button
+      ><button data-chats-boundary="search · W1001" aria-label="Search" data-icon="search"></button>
+      <hr />
+      <button data-chats-boundary="dump · W201" aria-label="Dump" data-icon="dump"></button
+      ><button data-chats-boundary="projects · W301" aria-label="Projects" data-icon="proj"></button
+      ><button data-chats-boundary="inbox · W401" aria-label="Inbox" data-icon="today"></button
+      ><button data-chats-boundary="chats · W701" aria-label="Chats" data-icon="chats"></button
+      ><span class="spacer"></span
+      ><button data-chats-boundary="desk · W801" aria-label="Desk" data-icon="desk"></button>
+    </aside>
+    <header class="brief-tabs">
+      <div role="tablist" aria-label="Pane tabs">
+        <div role="tab" aria-selected="true" tabindex="0">
+          <span data-icon="chats" data-size="13"></span><span id="desk-tab-title">desk · michu-pc</span
+          ><button
+            data-chats-boundary="close pane · W003"
+            aria-label="Close pane"
+            class="close-tab"
+            data-icon="x"
+            data-size="11"
+          ></button>
+        </div>
+      </div>
+      <button
+        data-chats-boundary="split pane · W003"
+        aria-label="Split pane"
+        data-icon="v-board"
+        data-size="15"
+      ></button>
+    </header>
+    <main class="desk-workspace">
+      <div id="desk-scroll"><div id="desk-content"></div></div>
+      <iframe id="desk-chat" title="Chat beside screen" src="W601-chat-thread.html?embedded=1" hidden></iframe>
+      <section id="desk-detail" aria-label="Job output and receipts" hidden></section>
+      <section id="desk-look-pane" aria-label="Look at PC" hidden></section>
+      <section id="desk-pairing" aria-label="Pair with your PC" hidden></section>
+    </main>
+    <div id="desk-popover" role="menu" hidden></div>
+    <dialog id="desk-dialog" aria-label="Desk dialog"></dialog>
+    <div id="chat-status" role="status" aria-live="polite" class="sr-only"></div>
+    <div class="desk-simulation">
+      <label
+        >simulate
+        <select id="desk-simulation">
+          <option value="online">same wi-fi</option>
+          <option value="offline">pc offline</option>
+          <option value="away">over internet</option>
+          <option value="self">this computer</option>
+          <option value="unpaired">no PC</option>
+          <option value="expired">code expired</option>
+          <option value="allowed">control allowed</option>
+          <option value="passed">job passed</option>
+          <option value="failed">job failed</option>
+        </select></label
+      >
+    </div>
+  </body>
+</html>

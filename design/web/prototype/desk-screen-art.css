@@ -1,0 +1,124 @@
+.dsk8 {
+  position: absolute;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1b2333, #141922 60%, #1e1a2b);
+}
+.dsk8 .w {
+  position: absolute;
+  border-radius: 1.2%/2%;
+  background: #16181b;
+  border: 1px solid #2c3036;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.dsk8 .w .tb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 7%;
+  background: #1c1f23;
+  display: flex;
+  align-items: center;
+  gap: 1.2%;
+  padding-left: 2%;
+}
+.dsk8 .w .tb u {
+  width: 1.6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #3a3f46;
+}
+.dsk8 .w i {
+  position: absolute;
+  height: 1.6%;
+  border-radius: 2px;
+  background: #2e3238;
+}
+.dsk8 .w i.g {
+  background: #3f5f2a;
+}
+.dsk8 .w i.b {
+  background: #2a3f5f;
+}
+.dsk8 .w i.r {
+  background: #5f2a35;
+}
+.dsk8 .w.bw {
+  background: #121316;
+}
+.dsk8 .w.bw .pg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7%;
+  bottom: 0;
+  background: linear-gradient(180deg, #0e0f11, #151a16);
+}
+.dsk8 .w.bw .pg b {
+  position: absolute;
+  left: 10%;
+  top: 18%;
+  width: 40%;
+  height: 9%;
+  border-radius: 4px;
+  background: #2e3238;
+}
+.dsk8 .w.bw .pg em {
+  position: absolute;
+  left: 10%;
+  top: 34%;
+  width: 26%;
+  height: 14%;
+  border-radius: 999px;
+  background: #a3e635;
+  opacity: 0.75;
+}
+.dsk8 .w.tm {
+  background: #08090a;
+}
+.dsk8 .w.tm i {
+  background: #24301a;
+}
+.dsk8 .w.tm i.g {
+  background: #4d7a1c;
+}
+.dsk8 .tbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5.5%;
+  background: rgba(14, 15, 17, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1%;
+}
+.dsk8 .tbar u {
+  height: 54%;
+  aspect-ratio: 1;
+  border-radius: 22%;
+  background: #2e3238;
+}
+.dsk8 .tbar u.on {
+  background: #3f4650;
+  box-shadow: inset 0 -2px 0 #a3e635;
+}
+.dsk8 .cur {
+  position: absolute;
+  z-index: 3;
+}
+.dsk8.ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 3px #a3e635;
+  z-index: 4;
+  pointer-events: none;
+}
+.screen-art > .dsk8 {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}

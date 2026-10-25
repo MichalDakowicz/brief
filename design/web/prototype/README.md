@@ -592,3 +592,32 @@ queues with no direct Edit button or action borders. Final layout has no missing
 SVG references, horizontal overflow or console errors. Syntax/whitespace and
 300-line module limits checked; source boards unchanged.
 W701/W702 review correction: Brief mark now uses the separate sheet/corner/cursor paths and folded-corner transform from W001, in rail and greeting. Needs You rows have no resting fill. Answer uses inline flex with its keycap contained in the button. Chats shell clips the sliding list and app rail stays fixed above it. Browser verified neutral rows, inline keycap geometry, rail x=0 and collapsed main/sidebar edge x=68 with no residual list strip.
+
+## W801 / W802 / W803 — desk, look and pairing
+
+Combined at W801-desk.html. W802-look.html opens its screen state;
+W803-pairing.html opens its unpaired state. Source typography, command tiles,
+PC figures, job rows, desktop artwork, pairing boxes and control keycaps remain
+from these three boards. Wide layout keeps commands/jobs beside screen/builds;
+narrow layouts stack the aside. Small simulation selector exposes offline,
+internet, this-PC, unpaired/expired, control consent and job outcomes.
+
+Commands run local fixture jobs; Shift+Enter/click opens arguments with recent
+values. Output, deploy receipt, rerun, clear, stop and job menus operate locally.
+Ask Claude carries the selected job's output into W701's composer without sending.
+PC switch/rename, folder trust and forget confirmations use local state.
+
+Look includes watch/ask/control, keyboard palette, full-window hold-Escape exit,
+chat beside screen with Ctrl+Enter, local-page width previews, build QR artwork
+and phone rotation/navigation fixtures. Pairing accepts fixture K74-Q2X after
+normalizing pasted separators; wrong/expired states clear with Escape. Remote
+screens, consent, commands, installs and pairing are simulations; no actual PC
+access, downloads, clipboard reads or agent execution occur.
+
+Browser checked: arguments/Escape, passing/failing output, receipt, offline job
+queue/reconnect, watch/control/keys, full-window hold-Escape, chat split/close,
+local-page width, build/phone rotation, pairing wrong/expired/success and F2
+rename cancellation. Selected passed-job handoff now shows 42 passed, 1 skipped,
+5 lines without a failure draft. Final viewport has no missing icon references
+or horizontal overflow. Syntax, whitespace and 300-line limits checked; source
+boards unchanged.

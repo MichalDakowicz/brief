@@ -1,0 +1,64 @@
+.desk-look {
+  position: sticky;
+  top: 14px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 64px;
+}
+.screen-thumbnail {
+  position: relative;
+  width: 300px;
+  height: 188px;
+  border: 1px solid #24272c;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.screen-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.screen-fps {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 4px 8px;
+  background: #0e0f11d1;
+  border-radius: 999px;
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: #c8cbd0;
+}
+.screen-fps i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #a3e635;
+}
+.watch-hover {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-content: center;
+  align-items: center;
+  background: #05060780;
+  font-size: 14px;
+}
+.screen-thumbnail:hover .watch-hover,
+.screen-thumbnail:focus .watch-hover {
+  display: flex;
+  gap: 8px;
+}
+.desk-caption {
+  text-align: center;
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: #6e737b;
+}
