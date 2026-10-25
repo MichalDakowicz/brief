@@ -735,3 +735,51 @@ no-undefined/unused-variable lint, whitespace and all new module limits pass.
 
 Next source sequence: W1101–W1103 capture/outside/extension. Implementation task
 list remains deferred until the remaining capture and menu boards are complete.
+
+
+## W1101 — quick capture
+
+Review [W1101-capture.html](W1101-capture.html). W1101 alone covers quick dump
+over the supplied brief/inbox backgrounds. Source boards remain unchanged.
+The modal retains the source 640 px width, 76 px top, 22 px corners, source
+colors, glyphs, project marks, kind chips, attachment cards and keyboard hints.
+Opening/folding uses 140 ms; the file zone uses 120 ms. Existing full/reduced/
+system motion preference applies. Narrow layouts were visually checked at 420 px.
+
+Shift+N outside a field opens quick dump. Escape saves its draft and restores
+focus; plain N hands off to the existing dump prototype. Enter drops, Shift+Enter
+adds notes, and Tab reaches filing. Arrow keys move through project/kind choices;
+Ctrl/Shift supports project multi-pick. One brief/one each supports Alt+1/Alt+2.
+Explicit kinds replace the guessed label. The source six-second toast supports
+Undo and Ctrl+Z, with its timer paused while hovered or focused.
+
+Plain text and links pasted outside fields open capture; ordinary field paste
+stays ordinary. Image paste attaches locally. Link metadata uses the source
+auth0 fixture or the pasted hostname/path; no remote metadata request occurs.
+Picture removal and the existing crop dialog work, including focus return after
+crop. The source gradient picture is generated locally for the sample; the
+three-file simulation retains the source names/sizes as fixture metadata.
+
+Drafts, attachment Blobs and capture records use local IndexedDB. Offline drops
+remain waiting across reload; reconnect processes them in creation order with
+stable IDs. Nothing is sent to an account, provider or paired PC. File drag
+handlers expose the source zone, ghost, count and outlined project pins. Dropping
+onto a pin files directly without opening the dialog and preserves its draft.
+The simulated zone/pin release provides a browser-review path for these states.
+
+Escape closes the native modal before using the small simulation selector for
+online/offline, link, picture, three files or file-drag states. Source project
+and inbox backgrounds switch locally. Other shelf, brief and application
+interiors emit boundary events or use their existing prototypes; W1102 and
+W1103 remain outside this unit.
+
+Browser verification (2026-10-25): source geometry and icon references, keyboard
+filing, Escape/Shift+N draft restoration, drop/undo, real text/link clipboard,
+one-each grouping, picture crop/focus, simulated pin filing, two waiting drops
+persisting across reload and reconnect, normal/420 px appearance, overflow and
+console checks. Native OS file picker, physical file drag and touch were not
+exercised. JavaScript syntax, undefined/unused-variable lint, whitespace and
+all new module limits pass.
+
+Next source: W1102 outside capture, then W1103 extension and W1201/W1202 menus.
+Implementation task list remains deferred until all web boards are complete.

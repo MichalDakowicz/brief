@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W1101 · quick dump</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="quick-source-1.css" />
+    <link rel="stylesheet" href="quick-source-2.css" />
+    <link rel="stylesheet" href="capture-crop.css" />
+    <link rel="stylesheet" href="quick-layout.css" />
+    <script type="module" src="quick-app.js"></script>
+  </head>
+  <body>
+    <div id="quick-icons"></div>
+    <aside id="quick-rail" aria-label="Brief navigation"></aside>
+    <main id="quick-background" aria-label="Current page"></main>
+    <dialog id="quick" aria-label="Quick dump"></dialog>
+    <div id="quick-drag" hidden></div>
+    <div id="quick-crop-host"></div>
+    <input id="quick-picker" type="file" accept="image/*" multiple hidden />
+    <div id="quick-toast" role="status" aria-live="polite" hidden></div>
+    <div id="quick-status" class="quick-sr" role="status" aria-live="polite"></div>
+    <label class="quick-simulation">simulate
+      <select id="quick-scene" aria-label="Simulate capture state">
+        <option value="online">online</option>
+        <option value="offline">offline</option>
+        <option value="link">pasted link</option>
+        <option value="picture">pasted picture</option>
+        <option value="files">three files</option>
+        <option value="drag">files over page</option>
+      </select>
+    </label>
+  </body>
+</html>
