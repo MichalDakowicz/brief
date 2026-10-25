@@ -141,6 +141,10 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
+- Current web hotfix: repair invalid attachment object keys in the persisted outbox
+  so clipboard image uploads stop blocking web-to-mobile brief sync. Prototype
+  review remains in its separate `feat/web-prototypes` worktree.
+
 - Current integration: merge committed mobile and web branches at the user's
   request. Keep documented mobile/web acceptance gaps open; integration is not
   acceptance of a finished rewrite. Web coverage: `docs/web-implementation.md`.
