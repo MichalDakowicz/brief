@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W901–W905 · settings</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="settings-source-1.css" />
+    <link rel="stylesheet" href="settings-source-2.css" />
+    <link rel="stylesheet" href="settings-source-3.css" />
+    <link rel="stylesheet" href="settings-layout.css" />
+    <script type="module" src="settings-app.js"></script>
+  </head>
+  <body>
+    <div id="settings-icons"></div>
+    <aside id="settings-rail" aria-label="Brief navigation"></aside>
+    <header id="settings-tabs"><span id="settings-title">settings · account</span></header>
+    <button id="settings-crumb">settings › account</button>
+    <nav id="settings-sidebar" aria-label="Settings sections"></nav>
+    <div id="settings-results" role="region" aria-label="Setting results" hidden></div>
+    <main id="settings-scroll"><div id="settings-offline" hidden>michu-pc is offline · last known 20 m ago · changes wait for it</div><div id="settings-content"></div></main>
+    <aside id="settings-diff" aria-label="Rule diff" hidden></aside>
+    <dialog id="settings-dialog" aria-label="Settings dialog"></dialog>
+    <div id="settings-status" role="status" aria-live="polite" class="settings-sr"></div>
+    <div id="settings-toast" role="status" hidden></div>
+    <label class="settings-simulation">simulate
+      <select id="settings-simulation">
+        <option value="online">PC online</option>
+        <option value="offline">PC offline</option>
+        <option value="unpaired">no PC</option>
+        <option value="blocked">notifications blocked</option>
+        <option value="failed">check fails</option>
+        <option value="api">digest API works</option>
+        <option value="refused">digest API refused</option>
+        <option value="update">new version</option>
+      </select>
+    </label>
+  </body>
+</html>

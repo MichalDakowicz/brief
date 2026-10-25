@@ -622,3 +622,55 @@ rename cancellation. Selected passed-job handoff now shows 42 passed, 1 skipped,
 or horizontal overflow. Syntax, whitespace and 300-line limits checked; source
 boards unchanged.
 W801 review correction: restored source single-line 50 px amber capsule and filled 38 px Open action; project pills retain colored marks and 30 px height; CPU control has its icon and four slot bars; trust action is full-width, 44 px, with dashed outline. Browser checked shapes, icon references and figures toggle.
+
+## W901–W905 — settings together
+
+Combined at [W901-settings.html](W901-settings.html). W902 opens display, W903
+questions, W904 branches and commits, and W905 finishing. All five share one
+settings list and local browser preferences. Source page and control markup,
+Geist fonts, glyph paths, colors and geometry are retained. The list is 260 px;
+the page is 640 px. Below 900 px, the section crumb opens the folded list.
+
+Account, language, dump, display, notifications, keyboard, agents, questions,
+replies and debriefs, finishing, branches, recipes and rules, devices, night shift
+and usage are connected. Search finds individual settings, opens and highlights
+them; arrows and Enter select results. Ctrl-click opens a section in another tab.
+Ctrl+Enter search and Shift-click section actions emit beside boundary events.
+
+Question level switches source simple/balanced/open previews. Project question
+and branch dialogs keep their overrides separate from account preferences.
+Branch pieces have live expansion, a clash warning and a keyboard picker;
+commit styles rewrite the source examples. Kind order supports pointer drag,
+click-to-first and Alt+Up/Down, with local order memory. The keyboard field
+filters its source key list. Switches, segments, chip choices, time fields and
+inline editors use keyboard focus and local state. Full/short debrief and
+passing/failing finishing fixtures remain source previews.
+
+Agent token mint/revoke, session sign-out, password entry, provider link, sample
+exports, API-key checks and rule application are browser simulations. No account,
+provider, paired PC, filesystem rule or git setting is changed. Password and API
+key input values are not saved. Exports contain a small prototype fixture, not
+account data. Setup commands and tokens are inert source text; nothing executes.
+Rule Enter opens the source file-by-file diff beside the page; Ctrl+Enter applies
+only a local fixture row. The list folds away for the split, matching the source.
+
+The digest has PC/API choices, provider choices, masked key works/refused states,
+replacement/testing and the exact source payload preview. Notification banners
+are local artwork; the prototype never requests browser notification permission.
+Small simulation choices expose blocked pings, an offline/unpaired PC, failed
+checks, refused API keys and an available web update. Source rows without a drawn
+picker or destination emit boundary events (including additional recipe kinds,
+keys, model/PC actions and beside navigation). Complete chat and inbox interiors
+remain with their reviewed prototypes.
+
+Browser verification (2026-10-25): source geometry and glyph references; simple
+question preview and reload persistence; project override isolation/save; branch
+clash and plain commit preview; setting search and row highlight; key filtering;
+kind Alt+Up/Down ordering; token mint; rule diff and Ctrl+Enter local apply; digest
+works/refused and payload dialog; blocked notifications; no horizontal document
+overflow or console errors in the review viewport. Narrow folding and native
+pointer drag remain source/code checks, not physical-device verification.
+JavaScript syntax, whitespace, module limits and unchanged source boards checked.
+
+Next source sequence: W1001–W1003 search. No implementation task list yet;
+search, outside capture, extension and menu boards still await prototypes.
