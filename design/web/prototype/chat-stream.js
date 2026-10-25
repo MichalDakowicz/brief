@@ -18,7 +18,9 @@ export function initChatStream(dialogs) {
     atBottom = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 40;
   };
   function userMessage(text, first = false) {
-    return `<article class="user-turn"><div class="me">${first ? `<button class="attached-brief" data-attached-brief>${icon('k-glitch', 14)}fix the redirect loop</button>` : ''}<span>${html(text).replace(/\n/g, '<br>')}</span></div><div class="message-actions user-actions"><button data-message-copy>${icon('copyi', 14)}copy</button>${first ? `<button data-edit-from>${icon('pencil', 14)}edit from here</button><button data-message-more aria-label="More message actions">${icon('more', 14)}</button>` : ''}</div></article>`;
+    const attachments = typeof text === 'object' ? text.attachments : [];
+    text = typeof text === 'object' ? text.text : text;
+    return `<article class="user-turn"><div class="me">${first ? `<button class="attached-brief" data-attached-brief>${icon('k-glitch', 14)}fix the redirect loop</button>` : ''}${attachments.length ? `<div class="sent-attachments">${attachments.map((file) => (file.url ? `<img src="${file.url}" alt="${html(file.name)}">` : `<span>${html(file.name)}</span>`)).join('')}</div>` : ''}<span>${html(text).replace(/\n/g, '<br>')}</span></div><div class="message-actions user-actions"><button data-message-copy>${icon('copyi', 14)}copy</button>${first ? `<button data-edit-from>${icon('pencil', 14)}edit from here</button><button data-message-more aria-label="More message actions">${icon('more', 14)}</button>` : ''}</div></article>`;
   }
   function render() {
     const keepFocus = document.activeElement.closest('[data-step]')?.dataset.step;

@@ -523,3 +523,32 @@ Browser checked: steps/file handoff, quote, approval note and focus preservation
 question multiselect/note/send, tuck/reopen, paging, wave-off, two-Escape stop,
 edit choice/confirmation and checkpoint restore. No console errors observed.
 Source board unchanged; syntax, whitespace and module line limits checked.
+
+## W602 — composer integrated into W601
+
+W601 now includes W602's composer; W602's URL opens that combined page.
+Enter queues during a run and sends when idle. Ctrl+Enter steers immediately;
+queued rows support steer, edit, drop and a small menu. Up in an empty field
+edits the last queued item. Completing a turn releases the next queued message.
+The run-state selector includes turn finished for this local simulation.
+
+Dollar, at and slash open keyboard pickers. Briefs retain source state colors;
+Tab switches the other-project fixture. File results include the source session
+preview; other files offer a paired-PC boundary action rather than invented code.
+Token explanations and hex swatches appear under the field. Access, model,
+favourites and effort controls operate locally; the agent stays locked to Claude.
+Text drafts and row choices persist locally for this fixture chat.
+
+File selection, paste and drop accept up to ten attachments. Pictures sit above
+message text, including after queue/steer. Voice is explicitly simulated: Ctrl+M
+shows the waveform, stopping inserts the source draft, Escape discards it, and
+neither action sends. No microphone recording, uploads, command execution or
+paired-PC changes occur.
+
+Browser checked: queue, Up edit, immediate steer, completion release with pasted
+image, image-before-text geometry, dollar selection and other-project Tab,
+file preview and insertion, slash insertion, access arrows/Enter, model search,
+effort Escape, draft reload, voice stop/discard, and Ctrl+Enter from composer
+while approval stays pending. No missing SVG references, horizontal overflow or
+console errors in the reviewed viewport. Native OS drag was not exercised.
+Syntax, whitespace and 300-line limits pass; source boards remain unchanged.

@@ -1,0 +1,238 @@
+#composer-popover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 12px);
+  z-index: 20;
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: calc(100vh - 230px);
+  overflow: auto;
+  box-shadow: 0 -12px 32px #0007;
+}
+#composer-popover header,
+#composer-popover footer {
+  color: #9b9fa6;
+  font:
+    11px/1.8 'Geist Mono',
+    monospace;
+  padding: 6px 10px 4px;
+}
+#composer-popover footer {
+  border-top: 1px solid #2c3036;
+  margin-top: 4px;
+  color: #6e737b;
+}
+.composer-picker {
+  width: 440px;
+  border: 1px solid #33373e;
+  border-radius: 18px;
+  padding: 6px;
+  background: #1c1f23;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.composer-picker header button {
+  font: inherit;
+  color: #c8cbd0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.composer-picker [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 11px;
+  font-size: 14px;
+}
+.composer-picker [role='option'][aria-selected='true'] {
+  background: #2e3238;
+}
+.composer-picker [role='option'] > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.composer-picker em {
+  margin-left: auto;
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+  white-space: nowrap;
+}
+.composer-picker em.lime {
+  color: #a3e635;
+}
+.composer-picker em.amber {
+  color: #fbbf24;
+}
+.file-picker {
+  width: 700px;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  column-gap: 8px;
+}
+.file-picker footer {
+  grid-column: 1/-1;
+}
+.file-preview {
+  background: #121316;
+  border: 1px solid #24272c;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.file-preview pre {
+  font:
+    11.5px/1.6 'Geist Mono',
+    monospace;
+  color: #c8cbd0;
+  padding: 10px 12px;
+  margin: 0;
+  overflow: auto;
+}
+.preview-empty,
+.picker-empty {
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+  padding: 12px;
+}
+.preview-empty button {
+  color: #a3e635;
+  margin-top: 14px;
+  display: block;
+}
+.composer-options {
+  width: 300px;
+  border: 1px solid #2c3036;
+  border-radius: 16px;
+  padding: 6px;
+  background: #16181b;
+}
+.composer-options [role='option'] {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  text-align: left;
+}
+.composer-options [role='option'][aria-selected='true'] {
+  background: #2e3238;
+}
+.composer-options [role='option'] b {
+  font-size: 14px;
+  font-weight: 500;
+}
+.composer-options [role='option'] em {
+  display: block;
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+  margin-top: 2px;
+}
+.composer-options kbd {
+  margin-left: auto;
+  font:
+    10px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+.model-options {
+  width: 400px;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  padding: 0;
+}
+.model-options nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  border-right: 1px solid #24272c;
+}
+.model-options nav button {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font:
+    13px 'Geist Mono',
+    monospace;
+  position: relative;
+}
+.model-options nav button.selected {
+  background: #23262b;
+  box-shadow: inset 2px 0 #a3e635;
+}
+.model-options nav button:disabled {
+  opacity: 0.4;
+}
+.model-options nav button:disabled svg {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+.model-options > section {
+  min-width: 0;
+  padding: 8px;
+}
+#composer-model-search {
+  width: 100%;
+  height: 36px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #24272c;
+  color: #f1f2f3;
+  padding: 0 8px;
+  font:
+    13.5px Geist,
+    sans-serif;
+  outline: none;
+}
+.model-row {
+  display: grid;
+  grid-template-columns: 1fr auto 22px;
+  align-items: center;
+  gap: 8px;
+}
+.model-row > button:last-child {
+  color: #6e737b;
+}
+.model-row > button[aria-pressed='true'] {
+  color: #a3e635;
+}
+.older-models {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px;
+  font-size: 13.5px;
+}
+.older-models em {
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+.model-options footer {
+  grid-column: 1/-1;
+}
+@media (max-width: 800px) {
+  .file-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .file-preview {
+    max-height: 140px;
+  }
+}

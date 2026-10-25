@@ -2,6 +2,7 @@ import { chat, icon, update, subscribe, boundary, announce } from './chat-state.
 import { initChatDialogs } from './chat-dialogs.js';
 import { initChatStream } from './chat-stream.js';
 import { initChatWaiting } from './chat-waiting.js';
+import { initComposer } from './composer-core.js';
 const symbols = document.createElement('div');
 symbols.hidden = true;
 symbols.innerHTML = await (await fetch('chat-icons.svg')).text();
@@ -17,6 +18,7 @@ try {
 const dialogs = initChatDialogs();
 initChatStream(dialogs);
 const waiting = initChatWaiting(dialogs);
+initComposer(waiting);
 const reply = document.querySelector('#chat-reply'),
   stopButton = document.querySelector('#chat-stop');
 let armedAt = 0,
@@ -42,10 +44,9 @@ document.querySelector('#chat-scenario').onchange = (event) => {
   disarm();
   update({
     mode: event.target.value,
-    run: event.target.value === 'checkpoint' ? 'done' : 'running',
+    run: ['checkpoint', 'done'].includes(event.target.value) ? 'done' : 'running',
     showReply: true,
     records: [],
-    extraMessages: [],
   });
 };
 document
@@ -57,30 +58,7 @@ function render() {
   stopButton.disabled = chat.run !== 'running';
   reply.placeholder = chat.run === 'stopped' ? 'carry on from here…' : 'reply to claude…';
 }
-function syncDraft() {
-  chat.draft = reply.value;
-  document.querySelector('#chat-send').disabled = !reply.value.trim();
-}
-reply.oninput = syncDraft;
-function send() {
-  const text = reply.value.trim();
-  if (!text) return;
-  reply.value = '';
-  syncDraft();
-  update({
-    extraMessages: [...chat.extraMessages, text],
-    ...(waiting.isWaiting() ? {} : { run: 'running', mode: 'run' }),
-  });
-  reply.focus();
-  boundary('reply to claude · prototype', { text });
-}
-reply.onkeydown = (event) => {
-  if (event.key === 'Enter' && !event.shiftKey && !event.ctrlKey && !event.metaKey) {
-    event.preventDefault();
-    send();
-  }
-};
-document.querySelector('#chat-send').onclick = send;
+
 document.addEventListener('keydown', (event) => {
   if (
     document.querySelector('dialog[open]') ||
@@ -110,4 +88,3 @@ new ResizeObserver(
 ).observe(dockWrap);
 subscribe(render);
 update();
-syncDraft();
