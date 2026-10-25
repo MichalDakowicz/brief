@@ -674,3 +674,64 @@ JavaScript syntax, whitespace, module limits and unchanged source boards checked
 
 Next source sequence: W1001–W1003 search. No implementation task list yet;
 search, outside capture, extension and menu boards still await prototypes.
+
+## W1001–W1003 — search, filters and asking together
+
+Review [W1001-search.html](W1001-search.html) for the combined search page.
+[W1002-filters.html](W1002-filters.html) opens the source glitch/idea + week
+preset; [W1003-more-search.html](W1003-more-search.html) opens the source answer.
+All three use the same source fixtures, filter state, URL and local recents/order.
+Source boards remain unchanged. The search column is 720 px, field 48 px with
+14 px corners, and filter chips 32 px. Source row glyphs, project marks, matched
+line rules, settled dimming, folded selection corners, menus and answer geometry
+are retained. A 90 ms ring tracks keyboard focus; filter entry uses 180 ms and
+popovers 120 ms. Motion respects the existing W001 review preference and reduced
+motion. Narrow views keep the same field and rows with scrolling chips/key hints.
+
+Search covers the supplied source titles, lines, chats, debriefs and attachment
+excerpts. Presets include redirect/redir, callback, sol, sesion guard, redirct,
+callback url and the source web-redirect question. Generic words, quoted phrases
+and excluded words search the known fixture corpus. The boards show partial
+result snapshots: drawn preset totals are retained rather than inventing unseen
+rows. No account data, actual document indexing or OCR service is queried.
+
+Project, kind, state, changed/made time, date bounds and content type controls
+narrow together. Popover counts use the query and other filters. Arrows, Space,
+Enter, Escape, chip Backspace and removal buttons work. Typed in:, kind:, is:,
+changed:, made:, before:, after: and from: become the same chips; suggestions
+accept Tab, and empty-field Backspace returns a filter to editable text. Typed
+filter text keeps the source lime mono styling with a plain-text editable field.
+The syntax help, typo correction/literal override and close-match underline are
+included. URL filters restore on reload; result order persists locally.
+
+Recent searches preserve scope and support individual forgetting/clear all.
+Result keys navigate, expand/fold supplied matching lines, pick/range-pick and
+open here/beside. The source three-line callback example expands fully. Additional
+matches whose text is not drawn emit a boundary event. Selection offers copy,
+local state/move/drop, confirmation and six-second undo. Captures and kept answers
+are local fixture records. Complete agent handoff, brief editing, attachment
+opening and additional project interiors stay at their own board boundaries.
+
+Ctrl+Enter opens the source brief excerpt beside search; its compact three-chip
+header, pane tabs, follow/swap/close and short key footer match the split drawing.
+Enter opens the excerpt here; browser Back restores the query and result scroll.
+Other results open their supplied source excerpts, without fabricated interiors.
+
+Rather ask?/Alt+Enter switches to a local reading/streaming answer fixture. Escape
+stops it. Numbered citations open the supplied source excerpts; focus/hover lights
+the associated numbers. Copy, keep as a brief and follow-up handoff operate locally.
+The PC-offline simulation waits until reconnect or the simulated key alternative;
+its timer cannot complete the answer while it waits. No AI/provider call, API key,
+agent command, installation or remote PC access occurs.
+
+Browser verification (2026-10-25): entry points, source appearance, kind multi-pick,
+Tab typed-filter completion and colors, chip removal, matching-line arrows,
+range selection, confirm/drop/undo, document/picture/PDF filters, typo/literal
+empty state, reading/answer, offline wait, split pane and browser Back. Layouts
+were visually checked at the normal review width and in 800/420 px browser
+iframes. Geometry/icon references and browser logs checked at normal width;
+physical touch and native document drag were not exercised. JavaScript syntax,
+no-undefined/unused-variable lint, whitespace and all new module limits pass.
+
+Next source sequence: W1101–W1103 capture/outside/extension. Implementation task
+list remains deferred until the remaining capture and menu boards are complete.
