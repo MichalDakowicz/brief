@@ -154,7 +154,10 @@ confirm that fixes and features actually work, not just that lint, typecheck and
   implemented. R03 is complete; confirmation layout/state, consequence copy and
   explicit chat-composer discard are implemented. Native checks pass;
   user approved 2026-10-25 with automatic Keep highlight removed. Evidence: `docs_dev/mobile-r03-acceptance/verification.md`.
-  R11 is next; finish and verify it before later board acceptance.
+  R11 is current; appearance approved 2026-10-25. Full/short/reduced entry,
+  auth-return hold, native states, hardware-key skip and live offline startup pass.
+  Live notification/auth handoff remains open. Evidence:
+  `docs_dev/mobile-r11-acceptance/verification.md`. Finish R11 before R12.
   R01–R03 lifecycle and the user's repeated/blank crash-popup fix landed in PR #10.
   R11 external entry/launch timing continuation and fresh standalone APK evidence
   are recorded in `docs_dev/mobile-entry-routing/verification.md`; preceding

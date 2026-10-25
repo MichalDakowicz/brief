@@ -17,6 +17,7 @@ class BriefSystemModule : Module() {
 
   override fun definition() = ModuleDefinition {
     Name("BriefSystem")
+    Function("setLaunchInputActive") { active: Boolean -> BriefLaunchInput.active = active }
     View(BriefCaptureView::class) {
       Events("onEdit", "onSelection")
       Prop("document") { view: BriefCaptureView, document: Map<String, Any?> -> view.setDocument(document) }
