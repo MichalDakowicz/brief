@@ -4,8 +4,11 @@ Review [W001-rail.html](W001-rail.html), based on
 [W001-rail.dc.html](../W001-rail.dc.html) and
 [the prototype prompt](../../PROTOTYPE-PROMPT.md).
 
-W001 rail, W002 palette, W003 panes, and W004 overlays are ready for review. Continue one template at a time. Source templates remain unchanged. No implementation task list
-is due until all web prototypes are complete.
+All active web component boards now have prototypes. W1201/W1202 complete the
+sequence; W1102 outside-capture UI is scrapped by user decision. Source UI stays
+unchanged, including the earlier requested retirement comment in W1103.
+Production work is listed in [IMPLEMENTATION-TASKS.md](../IMPLEMENTATION-TASKS.md);
+prototype completion is not production implementation or acceptance.
 
 ## Scope
 
@@ -829,3 +832,60 @@ authentication and browser-wide shortcuts remain local prototype boundaries.
 
 Next source sequence: W1201/W1202 menus. Implementation task list remains
 deferred until those remaining web boards are complete.
+
+
+## W1201/W1202 — shared menus and placement together
+
+Review [W1201-menus.html](W1201-menus.html) for the combined prototype.
+[W1202-menus-in-place.html](W1202-menus-in-place.html) opens the message fixture.
+The small review selector switches among all 21 source target menus and seven
+in-place contexts: tab, pin, line, message, picked rows, keyboard filing and an
+editable field. One menu is shown at a time; source boards remain unchanged.
+
+Source menu HTML, target heads, action order, glyphs, shortcut badges, disabled
+reasons and destructive separators are retained. Exact source CSS uses a 16 px
+radius, 6 px inset, 36 px rows, 10 px row corners and 100 ms opening without a
+slide. Inline source menu widths remain content widths, with source padding and
+border added. Source backgrounds are excerpts, not replacement chat/project
+implementations. The target keeps its 2 px lime ring while the menu is open.
+
+Right-click, ellipsis, Shift+F10 and the menu key open the shared component.
+Keyboard opening sits 6 px below its target. Arrows/Home/End, first-letter jump,
+Enter, one-layer Escape and focus return work. Roots flip left/up at an edge;
+side pages overlap their source row by 6 px and flip left when necessary.
+Oversized menus scroll inside with their head sticky. Disabled rows remain
+focusable, expose their amber reason and do not activate. Editable fields keep
+the browser's context menu. The supplied typo field is a real textarea, not an
+imitated spelling menu.
+
+State and edit-from-here side pages reuse their source drawings. Kind, filing,
+project/shelf and worktree choices use existing fixture names and the same
+component. Choices record a local action receipt with undo; they do not mutate
+production records. Source Ctrl/Shift/X picked-row controls preserve folded
+corners; right-clicking an unpicked row releases the previous group. Source
+multi-pick remains a local demonstration, not a production selection store.
+
+Text/code/command clipboard actions use supplied fixture content; unavailable
+logs, picture payloads, prompts and external doc destinations emit boundary
+events. Inline thought/line/rename edits demonstrate local focus/commit/cancel.
+Rose actions use the existing W004 confirmation with keep focused, then create
+a local receipt and six-second undo. The complete brief/line/doc/picture/agent/
+worktree/tab/command operations emit named boundary events for their own
+surfaces. No installation, command, real file operation, Git merge, remote PC
+access or production record mutation occurs. Motion uses the existing W001
+preference and reduced-motion setting.
+
+Browser verification (2026-10-25): all 21 menu variants/headings within viewport,
+source glyph references and geometry, state and message side pages, left flip,
+one-layer Escape/focus return, destructive keep focus/confirm/Ctrl+Z, picked
+source shapes, Shift+F10 and first-letter filing focus, disabled Enter ignored,
+real field right-click without a Brief menu, and filing choices. A 420×420 px
+iframe verified upward placement, internal scrolling and sticky title through
+End-key focus. Normal-width console/overflow checks, JavaScript syntax, lint,
+whitespace and under-300-line modules pass. Physical touch, OS spelling contents
+and real host/file/worktree integrations were not exercised.
+
+All active web boards now have prototypes. W1102 is retired, not pending.
+[Web implementation tasks](../IMPLEMENTATION-TASKS.md) follow the mobile
+checklist structure, link every active source/prototype and preserve the
+reviewed corrections and production/integration boundaries. Tasks stay unchecked.

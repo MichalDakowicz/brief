@@ -1,0 +1,107 @@
+[
+  {
+    "id": 0,
+    "name": "a brief in a project, lately, the board, search",
+    "pages": 2
+  },
+  {
+    "id": 1,
+    "name": "in to brief not filed yet",
+    "pages": 1
+  },
+  {
+    "id": 2,
+    "name": "waiting on you a question or an approval",
+    "pages": 1
+  },
+  {
+    "id": 3,
+    "name": "a search result a line that matched",
+    "pages": 1
+  },
+  {
+    "id": 4,
+    "name": "a project a tile on the shelf",
+    "pages": 1
+  },
+  {
+    "id": 5,
+    "name": "a folder a tile with projects in it",
+    "pages": 1
+  },
+  {
+    "id": 6,
+    "name": "a chat in the chats list",
+    "pages": 1
+  },
+  {
+    "id": 7,
+    "name": "a tab in a pane's strip",
+    "pages": 1
+  },
+  {
+    "id": 8,
+    "name": "a rail slot dump, projects, inbox, chats, desk",
+    "pages": 1
+  },
+  {
+    "id": 9,
+    "name": "a pinned project in the wide rail",
+    "pages": 1
+  },
+  {
+    "id": 10,
+    "name": "the thought the brief's first line",
+    "pages": 1
+  },
+  {
+    "id": 11,
+    "name": "your line one of yours, under the thought",
+    "pages": 1
+  },
+  {
+    "id": 12,
+    "name": "a doc or a link in the aside",
+    "pages": 1
+  },
+  {
+    "id": 13,
+    "name": "a picture a cover",
+    "pages": 1
+  },
+  {
+    "id": 14,
+    "name": "your message a turn you wrote",
+    "pages": 2
+  },
+  {
+    "id": 15,
+    "name": "the agent's message a turn it wrote",
+    "pages": 1
+  },
+  {
+    "id": 16,
+    "name": "a code block a diff or a file",
+    "pages": 1
+  },
+  {
+    "id": 17,
+    "name": "a step a command it ran",
+    "pages": 1
+  },
+  {
+    "id": 18,
+    "name": "a command tile on the desk",
+    "pages": 1
+  },
+  {
+    "id": 19,
+    "name": "a job in jobs",
+    "pages": 1
+  },
+  {
+    "id": 20,
+    "name": "three picked with x, ctrl or shift click",
+    "pages": 1
+  }
+]
