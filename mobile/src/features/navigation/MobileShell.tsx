@@ -22,7 +22,6 @@ import { QuickCaptureSheet } from '../capture/QuickCaptureSheet';
 import { useShares } from '../capture/IncomingShares';
 import { ShareSheet } from '../capture/ShareSheet';
 import { CrashSheet } from '../capture/CrashSheet';
-import { DisplayPreferences } from '../../ui/DisplayPreferences';
 import { useNotifications } from '../settings/useNotifications';
 
 export function MobileShell() {
@@ -32,6 +31,8 @@ export function MobileShell() {
   const shares = useShares();
   const initialized = useRef(false); const root = nav.root;
   const preferences = store.data.user_settings[0]?.preferences;
+  const setDisplayPreferences = ui.setDisplayPreferences;
+  useEffect(() => { setDisplayPreferences(preferences ?? {}); }, [preferences, setDisplayPreferences]);
   const toast = ui.toast; const retry = store.retry;
   useEffect(() => {
     if (!store.ready || store.syncing || initialized.current) return;
@@ -53,11 +54,11 @@ export function MobileShell() {
     else nav.go({ screen: 'new-chat' });
   };
   const route = nav.route;
-  return <DisplayPreferences density={preferences?.density} textSize={preferences?.textSize}><View style={{ flex: 1, backgroundColor: colors.ground }}>
+  return <View style={{ flex: 1, backgroundColor: colors.ground }}>
     {route.screen === 'dump' && <DumpScreen raw={raw} onRawChange={value => { setRaw(value); void AsyncStorage.setItem(`brief:${store.userId}:nav`, JSON.stringify({ raw: value, sort })); }} />}{route.screen === 'projects' && <ProjectsScreen create={create} onCreateDone={() => setCreate(false)} />}{route.screen === 'project' && <ProjectScreen key={route.id} id={route.id} />}{route.screen === 'inbox' && <InboxScreen sort={sort} />}{route.screen === 'brief' && <BriefScreen key={route.id} id={route.id} openAnswer={route.answer} />}{route.screen === 'chats' && <ChatsScreen />}{route.screen === 'new-chat' && <NewChatScreen briefIds={route.briefIds} />}{route.screen === 'chat' && <ChatScreen key={route.id} id={route.id} />}{route.screen === 'desk' && <DeskScreen key={route.pair ? 'pair' : 'desk'} initialPair={route.pair} />}{route.screen === 'settings' && <SettingsScreen section={route.section} />}{route.screen === 'search' && <SearchScreen projectId={route.projectId} />}
     <NavIslands raw={raw} sort={sort} action={action} />
     {outside.quick && <QuickCaptureSheet onClose={outside.closeQuick} />}
     {!!shares.queue.length && <ShareSheet key={shares.queue[0]!.id} />}
-    {!shares.queue.length && !outside.quick && <CrashSheet />}
-  </View></DisplayPreferences>;
+    {!shares.queue.length && !outside.quick && <CrashSheet enabled={route.screen === 'dump' && store.ready} />}
+  </View>;
 }

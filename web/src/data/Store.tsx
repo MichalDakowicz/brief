@@ -5,6 +5,8 @@ import { getRecord, putRecord, updateRecord } from './persistence';
 import type { StoreValue } from './storeTypes';
 import { queueChanges, removeBatch } from './queue';
 import { fetchSnapshot } from './fetchSnapshot';
+import { attachmentPath, syncAttachments } from './attachments';
+import { createSyncRetry } from './syncRetry';
 const Context = createContext<StoreValue | null>(null);
 export function Store({ userId, preview, children }: { userId: string; preview: boolean; children: ReactNode }) {
   const [base, setBase] = useState<Snapshot>(emptySnapshot),
@@ -19,7 +21,8 @@ export function Store({ userId, preview, children }: { userId: string; preview: 
     busy = useRef(false),
     revision = useRef(0),
     again = useRef(false),
-    flushRef = useRef<() => Promise<void>>(async () => {});
+    retryState = useRef(createSyncRetry()),
+    flushRef = useRef<(force?: boolean) => Promise<void>>(async () => {});
   const key = 'brief-web:' + userId,
     lock = useRef<Promise<void>>(Promise.resolve());
   const persist = (update: Mutation[] | ((old: Mutation[]) => Mutation[])) => {
@@ -57,7 +60,7 @@ export function Store({ userId, preview, children }: { userId: string; preview: 
     }
   };
   const flush = async () => {
-    if (!alive.current) return;
+    if (!alive.current || !retryState.current.ready(Date.now())) return;
     if (busy.current) {
       again.current = true;
       return;
@@ -80,18 +83,25 @@ export function Store({ userId, preview, children }: { userId: string; preview: 
       while (pending.current.length && alive.current) {
         const first = pending.current[0];
         if (first.held && first.releaseAt! > Date.now()) break;
-        const batch = pending.current.filter((m) => m.batch === first.batch);
+        let batch = pending.current.filter((m) => m.batch === first.batch);
         if (!preview) {
-          for (const m of batch)
-            if (m.table === 'attachments' && m.verb === 'upsert') {
-              const blob = await getRecord<Blob>(key + ':file:' + m.row.id);
-              if (blob) {
-                const r = await supabase.storage
-                  .from('brief-files')
-                  .upload(String(m.row.storage_path), blob, { upsert: true, contentType: String(m.row.mime_type) });
-                if (r.error) throw new Error(r.error.message);
-              }
-            }
+          batch = await syncAttachments(batch, {
+            readBlob: (id) => getRecord<Blob>(key + ':file:' + id),
+            savePath: (_id, oldPath, path) =>
+              persist((old) =>
+                old.map((m) =>
+                  m.table === 'attachments' && m.row.storage_path === oldPath
+                    ? { ...m, row: { ...m.row, storage_path: path } }
+                    : m,
+                ),
+              ),
+            upload: async (path, blob, mime) => {
+              const result = await supabase.storage
+                .from('brief-files')
+                .upload(path, blob, { upsert: true, contentType: mime });
+              if (result.error) throw result.error;
+            },
+          });
           await tokenRetry(() =>
             supabase.rpc('apply_changes', {
               p_changes: batch.map(({ table, verb, row, key }) => ({ table, verb, row, key })),
@@ -102,7 +112,17 @@ export function Store({ userId, preview, children }: { userId: string; preview: 
         await persist((old) => old.filter((m) => m.batch !== first.batch));
       }
       if (!preview && pending.current.length === 0) await refresh();
+      retryState.current.reset();
     } catch (err) {
+      retryState.current.fail(Date.now());
+      if (!preview && navigator.onLine) {
+        // Incoming changes remain visible beneath the durable local outbox.
+        try {
+          await refresh();
+        } catch {
+          /* Keep the original sync error. */
+        }
+      }
       if (alive.current) setError(err instanceof Error ? err.message : String(err));
     } finally {
       busy.current = false;
@@ -115,10 +135,14 @@ export function Store({ userId, preview, children }: { userId: string; preview: 
       }
     }
   };
-  flushRef.current = () =>
-    navigator.locks.request(key + ':sync', { ifAvailable: true }, (acquired) =>
-      acquired ? flush() : Promise.resolve(),
-    );
+  useEffect(() => {
+    flushRef.current = (force = false) => {
+      if (force) retryState.current.reset();
+      return navigator.locks.request(key + ':sync', { ifAvailable: true }, (acquired) =>
+        acquired ? flush() : Promise.resolve(),
+      );
+    };
+  });
   const transact = async (changes: Change[]) => {
     const batch = crypto.randomUUID();
     await lock.current.catch(() => {});
@@ -138,7 +162,7 @@ export function Store({ userId, preview, children }: { userId: string; preview: 
   const upload = async (file: File, parent: { brief_id?: string; chat_id?: string }) => {
     if (file.size > 50 * 1024 * 1024) throw new Error('files can be up to 50 MB');
     const id = crypto.randomUUID(),
-      path = userId + '/' + id + '/' + file.name;
+      path = attachmentPath(userId, id, file.name);
     await putRecord(key + ':file:' + id, file);
     await transact([
       {
@@ -242,7 +266,7 @@ export function Store({ userId, preview, children }: { userId: string; preview: 
         transact,
         defer,
         refresh,
-        retry: () => flushRef.current(),
+        retry: () => flushRef.current(true),
         upload,
         mutate: (table, verb, row, key) => transact([{ table, verb, row, key }]),
       }}

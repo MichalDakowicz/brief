@@ -141,18 +141,22 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
-- Current prototype unit: W001 rail, W002 palette, W003 panes, W004 overlays, W101 login, W201–W203 capture/filing/lately, W301 shelf, W302/W303 project/board, W304 folder options, and W401–W403 inbox/filing/answering, and W501/W502 brief top/thread, W601/W602 chat thread/composer, W701/W702 chats/new chat, and W801–W803 desk/look/pairing, and W901–W905 settings, and W1001–W1003 search/filters/answers, and W1101 quick capture/W1103 browser extension (W1102 UI scrapped), and W1201/W1202 menus in `design/web/prototype/` on
-  `feat/web-prototypes`. W201–W203 were built together at the user’s request. Continue review following
-  `design/PROTOTYPE-PROMPT.md`. All active web boards have prototypes; production work is
-  recorded in `design/web/IMPLEMENTATION-TASKS.md`. Prototype completion is not production acceptance.
-
+- Web prototypes: all 36 active component boards are complete in
+  `design/web/prototype/`, including W1201/W1202 shared menus. W1102's outside-capture
+  UI is scrapped by user decision. Production work and review corrections are
+  recorded in `design/web/IMPLEMENTATION-TASKS.md`; prototype completion is not
+  production acceptance. Follow `design/PROTOTYPE-PROMPT.md` for later review.
+- Current web hotfix: repair invalid attachment object keys in the persisted outbox
+  so clipboard image uploads stop blocking web-to-mobile brief sync.
 
 - Current integration: merge committed mobile and web branches at the user's
   request. Keep documented mobile/web acceptance gaps open; integration is not
   acceptance of a finished rewrite. Web coverage: `docs/web-implementation.md`.
-- Current subtask: fix Android capture Return/caret placement, note-panel flashing,
-  first-character resizing and held deletion through the title. Fresh standalone
-  APK evidence is recorded in `docs_dev/mobile-capture-fixes/verification.md`.
+- Current subtask: continue `design/mobile/IMPLEMENTATION-TASKS.md` from R01–R03,
+  including the user's requested repeated/blank crash-popup fix. Fresh standalone
+  APK and remaining acceptance are recorded in
+  `docs_dev/mobile-foundation-lifecycle/verification.md`. Earlier capture fixes
+  remain recorded in `docs_dev/mobile-capture-fixes/verification.md`.
   Previous R01/R02/R03 verification remains in
   `docs_dev/mobile-audit-followup/verification.md`. Preserve the remaining audit
   boundaries; the full mobile rewrite is not accepted.

@@ -4,6 +4,7 @@ type BriefSystem = {
   pinWidget: () => Promise<boolean>;
   addQuickTile: () => Promise<boolean>;
   readCrash: () => Promise<string | null>;
+  getCrashContext: () => Promise<{ buildId: string; version: string; installedAt: number }>;
   clearCrash: () => Promise<void>;
 };
 export const briefSystem = requireOptionalNativeModule<BriefSystem>('BriefSystem');

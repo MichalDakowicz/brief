@@ -5,6 +5,8 @@ import * as Crypto from 'expo-crypto';
 import { colors } from '../../design/tokens';
 import { Text } from '../../ui/Text';
 import { Button } from '../../ui/Button';
+import { crashContext } from './crashStore';
+import { parseCrash } from './crashReport';
 
 export class CrashBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -13,9 +15,11 @@ export class CrashBoundary extends Component<{ children: ReactNode }, { failed: 
     void (async () => {
       const stack = `${error.name}: ${error.message}\n${error.stack ?? ''}\n${info.componentStack ?? ''}`.slice(0, 30000);
       const signature = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, stack);
-      const previous = await AsyncStorage.getItem('brief:crash'); const old = previous ? JSON.parse(previous) : null;
-      await AsyncStorage.setItem('brief:crash', JSON.stringify({ signature, stack, count: old?.signature === signature ? old.count + 1 : 1, filedCount: old?.signature === signature ? old.filedCount ?? 0 : 0, at: Date.now() }));
-    })();
+      const context = await crashContext().catch(() => undefined);
+      const old = parseCrash(await AsyncStorage.getItem('brief:crash'));
+      const same = old?.signature === signature && old.buildId === context?.buildId;
+      await AsyncStorage.setItem('brief:crash', JSON.stringify({ signature, stack, count: same ? old.count + 1 : 1, filedCount: same ? old.filedCount ?? 0 : 0, at: Date.now(), buildId: context?.buildId, version: context?.version, development: __DEV__ }));
+    })().catch(() => {});
   }
   render() {
     if (!this.state.failed) return this.props.children;
