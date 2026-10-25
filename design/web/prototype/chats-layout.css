@@ -1,0 +1,232 @@
+@import './chats-rows.css';
+.chats-shell {
+  position: fixed;
+  inset: 40px 0 0 68px;
+  display: flex;
+  overflow: hidden;
+}
+#chats-sidebar {
+  width: 288px;
+  flex: none;
+  padding: 14px 10px 10px 12px;
+  border-right: 1px solid #1c1f23;
+  background: #0e0f11;
+  overflow: auto;
+  transition: margin-left 200ms;
+}
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 2px 0 4px;
+}
+.sidebar-head b {
+  font-size: 16px;
+  font-weight: 600;
+}
+.sidebar-head > span {
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+.sidebar-head button {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+}
+.sidebar-head button:first-of-type {
+  margin-left: auto;
+}
+.sidebar-head button:hover {
+  background: #1c1f23;
+}
+#chats-new {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 14px;
+  width: 100%;
+  margin: 4px 0 2px;
+}
+#chats-new kbd {
+  margin-left: auto;
+}
+.sidebar-scopes {
+  display: flex;
+  gap: 4px;
+  padding: 2px 0 6px;
+}
+.sidebar-scopes button {
+  height: 28px;
+  padding: 0 7px 0 9px;
+  border-radius: 999px;
+  background: #16181b;
+  border: 1px solid #2c3036;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #c8cbd0;
+}
+.sidebar-section {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 8px 6px 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin: 0 0 3px;
+  color: #c8cbd0;
+}
+.sidebar-section > span {
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: #6e737b;
+}
+#chats-stop-all {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  color: #fb7185;
+  align-items: center;
+  font:
+    12px Geist,
+    sans-serif;
+}
+.sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  border: 1px solid #a3e6358c;
+  border-radius: 10px;
+  background: #16181b;
+  padding: 0 8px 0 10px;
+  margin: 4px 0 6px;
+}
+.sidebar-search input {
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: #f1f2f3;
+  font-size: 13.5px;
+}
+.sidebar-search-count,
+.sidebar-offline {
+  font:
+    11px/1.6 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+  padding: 5px 6px;
+}
+.sidebar-offline {
+  color: #fbbf24;
+}
+#chats-show {
+  display: none;
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #2c3036;
+  border-radius: 10px;
+  background: #16181b;
+  z-index: 8;
+  place-items: center;
+}
+.list-hidden #chats-sidebar {
+  margin-left: -288px;
+}
+.list-hidden #chats-show {
+  display: grid;
+}
+#chats-main {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+#chat-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#saved-panel {
+  width: 720px;
+  max-width: calc(100% - 40px);
+  margin: 20px auto;
+}
+#saved-panel h1 {
+  font-size: 16px;
+}
+#saved-panel p {
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+#saved-panel .saved-status {
+  margin-top: 60px;
+}
+.amber,
+.row-copy em.amber {
+  color: #fbbf24;
+}
+.lime,
+.row-copy em.lime {
+  color: #a3e635;
+}
+mark {
+  background: transparent;
+  color: #a3e635;
+}
+.pc-offline [data-icon='desk'] {
+  border: 1px dashed #9b9fa6;
+  border-radius: 15px;
+}
+body[data-motion='reduced'] #chats-sidebar {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not([data-motion='full']) #chats-sidebar {
+    transition: none;
+  }
+}
+@media (max-width: 800px) {
+  #chats-sidebar {
+    width: 248px;
+  }
+  .list-hidden #chats-sidebar {
+    margin-left: -248px;
+  }
+}
+
+.brief-rail {
+  z-index: 10;
+  background: #0e0f11;
+}
+.brief-brand path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9px;
+  stroke-linecap: butt;
+}
+.brief-brand .brand-sheet {
+  stroke-linejoin: round;
+}
+.brief-brand .brand-corner {
+  transform-origin: 108px 12px;
+  transform: translate(-56px, 50px) rotate(45deg);
+}

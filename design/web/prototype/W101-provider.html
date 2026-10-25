@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Provider window · prototype</title>
+    <style>
+      body {
+        background: #0e0f11;
+        color: #f1f2f3;
+        font: 15px system-ui;
+        margin: 32px;
+      }
+      p {
+        color: #9b9fa6;
+        line-height: 1.5;
+      }
+      aside {
+        display: flex;
+        gap: 12px;
+        margin-top: 40px;
+      }
+      button {
+        background: #1c1f23;
+        border: 1px solid #33373e;
+        color: #f1f2f3;
+        border-radius: 999px;
+        padding: 10px 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="provider"></h1>
+    <p>pick an account · allow brief</p>
+    <p>Prototype window. Use simulated result controls; no credentials needed.</p>
+    <aside aria-label="Simulated provider result">
+      <button data-result="success">simulate success</button
+      ><button data-result="failure">simulate failure</button>
+    </aside>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const provider = params.get('provider') === 'github' ? 'github' : 'google';
+      document.querySelector('#provider').textContent = provider + "'s own page";
+      document.querySelectorAll('[data-result]').forEach((button) =>
+        button.addEventListener('click', () => {
+          if (params.has('redirect')) {
+            const target = new URL('W101-login.html', location.href);
+            target.searchParams.set('returned', button.dataset.result);
+            target.searchParams.set('provider', provider);
+            location.assign(target.href);
+          } else {
+            window.opener?.postMessage({ prototypeAuth: button.dataset.result }, location.origin);
+            window.close();
+          }
+        }),
+      );
+    </script>
+  </body>
+</html>

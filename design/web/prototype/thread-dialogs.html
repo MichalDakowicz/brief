@@ -1,0 +1,43 @@
+<dialog id="answer-sheet" aria-labelledby="answer-title" aria-describedby="answer-question">
+  <header>
+    <div class="answer-heading">
+      <h2 id="answer-title"></h2>
+      <div id="answer-pager" hidden>
+        <button data-previous aria-label="Previous question">‹</button><span aria-live="polite"></span
+        ><button data-next aria-label="Next question">›</button>
+      </div>
+    </div>
+    <span id="answer-meta"></span>
+    <p id="answer-question"></p>
+  </header>
+  <div id="answer-options" role="group" aria-label="Pick any answers"></div>
+  <label class="answer-note"
+    ><span>note</span
+    ><textarea aria-label="Note for agent" placeholder="a note for claude, if you want" rows="1"></textarea>
+  </label>
+  <p id="answer-keys"></p>
+  <footer>
+    <button data-wave-answer>wave off</button><button data-send-answer disabled>pick or write</button>
+  </footer>
+</dialog>
+<dialog id="answer-wave-confirm" aria-labelledby="answer-wave-title">
+  <h2 id="answer-wave-title">wave this question off?</h2>
+  <p></p>
+  <footer>
+    <button data-keep-answer>keep waiting <kbd>esc</kbd></button
+    ><button data-confirm-wave>wave it off <kbd>enter</kbd></button>
+  </footer>
+</dialog>
+<dialog id="line-confirm" aria-labelledby="line-confirm-title" aria-describedby="line-confirm-quote">
+  <h2 id="line-confirm-title">remove this line?</h2>
+  <p id="line-confirm-quote" class="line-quote"></p>
+  <p>it leaves the thread; undo stays until you leave the brief.</p>
+  <div class="dialog-actions">
+    <button data-keep-line>keep it <kbd>esc</kbd></button
+    ><button data-remove-line>remove it <kbd>enter</kbd></button>
+  </div>
+</dialog>
+<div id="line-menu" class="brief-popover" role="menu" aria-label="Line actions" hidden>
+  <button role="menuitem" data-line-action="copy">copy <kbd>ctrl c</kbd></button
+  ><button role="menuitem" data-line-action="remove">remove <kbd>del</kbd></button>
+</div>

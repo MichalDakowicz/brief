@@ -1,0 +1,39 @@
+body[data-motion='full'] #chat-steps {
+  animation: chat-steps-open 160ms ease-out;
+}
+body[data-motion='full'] .run-state:not(.amber) > svg {
+  animation: chat-spin 1.1s linear infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not([data-motion='reduced']) #chat-steps {
+    animation: chat-steps-open 160ms ease-out;
+  }
+  body:not([data-motion='reduced']) .run-state:not(.amber) > svg {
+    animation: chat-spin 1.1s linear infinite;
+  }
+}
+body[data-motion='reduced'] .message-actions,
+body[data-motion='reduced'] .code-actions {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not([data-motion='full']) .message-actions,
+  body:not([data-motion='full']) .code-actions {
+    transition: none;
+  }
+}
+@keyframes chat-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes chat-steps-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

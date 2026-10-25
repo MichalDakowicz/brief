@@ -1,0 +1,161 @@
+@import './desk-review.css';
+.desk-button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #1c1f23;
+  border: 1px solid #33373e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+.icon-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #1c1f23;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.desk-button:hover,
+.icon-button:hover {
+  background: #2e3238;
+}
+.desk-button.primary {
+  background: #a3e635;
+  color: #0e0f11;
+}
+.desk-note {
+  font:
+    12px/1.55 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+  margin: 0;
+}
+.rose {
+  color: #fb7185 !important;
+}
+.lime {
+  color: #a3e635 !important;
+}
+.amber {
+  color: #fbbf24;
+}
+.narrow-screen {
+  display: none;
+}
+.pc-rename {
+  height: 44px;
+  min-width: 260px;
+  border-radius: 10px;
+  border: 1.5px solid #a3e63599;
+  background: #16181b;
+  padding: 0 12px;
+  font-size: 24px;
+  color: #f1f2f3;
+}
+.desk-offline [aria-label='Desk'] {
+  border: 1px dashed #9b9fa6;
+}
+.brief-brand path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9px;
+  stroke-linecap: butt;
+}
+.brief-brand .brand-sheet {
+  stroke-linejoin: round;
+}
+.brief-brand .brand-corner {
+  transform-origin: 108px 12px;
+  transform: translate(-56px, 50px) rotate(45deg);
+}
+.desk-simulation {
+  position: fixed;
+  bottom: 10px;
+  left: 9px;
+  z-index: 40;
+  color: #6e737b;
+  font:
+    10px 'Geist Mono',
+    monospace;
+}
+.desk-simulation select {
+  max-width: 110px;
+  background: #16181b;
+  color: #9b9fa6;
+  border: 1px solid #2c3036;
+  border-radius: 6px;
+  font: inherit;
+}
+.desk-split #desk-scroll {
+  flex: 0 0 54.5%;
+  padding-inline: 20px;
+}
+.desk-split .desk-grid {
+  display: block;
+}
+.desk-split .desk-look {
+  display: none;
+}
+.desk-split .narrow-screen {
+  display: inline-flex;
+}
+@media (max-width: 1179px) {
+  .desk-grid {
+    display: flex;
+    flex-direction: column;
+    max-width: 640px;
+    gap: 24px;
+  }
+  .desk-look {
+    position: static;
+    width: 100%;
+    padding: 0;
+  }
+  .narrow-screen {
+    display: inline-flex;
+  }
+}
+@media (max-width: 900px) {
+  .desk-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .desk-split #desk-scroll {
+    flex-basis: 50%;
+  }
+  .desk-job {
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .desk-job time {
+    display: none;
+  }
+  .desk-split .desk-job {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+  .desk-split .job-buttons {
+    grid-column: 2;
+  }
+  .pc-card {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+  .narrow-screen {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 8px;
+  }
+}
+
+#desk-chat {
+  flex: 0 0 54.5%;
+  height: 100%;
+  border: 0;
+  min-width: 0;
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W302 · web · a project</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"
+    />
+    <link rel="stylesheet" href="project.css" />
+    <link rel="stylesheet" href="project-source.css" />
+    <link rel="stylesheet" href="project-rows.css" />
+    <link rel="stylesheet" href="project-figures.css" />
+    <link rel="stylesheet" href="project-field.css" />
+    <link rel="stylesheet" href="project-board.css" />
+    <script type="module" src="project-app.js"></script>
+  </head>
+  <body>
+    <header class="project-tabs">
+      <div id="project-tabs" role="tablist" aria-label="Pane tabs">
+        <button role="tab" aria-selected="true">brief</button>
+      </div>
+    </header>
+    <div class="project-workspace">
+      <main class="project-scroll">
+        <div id="board-head" hidden>
+          <span class="board-project-art" id="board-project-art"></span><b>brief</b
+          ><button id="board-view-picker" aria-haspopup="menu"></button>
+          <div class="board-axis" role="group" aria-label="Board lanes">
+            <button data-board-axis="states" aria-pressed="true">states</button
+            ><button data-board-axis="kinds" aria-pressed="false">kinds</button>
+          </div>
+          <div class="board-head-actions">
+            <button id="board-figures" aria-label="Figures"></button
+            ><button id="board-copy" aria-label="Copy a prompt"></button
+            ><button id="board-more" aria-label="Project options"></button>
+          </div>
+        </div>
+        <div id="project-board" aria-label="Project board" hidden></div>
+        <div class="project-column">
+          <div class="hd">
+            <span class="pic" id="project-art"></span
+            ><span class="nmw"
+              ><span class="nm2">brief</span
+              ><span class="rp"><b>MichalDakowicz/brief</b> · ~/dev/brief</span></span
+            ><span class="acts"
+              ><button
+                id="toggle-figures"
+                class="ib"
+                aria-label="Figures"
+                aria-pressed="true"
+              ></button
+              ><button id="copy-project" class="ib" aria-label="Copy a prompt"></button
+              ><button id="more-project" class="ib" aria-label="Project options"></button
+            ></span>
+          </div>
+          <button class="live" id="project-live" aria-label="Open active agent">
+            <span id="live-icon" class="spin"></span><span class="who">claude</span
+            ><span class="stp">editing src/routes/auth.ts</span
+            ><span class="pg"><i class="on"></i><i></i></span>
+          </button>
+          <button class="pf" id="capture-prompt">
+            <span class="pr">›</span><span>drop into brief…</span
+            ><span class="dr" id="prompt-drop-icon"></span>
+          </button>
+          <section id="project-capture" aria-label="Capture into brief" hidden>
+            <div
+              id="editor"
+              contenteditable="true"
+              role="textbox"
+              aria-multiline="true"
+              aria-label="Capture into brief"
+              data-placeholder="what just hit you?"
+            ></div>
+            <div class="capture-hint">
+              <span><kbd>enter</kbd> drops · <kbd>shift enter</kbd> a note</span
+              ><button id="project-drop-button" disabled>drop</button>
+            </div>
+            <span class="kind-label">kind it</span>
+            <div id="project-kinds" role="group" aria-label="Kind it"></div>
+          </section>
+          <div class="ctl">
+            <button class="vw" id="project-view" aria-haspopup="menu"></button
+            ><span class="fl"></span
+            ><button class="fb2" id="project-filter" aria-label="Filters"></button>
+          </div>
+          <div id="project-list" class="stk"></div>
+          <button id="project-finished" class="fin">
+            <span id="finished-icon"></span
+            ><span class="fl2"
+              ><span>finished</span
+              ><span class="ms" id="finished-counts">done 12 · parked 2 · archive 5</span></span
+            ><span class="fo">›</span>
+          </button>
+        </div>
+      </main>
+      <aside id="project-figures" aria-label="Project figures"></aside>
+      <div id="project-selection" role="toolbar" aria-label="Picked briefs" hidden>
+        <button data-bulk="clear" aria-label="Let go">×</button><span></span><i class="spacer"></i
+        ><button data-bulk="agent" aria-label="Send picked to agent"></button
+        ><button data-bulk="state" aria-label="Set picked state"></button
+        ><button data-bulk="copy" aria-label="Copy picked"></button
+        ><button data-bulk="drop" aria-label="Drop picked"></button>
+      </div>
+    </div>
+    <div id="project-menu" class="project-menu" role="menu" aria-label="Brief actions" hidden></div>
+    <div id="project-format" role="toolbar" aria-label="Text format" hidden>
+      <button data-format="bold" aria-label="Bold"><b>B</b></button
+      ><button data-format="italic" aria-label="Italic"><i>I</i></button
+      ><button data-format="copy">copy</button>
+    </div>
+    <dialog id="project-drop" aria-labelledby="project-drop-title">
+      <h2 id="project-drop-title">drop this brief?</h2>
+      <p id="project-drop-copy"></p>
+      <footer>
+        <button id="project-keep">keep <kbd>esc</kbd></button
+        ><button id="project-confirm-drop" class="danger">drop <kbd>enter</kbd></button>
+      </footer>
+    </dialog>
+    <div id="project-toast" role="status" hidden>
+      <span></span><button id="project-undo">undo <kbd>ctrl z</kbd></button>
+    </div>
+    <div id="project-status" role="status" aria-live="polite" class="sr-only"></div>
+  </body>
+</html>

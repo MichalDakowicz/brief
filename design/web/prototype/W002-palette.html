@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>W002 · web · the palette</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="W002-palette.css">
+  <script src="W002-palette.js" defer></script>
+</head>
+<body>
+  <button class="launcher" aria-label="search · ctrl k" title="search · ctrl k">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><use href="#i-search"></use></svg>
+  </button>
+  <dialog aria-label="Jump to anything">
+    <div class="field">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-search"></use></svg>
+      <input id="query" role="combobox" aria-label="Jump to anything" aria-autocomplete="list" aria-controls="results" aria-expanded="true" placeholder="jump to anything" autocomplete="off" spellcheck="false" autofocus>
+      <button class="close key" aria-label="Close palette">esc</button>
+    </div>
+    <div id="results" role="listbox" aria-label="Matches"></div>
+    <footer>
+      <span class="move"><kbd>↑</kbd><kbd>↓</kbd> move</span>
+      <span><kbd>enter</kbd> <span id="enter-label">open</span></span>
+      <span><kbd>ctrl enter</kbd> <span id="beside-label">open beside</span></span>
+      <span class="escape"><kbd>esc</kbd> close</span>
+    </footer>
+    <div id="result-count" class="sr-only" role="status" aria-live="polite"></div>
+  </dialog>
+  <div id="outcome" class="sr-only" role="status" aria-live="polite"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+    <symbol id="i-k-glitch" viewBox="0 0 24 24"><path d="M3 12h4.5l2-5 4 10 2-5H21"></path></symbol>
+    <symbol id="i-k-idea" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"></path><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"></path></symbol>
+    <symbol id="i-k-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"></path></symbol>
+    <symbol id="i-chats" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></symbol>
+    <symbol id="i-v-board" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"></rect><path d="M9.3 4v16M14.7 4v16"></path></symbol>
+    <symbol id="i-aa" viewBox="0 0 24 24"><path d="M3.5 18L8 6l4.5 12M5.2 13.5h5.6"></path><path d="M20.5 18v-5.2a2.8 2.8 0 0 0-5.3-1.2M20.5 15.2c-1-.6-2-.8-3-.8-1.6 0-2.7.8-2.7 2s1 1.8 2.3 1.8c1.6 0 3.4-1 3.4-3"></path></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><path d="M5 8l4 4-4 4M11 17h8"></path></symbol>
+  </svg>
+</body>
+</html>

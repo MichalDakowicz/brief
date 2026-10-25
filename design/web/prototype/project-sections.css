@@ -1,0 +1,80 @@
+.stk {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sh {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f1f2f3;
+}
+.sh .c {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  font-weight: 400;
+  color: #9b9fa6;
+}
+.sh .fo {
+  margin-left: auto;
+}
+.sh.amb {
+  color: #fbbf24;
+}
+.sh.dimh {
+  color: #9b9fa6;
+}
+.sec2 {
+  display: flex;
+  flex-direction: column;
+}
+.fin {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 0 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #9b9fa6;
+}
+.fin .fl2 {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fin .ms {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #6e737b;
+  white-space: nowrap;
+}
+.fin .fo {
+  margin-left: auto;
+}
+.sh.tgw3 {
+  border-radius: 12px;
+  background: rgba(163, 230, 53, 0.08);
+  box-shadow: inset 0 0 0 1.5px rgba(163, 230, 53, 0.6);
+  padding: 0 10px;
+  margin: 0 -10px;
+}
+@keyframes tick {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  10%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}

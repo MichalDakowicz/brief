@@ -1,0 +1,53 @@
+.sl {
+  font:
+    400 12px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 16px 0 4px;
+}
+.sl .r {
+  margin-left: auto;
+  color: #c8cbd0;
+}
+.ln2 {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  padding: 7px 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ln2 .tm {
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: #6e737b;
+  padding-top: 3px;
+}
+.al {
+  width: 100%;
+  height: 46px;
+  border-radius: 999px;
+  background: #16181b;
+  border: 1px solid #2c3036;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 5px 0 16px;
+  font-size: 15px;
+  color: #6e737b;
+  margin-top: 4px;
+}
+.al > span {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #1c1f23;
+}

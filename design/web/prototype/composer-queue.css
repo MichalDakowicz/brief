@@ -1,0 +1,77 @@
+#composer-queue {
+  margin: 0 12px -18px;
+  padding: 4px 10px 14px;
+  border: 1px solid #2c3036;
+  border-radius: 16px 16px 0 0;
+  background: #1c1f23;
+  z-index: 0;
+  position: relative;
+  max-height: 132px;
+  overflow: auto;
+}
+.queued-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  font-size: 14px;
+  color: #f1f2f3;
+}
+.queued-line > span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.queued-line > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.queued-line button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 8px;
+  border: 0;
+  color: #c8cbd0;
+  opacity: 1;
+  background: #1c1f23;
+  gap: 5px;
+}
+.queued-line:hover button,
+.queued-line:focus-within button {
+  opacity: 1;
+}
+.queued-line button:first-child {
+  padding: 0 9px;
+  font-size: 12.5px;
+}
+.queued-line > svg {
+  color: #9b9fa6;
+}
+.queued-line:hover,
+.queued-line:focus-within {
+  background: #23262b;
+  border-radius: 9px;
+}
+.queued-line kbd {
+  height: 19px;
+  border: 1px solid #33373e;
+  border-radius: 6px;
+  background: #1c1f23;
+  color: #c8cbd0;
+  padding: 0 6px;
+  font:
+    11px/17px 'Geist Mono',
+    monospace;
+}
+.queued-line:not(:hover):not(:focus-within) kbd {
+  display: none;
+}
+.queued-line button:hover {
+  background: #2e3238;
+  color: #f1f2f3;
+}

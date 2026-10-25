@@ -1,0 +1,10 @@
+import { initField } from './capture-field.js';
+import { initFileIt } from './capture-fileit.js';
+import { initLately } from './capture-lately.js';
+const symbols = document.createElement('div');
+symbols.hidden = true;
+symbols.innerHTML = await (await fetch('capture-icons.svg')).text();
+document.body.append(symbols);
+initField();
+initFileIt();
+initLately();

@@ -141,9 +141,13 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
+- Web prototypes: all 36 active component boards are complete in
+  `design/web/prototype/`, including W1201/W1202 shared menus. W1102's outside-capture
+  UI is scrapped by user decision. Production work and review corrections are
+  recorded in `design/web/IMPLEMENTATION-TASKS.md`; prototype completion is not
+  production acceptance. Follow `design/PROTOTYPE-PROMPT.md` for later review.
 - Current web hotfix: repair invalid attachment object keys in the persisted outbox
-  so clipboard image uploads stop blocking web-to-mobile brief sync. Prototype
-  review remains in its separate `feat/web-prototypes` worktree.
+  so clipboard image uploads stop blocking web-to-mobile brief sync.
 
 - Current integration: merge committed mobile and web branches at the user's
   request. Keep documented mobile/web acceptance gaps open; integration is not

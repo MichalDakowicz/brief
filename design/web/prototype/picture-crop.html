@@ -1,0 +1,50 @@
+<dialog id="crop" aria-labelledby="crop-title">
+  <header>
+    <h2 id="crop-title">crop the picture</h2>
+    <span id="picture-meta"></span>
+  </header>
+  <div class="crop-stage">
+    <div id="image-wrap">
+      <img id="crop-image" alt="Picture to crop" />
+      <div
+        id="crop-frame"
+        role="slider"
+        tabindex="0"
+        aria-label="Crop frame"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="80"
+      >
+        <span data-corner="nw"></span><span data-corner="ne"></span><span data-corner="sw"></span
+        ><span data-corner="se"></span>
+      </div>
+    </div>
+  </div>
+  <div class="crop-ratios">
+    <button data-ratio="0" aria-pressed="true">free</button
+    ><button data-ratio="1" aria-pressed="false">square</button
+    ><button data-ratio="1.3333333333333333" aria-pressed="false">4:3</button
+    ><button data-ratio="1.5" aria-pressed="false">3:2</button
+    ><button data-ratio="1.7777777777777777" aria-pressed="false">16:9</button
+    ><button id="rotate-picture" aria-label="rotate picture">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <use href="#i-rotate"></use>
+      </svg>
+    </button>
+  </div>
+  <div class="dialog-actions">
+    <button id="crop-skip">skip <kbd>esc</kbd></button
+    ><button id="crop-use" class="primary">use it <kbd>enter</kbd></button>
+  </div>
+  <p class="crop-help">drag the corners or the frame · arrows nudge it · shift keeps the shape</p>
+</dialog>

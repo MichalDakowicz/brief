@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W1201 + W1202 · menus</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="menus-source-1.css" />
+    <link rel="stylesheet" href="menus-source-2.css" />
+    <link rel="stylesheet" href="menus-source-3.css" />
+    <link rel="stylesheet" href="menus-source-4.css" />
+    <link rel="stylesheet" href="W004-dialogs.css" />
+    <link rel="stylesheet" href="menus-layout.css" />
+    <script type="module" src="menus-app.js"></script>
+  </head>
+  <body>
+    <div id="menus-icons"></div>
+    <main id="menus-stage"></main>
+    <div id="menus-root" hidden></div>
+    <div id="menus-sub" hidden></div>
+    <div id="menus-status" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="menus-toast" hidden></div>
+    <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-copy">
+      <h2 id="confirm-title">drop this brief?</h2>
+      <p id="confirm-copy"></p>
+      <div class="confirm-actions">
+        <button id="keep" class="pill" autofocus>keep<kbd>esc</kbd></button>
+        <button id="drop" class="pill danger">drop<kbd>enter</kbd></button>
+      </div>
+    </dialog>
+    <label class="menus-review">review <select id="menus-scene" aria-label="Review menu target"></select></label>
+  </body>
+</html>

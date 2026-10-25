@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>W101 · web · sign in</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0e0f11;
+        color: #f1f2f3;
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"
+    />
+    <link rel="stylesheet" href="W101-login.css" />
+    <link rel="stylesheet" href="W101-motion.css" />
+    <script type="module" src="W101-login.js"></script>
+  </head>
+  <body>
+    <main id="login" class="column">
+      <div id="lockup" class="lockup" aria-label="brief">
+        <svg
+          class="mk v4"
+          width="44"
+          height="44"
+          viewBox="0 0 120 120"
+          role="img"
+          aria-label="brief mark, tucked prompt"
+        >
+          <path
+            class="whole"
+            pathLength="100"
+            d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V12H84"
+          ></path>
+          <path
+            class="sheet"
+            pathLength="100"
+            d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"
+          ></path>
+          <g class="cx">
+            <g class="cy"><path class="ca" d="M84 12H108V36"></path></g>
+          </g>
+          <path class="cursor" pathLength="100" d="M62 79H88"></path></svg
+        ><span class="word" aria-label="brief" role="img"
+          ><span class="np-caret"></span><span class="np-l" style="animation-delay: 3.45s">b</span
+          ><span class="np-l" style="animation-delay: 3.5s">r</span
+          ><span class="np-l" style="animation-delay: 3.73s">i</span
+          ><span class="np-l" style="animation-delay: 3.78s">e</span
+          ><span class="np-l" style="animation-delay: 3.89s">f</span><span class="caret"></span
+        ></span>
+      </div>
+      <section id="options" class="panel">
+        <p class="tagline">catch it, brief it, ship it.</p>
+        <button class="option google" data-provider="google">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="#i-gg"></use>
+          </svg>
+          <span class="provider-label">google</span><span class="last-used" hidden>last used</span>
+        </button>
+        <button class="option github" data-provider="github">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="#i-gh"></use>
+          </svg>
+          <span class="provider-label">github</span><span class="last-used">last used</span>
+        </button>
+        <button id="email" class="option email">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="#i-mail"></use></svg
+          >email
+        <span class="last-used" hidden>last used</span></button>
+        <button id="phone" class="option phone">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="#i-qr"></use></svg
+          >sign in with your phone
+        <span class="last-used" hidden>last used</span></button>
+        <p id="provider-hint" class="hint" role="status" hidden></p>
+        <p id="legal" class="legal">
+          continuing means you accept the <button data-boundary="terms">terms</button> and
+          <button data-boundary="privacy">privacy</button>
+        </p>
+      </section>
+      <section id="email-panel" class="panel detail" hidden>
+        <button class="back" aria-label="back to the options">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="#i-back"></use>
+          </svg>
+        </button>
+        <div class="tabs" role="tablist" aria-label="Email mode">
+          <button role="tab" aria-selected="true" data-mode="sign in">sign in</button
+          ><button role="tab" aria-selected="false" data-mode="create">create</button>
+        </div>
+        <form id="email-form" novalidate>
+          <input
+            id="address"
+            class="field"
+            type="email"
+            aria-label="email address"
+            placeholder="email"
+            autocomplete="off"
+          />
+          <div class="password field">
+            <input
+              id="password"
+              type="password"
+              aria-label="password"
+              placeholder="password"
+              autocomplete="off"
+            /><button
+              id="show-password"
+              type="button"
+              aria-label="show password"
+              aria-pressed="false"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <use href="#i-eye"></use>
+              </svg>
+            </button>
+          </div>
+          <div id="email-error" class="error" role="alert" hidden>
+            that password doesn't match ·
+            <button type="button" data-boundary="forgot password">forgot?</button>
+          </div>
+          <button id="forgot" type="button" class="forgot" data-boundary="forgot password">
+            forgot?
+          </button>
+          <button id="submit" class="submit" type="submit">
+            <span>sign in</span><kbd>enter</kbd>
+          </button>
+        </form>
+      </section>
+      <section id="phone-panel" class="panel detail" hidden>
+        <button class="back" aria-label="back to the options">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="#i-back"></use>
+          </svg>
+        </button>
+        <h1>sign in with your phone</h1>
+        <div id="code-area">
+          <div class="qr" role="img" aria-label="Prototype sign-in code, match K7 · 4Q">
+            <svg
+              width="156"
+              height="156"
+              viewBox="0 0 156 156"
+              aria-label="a sign-in code for your phone"
+            >
+              <rect
+                x="0.0"
+                y="0.0"
+                width="43.68"
+                height="43.68"
+                rx="9.984000000000002"
+                fill="#0E0F11"
+              />
+              <rect
+                x="6.24"
+                y="6.24"
+                width="31.200000000000003"
+                height="31.200000000000003"
+                rx="6.864000000000001"
+                fill="#F1F2F3"
+              />
+              <rect
+                x="12.48"
+                y="12.48"
+                width="18.72"
+                height="18.72"
+                rx="4.367999999999999"
+                fill="#0E0F11"
+              />
+              <rect
+                x="112.32000000000001"
+                y="0.0"
+                width="43.68"
+                height="43.68"
+                rx="9.984000000000002"
+                fill="#0E0F11"
+              />
+              <rect
+                x="118.56"
+                y="6.24"
+                width="31.200000000000003"
+                height="31.200000000000003"
+                rx="6.864000000000001"
+                fill="#F1F2F3"
+              />
+              <rect
+                x="124.80000000000001"
+                y="12.48"
+                width="18.72"
+                height="18.72"
+                rx="4.367999999999999"
+                fill="#0E0F11"
+              />
+              <rect
+                x="0.0"
+                y="112.32000000000001"
+                width="43.68"
+                height="43.68"
+                rx="9.984000000000002"
+                fill="#0E0F11"
+              />
+              <rect
+                x="6.24"
+                y="118.56"
+                width="31.200000000000003"
+                height="31.200000000000003"
+                rx="6.864000000000001"
+                fill="#F1F2F3"
+              />
+              <rect
+                x="12.48"
+                y="124.80000000000001"
+                width="18.72"
+                height="18.72"
+                rx="4.367999999999999"
+                fill="#0E0F11"
+              />
+              <rect x="50.3" y="0.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="0.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="0.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="81.5" y="0.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="0.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="0.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="6.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="6.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="6.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="6.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="81.5" y="6.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="6.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="12.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="12.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="81.5" y="12.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="12.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="12.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="12.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="19.1" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="75.3" y="19.1" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="19.1" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="19.1" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="19.1" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="25.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="25.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="75.3" y="25.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="81.5" y="25.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="25.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="75.3" y="31.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="31.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="31.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="37.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="37.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="37.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="44.1" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="81.5" y="44.1" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="44.1" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="19.1" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="25.4" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="37.8" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="44.1" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="75.3" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="81.5" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="106.5" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="137.7" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="143.9" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="150.2" y="50.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="12.9" y="56.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="19.1" y="56.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="25.4" y="56.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="31.6" y="56.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="56.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="56.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="56.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="56.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="112.7" y="56.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="143.9" y="56.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="150.2" y="56.6" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="0.4" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="12.9" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="19.1" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="25.4" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="31.6" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="37.8" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="44.1" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="75.3" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="106.5" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="112.7" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="119.0" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="137.7" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="150.2" y="62.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="0.4" y="69.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="6.6" y="69.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="12.9" y="69.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="25.4" y="69.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="31.6" y="69.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="69.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="69.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="69.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="69.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="106.5" y="69.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="131.4" y="69.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="137.7" y="69.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="25.4" y="75.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="37.8" y="75.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="44.1" y="75.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="75.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="75.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="75.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="81.5" y="75.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="106.5" y="75.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="112.7" y="75.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="119.0" y="75.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="125.2" y="75.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="131.4" y="75.3" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="0.4" y="81.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="19.1" y="81.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="81.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="81.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="81.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="81.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="81.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="112.7" y="81.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="119.0" y="81.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="125.2" y="81.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="143.9" y="81.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="12.9" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="25.4" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="31.6" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="81.5" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="112.7" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="119.0" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="125.2" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="137.7" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="143.9" y="87.8" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="6.6" y="94.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="37.8" y="94.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="44.1" y="94.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="94.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="94.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="94.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="75.3" y="94.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="94.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="119.0" y="94.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="131.4" y="94.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="137.7" y="94.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="19.1" y="100.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="100.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="100.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="100.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="119.0" y="100.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="125.2" y="100.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="131.4" y="100.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="137.7" y="100.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="143.9" y="100.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="150.2" y="100.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="106.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="106.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="106.5" y="106.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="119.0" y="106.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="143.9" y="106.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="150.2" y="106.5" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="112.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="112.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="112.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="81.5" y="112.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="112.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="112.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="106.5" y="112.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="125.2" y="112.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="150.2" y="112.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="119.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="119.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="119.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="75.3" y="119.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="81.5" y="119.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="119.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="106.5" y="119.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="131.4" y="119.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="137.7" y="119.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="150.2" y="119.0" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="125.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="75.3" y="125.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="125.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="125.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="106.5" y="125.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="125.2" y="125.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="131.4" y="125.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="143.9" y="125.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="150.2" y="125.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="75.3" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="106.5" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="112.7" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="119.0" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="125.2" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="143.9" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="150.2" y="131.4" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="137.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="137.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="137.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="112.7" y="137.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="137.7" y="137.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="143.9" y="137.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="150.2" y="137.7" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="50.3" y="143.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="56.6" y="143.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="69.0" y="143.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="75.3" y="143.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="81.5" y="143.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="106.5" y="143.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="112.7" y="143.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="119.0" y="143.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="125.2" y="143.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="131.4" y="143.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="137.7" y="143.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="143.9" y="143.9" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="62.8" y="150.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="75.3" y="150.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="81.5" y="150.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="87.8" y="150.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="94.0" y="150.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="100.2" y="150.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="112.7" y="150.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="125.2" y="150.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="131.4" y="150.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="137.7" y="150.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="143.9" y="150.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" />
+              <rect x="150.2" y="150.2" width="5.4" height="5.4" rx="1.9" fill="#0E0F11" /></svg
+            ><span class="phone-spinner" hidden
+              ><svg
+                width="30"
+                height="30"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <use href="#i-arcs"></use></svg
+            ></span>
+          </div>
+          <p class="match">K7 · 4Q</p>
+        </div>
+        <p id="phone-copy">
+          on your phone, signed in: <b>you → devices and pairing → scan a code</b>. check the two
+          letters match.
+        </p>
+        <p id="expiry" class="hint">
+          valid for <span id="remaining">2:00</span> · a new one after that
+        </p>
+        <button id="new-code" class="submit" hidden>new code</button>
+      </section>
+      <section id="signing" class="panel" role="status" hidden>signing you in</section>
+    </main>
+    <section id="landing" aria-label="Signed-in handoff" hidden>
+      <div class="rail-slot">
+        <svg
+          class="mk v4"
+          width="22"
+          height="22"
+          viewBox="0 0 120 120"
+          role="img"
+          aria-label="brief mark, tucked prompt"
+        >
+          <path
+            class="whole"
+            pathLength="100"
+            d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V12H84"
+          ></path>
+          <path
+            class="sheet"
+            pathLength="100"
+            d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"
+          ></path>
+          <g class="cx">
+            <g class="cy"><path class="ca" d="M84 12H108V36"></path></g>
+          </g>
+          <path class="cursor" pathLength="100" d="M62 79H88"></path>
+        </svg>
+      </div>
+      <div class="dump-field">
+        <textarea aria-label="what just hit you?" placeholder="what just hit you?"></textarea>
+      </div>
+    </section>
+    <div id="toast" role="status" hidden>
+      <span id="toast-copy">github sign-in failed</span><button id="retry">try again</button>
+    </div>
+    <aside class="simulation" aria-label="Prototype simulation">
+      <label
+        >entry
+        <select id="entry">
+          <option value="signed-out">signed out</option>
+          <option value="updated">after an update</option>
+          <option value="signed-in">signed in</option>
+        </select></label
+      >
+      <button id="replay">replay entry</button>
+      <label
+        >motion
+        <select id="motion">
+          <option value="system">system</option>
+          <option value="full">full</option>
+          <option value="reduced">reduced</option>
+        </select></label
+      >
+      <label id="outcome-control"
+        >simulated result
+        <select id="outcome">
+          <option value="success">success</option>
+          <option value="failure">failure</option>
+          <option value="blocked">window blocked</option>
+        </select></label
+      >
+      <button id="provider-complete" hidden>complete provider</button>
+      <button id="phone-scanned" hidden>phone scanned</button
+      ><button id="phone-approve" hidden>approve on phone</button
+      ><button id="phone-expire" hidden>expire code</button>
+    </aside>
+    <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-gg" viewBox="0 0 24 24">
+        <path
+          d="M20.5 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.6-3.9 2.6-6.6z"
+        ></path>
+        <path
+          d="M12 21c2.4 0 4.5-.8 5.9-2.2L15 16.6c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0 0 12 21z"
+        ></path>
+        <path d="M7 13.8a5.4 5.4 0 0 1 0-3.6V7.9H4a9 9 0 0 0 0 8.2z"></path>
+        <path
+          d="M12 6.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 4 7.9l3 2.3c.7-2.1 2.7-3.6 5-3.6z"
+        ></path>
+      </symbol>
+      <symbol id="i-gh" viewBox="0 0 24 24">
+        <path
+          d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
+        ></path>
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+        <path d="M4 7.5l8 5.5 8-5.5"></path>
+      </symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="6" height="6" rx="1.5"></rect>
+        <rect x="14" y="4" width="6" height="6" rx="1.5"></rect>
+        <rect x="4" y="14" width="6" height="6" rx="1.5"></rect>
+        <path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"></path>
+      </symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </symbol>
+      <symbol id="i-arcs" viewBox="0 0 24 24">
+        <path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"></path>
+      </symbol>
+    </svg>
+  </body>
+</html>

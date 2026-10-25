@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W501 · brief · the top</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="project.css" />
+    <link rel="stylesheet" href="capture-crop.css" />
+    <link rel="stylesheet" href="brief-top.css" />
+    <link rel="stylesheet" href="brief-aside.css" />
+    <link rel="stylesheet" href="brief-popovers.css" />
+    <link rel="stylesheet" href="brief-pictures.css" />
+    <script type="module" src="brief-app.js"></script>
+  </head>
+  <body>
+    <aside class="brief-rail" aria-label="Brief actions">
+      <button data-boundary="widen rail · W001" aria-label="Widen rail">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 120 120"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="9"
+        >
+          <path
+            d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36M84 12H108V36M62 79H88"
+          />
+        </svg>
+      </button>
+      <button
+        class="active"
+        data-boundary="new project · W301"
+        aria-label="New project"
+        data-icon="newproj"
+      ></button>
+      <button data-boundary="search · W1001" aria-label="Search" data-icon="search"></button>
+      <hr />
+      <button data-boundary="dump · W201" aria-label="Dump" data-icon="dump"></button>
+      <button data-boundary="projects · W301" aria-label="Projects" data-icon="proj"></button>
+      <button data-boundary="inbox · W401" aria-label="Inbox" data-icon="today"></button>
+      <button data-boundary="chats · W701" aria-label="Chats" data-icon="chats"></button>
+      <span class="spacer"></span
+      ><button data-boundary="desk · W801" aria-label="Desk" data-icon="desk"></button>
+    </aside>
+    <header class="brief-tabs">
+      <div role="tablist" aria-label="Pane tabs">
+        <div role="tab" aria-selected="true" tabindex="0">
+          <span data-icon="k-glitch" data-size="13"></span>fix the redirect loop<button
+            class="close-tab"
+            data-boundary="close pane · W003"
+            aria-label="Close pane"
+            data-icon="x"
+            data-size="11"
+          ></button>
+        </div>
+      </div>
+      <button
+        data-boundary="split pane · W003"
+        aria-label="Split pane"
+        data-icon="v-board"
+        data-size="15"
+      ></button>
+    </header>
+    <div class="brief-workspace">
+      <div class="brief-layout">
+        <header id="brief-head">
+          <span id="brief-kind"></span><span class="head-project">· <i></i>brief</span
+          ><span id="brief-compact-title" hidden></span
+          ><button
+            id="brief-more"
+            aria-label="More brief actions"
+            aria-haspopup="menu"
+            data-icon="more"
+          ></button>
+        </header>
+        <main class="brief-main" aria-label="Brief top">
+          <div class="brief-content">
+            <section id="brief-top-region" aria-label="Thought and properties">
+              <div id="brief-cover" hidden>
+                <div id="brief-gallery"></div>
+                <button
+                  class="picture-arrow previous"
+                  data-picture-prev
+                  aria-label="Previous picture"
+                  data-icon="chevl"
+                ></button
+                ><button
+                  class="picture-arrow next"
+                  data-picture-next
+                  aria-label="Next picture"
+                  data-icon="chev"
+                ></button>
+                <div class="cover-tools">
+                  <button data-picture-action="crop">
+                    <span data-icon="crop" data-size="14"></span>crop</button
+                  ><button data-picture-action="first">
+                    <span data-icon="arrow" data-size="14"></span>first</button
+                  ><button data-picture-action="remove">
+                    <span data-icon="bin" data-size="14"></span>remove
+                  </button>
+                </div>
+                <span id="cover-count"></span>
+                <div id="cover-dots"></div>
+              </div>
+              <h1 class="thought-heading">
+                <button id="brief-thought" title="edit the wording · e">
+                  fix the redirect loop after google sign-in
+                </button>
+              </h1>
+              <textarea id="brief-edit" aria-label="Brief wording" rows="1" hidden></textarea>
+              <p id="edit-hint" hidden>
+                enter saves · esc keeps the old words · history keeps what it said
+              </p>
+              <div class="props">
+                <button
+                  class="pc"
+                  data-property
+                  id="brief-property-state"
+                  aria-haspopup="menu"
+                ></button
+                ><button
+                  class="pc"
+                  data-property
+                  id="brief-property-kind"
+                  aria-haspopup="menu"
+                ></button
+                ><button
+                  class="pc"
+                  data-property
+                  id="brief-property-importance"
+                  aria-haspopup="menu"
+                ></button>
+              </div>
+              <div class="acts" id="brief-actions"></div>
+              <div class="drop-zone cover-zone">
+                drop for the cover<small>it joins the pictures above the thought</small>
+              </div>
+            </section>
+            <section id="brief-lines" aria-labelledby="your-lines-title">
+              <h2 class="sl" id="your-lines-title">your lines<span class="r">3</span></h2>
+              <div class="ln2">
+                <span>happens right after google sign-in, never with email</span
+                ><span class="tm">09:12</span>
+              </div>
+              <div class="ln2">
+                <span>only on the web build; android is fine</span><span class="tm">09:20</span>
+              </div>
+              <div class="ln2">
+                <span>the second session check is the one that bounces</span
+                ><span class="tm">09:41</span>
+              </div>
+              <div id="picture-note-previews"></div>
+              <button class="al" data-boundary="add a line · W502">
+                add a line…<span data-icon="image" data-size="16"></span>
+              </button>
+              <div class="drop-zone note-zone">
+                drop on your lines<small>a picture note, at the end of the thread</small>
+              </div>
+            </section>
+          </div>
+        </main>
+        <aside class="brief-aside" aria-label="Docs, history and more in brief">
+          <h2 class="sl">docs<span class="r">2</span></h2>
+          <button class="lkc" data-boundary="open attached link">
+            <span class="fav" data-icon="link"></span
+            ><span class="doc-copy"
+              ><b>Redirect loops in OAuth callbacks</b><span class="site">auth0.com</span
+              ><span class="ds"
+                >why a session check that runs twice sends the browser back to the provider, and the
+                one-line fix.</span
+              ></span
+            >
+          </button>
+          <button class="rp2" data-boundary="open repository file">
+            <span class="fav" data-icon="branch"></span
+            ><span class="doc-copy"
+              ><b>src/routes/auth.ts</b><span>MichalDakowicz/brief · main</span></span
+            >
+          </button>
+          <button class="att" data-boundary="attach a link or repo path · W502">
+            <span data-icon="plus" data-size="16"></span>attach a link or a repo path
+          </button>
+          <button class="sl aside-label" data-boundary="brief history · W502">
+            <span data-icon="hist" data-size="15"></span>history<span
+              class="r"
+              id="brief-history-count"
+              >8 · last 11:20</span
+            ><span data-icon="chev" data-size="13"></span>
+          </button>
+          <h2 class="sl">
+            more in brief<button class="r" data-boundary="project brief · W302">all 24 ›</button>
+          </h2>
+          <button class="mr5" data-boundary="open rail icons brief">
+            <span data-icon="k-design" data-size="18"></span
+            ><span class="t">rail icons at 20 px</span><span class="m lm">on it · codex</span>
+          </button>
+          <button class="mr5" data-boundary="open share sheet brief">
+            <span data-icon="k-glitch" data-size="18"></span
+            ><span class="t">share sheet loses the kind</span
+            ><span class="m lm">back · claude</span>
+          </button>
+          <button class="mr5" data-boundary="open auth provider brief">
+            <span data-icon="k-question" data-size="18"></span
+            ><span class="t">which auth provider?</span><span class="m am">needs you</span>
+          </button>
+          <button class="mr5" data-boundary="open swipe brief">
+            <span data-icon="k-idea" data-size="18"></span
+            ><span class="t">swipe between projects</span><span class="m">up next</span>
+          </button>
+        </aside>
+      </div>
+    </div>
+    <div id="brief-popover" role="menu" hidden></div>
+    <dialog id="brief-full" aria-label="Picture full view">
+      <span id="full-count" aria-live="polite"></span
+      ><button data-close-full>close <kbd>esc</kbd></button>
+      <button
+        class="picture-arrow previous"
+        data-picture-prev
+        aria-label="Previous picture"
+        data-icon="chevl"
+      ></button>
+      <img class="full-image" alt="" />
+      <button
+        class="picture-arrow next"
+        data-picture-next
+        aria-label="Next picture"
+        data-icon="chev"
+      ></button>
+      <div class="full-caption">
+        <div><b id="full-caption"></b><span>your picture · 09:12</span></div>
+        <div class="full-tools">
+          <button data-picture-action="save"><span data-icon="dl" data-size="14"></span>save</button
+          ><button data-picture-action="copy">
+            <span data-icon="copyi" data-size="14"></span>copy</button
+          ><button data-picture-action="crop">
+            <span data-icon="crop" data-size="14"></span>crop
+          </button>
+        </div>
+      </div>
+      <div id="full-thumbnails"></div>
+    </dialog>
+    <dialog id="brief-confirm" aria-labelledby="brief-confirm-title">
+      <h2 id="brief-confirm-title">drop this brief?</h2>
+      <p>fix the redirect loop after google sign-in</p>
+      <div class="dialog-actions">
+        <button id="brief-keep">keep <kbd>esc</kbd></button
+        ><button id="brief-drop" class="danger">drop <kbd>enter</kbd></button>
+      </div>
+    </dialog>
+    <div id="brief-toast" role="status" hidden>
+      <span></span><button id="brief-undo">undo <kbd>ctrl z</kbd></button>
+    </div>
+    <div id="brief-status" role="status" aria-live="polite" class="sr-only"></div>
+    <input type="file" id="brief-picture-file" accept="image/*" multiple hidden />
+    <div class="brief-simulation" aria-label="Simulated brief states">
+      <label
+        >pictures
+        <select id="brief-sim-pictures">
+          <option value="0">none</option>
+          <option value="1">one</option>
+          <option value="3">three</option>
+        </select></label
+      ><label
+        >agent state
+        <select id="brief-sim-state">
+          <option>up next</option>
+          <option>on it</option>
+
+          <option>needs you</option>
+          <option>back</option>
+          <option>done</option>
+        </select></label
+      >
+    </div>
+  </body>
+</html>
