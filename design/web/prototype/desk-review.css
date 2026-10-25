@@ -97,3 +97,33 @@
 #desk-trust:hover {
   background: #16181b;
 }
+.pc-figures {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  padding: 2px 2px 4px;
+  border-bottom: 0;
+  font-size: 11px;
+}
+.pc-figures > span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pc-figures b {
+  margin: 0;
+  font:
+    600 18px Geist,
+    sans-serif;
+}
+.usage-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: #1c1f23;
+  overflow: hidden;
+}
+.usage-bar > i {
+  display: block;
+  height: 100%;
+  background: #c8cbd0;
+  border-radius: 2px;
+}
