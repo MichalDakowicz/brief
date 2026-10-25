@@ -1,0 +1,101 @@
+.props {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pc {
+  height: 34px;
+  padding: 0 8px 0 10px;
+  border-radius: 999px;
+  background: #1c1f23;
+  border: 1px solid #33373e;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.pc:hover,
+.ab:hover {
+  background: #23262b;
+}
+.acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+}
+.send {
+  height: 48px;
+  padding: 0 22px 0 18px;
+  border-radius: 999px;
+  background: #a3e635;
+  color: #0e0f11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.ab {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #1c1f23;
+  border: 1px solid #33373e;
+  display: grid;
+  place-items: center;
+}
+.strip {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 999px;
+  border: 1px solid #2c3036;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 15px;
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: #c8cbd0;
+}
+.strip .sx {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.strip b {
+  font-weight: 400;
+  color: #a3e635;
+}
+.strip button {
+  flex: none;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #2e3238;
+  font:
+    600 14px Geist,
+    sans-serif;
+  display: flex;
+  align-items: center;
+}
+.strip.amb {
+  border-color: #fbbf2480;
+  color: #fbbf24;
+}
+.strip.lime {
+  border-color: #a3e63573;
+}
+.strip .lime-button {
+  background: #a3e635;
+  color: #0e0f11;
+}
+.strip .amber-button {
+  background: #fbbf24;
+  color: #0e0f11;
+}

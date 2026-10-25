@@ -411,3 +411,43 @@ are explicit filled circles so they stay clear at 15 px. Browser checked.
 ### W403 · answering
 
 Integrated into W401: open “4 choices” or press A on the needs-you row. Pick multiple answers with 1–8, Tab to the note, Ctrl+Enter to send, Escape to keep a saved draft. Wave-off requires confirmation. Question and PC-offline simulations expose the source pager, free-text and queued states. W403-answering.html opens the same sheet directly.
+
+
+## W501 brief top
+
+[W501-brief-top.html](W501-brief-top.html) follows
+[W501](../W501-brief-top.dc.html): a centred 640 + 40 + 300 layout from an
+1180 px pane, with the aside stacked below the thread at smaller widths. The
+aside stays put on wide panes; the compact header stays visible when reading
+stacked sections. Thought editing uses click/E, Enter to save and Escape to
+keep the old words; saved edits retain their previous wording in local history.
+
+Any property chip or S opens one popover. Arrows navigate choices; Tab changes
+groups; Enter sets a choice; O/D/P set manual state. Needs You and Back remain
+agent-driven. R opens the PC/agent picker; Enter hands off a chat beside with
+this brief attached. More supports its displayed keys, prompt/link copy,
+archive/undo, and drop confirmation. Agent simulation exposes source strips;
+manual On It keeps Send to Agent and Done without starting an agent.
+
+Picture simulation shows source gradients for none/one/three covers. Hover
+tools, arrows, dots, full view, thumbnails, save/copy, crop, first/remove and undo
+work locally. P opens the image picker. Pasted pictures join the cover; file
+drop handlers route pictures to the cover or a note according to the hovered
+region. Crop controller is shared with W201 while preserving its original
+capture behavior. W501's crop Escape keeps the current image. Motion uses
+W001's explicit full/reduced choice or system preference: popover 120 ms,
+gallery 220 ms, full view from cover 200 ms, action strip 200 ms, hover 80 ms.
+
+This page uses an in-memory fixture. Thread/docs/history interiors, project
+navigation, answer and chat interiors emit prototype boundary events for their
+own boards; it does not run an agent or write to the application backend.
+
+Browser checks: property keyboard groups and manual On It; edit save/history
+count and cancel; More shortcuts; drop defaults to Keep; agent Enter handoff;
+all five source strips and Reopen; three-image paging/full view; nested crop
+cancel and actual square output; image picker; clipboard paste and undo;
+1180 px layout breakpoint without horizontal overflow; stationary wide aside;
+compact narrow header; zero reduced-motion transition durations; no console
+errors. W201 picker/Skip still returns its image and editor focus; test image
+was removed afterward. Native OS file drag was not exercised. Source boards
+remain unchanged. JavaScript syntax and whitespace checks pass.
