@@ -141,7 +141,7 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
-- Current prototype unit: W001 rail, W002 palette, W003 panes, W004 overlays, W101 login, W201–W203 capture/filing/lately, W301 shelf, W302/W303 project/board, W304 folder options, and W401–W403 inbox/filing/answering, and W501/W502 brief top/thread, W601/W602 chat thread/composer, W701/W702 chats/new chat, and W801–W803 desk/look/pairing, and W901–W905 settings, and W1001–W1003 search/filters/answers, and W1101 quick capture in `design/web/prototype/` on
+- Current prototype unit: W001 rail, W002 palette, W003 panes, W004 overlays, W101 login, W201–W203 capture/filing/lately, W301 shelf, W302/W303 project/board, W304 folder options, and W401–W403 inbox/filing/answering, and W501/W502 brief top/thread, W601/W602 chat thread/composer, W701/W702 chats/new chat, and W801–W803 desk/look/pairing, and W901–W905 settings, and W1001–W1003 search/filters/answers, and W1101 quick capture/W1103 browser extension (W1102 UI scrapped) in `design/web/prototype/` on
   `feat/web-prototypes`. W201–W203 were built together at the user’s request. Continue review following
   `design/PROTOTYPE-PROMPT.md`; remaining web boards await review.
 

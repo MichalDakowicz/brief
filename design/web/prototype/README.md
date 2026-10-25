@@ -781,5 +781,51 @@ console checks. Native OS file picker, physical file drag and touch were not
 exercised. JavaScript syntax, undefined/unused-variable lint, whitespace and
 all new module limits pass.
 
-Next source: W1102 outside capture, then W1103 extension and W1201/W1202 menus.
+W1102 outside-capture UI is scrapped by user decision; skip its prototype.
+Continue with W1103 extension, then W1201/W1202 menus.
 Implementation task list remains deferred until all web boards are complete.
+
+
+## W1103 — browser extension
+
+Review [W1103-extension.html](W1103-extension.html). W1102 outside-capture UI is
+scrapped and intentionally has no prototype. This decision is recorded in an
+HTML comment in the head of both W1103 source and prototype. The source's only
+change is that requested comment; its design markup and styles are untouched.
+
+The extension popup retains its source 400 px width, 16 px corners, 14 px inset,
+56 px words field, 30 px chips and 42 px drop button. Source toolbar, article,
+link card, selection quote, browser-menu artwork, dropped and signed-out states
+are extracted unchanged. Source geometry includes the 38 px shelf-label row.
+The picture capture uses the same supplied callback-figure artwork. It is a
+local fixture reference, not an actual captured image or page scrape.
+
+Toolbar click or Alt+Shift+B opens capture with focus in the words. Enter drops;
+Shift+Enter adds notes. Tab reaches filing, then kind; arrows change choices.
+Project starts unpicked, while kind has its source guessed label until chosen.
+Escape keeps the draft for reopening/reload. Link removal works. Right-click
+the source figure for its picture menu, or article text for the selection menu.
+The small simulation selector exposes these menus and signed-out/offline states.
+Only the supplied selection quote and figure are captured by this prototype.
+
+Drop records persist locally with stable IDs. Offline records wait across
+reload and reconnect processes them in creation order. Dropped artwork swaps
+in 160 ms; the source bar runs four seconds before closing. Hover/focus pauses
+it for review. Undo/Ctrl+Z removes the local record and restores its draft.
+Existing motion preferences and reduced motion apply. No browser extension,
+account connection, installation, external upload or remote PC action occurs.
+Sign in, open it, shelf choice and other browser-menu items emit named boundary
+events; they do not fabricate destinations. Getting the extension remains the
+existing settings → dump → outside the app row in W901–W905, with no installation.
+
+Browser verification (2026-10-25): source appearance and geometry, keyboard
+project filing, Escape/Alt+Shift+B draft restore, drop/Ctrl+Z, quote/picture menus,
+native right-click on the fixture figure, signed-out draft across reload,
+four-second auto-close and an offline drop surviving reload then landing once
+on reconnect. Normal and 420 px layouts visually checked. Geometry, SVG
+references, document overflow, console logs, JavaScript syntax, lint, whitespace
+and the under-300-line module cap checked. Actual Chrome/Edge extension APIs,
+authentication and browser-wide shortcuts remain local prototype boundaries.
+
+Next source sequence: W1201/W1202 menus. Implementation task list remains
+deferred until those remaining web boards are complete.
