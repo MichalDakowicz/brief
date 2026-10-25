@@ -58,3 +58,16 @@ export function undo() {
   announce('undone');
   return true;
 }
+
+export const stateIcon = (status) =>
+  ({
+    'up next': 'circ',
+    'on it': 'arcs',
+    'on it · you': 'arcs',
+    done: 'check',
+    parked: 'park',
+    'needs you': 'fail',
+    back: 'v-back',
+  })[status] || 'circ';
+export const importanceIcon = (value, size = 15) =>
+  value === 'normal' ? '' : icon(value === 'high' ? 'imp-hi' : 'imp-lo', size);

@@ -451,3 +451,13 @@ compact narrow header; zero reduced-motion transition durations; no console
 errors. W201 picker/Skip still returns its image and editor focus; test image
 was removed afterward. Native OS file drag was not exercised. Source boards
 remain unchanged. JavaScript syntax and whitespace checks pass.
+
+
+W501 icon review correction: restored the six source More-menu glyphs,
+state/agent strip indicators, Chat/Send/Done glyphs, picture Crop/First/Remove
+and full-view Save/Copy/Crop tools, tab kind/close controls and Dump rail entry.
+The active rail action now uses New Project and the repo card uses Branch,
+matching W501. Agent choices and Normal importance stay text-only as drawn.
+State chips use their own source glyphs, including Needs You, Back and Parked.
+Browser checked all strip states, manual On It, every picture tool, and all
+SVG references; no unresolved symbols or console errors. More menu left open.

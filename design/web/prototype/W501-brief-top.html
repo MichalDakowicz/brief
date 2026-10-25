@@ -34,12 +34,13 @@
       </button>
       <button
         class="active"
-        data-boundary="new brief · W201"
-        aria-label="New brief"
-        data-icon="dump"
+        data-boundary="new project · W301"
+        aria-label="New project"
+        data-icon="newproj"
       ></button>
       <button data-boundary="search · W1001" aria-label="Search" data-icon="search"></button>
       <hr />
+      <button data-boundary="dump · W201" aria-label="Dump" data-icon="dump"></button>
       <button data-boundary="projects · W301" aria-label="Projects" data-icon="proj"></button>
       <button data-boundary="inbox · W401" aria-label="Inbox" data-icon="today"></button>
       <button data-boundary="chats · W701" aria-label="Chats" data-icon="chats"></button>
@@ -48,7 +49,15 @@
     </aside>
     <header class="brief-tabs">
       <div role="tablist" aria-label="Pane tabs">
-        <button role="tab" aria-selected="true">fix the redirect loop</button>
+        <div role="tab" aria-selected="true" tabindex="0">
+          <span data-icon="k-glitch" data-size="13"></span>fix the redirect loop<button
+            class="close-tab"
+            data-boundary="close pane · W003"
+            aria-label="Close pane"
+            data-icon="x"
+            data-size="11"
+          ></button>
+        </div>
       </div>
       <button
         data-boundary="split pane · W003"
@@ -87,8 +96,10 @@
                   data-icon="chev"
                 ></button>
                 <div class="cover-tools">
-                  <button data-picture-action="crop">crop</button
-                  ><button data-picture-action="first">first</button
+                  <button data-picture-action="crop">
+                    <span data-icon="crop" data-size="14"></span>crop</button
+                  ><button data-picture-action="first">
+                    <span data-icon="arrow" data-size="14"></span>first</button
                   ><button data-picture-action="remove">
                     <span data-icon="bin" data-size="14"></span>remove
                   </button>
@@ -166,7 +177,7 @@
             >
           </button>
           <button class="rp2" data-boundary="open repository file">
-            <span class="fav" data-icon="file"></span
+            <span class="fav" data-icon="branch"></span
             ><span class="doc-copy"
               ><b>src/routes/auth.ts</b><span>MichalDakowicz/brief · main</span></span
             >
@@ -224,8 +235,9 @@
       <div class="full-caption">
         <div><b id="full-caption"></b><span>your picture · 09:12</span></div>
         <div class="full-tools">
-          <button data-picture-action="save">save</button
-          ><button data-picture-action="copy">copy</button
+          <button data-picture-action="save"><span data-icon="dl" data-size="14"></span>save</button
+          ><button data-picture-action="copy">
+            <span data-icon="copyi" data-size="14"></span>copy</button
           ><button data-picture-action="crop">
             <span data-icon="crop" data-size="14"></span>crop
           </button>

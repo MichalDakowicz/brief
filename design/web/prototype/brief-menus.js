@@ -5,16 +5,16 @@ export function initBriefMenus(actions) {
     type,
     agent = 'claude';
   const item = (value, image, group, selected) =>
-    `<button role="menuitemradio" aria-checked="${selected === value}" data-group="${group}" data-value="${value}">${icon(image, 15)}${html(value)}</button>`;
+    `<button role="menuitemradio" aria-checked="${selected === value}" data-group="${group}" data-value="${value}">${image ? icon(image, 15) : ''}${html(value)}</button>`;
   function close() {
     pop.hidden = true;
     trigger?.setAttribute('aria-expanded', 'false');
     if (trigger?.isConnected) trigger.focus();
   }
   function properties() {
-    return `<div role="group" aria-label="State"><div class="pop-label">state <span><kbd>o</kbd><kbd>d</kbd><kbd>p</kbd></span></div><div class="pop-chips">${['up next', 'on it · you', 'done', 'parked'].map((value, i) => item(value, ['circle', 'arcs', 'check', 'pause'][i], 'status', state.status)).join('')}</div><p class="pop-note">needs you and back follow the agent; they can't be picked</p></div>
+    return `<div role="group" aria-label="State"><div class="pop-label">state <span><kbd>o</kbd><kbd>d</kbd><kbd>p</kbd></span></div><div class="pop-chips">${['up next', 'on it · you', 'done', 'parked'].map((value, i) => item(value, ['circle', 'arcs', 'check', 'pause'][i], 'status', state.status)).join('')}</div><p class="pop-note">${icon('fail', 12)}needs you and back follow the agent; they can't be picked</p></div>
     <div role="group" aria-label="Kind"><div class="pop-label">kind <span><kbd>tab</kbd></span></div><div class="pop-chips">${kinds.map((kind) => item(kind, 'k-' + kind, 'kind', state.kind)).join('')}</div></div>
-    <div role="group" aria-label="Importance"><div class="pop-label">importance · a mark, never a sort <span><kbd>tab</kbd></span></div><div class="pop-chips">${['low', 'normal', 'high'].map((value) => item(value, value === 'high' ? 'high' : 'minus', 'importance', state.importance)).join('')}</div></div><p class="pop-note">← → move · enter sets it · esc closes</p>`;
+    <div role="group" aria-label="Importance"><div class="pop-label">importance · a mark, never a sort <span><kbd>tab</kbd></span></div><div class="pop-chips">${['low', 'normal', 'high'].map((value) => item(value, value === 'high' ? 'imp-hi' : value === 'low' ? 'imp-lo' : null, 'importance', state.importance)).join('')}</div></div><p class="pop-note">← → move · enter sets it · esc closes</p>`;
   }
   function show(next, anchor) {
     if (!pop.hidden) close();
@@ -33,7 +33,7 @@ export function initBriefMenus(actions) {
       next === 'properties'
         ? properties()
         : next === 'send'
-          ? `<div class="pop-label">send to <b>michu-pc</b><span>2 running</span></div><div class="pop-chips">${['claude', 'codex', 'antigravity'].map((value) => item(value, 'arcs', 'agent', agent)).join('')}</div><p class="pop-note">its chat opens beside, this brief attached; enter there starts the run</p><button role="menuitem" class="send-go" data-send-go>send to ${agent}<kbd>enter</kbd></button>`
+          ? `<div class="pop-label">send to <b>michu-pc</b><span>2 running</span></div><div class="pop-chips">${['claude', 'codex', 'antigravity'].map((value) => item(value, null, 'agent', agent)).join('')}</div><p class="pop-note">${icon('v-board', 12)}its chat opens beside, this brief attached; enter there starts the run</p><button role="menuitem" class="send-go" data-send-go>${icon('desk', 16)}send to ${agent}<kbd>enter</kbd></button>`
           : [
               ['move to a project', 'move', 'm'],
               ['edit the wording', 'edit', 'e'],
@@ -44,7 +44,7 @@ export function initBriefMenus(actions) {
             ]
               .map(
                 ([label, action, key]) =>
-                  `<button role="menuitem" data-action="${action}" class="${action === 'drop' ? 'danger' : ''}">${label}<kbd>${key}</kbd></button>`,
+                  `<button role="menuitem" data-action="${action}" class="${action === 'drop' ? 'danger' : ''}">${icon({ move: 'move', edit: 'pencil', copy: 'copyi', link: 'link', archive: 'archive', drop: 'bin' }[action], 16)}<span class="menu-label">${label}</span>${key ? `<kbd>${key}</kbd>` : ''}</button>`,
               )
               .join('');
     pop.hidden = false;
@@ -87,7 +87,8 @@ export function initBriefMenus(actions) {
       value = button.dataset.value;
     if (group === 'agent') {
       agent = value;
-      pop.querySelector('[data-send-go]').innerHTML = `send to ${agent}<kbd>enter</kbd>`;
+      pop.querySelector('[data-send-go]').innerHTML =
+        `${icon('desk', 16)}send to ${agent}<kbd>enter</kbd>`;
     } else update({ [group]: value, ...(group === 'status' ? { agent: null } : {}) });
     pop
       .querySelectorAll(`[data-group="${group}"]`)

@@ -8,6 +8,8 @@ import {
   toast,
   undo,
   fullMotion,
+  stateIcon,
+  importanceIcon,
 } from './brief-state.js';
 import { initBriefMenus } from './brief-menus.js';
 import { initBriefPictures } from './brief-pictures.js';
@@ -77,16 +79,11 @@ function render() {
   document.querySelector('#brief-compact-title').textContent = state.title;
   document.querySelector('#brief-kind').innerHTML = icon('k-' + state.kind, 15) + state.kind;
   document.querySelector('#brief-property-state').innerHTML =
-    icon(
-      state.status === 'done' ? 'check' : state.status.startsWith('on it') ? 'arcs' : 'circle',
-      15,
-    ) +
-    state.status +
-    icon('chevd', 13);
+    icon(stateIcon(state.status), 15) + state.status + icon('chevd', 13);
   document.querySelector('#brief-property-kind').innerHTML =
     icon('k-' + state.kind, 15) + state.kind + icon('chevd', 13);
   document.querySelector('#brief-property-importance').innerHTML =
-    icon(state.importance === 'high' ? 'high' : 'minus', 15) + state.importance + icon('chevd', 13);
+    importanceIcon(state.importance, 15) + state.importance + icon('chevd', 13);
   document.querySelector('#brief-history-count').textContent =
     `${8 + state.history.length} · last 11:20`;
   const area = document.querySelector('#brief-actions'),
@@ -97,7 +94,7 @@ function render() {
   else {
     const label =
       state.status === 'on it · you'
-        ? "you're on it · since 10:02 · no agent"
+        ? "<b>you</b>'re on it · since 10:02 · no agent"
         : state.status === 'on it'
           ? `<b>${state.agent || 'claude'}</b> · editing src/routes/auth.ts`
           : state.status === 'needs you'
@@ -107,15 +104,15 @@ function render() {
               : 'done · 1d · claude';
     const controls =
       state.status === 'on it · you'
-        ? '<button data-send>send to agent</button><button class="lime-button" data-done>done</button>'
+        ? `<button data-send>${icon('desk', 15)}send to agent</button><button class="lime-button" data-done>${icon('check', 15)}done</button>`
         : state.status === 'on it'
-          ? `<button data-chat-beside aria-label="Open chat beside" title="the chat, beside · ctrl enter">${icon('v-board', 16)}</button><button data-chat>chat</button>`
+          ? `<button data-chat-beside aria-label="Open chat beside" title="the chat, beside · ctrl enter">${icon('v-board', 16)}</button><button data-chat>${icon('chats', 15)}chat</button>`
           : state.status === 'needs you'
-            ? '<button class="amber-button" data-answer>answer</button>'
+            ? '<button class="amber-button" data-answer>answer<kbd>a</kbd></button>'
             : state.status === 'back'
-              ? '<button class="lime-button" data-read>read</button>'
+              ? `<button data-read>read</button><button class="lime-button" data-done>${icon('check', 15)}done</button>`
               : '<button data-reopen>reopen</button>';
-    area.innerHTML = `<div class="strip ${state.status === 'needs you' ? 'amb' : state.status === 'back' ? 'lime' : ''}"><span class="sx">${label}</span>${controls}</div>`;
+    area.innerHTML = `<div class="strip ${state.status === 'needs you' ? 'amb' : state.status === 'back' ? 'lime' : ''}"><span class="strip-symbol ${state.status.startsWith('on it') ? 'working' : ''}">${icon(stateIcon(state.status), 15)}</span><span class="sx">${label}</span>${controls}</div>`;
   }
   if (previous && previous !== state.status && fullMotion())
     area.animate(

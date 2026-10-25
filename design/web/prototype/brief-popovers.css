@@ -109,3 +109,15 @@
 .more-popover > button:last-child {
   border-top: 1px solid #24272c;
 }
+
+.more-popover > button {
+  gap: 10px;
+}
+.more-popover .menu-label {
+  flex: 1;
+}
+.pop-note > svg {
+  display: inline;
+  vertical-align: -2px;
+  margin-right: 5px;
+}
