@@ -55,8 +55,8 @@ export function initThreadAside() {
     rail.hidden = !thread.historyOpen;
     rail.innerHTML = entries
       .map(
-        ([time, text, old]) =>
-          `<div class="history-event"><time>${time}</time><span>${html(text)}${old ? ` <s>${html(old)}</s>` : ''}</span></div>`,
+        ([time, text, old, tone]) =>
+          `<div class="history-event" data-tone="${tone || 'neutral'}"><time>${time}</time><span>${html(text)}${old ? ` <s>${html(old)}</s>` : ''}</span></div>`,
       )
       .join('');
     related.forEach((node) => (node.hidden = thread.historyOpen));

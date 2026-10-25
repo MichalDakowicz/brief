@@ -97,7 +97,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #4a4f57;
+  background: var(--history-dot, #4a4f57);
 }
 .history-event time {
   color: #6e737b;
@@ -117,4 +117,11 @@ body[data-motion='reduced'] .doc-tools {
   body:not([data-motion='full']) .doc-tools {
     transition: none;
   }
+}
+
+.history-event[data-tone='active'] {
+  --history-dot: #a3e635;
+}
+.history-event[data-tone='waiting'] {
+  --history-dot: #fbbf24;
 }

@@ -502,3 +502,5 @@ Narrow stacked layout has no horizontal overflow. Viewport overrides did not
 change the active browser width this run, so wide layout relies on W501's earlier
 checks. Native OS file/link drag was not exercised. Source boards unchanged;
 JavaScript syntax, whitespace and 300-line module limits checked.
+
+W502 history review correction: source event dots restored—lime for sent/debrief back, amber for the waiting question, neutral grey for other events and edits. Browser computed colors verified against source; timestamps and struck previous wording retain muted colors.

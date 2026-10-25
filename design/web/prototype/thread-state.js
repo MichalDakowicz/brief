@@ -32,10 +32,10 @@ export const history = [
   ['09:12', 'you dumped it · to brief'],
   ['09:15', 'filed to brief · kind glitch'],
   ['09:16', 'importance high'],
-  ['10:02', 'sent to claude on michu-pc'],
-  ['10:15', 'claude asked: which provider…'],
+  ['10:02', 'sent to claude on michu-pc', null, 'active'],
+  ['10:15', 'claude asked: which provider…', null, 'waiting'],
   ['10:31', 'you answered: github first, both at once'],
-  ['11:20', 'debrief back · claude'],
+  ['11:20', 'debrief back · claude', null, 'active'],
   ['11:41', 'edited · was', 'fix redirect after login'],
 ];
 export function change(values = {}) {
