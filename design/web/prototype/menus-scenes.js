@@ -14,6 +14,12 @@ export function scene(value, initial = false) {
     state.place = name;
     url.searchParams.set('place', name);
     stage.append(fragment(`place-${index}`));
+    if (index === 3) {
+      $('.menu-anchor', stage).remove();
+      const message = $('.chm .me', stage);
+      message.classList.add('message-target');
+      mark(message, 14);
+    }
     if (index === 0) {
       const target = $('.tab.on', stage);
       mark(target, 7);

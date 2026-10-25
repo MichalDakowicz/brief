@@ -889,3 +889,12 @@ All active web boards now have prototypes. W1102 is retired, not pending.
 [Web implementation tasks](../IMPLEMENTATION-TASKS.md) follow the mobile
 checklist structure, link every active source/prototype and preserve the
 reviewed corrections and production/integration boundaries. Tasks stay unchecked.
+
+### W1202 message target correction
+
+Replaced the source-board coordinate overlay with the actual message bubble as
+the context target. The message uses the source target width, wraps its complete
+text and reserves ellipsis space. The ring follows the bubble's own corners and
+height; keyboard/ellipsis placement stays 6 px below its measured bottom.
+Browser checks: full text without clipping, bubble-bound ring, submenu/Escape
+focus return, ellipsis reopen and clean console. Source board unchanged.

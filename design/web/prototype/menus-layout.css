@@ -6,6 +6,8 @@ button, textarea, input { font: inherit; }
 #menus-stage .menu-anchor { position: absolute; z-index: 24; cursor: context-menu; background: transparent; border: 0; box-shadow: none; padding: 0; }
 .menu-anchor:focus-visible, .menu-ring { outline: 2px solid #A3E635; outline-offset: 1px; }
 #menus-stage .tab, #menus-stage .br { cursor: context-menu; }
+#menus-stage .message-target { position: relative; width: 346px; cursor: context-menu; }
+#menus-stage .message-target > span:not(.att2) { padding-right: 22px; overflow-wrap: anywhere; }
 .catalog-target { position: absolute; left: 64px; top: 70px; width: 280px; border-radius: 14px; background: #16181B; padding: 6px; cursor: context-menu; }
 .catalog-target .ph2 { display: flex; flex-direction: column; padding: 6px 10px 8px; }
 .catalog-target b { font-size: 13.5px; }
