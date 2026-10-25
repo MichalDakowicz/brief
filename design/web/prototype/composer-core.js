@@ -109,7 +109,7 @@ export function initComposer(waiting) {
     tray.innerHTML = queue
       .map(
         (item, i) =>
-          `<div class="queued-line" role="listitem">${icon('later', 13)}<span>${html(item.text || item.attachments.map((file) => file.name).join(', '))}</span><div><button data-queue-steer="${i}" title="steer · ctrl enter">${icon('reply', 12)}steer<kbd>ctrl enter</kbd></button><button data-queue-edit="${i}" title="edit queued message" aria-label="Edit queued message ${i + 1}">${icon('pencil', 13)}</button><button data-queue-drop="${i}" title="drop queued message" aria-label="Drop queued message ${i + 1}">${icon('bin', 13)}</button><button data-queue-more="${i}" title="more queued message actions" aria-label="More queued message ${i + 1}">${icon('more', 13)}</button></div></div>`,
+          `<div class="queued-line" role="listitem">${icon('later', 13)}<span>${html(item.text || item.attachments.map((file) => file.name).join(', '))}</span><div><button data-queue-steer="${i}" title="steer · ctrl enter">${icon('reply', 12)}steer<kbd>ctrl enter</kbd></button><button data-queue-drop="${i}" title="drop queued message" aria-label="Drop queued message ${i + 1}">${icon('bin', 13)}</button><button data-queue-more="${i}" title="more queued message actions" aria-label="More queued message ${i + 1}">${icon('more', 13)}</button></div></div>`,
       )
       .join('');
     sync();
@@ -166,7 +166,6 @@ export function initComposer(waiting) {
       const [item] = queue.splice(+d.queueSteer, 1);
       accepted(item, true);
     }
-    if (d.queueEdit !== undefined) editQueued(+d.queueEdit);
     if (d.queueDrop !== undefined) queue.splice(+d.queueDrop, 1);
     if (d.queueMore !== undefined)
       options.queueMenu(
