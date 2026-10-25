@@ -461,3 +461,44 @@ matching W501. Agent choices and Normal importance stay text-only as drawn.
 State chips use their own source glyphs, including Needs You, Back and Parked.
 Browser checked all strip states, manual On It, every picture tool, and all
 SVG references; no unresolved symbols or console errors. More menu left open.
+
+
+## W502 brief thread
+
+[W502-brief-thread.html](W502-brief-thread.html) extends the W501 shell with
+[W502's thread](../W502-brief-thread.dc.html). Waiting questions open the shared
+W403 answer dialog over the brief through the pill, strip, or A. Sending keeps
+every option, the selected ticks and note; wave-off confirms and leaves a short
+grey record. Question simulation exposes the source settled and empty states.
+Inbox retains its own completion behavior through the same answer controller.
+
+Your Lines append through L/click and Enter. Escape leaves the field. Own-line
+hover, focus, context menu, arrows, Ctrl+C and Delete cover pointer/keyboard use.
+Remove quotes the line in a 420 px dialog with Keep focused; Enter removes and
+Escape keeps it. Line Undo/Ctrl+Z remains available until this page is left,
+independent of transient toasts. Picture-note picker, paste in the field and
+drop routing append an image and focus its caption; Enter keeps words and Escape
+leaves the image bare. New lines/notes enter in 200 ms and light for 1.2 seconds;
+removal folds in 160 ms. Debrief Read scrolls for 300 ms and lights its 2 px rail
+region for 1.2 seconds. Paths emit paired-PC open or copy with Ctrl-click.
+
+Docs expose open/beside/copy/detach on hover/focus. Attach edits in place and
+previews the source OAuth article title or a repository path before Enter adds
+it. Other URLs retain a hostname/path title; this fixture does not fetch remote
+page metadata. Detach/attach have toast undo. Link-drop handlers accept URI-list
+payloads. H or History opens its minute rail and folds More in Brief away; saved
+wording edits keep their old text there. Gone simulation hides content but keeps
+the tab and rail, offering project/dump boundary actions. Chat interiors, remote
+PC file opening and navigation remain boundary events for their own boards.
+
+Browser checked: waiting answer draft/reopen/send and record; wave-off confirm;
+settled source picks/note; L/Enter append; removal Keep/Escape and context menu;
+completed removal/count change and Ctrl+Z after History interaction; line arrows;
+picture picker/caption and clipboard picture/bare caption; doc detach and title
+preview/reattach; Ctrl+Enter repo handoff without chat shortcut interference;
+debrief Read highlight; History fold/restore; Gone with tab retained. Inbox
+multi-question send advanced into focused free text and completed with its toast.
+Narrow stacked layout has no horizontal overflow. Viewport overrides did not
+change the active browser width this run, so wide layout relies on W501's earlier
+checks. Native OS file/link drag was not exercised. Source boards unchanged;
+JavaScript syntax, whitespace and 300-line module limits checked.

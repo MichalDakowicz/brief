@@ -40,8 +40,7 @@ function edit() {
 }
 function finishEdit(save) {
   const next = field.value.trim();
-  if (save && next && next !== state.title)
-    update({ title: next, history: [...state.history, state.title] });
+  if (save && next && next !== state.title) update({ title: next, history: [...state.history, state.title] });
   field.hidden = true;
   title.hidden = false;
   document.querySelector('#edit-hint').hidden = true;
@@ -84,8 +83,7 @@ function render() {
     icon('k-' + state.kind, 15) + state.kind + icon('chevd', 13);
   document.querySelector('#brief-property-importance').innerHTML =
     importanceIcon(state.importance, 15) + state.importance + icon('chevd', 13);
-  document.querySelector('#brief-history-count').textContent =
-    `${8 + state.history.length} · last 11:20`;
+  document.querySelector('#brief-history-count').textContent = `${8 + state.history.length} · last 11:20`;
   const area = document.querySelector('#brief-actions'),
     previous = area.dataset.status;
   area.dataset.status = state.status;
@@ -114,14 +112,10 @@ function render() {
               : '<button data-reopen>reopen</button>';
     area.innerHTML = `<div class="strip ${state.status === 'needs you' ? 'amb' : state.status === 'back' ? 'lime' : ''}"><span class="strip-symbol ${state.status.startsWith('on it') ? 'working' : ''}">${icon(stateIcon(state.status), 15)}</span><span class="sx">${label}</span>${controls}</div>`;
   }
-  if (previous && previous !== state.status && fullMotion())
-    area.animate(
-      [
-        { opacity: 0, transform: 'translateY(4px)' },
-        { opacity: 1, transform: 'none' },
-      ],
-      { duration: 200, easing: 'ease-out' },
-    );
+  if (previous && previous !== state.status && fullMotion()) {
+    area.classList.remove('strip-enter');
+    requestAnimationFrame(() => area.classList.add('strip-enter'));
+  }
 }
 document
   .querySelectorAll('[data-icon]')
@@ -170,8 +164,7 @@ document
   .querySelectorAll('[data-boundary]')
   .forEach((button) => (button.onclick = () => boundary(button.dataset.boundary)));
 document.querySelector('#brief-undo').onclick = undo;
-document.querySelector('#brief-keep').onclick = () =>
-  document.querySelector('#brief-confirm').close();
+document.querySelector('#brief-keep').onclick = () => document.querySelector('#brief-confirm').close();
 document.querySelector('#brief-drop').onclick = () => {
   document.querySelector('#brief-confirm').close();
   boundary('drop brief');
@@ -214,9 +207,7 @@ document.addEventListener('keydown', (event) => {
     e: edit,
     s: () => menus.properties(document.querySelector('#brief-property-state')),
     r: () =>
-      menus.send(
-        document.querySelector('[data-send]') || document.querySelector('#brief-property-state'),
-      ),
+      menus.send(document.querySelector('[data-send]') || document.querySelector('#brief-property-state')),
     c: () => copy(),
     p: pictures.pick,
     m: () => menus.more(document.querySelector('#brief-more')),
@@ -228,3 +219,5 @@ document.addEventListener('keydown', (event) => {
     actions[key]();
   }
 });
+
+if (document.body.hasAttribute('data-thread')) await (await import('./thread-app.js')).initBriefThread();

@@ -1,0 +1,120 @@
+#thread-docs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.thread-doc {
+  position: relative;
+}
+.doc-tools {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 80ms;
+}
+.doc-tools button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #2e3238;
+}
+.thread-doc:hover .doc-copy,
+.thread-doc:focus-within .doc-copy {
+  padding-right: 128px;
+}
+.thread-doc:hover .doc-copy > *,
+.thread-doc:focus-within .doc-copy > * {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+}
+.thread-doc:hover .doc-tools,
+.thread-doc:focus-within .doc-tools {
+  opacity: 1;
+  pointer-events: auto;
+}
+.attach-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+#doc-entry {
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid #a3e63599;
+  background: #0e0f11;
+  padding: 0 12px;
+  color: #f1f2f3;
+  font:
+    12.5px 'Geist Mono',
+    monospace;
+  width: 100%;
+  outline: 0;
+}
+#doc-preview {
+  margin: 0;
+  font:
+    11px/1.6 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+#thread-history {
+  position: relative;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+}
+#thread-history::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  width: 1.5px;
+  background: #2c3036;
+}
+.history-event {
+  position: relative;
+  font:
+    12px/1.5 'Geist Mono',
+    monospace;
+  color: #c8cbd0;
+  padding: 5px 0;
+}
+.history-event::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4a4f57;
+}
+.history-event time {
+  color: #6e737b;
+  margin-right: 8px;
+}
+.history-event s {
+  color: #6e737b;
+}
+.link-over {
+  border-color: #a3e635;
+  background: #a3e63512;
+}
+body[data-motion='reduced'] .doc-tools {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not([data-motion='full']) .doc-tools {
+    transition: none;
+  }
+}

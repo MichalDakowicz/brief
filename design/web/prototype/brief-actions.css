@@ -132,3 +132,17 @@ body[data-motion='full'] .strip-symbol.working svg {
     transform: rotate(360deg);
   }
 }
+
+.strip-enter {
+  animation: brief-strip-enter 200ms ease-out;
+}
+@keyframes brief-strip-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
