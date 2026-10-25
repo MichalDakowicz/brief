@@ -1,3 +1,4 @@
+import { projectDropConfirmation } from '../../ui/confirmationCopy';
 import { useState } from 'react';
 import { View, useWindowDimensions, Platform, PanResponder } from 'react-native';
 import { useDraft } from '../data/useDraft';
@@ -43,7 +44,7 @@ export function ProjectsScreen({ create, onCreateDone }: { create: boolean; onCr
     { label: 'icon or picture', icon: 'picture', action: () => setEdit({ project: p, mode: 'appearance' }) },
     { label: 'move to a shelf', icon: 'right', detail: shelf?.name, action: () => ui.menu('move to a shelf', store.data.shelves.map(s => ({ label: s.name, detail: s.id === p.shelf_id ? 'here now' : undefined, action: () => { void store.mutate('projects', 'update', { id: p.id, shelf_id: s.id, folder_id: s.id === p.shelf_id ? p.folder_id : null }); } }))) },
     { label: 'repo & path', icon: 'code', detail: p.repo_path ?? undefined, action: () => setEdit({ project: p, mode: 'repo' }) },
-    { label: 'drop project', icon: 'drop', destructive: true, action: () => { void ui.confirm({ title: `drop ${p.name}?`, body: 'its briefs stay; they just become unfiled.' }).then(ok => { if (ok) void store.defer([{ table: 'projects', verb: 'delete', row: { id: p.id } }], 'project dropped'); }); } },
+    { label: 'drop project', icon: 'drop', destructive: true, action: () => { void ui.confirm(projectDropConfirmation(p.name, store.data.briefs.filter(brief => brief.project_id === p.id).length)).then(ok => { if (ok) void store.defer([{ table: 'projects', verb: 'delete', row: { id: p.id } }], 'project dropped'); }); } },
   ]);
   const glitchCount = (p: Project) => store.data.briefs.filter(b => b.project_id === p.id && b.kind === 'glitch' && !b.archived && !['done', 'parked'].includes(b.state)).length;
   const tile = (project: Project) => <ProjectTile key={project.id} project={project} width={width} count={store.data.briefs.filter(brief => brief.project_id === project.id && !brief.archived).length} glitches={glitchCount(project)} hidden={!!project.folder_id && !openFolders.includes(project.folder_id)} fresh={freshId === project.id} open={() => nav.go({ screen: 'project', id: project.id })} menu={() => menu(project)} />;

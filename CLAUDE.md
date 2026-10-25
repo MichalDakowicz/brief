@@ -151,7 +151,10 @@ confirm that fixes and features actually work, not just that lint, typecheck and
   choice. R02 implementation and technical verification are complete; user visually
   approved R02 on 2026-10-25. Evidence: `docs_dev/mobile-r02-acceptance/verification.md`.
   User explicitly deferred the real update feed to R92; R02's notice behavior is
-  implemented. R03 is next; finish and verify it before later board acceptance.
+  implemented. R03 is complete; confirmation layout/state, consequence copy and
+  explicit chat-composer discard are implemented. Native checks pass;
+  user approved 2026-10-25 with automatic Keep highlight removed. Evidence: `docs_dev/mobile-r03-acceptance/verification.md`.
+  R11 is next; finish and verify it before later board acceptance.
   R01–R03 lifecycle and the user's repeated/blank crash-popup fix landed in PR #10.
   R11 external entry/launch timing continuation and fresh standalone APK evidence
   are recorded in `docs_dev/mobile-entry-routing/verification.md`; preceding

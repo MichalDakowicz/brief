@@ -1,3 +1,4 @@
+import { projectDropConfirmation } from '../../ui/confirmationCopy';
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
@@ -66,7 +67,7 @@ function ProjectView({ id }: { id: string }) {
     { label: 'repo & path', icon: 'code', detail: project.repo_path ?? undefined, action: () => setEdit('repo') },
     { label: project.pinned ? 'unpin' : 'pin', icon: 'pin', action: () => { void store.mutate('projects', 'update', { id, pinned: !project.pinned }); } },
     { label: 'move to a shelf', icon: 'right', action: () => ui.menu('move to a shelf', store.data.shelves.map(shelf => ({ label: shelf.name, detail: shelf.id === project.shelf_id ? 'here now' : undefined, action: () => { void store.mutate('projects', 'update', { id, shelf_id: shelf.id, folder_id: shelf.id === project.shelf_id ? project.folder_id : null }); } }))) },
-    { label: 'drop project', icon: 'drop', destructive: true, action: () => { void ui.confirm({ title: `drop ${project.name}?`, body: 'its briefs stay; they just become unfiled.' }).then(ok => { if (ok) void store.defer([{ table: 'projects', verb: 'delete', row: { id } }], 'project dropped').then(nav.back); }); } },
+    { label: 'drop project', icon: 'drop', destructive: true, action: () => { void ui.confirm(projectDropConfirmation(project.name, allBriefs.length)).then(ok => { if (ok) void store.defer([{ table: 'projects', verb: 'delete', row: { id } }], 'project dropped').then(nav.back); }); } },
   ], { subtitle: `${store.data.shelves.find(s => s.id === project.shelf_id)?.name ?? ''} · ${allBriefs.length} briefs`, icon: 'projects' });
   const header = (compact = false) => <ProjectHeader project={project} copy={copy} more={more} edit={() => setEdit('repo')} search={() => nav.go({ screen: 'search', projectId: id })} compact={compact} running={!!running.length} />;
   return <Page title={project.name} collapsible footer={selection.footer} customHeader={header()} compactHeader={header(true)} gap={12} scrollTarget={scrollTarget}>

@@ -1,3 +1,4 @@
+import { stopConfirmation } from '../../ui/confirmationCopy';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import * as Crypto from 'expo-crypto';
@@ -22,7 +23,7 @@ export function ChatScreen({ id }: { id: string }) {
   if (!chat) return <Page title="chat" back noNav><Text muted>this chat is gone</Text></Page>;
   const messages = store.data.chat_messages.filter(m => m.chat_id === id).sort((a, b) => a.created_at.localeCompare(b.created_at)); const approvals = store.data.approvals.filter(a => a.chat_id === id && a.state === 'waiting');
   const briefIds = messages.flatMap(m => Array.isArray(m.payload.brief_ids) ? m.payload.brief_ids as string[] : []); const waiting = store.data.questions.filter(q => briefIds.includes(q.brief_id) && !q.answered_at && !q.dismissed_at);
-  const stop = async () => { if (await ui.confirm({ title: 'stop the agent?', body: 'it stops after the step it is on.', keep: 'keep running', action: 'stop' })) await store.mutate('chats', 'update', { id, stop_requested_at: new Date().toISOString() }); };
+  const stop = async () => { if (await ui.confirm(stopConfirmation([{ pc: store.data.pcs.find(pc => pc.id === chat.pc_id)?.name ?? 'pc', run: chat.title }]))) await store.mutate('chats', 'update', { id, stop_requested_at: new Date().toISOString() }); };
   const send = async () => {
     const text = draft.text;
     if (!text.trim() || sending) return;
