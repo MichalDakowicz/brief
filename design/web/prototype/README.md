@@ -554,3 +554,4 @@ console errors in the reviewed viewport. Native OS drag was not exercised.
 Syntax, whitespace and 300-line limits pass; source boards remain unchanged.
 
 W602 queue review correction: tray now sits above the text box. Steer, edit, drop and more buttons remain visible, each with its icon. Browser checked tray geometry, icon presence, edit, drop and steer actions.
+W602 queue button review: uses the design's outlined 28 px action controls (8 px corners, #1C1F23 fill, #2C3036 border), source later/reply/bin/more glyphs and bordered Ctrl+Enter keycap on hover/focus. Actions remain visible as requested. Browser verified borders, glyphs and keyboard focus.

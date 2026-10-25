@@ -1,3 +1,4 @@
+@import './composer-queue.css';
 #chat-composer {
   position: relative;
 }
@@ -112,59 +113,6 @@
   height: 20px;
   background: #2e3238;
   border: 1.5px solid #16181b;
-}
-#composer-queue {
-  margin: 0 12px -18px;
-  padding: 4px 10px 14px;
-  border: 1px solid #2c3036;
-  border-radius: 16px 16px 0 0;
-  background: #1c1f23;
-  z-index: 0;
-  position: relative;
-  max-height: 132px;
-  overflow: auto;
-}
-.queued-line {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  height: 32px;
-  font-size: 14px;
-}
-.queued-line > span {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.queued-line > div {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.queued-line button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 26px;
-  min-width: 24px;
-  border-radius: 7px;
-  color: #9b9fa6;
-  opacity: 1;
-  background: #23262b;
-  gap: 5px;
-}
-.queued-line:hover button,
-.queued-line:focus-within button {
-  opacity: 1;
-}
-.queued-line button:first-child {
-  padding: 0 7px;
-  font-size: 13px;
-}
-.queued-line button:hover {
-  background: #2e3238;
-  color: #f1f2f3;
 }
 #composer-drop {
   position: absolute;
