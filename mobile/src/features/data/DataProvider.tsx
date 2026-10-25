@@ -84,9 +84,9 @@ export function DataProvider({ userId, children }: { userId: string; children: R
   }, [cacheKey, persistQueue, refresh]);
   useEffect(() => { flushAgain.current = () => { void flush(); }; }, [flush]);
   const offerUndo = useCallback((batch: string, text: string) => {
-    toast({ text, tone: 'undo', scope: userId, undo: () => {
+    toast({ text, names: cachedBase.current.projects.map(project => project.name), icon: /archiv/.test(text) ? 'archive' : /removed|dropped/.test(text) ? 'drop' : 'projects', tone: 'undo', scope: userId, undo: () => {
       if (!active.current) return;
-      void persistQueue(undoBatch(pending.current, batch)).then(() => { toast({ text: 'restored', scope: userId, duration: 1000 }); void flush(); }).catch(err => setError(String(err)));
+      void persistQueue(undoBatch(pending.current, batch)).then(() => { void flush(); }).catch(err => setError(String(err)));
     }, commit: () => {
       if (!active.current) return;
       void persistQueue(pending.current.map(m => m.batch === batch ? { ...m, held: false } : m)).then(() => { void flush(); }).catch(err => setError(String(err)));

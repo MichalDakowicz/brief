@@ -10,6 +10,25 @@ async function load(file) {
 const { ToastQueue } = await load('toastQueue');
 const { ToastClock } = await load('toastClock');
 
+test('version later survives queue restoration, and new versions still show', () => {
+  const queue = new ToastQueue(); let later = 0; let notes = 0;
+  queue.add({ text: 'update', tone: 'update', version: '1.17', notes: () => notes++, later: () => later++ });
+  const id = queue.items[0].id;
+  queue.finish(id, 'notes'); assert.equal(notes, 1); assert.equal(queue.items.length, 1);
+  queue.finish(id, 'later'); queue.finish(id, 'later'); assert.equal(later, 1);
+  const restored = new ToastQueue(); restored.restoreDeferredVersions(queue.deferred);
+  restored.add({ text: 'same', tone: 'update', version: '1.17' }); assert.equal(restored.items.length, 0);
+  restored.add({ text: 'next', tone: 'update', version: '1.18' }); assert.equal(restored.items.length, 1);
+  restored.restoreDeferredVersions(['1.18']); assert.equal(restored.items.length, 0);
+});
+
+test('question action consumes callback once without committing', () => {
+  const queue = new ToastQueue(); let answered = 0; let committed = 0;
+  queue.add({ text: 'question', tone: 'waiting', answer: () => answered++, commit: () => committed++ });
+  const id = queue.items[0].id; queue.finish(id, 'answer'); queue.finish(id, 'answer');
+  assert.equal(answered, 1); assert.equal(committed, 0);
+});
+
 test('covered undo retains identity and consumes only its remaining visible time', () => {
   const queue = new ToastQueue(); const clock = new ToastClock(5000);
   queue.add({ text: 'removed', tone: 'undo' }); const undo = queue.items[0];
@@ -40,8 +59,18 @@ test('rapid undo, expiry, retry and dismiss callbacks cannot consume an entry tw
     queue.add({ text: action, undo: () => called.push('undo'), retry: () => called.push('retry'), commit: () => called.push('commit') });
     const id = queue.items[0].id;
     queue.finish(id, action); queue.finish(id, action); queue.finish(id, 'commit');
-    assert.deepEqual(called, [action]); assert.deepEqual(queue.items, []);
+    assert.deepEqual(called, [action]); assert.deepEqual(queue.items.map(item => item.text), action === 'undo' ? ['restored'] : []);
   }
+});
+
+test('undo gives one-second feedback unless its callback provides a follow-up', () => {
+  const queue = new ToastQueue();
+  queue.add({ text: 'change', tone: 'undo', scope: 'account', undo: () => {} });
+  queue.finish(queue.items[0].id, 'undo');
+  assert.deepEqual(queue.items.map(({ text, duration, scope }) => ({ text, duration, scope })), [{ text: 'restored', duration: 1000, scope: 'account' }]);
+  queue.add({ text: 'change', tone: 'undo', undo: () => queue.add({ text: 'back in dump', duration: 1000 }) });
+  queue.finish(queue.items.at(-1).id, 'undo');
+  assert.equal(queue.items.at(-1).text, 'back in dump');
 });
 
 test('sign-out cancels account UI callbacks without committing held durable work', () => {

@@ -23,12 +23,14 @@ import { useShares } from '../capture/IncomingShares';
 import { ShareSheet } from '../capture/ShareSheet';
 import { CrashSheet } from '../capture/CrashSheet';
 import { useNotifications } from '../settings/useNotifications';
+import { useDeskToasts } from './useDeskToasts';
 
 export function MobileShell() {
   const nav = useNavigation(); const store = useData(); const ui = useUI(); const [raw, setRaw] = useState(false); const [sort, setSort] = useState(0); const [create, setCreate] = useState(false);
   const [navigationReady, setNavigationReady] = useState(false);
   const outside = useOutsideCapture(navigationReady);
   useNotifications();
+  useDeskToasts();
   const shares = useShares();
   const initialized = useRef(false); const root = nav.root;
   const preferences = store.data.user_settings[0]?.preferences;

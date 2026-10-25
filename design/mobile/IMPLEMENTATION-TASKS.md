@@ -13,7 +13,7 @@ References: [R01](R01-nav-islands.dc.html), [prototype](prototype/R01-nav-island
 
 - [ ] Implement shared mobile tokens, exact SVG glyphs, typography, colors, geometry, safe areas, compact/large text, and reduced motion.
 - [x] Implement island navigation, pressed/selected states, hold-name bubbles, and back behavior across pushed screens. [R01 acceptance](../../docs_dev/mobile-r01-acceptance/verification.md).
-- [ ] Implement toast lifecycle and action-specific undo; preserve recoverable data for each allowed undo window.
+- [x] Implement toast lifecycle and action-specific undo; preserve recoverable data for each allowed undo window. R02 accepted; [verification](../../docs_dev/mobile-r02-acceptance/verification.md).
 - [ ] Implement destructive confirmation with keep as initial focus, correct consequences, keyboard dismissal, and focus return.
 
 ## Launch and authentication
@@ -112,6 +112,7 @@ References: [R91](R91-settings.dc.html), [R92](R92-on-phone.dc.html), [R93](R93-
 - [ ] Preserve recipe controls: agent pills, joined access segment, compact rectangular load/after tags, dashed add controls, lime prompt placeholders, and exact edit glyph.
 - [ ] Implement fixed/custom keys, project commands, devices, night-shift constraints, usage meters, accounts/limits, and plan-out continuation within same agent.
 - [ ] Preserve version row’s separate 30px check/update pill, exact download glyph/colors, checking progress, and update receipt behavior.
+- [ ] R92: connect the real release feed to R02 update notices and release-note handoff. User explicitly deferred this integration from R02 on 2026-10-25; notice rendering/actions and per-version Later memory are complete.
 
 ## Search and asking
 
@@ -162,7 +163,7 @@ Status key: **Partial** = implementation/evidence exists, remaining criteria sti
 
 - [ ] [R00-index.dc.html](R00-index.dc.html) — Catalog — verify board/prototype coverage; no standalone prototype.
 - [x] [R01-nav-islands.dc.html](R01-nav-islands.dc.html) · [R01-nav-islands.html](prototype/R01-nav-islands.html) — Complete — visual review accepted with grey selected unpaired Desk glyph; route, motion and device evidence in [R01 acceptance](../../docs_dev/mobile-r01-acceptance/verification.md).
-- [ ] [R02-undo-toast.dc.html](R02-undo-toast.dc.html) · [R02-undo-toast.html](prototype/R02-undo-toast.html) — Partial — queue, timing and undo lifecycle verified; action-by-action acceptance open.
+- [x] [R02-undo-toast.dc.html](R02-undo-toast.dc.html) · [R02-undo-toast.html](prototype/R02-undo-toast.html) — Complete; user visually approved 2026-10-25. [Evidence](../../docs_dev/mobile-r02-acceptance/verification.md). Real release feed explicitly deferred by user to R92.
 - [ ] [R03-confirm.dc.html](R03-confirm.dc.html) · [R03-confirm.html](prototype/R03-confirm.html) — Partial — confirmation focus, tones and dismissal improved; complete consequences matrix open.
 - [ ] [R11-launch.dc.html](R11-launch.dc.html) · [R11-launch.html](prototype/R11-launch.html) — Partial — durable external destinations and launch timing; real push/auth handoff open.
 - [ ] [R12-signin-phone.dc.html](R12-signin-phone.dc.html) · [R12-signin-phone.html](prototype/R12-signin-phone.html) — Needs audit — complete production acceptance not established.
@@ -196,4 +197,4 @@ Status key: **Partial** = implementation/evidence exists, remaining criteria sti
 - [ ] [R121-hold-menu.dc.html](R121-hold-menu.dc.html) · [R121-hold-menu.html](prototype/R121-hold-menu.html) — Needs audit — complete production acceptance not established.
 - [ ] [R122-menus.dc.html](R122-menus.dc.html) · [R121-hold-menu.html](prototype/R121-hold-menu.html) — Needs audit — complete production acceptance not established.
 
-Completion order: finish and verify one R board before starting the next. **R01 complete; R02 next, not yet started in this acceptance pass.** Earlier R31–R33 work remains partial, including the user-selected W301 artwork behavior adapted into separate mobile sheets. Keep folder open/close animations. Evidence: [project flow](../../docs_dev/mobile-project-flow/verification.md), [folder motion](../../docs_dev/mobile-folder-motion/verification.md), [capture recovery](../../docs_dev/mobile-capture-recovery/verification.md), [entry routing](../../docs_dev/mobile-entry-routing/verification.md), [desk navigation](../../docs_dev/mobile-desk-nav/verification.md), [lifecycle](../../docs_dev/mobile-foundation-lifecycle/verification.md).
+Completion order: finish and verify one R board before starting the next. **R01 and R02 complete; R02 visually approved 2026-10-25. R03 next, not started in this acceptance pass.** Earlier R31–R33 work remains partial, including the user-selected W301 artwork behavior adapted into separate mobile sheets. Keep folder open/close animations. Evidence: [R02](../../docs_dev/mobile-r02-acceptance/verification.md), [project flow](../../docs_dev/mobile-project-flow/verification.md), [folder motion](../../docs_dev/mobile-folder-motion/verification.md), [capture recovery](../../docs_dev/mobile-capture-recovery/verification.md), [entry routing](../../docs_dev/mobile-entry-routing/verification.md), [desk navigation](../../docs_dev/mobile-desk-nav/verification.md), [lifecycle](../../docs_dev/mobile-foundation-lifecycle/verification.md).

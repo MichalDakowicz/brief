@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { Dimensions, Keyboard, Pressable, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../design/tokens';
 import { Sheet } from './Sheet';
 import { Text } from './Text';
@@ -20,6 +21,7 @@ const UIContext = createContext<UI | null>(null);
 export function UIProvider({ children }: { children: ReactNode }) {
   const [queue] = useState(() => new ToastQueue());
   const [toasts, setToasts] = useState(queue.items);
+  useEffect(() => { let active = true; void AsyncStorage.getItem('brief:deferred-update-versions').then(saved => { const versions: unknown = saved ? JSON.parse(saved) : []; if (active && Array.isArray(versions)) { queue.restoreDeferredVersions(versions.filter((value): value is string => typeof value === 'string')); setToasts(queue.items); } }).catch(() => {}); return () => { active = false; }; }, [queue]);
   const [confirmation, setConfirmation] = useState<(Confirm & { id: number; answer?: boolean }) | null>(null);
   const pendingConfirm = useRef<Confirm | null>(null);
   const keepButton = useRef<ComponentRef<typeof View>>(null);
@@ -38,6 +40,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const finishToast = useCallback((id: number, action: ToastAction) => {
     const undo = action === 'undo' && queue.items.some(item => item.id === id && item.undo);
     queue.finish(id, action); setToasts(queue.items);
+    if (action === 'later') void AsyncStorage.setItem('brief:deferred-update-versions', JSON.stringify(queue.deferred)).catch(() => {});
     if (undo && display.haptics !== false) void Haptics.selectionAsync().catch(() => {});
   }, [queue, display.haptics]);
   const clearScope = useCallback((scope: string) => { queue.clearScope(scope); setToasts(queue.items); }, [queue]);
@@ -46,7 +49,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const closeConfirm = () => { if (pendingConfirm.current?.resolve !== confirmation?.resolve) return; confirmation?.resolve(confirmation.answer ?? false); pendingConfirm.current = null; setConfirmation(null); };
   return <DisplayPreferences density={display.density} textSize={display.textSize}><UIContext.Provider value={{ toast, clearScope, confirm, menu: (title, items, head) => setMenu({ title, items, head }), hideMenu: () => setMenu(null), setBottomEdge, navHidden, setNavHidden, setDisplayPreferences, overlayVisible: overlayDepth > 0 }}>
     <OverlayContext.Provider value={registerOverlay}>{children}
-    {toasts.length > 1 && !overlayDepth && <View pointerEvents="none" style={{ position: 'absolute', alignSelf: 'center', width: '100%', maxWidth: 304, bottom: Math.max(bottomEdge, keyboard) + 14, height: 44, opacity: .55, borderRadius: 24, backgroundColor: colors.raised, transform: [{ scale: .94 }] }} />}
+    {toasts.length > 1 && !overlayDepth && <View pointerEvents="none" style={{ position: 'absolute', alignSelf: 'center', width: '100%', maxWidth: 290, bottom: Math.max(bottomEdge, keyboard) + 16, height: 44, borderWidth: 1, borderColor: colors.pressed, borderRadius: 24, backgroundColor: '#2A2D32' }} />}
     {toasts.map((item, index) => <ToastView key={item.id} toast={item} covered={overlayDepth > 0 || index !== toasts.length - 1} bottom={Math.max(bottomEdge, keyboard) + 8} onAction={finishToast} />)}
     {menuState && <Sheet title={menuState.title} heading={menuState.head && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 16 }}><View style={{ width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.plate }}><Icon name={menuState.head.icon ?? 'doc'} /></View><View style={{ flex: 1, gap: 5 }}><Text size={16} weight="semibold">{menuState.title}</Text>{menuState.head.subtitle && <Text mono muted size={12}>{menuState.head.subtitle}</Text>}</View></View>} onClose={() => setMenu(null)}>{menuState.items.map((item, index) => <Pressable key={item.label} accessibilityRole="button" accessibilityLabel={`${item.label}${item.detail ? `, ${item.detail}` : ''}`} aria-disabled={item.disabled} accessibilityState={{ disabled: item.disabled }} disabled={item.disabled} onPress={() => { setMenu(null); item.action(); }} style={{ minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 14, opacity: item.disabled ? .42 : 1, borderTopWidth: item.destructive && !menuState.items[index - 1]?.destructive ? 1 : 0, borderTopColor: colors.line }}>
       {item.icon && <Icon name={item.icon} size={19} color={item.destructive ? colors.rose : colors.secondary} />}<Text size={16.5} color={item.destructive ? colors.rose : colors.text} style={{ flex: 1 }}>{item.label}</Text>{item.detail && <Text mono muted size={12.5}>{item.detail}</Text>}
