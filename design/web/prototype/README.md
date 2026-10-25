@@ -591,3 +591,4 @@ reload and reconnect; race keep/undo; from-brief split. Existing W601 queue stil
 queues with no direct Edit button or action borders. Final layout has no missing
 SVG references, horizontal overflow or console errors. Syntax/whitespace and
 300-line module limits checked; source boards unchanged.
+W701/W702 review correction: Brief mark now uses the separate sheet/corner/cursor paths and folded-corner transform from W001, in rail and greeting. Needs You rows have no resting fill. Answer uses inline flex with its keycap contained in the button. Chats shell clips the sliding list and app rail stays fixed above it. Browser verified neutral rows, inline keycap geometry, rail x=0 and collapsed main/sidebar edge x=68 with no residual list strip.

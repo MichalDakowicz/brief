@@ -55,7 +55,7 @@ export function initNewChat() {
     if (!state.newChat) return;
     if (started) return;
     greeting.hidden = started;
-    greeting.innerHTML = `<div class="greeting-mark"><svg width="25" height="25" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="9" aria-hidden="true"><path d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36M84 12H108V36M62 79H88"/></svg></div><h1>what should we work on${project ? ` in <button id="greeting-project">${html(project[0])}</button>` : ''}?</h1>`;
+    greeting.innerHTML = `<div class="greeting-mark"><svg class="brief-brand" width="25" height="25" viewBox="0 0 120 120" aria-hidden="true"><path class="brand-sheet" d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36"/><path class="brand-corner" d="M84 12H108V36"/><path d="M62 79H88"/></svg></div><h1>what should we work on${project ? ` in <button id="greeting-project">${html(project[0])}</button>` : ''}?</h1>`;
     greeting.querySelector('button')?.addEventListener('click', () => picker.openProject());
     context.hidden = started;
     context.innerHTML = `<button id="new-project" class="${project ? '' : 'empty'}" role="combobox" aria-expanded="false" aria-label="Project">${icon('proj', 15)}${html(project?.[0] || 'no project')}</button><button id="new-folder" class="${pending ? 'pending' : folder ? '' : 'empty'}" role="combobox" aria-expanded="false" aria-label="Working folder on michu-pc">${icon('fopen', 15)}<em>${html(folder || 'pick a folder')}</em></button><span>${pending ? 'confirm it on michu-pc’s screen' : 'runs on michu-pc'}</span>`;
