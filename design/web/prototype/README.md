@@ -621,3 +621,4 @@ rename cancellation. Selected passed-job handoff now shows 42 passed, 1 skipped,
 5 lines without a failure draft. Final viewport has no missing icon references
 or horizontal overflow. Syntax, whitespace and 300-line limits checked; source
 boards unchanged.
+W801 review correction: restored source single-line 50 px amber capsule and filled 38 px Open action; project pills retain colored marks and 30 px height; CPU control has its icon and four slot bars; trust action is full-width, 44 px, with dashed outline. Browser checked shapes, icon references and figures toggle.
