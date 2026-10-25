@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W601 · chat · thread</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="project.css" />
+    <link rel="stylesheet" href="brief-top.css" />
+    <link rel="stylesheet" href="chat-layout.css" />
+    <link rel="stylesheet" href="chat-stream.css" />
+    <link rel="stylesheet" href="chat-waiting.css" />
+    <link rel="stylesheet" href="chat-dialogs.css" />
+    <script type="module" src="chat-app.js"></script>
+  </head>
+  <body>
+    <aside class="brief-rail" aria-label="Chat navigation">
+      <button data-chat-boundary="rail · W001" aria-label="Rail">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 120 120"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="9"
+          aria-hidden="true"
+        >
+          <path
+            d="M84 12H20A8 8 0 0 0 12 20V100A8 8 0 0 0 20 108H100A8 8 0 0 0 108 100V36M84 12H108V36M62 79H88"
+          />
+        </svg></button
+      ><button
+        class="active"
+        data-chat-boundary="new chat · W702"
+        aria-label="New chat"
+        data-icon="newchat"
+      ></button
+      ><button data-chat-boundary="search · W1001" aria-label="Search" data-icon="search"></button>
+      <hr />
+      <button data-chat-boundary="dump · W201" aria-label="Dump" data-icon="dump"></button
+      ><button data-chat-boundary="projects · W301" aria-label="Projects" data-icon="proj"></button
+      ><button data-chat-boundary="inbox · W401" aria-label="Inbox" data-icon="today"></button
+      ><button data-chat-boundary="chats · W701" aria-label="Chats" data-icon="chats"></button
+      ><span class="spacer"></span
+      ><button data-chat-boundary="desk · W801" aria-label="Desk" data-icon="desk"></button>
+    </aside>
+    <header class="brief-tabs">
+      <div role="tablist" aria-label="Pane tabs">
+        <div role="tab" aria-selected="true" tabindex="0">
+          <span data-icon="chats" data-size="13"></span>fix the redirect loop<button
+            data-chat-boundary="close pane · W003"
+            aria-label="Close pane"
+            class="close-tab"
+            data-icon="x"
+            data-size="11"
+          ></button>
+        </div>
+      </div>
+      <button
+        data-chat-boundary="split pane · W003"
+        aria-label="Split pane"
+        data-icon="v-board"
+        data-size="15"
+      ></button>
+    </header>
+    <main class="chat-workspace">
+      <div class="chat-column">
+        <header class="chat-head">
+          <div>
+            <h1>fix the redirect loop</h1>
+            <span id="chat-meta">brief · claude · michu-pc</span>
+          </div>
+          <button
+            class="head-icon"
+            data-chat-boundary="open brief beside · W502"
+            aria-label="The brief, beside"
+            title="the brief, beside"
+            data-icon="k-glitch"
+            data-size="16"
+          ></button
+          ><button
+            class="head-icon"
+            data-chat-boundary="chat menu · W1201"
+            aria-label="More chat actions"
+            data-icon="more"
+            data-size="16"
+          ></button
+          ><button
+            id="chat-stop"
+            aria-label="Stop, Esc twice"
+            title="stop · esc esc"
+            data-icon="stop"
+            data-size="15"
+          ></button>
+        </header>
+      </div>
+      <div id="chat-scroll">
+        <div
+          id="chat-log"
+          role="log"
+          aria-label="Chat thread"
+          aria-live="polite"
+          aria-relevant="additions text"
+        ></div>
+      </div>
+      <div class="chat-column dock-column">
+        <div id="chat-dock-wrap">
+          <div
+            id="chat-waiting"
+            aria-label="What waits on you"
+            role="region"
+            aria-live="assertive"
+            hidden
+          ></div>
+          <div id="chat-tucked" hidden></div>
+          <section id="chat-composer" aria-label="Reply composer">
+            <textarea
+              id="chat-reply"
+              rows="2"
+              aria-label="Reply to claude"
+              placeholder="reply to claude…"
+            ></textarea>
+            <div class="composer-tools">
+              <button
+                data-chat-boundary="attach · W602"
+                aria-label="Attach picture or file"
+                data-icon="plus"
+                data-size="17"
+              ></button
+              ><button data-chat-boundary="access · W602" class="text-tool">
+                <span data-icon="shield" data-size="12"></span>full</button
+              ><button data-chat-boundary="model · W602" class="text-tool">opus 5.5 · high</button
+              ><span class="spacer"></span
+              ><button
+                data-chat-boundary="dictate · W602"
+                aria-label="Dictate"
+                data-icon="mic"
+                data-size="17"
+              ></button
+              ><button
+                id="chat-send"
+                aria-label="Send reply"
+                data-icon="send"
+                data-size="18"
+                disabled
+              ></button>
+            </div>
+          </section>
+          <div id="chat-stop-hint" role="status" hidden>esc again stops claude <kbd>esc</kbd></div>
+        </div>
+      </div>
+    </main>
+    <dialog id="chat-edit-dialog" aria-labelledby="chat-edit-title">
+      <h2 id="chat-edit-title">edit from here?</h2>
+      <p></p>
+      <div role="radiogroup" aria-label="What to edit">
+        <button role="radio" aria-checked="true" data-edit-choice="code">
+          <span class="radio-dot"></span
+          ><span><b>the chat and the code</b><em>claude's edits after it are undone on michu-pc</em></span
+          ><kbd>1</kbd></button
+        ><button role="radio" aria-checked="false" data-edit-choice="chat">
+          <span class="radio-dot"></span
+          ><span><b>the chat only</b><em>the files stay as they are now</em></span
+          ><kbd>2</kbd>
+        </button>
+      </div>
+      <footer>
+        <button data-keep-dialog>keep it <kbd>esc</kbd></button
+        ><button data-confirm-edit class="primary">edit <kbd>enter</kbd></button>
+      </footer>
+    </dialog>
+    <dialog id="chat-restore-dialog" aria-labelledby="chat-restore-title">
+      <h2 id="chat-restore-title">restore the files to turn 2?</h2>
+      <p>
+        the files on michu-pc go back to how they were after turn 2; turn 3's edit to the guard is undone. the
+        chat stays as it is.
+      </p>
+      <footer>
+        <button data-keep-dialog>keep them <kbd>esc</kbd></button
+        ><button data-confirm-restore class="primary">restore <kbd>enter</kbd></button>
+      </footer>
+    </dialog>
+    <dialog id="chat-wave-dialog" aria-labelledby="chat-wave-title">
+      <h2 id="chat-wave-title">wave this question off?</h2>
+      <p>claude carries on without an answer, and it stops holding the brief up.</p>
+      <footer>
+        <button data-keep-dialog>keep waiting <kbd>esc</kbd></button
+        ><button data-confirm-chat-wave class="primary">wave it off <kbd>enter</kbd></button>
+      </footer>
+    </dialog>
+    <div id="chat-status" class="sr-only" role="status" aria-live="polite"></div>
+    <div class="chat-simulation">
+      <label
+        >run state
+        <select id="chat-scenario">
+          <option value="run">running</option>
+          <option value="approval">approval</option>
+          <option value="question">question</option>
+          <option value="checkpoint">checkpoint</option>
+        </select></label
+      >
+    </div>
+  </body>
+</html>

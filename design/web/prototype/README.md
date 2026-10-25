@@ -504,3 +504,22 @@ checks. Native OS file/link drag was not exercised. Source boards unchanged;
 JavaScript syntax, whitespace and 300-line module limits checked.
 
 W502 history review correction: source event dots restored—lime for sent/debrief back, amber for the waiting question, neutral grey for other events and edits. Browser computed colors verified against source; timestamps and struck previous wording retain muted colors.
+
+## W601 — chat thread
+
+Centred chat stream with expandable steps, file/diff boundary actions, message
+copy/quote, revision-checked edit and checkpoint dialogs, and two-Escape stop.
+A small run-state selector exposes approval, question and checkpoint fixtures.
+Waiting cards retain picks and notes across paging and tucking. Approval notes
+change the primary action to deny; settled actions leave records in the stream.
+Sending a reply preserves pending approval/question state. Motion follows W001's
+stored preference or the system preference.
+
+This prototype never executes commands or changes files on a paired computer.
+The second question reuses W403's provider fixture. Composer controls owned by
+W602 emit boundary events; only a local reply field supports this board's flows.
+
+Browser checked: steps/file handoff, quote, approval note and focus preservation,
+question multiselect/note/send, tuck/reopen, paging, wave-off, two-Escape stop,
+edit choice/confirmation and checkpoint restore. No console errors observed.
+Source board unchanged; syntax, whitespace and module line limits checked.
