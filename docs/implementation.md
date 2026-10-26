@@ -8,6 +8,80 @@ Standalone database/auth and the mobile rewrite. This is an unfinished preview, 
 
 ## Verified
 
+### Terminal multi-agent installer and local scope · 26 October 2026
+
+The install command now opens a keyboard-driven terminal picker for Claude Code,
+Codex, Antigravity, Cursor, Gemini CLI and GitHub Copilot CLI. Select all or any
+subset; choose global/current-project scope and MCP/skill components. Paths are
+shown before installation, current-project scope is the default, and cancel
+writes nothing. Client adapters use their distinct HTTP fields and config paths.
+Token-free setup installs skills only. Claude receives its three slash commands.
+
+Config preflight covers every selected agent before writing. JSONC preserves
+comments and unrelated settings; TOML preserves values with an exact backup.
+Local credential files/backups are Git-excluded; tracked files are refused.
+No browser or local server is started. Arrows move, Space toggles, A selects all,
+and two Enter presses review then confirm. Esc returns to selection; Q/Ctrl-C
+cancels. Terminal input supports piped bootstraps and restores raw mode/cursor.
+Tests cover all six clients in both scopes, malformed config, custom homes,
+cancellation, retry after failure and duplicate confirmations. Interactive PTY
+acceptance selected all six and installed into a disposable project without
+modifying real agent config. The initial graphical picker was replaced at the
+user's clarification that a TUI was intended.
+Published PowerShell and sh commands pass six-agent global/local setup checks.
+The terminal fixture confirms select-all, path review, installation and clean
+cancellation with exit code 0; disposable files are removed. A standalone child
+test guards against stdin keeping the installer process alive after cancellation.
+
+### Cellar-style install commands · 26 October 2026
+
+Agent access on web/mobile now copies Windows PowerShell or Mac/Linux sh install
+commands for Claude Code. A fresh token enables full MCP setup; otherwise only
+the skill and three read-only lookup commands are installed. One shared builder
+validates tokens before embedding them in shell text. Installer downloads all
+skill files before writing, preserves unrelated config, refuses malformed config,
+backs up previous config and uses atomic replacement. Disposable-home tests cover
+setup, refresh, reruns, token validation, failed downloads and concurrent edits.
+Public installer files are generated from `mcp/skill/` during web builds.
+Firebase deployment verified all eight hosted assets against the current build.
+Both published PowerShell and sh full-setup commands ran in disposable homes,
+preserved another MCP server, produced exact backups and installed all commands;
+token-free reruns left MCP config unchanged. No real agent configuration changed.
+Skill validation, shell syntax checks, workspace typecheck/lint and web/mobile
+exports passed. Browser confirmed the install copy control and success toast.
+
+### MCP prompt copying · 26 October 2026
+
+Shared prompt builders now drive brief, multi-selection and project copy actions
+on web and mobile, including project menus. Prompts carry full stable IDs and
+the MCP read/claim/report/finish sequence; project prompts select open,
+unarchived work and follow pagination. Plain “copy with notes” remains separate.
+Clipboard failures show errors rather than success, and empty selections do
+nothing. Five shared tests cover prefix collisions, mixed/unfiled projects,
+duplicate picks, multiline text and project scope. Browser copy/paste verified
+the generated brief prompt; its unsent preview draft was cleared afterward.
+Both exports, workspace typecheck, lint and root/web regression tests passed.
+
+### Brief MCP and app agent access · 26 October 2026
+
+The dedicated Brief backend now exposes 23 Cellar-equivalent MCP tools with the
+`brief_` prefix. The migration and Edge Function are deployed. Claims, questions,
+answers, findings and settlement update the same records both apps already sync.
+Settings → agents on web and mobile provides labeled token minting, one-time
+config copy, metadata/last-use listing and revocation. Token secrets stay outside
+client snapshots/outboxes. A phone-testing preference is exposed to orient.
+
+Live SDK integration covers all tools, competing claims, owner isolation,
+idempotent mutation replay, app/chat answers, private picture ownership including
+forged storage paths, documents, history, parking and immediate revocation.
+Disposable accounts and stored test pictures were removed. Workspace typecheck,
+lint, existing root/web tests, MCP protocol tests and both web exports pass.
+Both app settings screens were inspected in the browser. This verifies the mobile
+web preview; the native app still needs a rebuilt/installed APK for device QA.
+App binaries/hosting are not published by this unit. [Setup](mcp/setup.md) and
+[published tools](mcp/current-tools.md) distinguish this version from the broader
+future contract. Existing desktop-host limitations remain.
+
 ### R01–R03 lifecycle and crash-prompt fix · 24 October 2026
 
 Toasts preserve remaining time across coverage/backgrounding and consume queue

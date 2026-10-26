@@ -4,6 +4,7 @@ export const agentSettingsSchema: Record<string, { title: string; description: s
     title: 'agents',
     description: 'your agent, on your pc, on your plan',
     controls: [
+      { key: 'agentPhoneTesting', label: 'allow agents to test on my phone', type: 'toggle', value: false },
       {
         key: 'installPackages',
         label: 'installing packages',

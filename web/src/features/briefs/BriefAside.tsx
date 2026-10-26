@@ -1,40 +1,55 @@
-import { useState } from 'react';
-import { safeExternal, type Brief } from '@brief/core';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { age, briefLane, stateLabels, type State, type Brief } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useNavigation } from '../../navigation/Navigation';
 import { useUI } from '../../ui/UI';
-import { Icon } from '../../ui/Icon';
-import { BriefList } from './BriefList';
-import { NameDialog } from '../projects/NameDialog';
+import { Icon, KindGlyph } from '../../ui/Icon';
+import { BriefHistory } from './BriefHistory';
+import { BriefDoc } from './BriefDoc';
+import { docReference } from './docReference';
+import { currentBrief } from './threadPlan';
+
 export function BriefAside({ brief }: { brief: Brief }) {
   const store = useStore(),
     nav = useNavigation(),
     ui = useUI(),
     id = brief.id,
     [history, setHistory] = useState(false),
+    [attaching, setAttaching] = useState(false),
+    [ref, setRef] = useState(''),
+    [busy, setBusy] = useState(false),
+    saving = useRef(false),
+    latest = useRef(store),
+    trigger = useRef<HTMLButtonElement>(null),
     project = store.data.projects.find((p) => p.id === brief.project_id),
-    docs = store.data.brief_docs.filter((d) => d.brief_id === id);
-  const attach = () =>
-    ui.dialog({
-      title: 'attach a link or a repo path',
-      body: (
-        <NameDialog
-          save={(ref) =>
-            store.mutate('brief_docs', 'upsert', { id: crypto.randomUUID(), brief_id: id, ref, label: null })
-          }
-        />
-      ),
-    });
-  const docOpen = (ref: string) => {
-    const url = safeExternal(ref);
-    if (url) window.open(url, '_blank', 'noopener,noreferrer');
-    else {
-      const pc = store.data.pcs.find((p) => p.id === store.data.user_settings[0]?.selected_pc_id) ?? store.data.pcs[0];
-      if (!pc) {
-        ui.toast('pair with your pc to open a repo path');
+    docs = store.data.brief_docs.filter((d) => d.brief_id === id),
+    events = store.data.brief_history.filter((event) => event.brief_id === id),
+    lastEvent = [...events].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))[0];
+  useLayoutEffect(() => {
+    latest.current = store;
+  }, [store]);
+  const attach = async () => {
+    if (!ref.trim() || saving.current) return;
+    saving.current = true;
+    setBusy(true);
+    try {
+      currentBrief(latest.current.data, id);
+      const value = docReference(ref);
+      if (latest.current.data.brief_docs.some((doc) => doc.brief_id === id && doc.ref === value)) {
+        ui.toast('already attached');
         return;
       }
-      nav.open('/desk?path=' + encodeURIComponent(ref), 'desk', { beside: true });
+      const docId = crypto.randomUUID();
+      await store.mutate('brief_docs', 'upsert', { id: docId, brief_id: id, ref: value, label: null });
+      ui.toast('doc attached', () => void store.mutate('brief_docs', 'delete', { id: docId }).catch(ui.report));
+      setRef('');
+      setAttaching(false);
+      requestAnimationFrame(() => trigger.current?.focus());
+    } catch (error) {
+      ui.report(error);
+    } finally {
+      saving.current = false;
+      setBusy(false);
     }
   };
   return (
@@ -43,53 +58,57 @@ export function BriefAside({ brief }: { brief: Brief }) {
         <h2 className="section-label">
           docs <span>{docs.length}</span>
         </h2>
-        {docs.map((d) => (
-          <div className="doc-card" key={d.id}>
-            <button onClick={() => docOpen(d.ref)}>
-              <Icon name={safeExternal(d.ref) ? 'link' : 'doc'} size={18} />
-              <div>
-                <strong>{d.label ?? d.ref}</strong>
-                <small>{safeExternal(d.ref) ? new URL(d.ref).host : d.ref}</small>
-              </div>
-              <Icon name="arrow" size={16} />
-            </button>
-            <button
-              className="text-button muted"
-              aria-label="remove document"
-              onClick={() =>
-                void store
-                  .defer([{ table: 'brief_docs', verb: 'delete', row: { id: d.id } }])
-                  .then((undo) => ui.toast('doc removed', undo))
-                  .catch(ui.report)
-              }
-            >
-              ×
-            </button>
-          </div>
+        {docs.map((doc) => (
+          <BriefDoc key={doc.id} doc={doc} />
         ))}
-        <button className="text-button muted" onClick={attach}>
-          attach a link or a repo path <Icon name="plus" size={14} />
-        </button>
-      </section>
-      <section>
-        <button className="text-button section-label" onClick={() => setHistory(!history)}>
-          history <Icon name={history ? 'down' : 'next'} size={14} />
-        </button>
-        {history && (
-          <div className="history-lines">
-            {store.data.brief_history
-              .filter((h) => h.brief_id === id)
-              .map((h, i) => (
-                <div key={String(h.id ?? i)}>
-                  <small className="mono muted">{String(h.created_at ?? '')}</small>
-                  <p>{String(h.action ?? h.event ?? 'changed')}</p>
-                  {!!h.before && <pre>{JSON.stringify(h.before, null, 2)}</pre>}
-                </div>
-              ))}
-          </div>
+        {attaching ? (
+          <form
+            className="attach-box"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void attach();
+            }}
+          >
+            <input
+              autoFocus
+              aria-label="link or repo path"
+              placeholder="paste a link or repo path…"
+              value={ref}
+              onChange={(e) => setRef(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  e.preventDefault();
+                  setAttaching(false);
+                  requestAnimationFrame(() => trigger.current?.focus());
+                }
+              }}
+            />
+            <div className="row">
+              <button className="chip" disabled={busy || !ref.trim()} type="submit">
+                attach
+              </button>
+              <button type="button" className="text-button muted" onClick={() => setAttaching(false)}>
+                cancel
+              </button>
+            </div>
+          </form>
+        ) : (
+          <button ref={trigger} className="attach-doc" onClick={() => setAttaching(true)}>
+            attach a link or a repo path <Icon name="plus" size={14} />
+          </button>
         )}
       </section>
-      {project && (
+      <section>
+        <button className="text-button section-label" aria-expanded={history} onClick={() => setHistory(!history)}>
+          history <Icon name={history ? 'down' : 'next'} size={14} />
+          <span>
+            {events.length}
+            {lastEvent?.created_at ? ' · last ' + age(String(lastEvent.created_at)) : ''}
+          </span>
+        </button>
+        {history && <BriefHistory id={id} />}
+      </section>
+      {project && !history && (
         <section>
           <div className="row spread">
             <h2 className="section-label">more in {project.name}</h2>
@@ -100,12 +119,27 @@ export function BriefAside({ brief }: { brief: Brief }) {
               all ›
             </button>
           </div>
-          <BriefList
-            briefs={store.data.briefs
-              .filter((b) => b.project_id === project.id && b.id !== id && !b.archived)
-              .slice(0, 5)}
-            label={'more in ' + project.name}
-          />
+          {store.data.briefs
+            .filter((b) => b.project_id === project.id && b.id !== id && !b.archived)
+            .slice(0, 5)
+            .map((b) => (
+              <button className="brief-related" key={b.id} onClick={() => nav.open('/brief/' + b.id, b.text)}>
+                <KindGlyph kind={b.kind} />
+                <span>{b.text}</span>
+                <small
+                  className={
+                    briefLane(b, store.data) === 'blocked'
+                      ? 'amber'
+                      : ['doing', 'back'].includes(briefLane(b, store.data))
+                        ? 'live'
+                        : ''
+                  }
+                >
+                  {briefLane(b, store.data) === 'back' ? 'back' : stateLabels[briefLane(b, store.data) as State]}
+                  {b.agent ? ' · ' + b.agent : ''}
+                </small>
+              </button>
+            ))}
         </section>
       )}
     </aside>

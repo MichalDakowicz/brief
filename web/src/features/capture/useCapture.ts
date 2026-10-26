@@ -1,10 +1,12 @@
 import { useRef, useState, useEffect, useEffectEvent, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { guessKind, parseDump, type Change, type Kind } from '@brief/core';
 import { useDraftFiles } from './useDraftFiles';
+import { readCaptureFiles, type CaptureFile } from './captureFileState';
 import { useStore } from '../../data/Store';
 import { useDraft } from '../../lib/useDraft';
 import { useUI } from '../../ui/UI';
 import { useShelf } from '../projects/useShelf';
+import { readLocal } from '../../lib/storage';
 export type Draft = { text: string; raw: boolean; kind: Kind | null; projects: string[] };
 type Props = {
   projectId?: string;
@@ -25,11 +27,17 @@ export function useCapture({ projectId, initial = '', initialFiles = [], onDone 
       projects: projectId ? [projectId] : [],
     }),
     [busy, setBusy] = useState(false),
-    [files, setFiles] = useDraftFiles(
-      'brief-web:' + store.userId + ':draft-files:' + (projectId ?? 'dump'),
-      initialFiles,
+    submitting = useRef(false),
+    [firstFiles] = useState<CaptureFile[]>(() => initialFiles.map((file) => ({ file }))),
+    [files, setFiles, filesReady, restoreFiles, settleFiles, replaceFile, removeFiles, filesMatch] =
+      useDraftFiles<CaptureFile>(
+        'brief-web:' + store.userId + ':draft-files:' + (projectId ?? 'dump'),
+        firstFiles,
+        readCaptureFiles,
+      ),
+    [crop, setCrop] = useState<CaptureFile | null>(
+      firstFiles.find((entry) => entry.file.type.startsWith('image/')) ?? null,
     ),
-    [crop, setCrop] = useState<File | null>(initialFiles.find((f) => f.type.startsWith('image/')) ?? null),
     [splitPaste, setSplitPaste] = useState(false);
   const toggleMode = useEffectEvent(() => {
     if (input.current?.closest('.pane.focused')) setDraft({ ...draft, raw: !draft.raw });
@@ -53,92 +61,129 @@ export function useCapture({ projectId, initial = '', initialFiles = [], onDone 
       (guessKind(draft.text) === 'idea'
         ? (store.data.user_settings[0]?.default_kind ?? 'idea')
         : guessKind(draft.text)),
-    projects = store.data.projects.filter((p) => p.shelf_id === shelves.id),
+    projects = store.data.projects.filter((p) => shelves.all || p.shelf_id === shelves.id),
     parsed = parseDump(draft.text, draft.raw);
   const update = (patch: Partial<Draft>) => setDraft({ ...draft, ...patch });
   const submit = async () => {
-    if (busy || (!parsed.length && !files.length)) return;
+    if (!filesReady) {
+      void restoreFiles().catch(ui.report);
+      ui.toast('restoring attached files · try dropping again when ready');
+      return;
+    }
+    if (submitting.current || (!parsed.length && !files.length)) return;
+    submitting.current = true;
     setBusy(true);
     try {
-      const changes: Change[] = [],
-        ids: string[] = [],
-        now = new Date().toISOString();
-      const thoughts = parsed.length ? parsed : [{ text: files[0].name, notes: [] }];
-      for (const target of draft.projects.length ? draft.projects : [null])
-        for (const thought of thoughts) {
-          const id = crypto.randomUUID();
-          ids.push(id);
-          changes.push({
-            table: 'briefs',
-            verb: 'upsert',
-            row: {
-              id,
-              project_id: target,
-              text: thought.text,
-              kind,
-              state: 'open',
-              importance: 'normal',
-              archived: false,
-              position: 0,
-              agent: null,
-              created_at: now,
-              updated_at: now,
-            },
-          });
-          thought.notes.forEach((text, position) =>
+      await navigator.locks.request('brief-web:' + store.userId + ':capture:' + (projectId ?? 'dump'), async () => {
+        await restoreFiles();
+        const draftKey = 'brief-web:' + store.userId + ':draft:' + (projectId ?? 'dump');
+        const currentDraft = () => readLocal<Draft>(draftKey, draft);
+        if (JSON.stringify(currentDraft()) !== JSON.stringify(draft) || !(await filesMatch(files))) {
+          ui.toast('draft changed in another view · review it before dropping');
+          return;
+        }
+        const changes: Change[] = [],
+          ids: string[] = [],
+          now = new Date().toISOString();
+        const thoughts = parsed.length ? parsed : [{ text: files[0].file.name, notes: [] }];
+        for (const target of draft.projects.length ? draft.projects : [null])
+          for (const thought of thoughts) {
+            const id = crypto.randomUUID();
+            ids.push(id);
             changes.push({
-              table: 'brief_lines',
+              table: 'briefs',
               verb: 'upsert',
               row: {
-                id: crypto.randomUUID(),
-                brief_id: id,
-                text,
-                position,
-                source: 'user',
+                id,
+                project_id: target,
+                text: thought.text,
+                kind,
+                state: 'open',
+                importance: 'normal',
+                archived: false,
+                position: 0,
                 agent: null,
                 created_at: now,
+                updated_at: now,
               },
-            }),
-          );
-        }
-      await store.transact(changes);
-      for (const id of ids) for (const file of files) await store.upload(file, { brief_id: id });
-      const undo = async () => {
-        await store.transact(ids.map((id) => ({ table: 'briefs', verb: 'delete', row: { id } })));
-        update({ ...draft, text: draft.text });
-        setFiles(files);
-      };
-      setDraft({
-        ...draft,
-        text: '',
-        kind: null,
-        projects: projectId
-          ? [projectId]
-          : store.data.user_settings[0]?.preferences.keepProject === false
-            ? []
-            : draft.projects,
+            });
+            thought.notes.forEach((text, position) =>
+              changes.push({
+                table: 'brief_lines',
+                verb: 'upsert',
+                row: {
+                  id: crypto.randomUUID(),
+                  brief_id: id,
+                  text,
+                  position,
+                  source: 'user',
+                  agent: null,
+                  created_at: now,
+                },
+              }),
+            );
+          }
+        await store.saveWithFiles(
+          changes,
+          ids.flatMap((id) => files.map((entry) => ({ ...entry, parent: { brief_id: id } }))),
+        );
+        const undo = async () => {
+          await store.transact(ids.map((id) => ({ table: 'briefs', verb: 'delete', row: { id } })));
+          update({ ...draft, text: draft.text });
+          setFiles((current) => [...current, ...files]);
+        };
+        if (JSON.stringify(currentDraft()) === JSON.stringify(draft))
+          setDraft({
+            ...draft,
+            text: '',
+            kind: null,
+            projects: projectId
+              ? [projectId]
+              : store.data.user_settings[0]?.preferences.keepProject === false
+                ? []
+                : draft.projects,
+          });
+        await removeFiles(files);
+        await settleFiles();
+        setSplitPaste(false);
+        ui.toast(
+          ids.length === 1 ? 'dropped' : 'dropped ' + ids.length + ' briefs',
+          () => void undo().catch(ui.report),
+        );
+        onDone?.();
+        input.current?.focus();
       });
-      setFiles([]);
-      setSplitPaste(false);
-      ui.toast(ids.length === 1 ? 'dropped' : 'dropped ' + ids.length + ' briefs', () => void undo().catch(ui.report));
-      onDone?.();
-      input.current?.focus();
     } catch (e) {
       ui.report(e);
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   };
   const onKey = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.nativeEvent.isComposing) return;
     if (e.key === 'Escape') {
       e.preventDefault();
+      if (splitPaste) {
+        setSplitPaste(false);
+        return;
+      }
       input.current?.blur();
-      if (splitPaste) setSplitPaste(false);
     }
-    if (e.key === 'Tab' && splitPaste) {
+    if (e.key === 'Tab' && splitPaste && !e.shiftKey) {
       e.preventDefault();
       update({ raw: true });
       setSplitPaste(false);
+      return;
+    }
+    if (e.key === 'Tab' && !e.shiftKey) {
+      const next = e.currentTarget
+        .closest('.dump-layout')
+        ?.querySelector<HTMLElement>('[aria-label="file it"] [tabindex="0"]');
+      if (next) {
+        e.preventDefault();
+        next.focus();
+      }
     }
     if (e.key === 'Enter' && !e.shiftKey && (!draft.raw || e.ctrlKey || e.metaKey)) {
       e.preventDefault();
@@ -158,8 +203,9 @@ export function useCapture({ projectId, initial = '', initialFiles = [], onDone 
   const attach = (incoming: File[]) => {
     const accepted = incoming.filter((f) => f.size <= 50 * 1024 * 1024);
     if (accepted.length !== incoming.length) ui.toast('files can be up to 50 MB', undefined, true);
-    setFiles((old) => [...old, ...accepted]);
-    const picture = accepted.find((f) => f.type.startsWith('image/'));
+    const entries = accepted.map((file) => ({ file }));
+    setFiles((old) => [...old, ...entries]);
+    const picture = entries.find((entry) => entry.file.type.startsWith('image/'));
     if (picture) setCrop(picture);
   };
   const paste = (e: ClipboardEvent) => {
@@ -182,6 +228,8 @@ export function useCapture({ projectId, initial = '', initialFiles = [], onDone 
     busy,
     files,
     setFiles,
+    replaceFile,
+    removeFiles,
     splitPaste,
     setSplitPaste,
     input,

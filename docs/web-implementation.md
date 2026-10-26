@@ -1,5 +1,7 @@
 # Web implementation ledger
 
+Latest desktop repairs and browser acceptance: [25 October fullscreen pass](web-desktop-repair.md). That dated report supersedes the older local test counts and browser-access limitation below; backend and host gaps remain explicit.
+
 Original branch: `feat/web-app`. Worktree: `C:/Users/MSI/.codex/worktrees/brief-web/brief`.
 
 The initial draft review base was `chore/web-foundation-base`, a fixed ref at the pre-existing `4cec495` checkpoint. The foundation/audit history has now been reconciled with main. On 22 October 2026 the user explicitly requested pushing and merging all branches, including this development checkpoint. This integration preserves the acceptance gaps below; it does not mark the web app complete.
@@ -95,3 +97,5 @@ Automatic approval review rejected a screenshot of Comet while an unrelated
 tab was active. No browser transport workaround was used. The backend checks
 used a separate disposable account and do not establish recovery of that user's
 existing browser outbox.
+
+Primary desktop release and latest browser evidence: [26 October release](web-priority-release.md).

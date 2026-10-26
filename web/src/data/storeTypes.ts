@@ -1,4 +1,5 @@
-import type { Snapshot, Change, Table, Row } from '@brief/core';
+import type { Attachment, Snapshot, Change, Table, Row } from '@brief/core';
+import type { FileWrite } from './saveWithFiles';
 export type StoreValue = {
   data: Snapshot;
   userId: string;
@@ -13,4 +14,5 @@ export type StoreValue = {
   refresh: () => Promise<void>;
   retry: () => Promise<void>;
   upload: (file: File, parent: { brief_id?: string; chat_id?: string }) => Promise<void>;
+  saveWithFiles: (changes: Change[], files: FileWrite[]) => Promise<Attachment[]>;
 };

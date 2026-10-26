@@ -105,6 +105,7 @@ export type Chat = {
   debrief_read_at: string | null;
   updated_at: string;
   created_at: string;
+  stop_requested_at?: string | null;
 };
 export type Message = {
   id: string;

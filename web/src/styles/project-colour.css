@@ -1,0 +1,73 @@
+.project-colour-control {
+  position: relative;
+}
+.project-colour-picker {
+  position: absolute;
+  top: 32px;
+  z-index: 3;
+  width: 250px;
+  background: #16181b;
+  border: 1px solid #2c3036;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 18px 44px #0009;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.project-colour-field {
+  height: 130px;
+  border-radius: 10px;
+  background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, var(--hue, #d946ef));
+  position: relative;
+  touch-action: none;
+}
+.project-colour-field i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #0006;
+  transform: translate(-50%, -50%);
+}
+.project-editor .project-colour-hue {
+  appearance: none;
+  height: 12px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: linear-gradient(90deg, red, #ff0, lime, cyan, blue, magenta, red) !important;
+  border-radius: 999px !important;
+  width: 100%;
+}
+.project-colour-hue::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+}
+.project-hex-row {
+  display: flex;
+  gap: 8px;
+}
+.project-editor .project-colour-hex {
+  height: 34px !important;
+  border-radius: 10px !important;
+  font:
+    13px 'Geist Mono',
+    monospace !important;
+}
+.project-hex-row > i {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+}
+.project-colour-picker > span {
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}

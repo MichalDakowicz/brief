@@ -1,0 +1,26 @@
+import type { Chat } from '@brief/core';
+import type { ComposerReference } from './composerReferences';
+export type ComposerProps = {
+  text: string;
+  onText: (value: string, references?: ComposerReference[]) => void;
+  references?: ComposerReference[];
+  send: (steer?: boolean) => void;
+  busy?: boolean;
+  disabled?: boolean;
+  running?: boolean;
+  access: Chat['access'];
+  onAccess: (access: Chat['access']) => void;
+  agent: Chat['agent'];
+  onAgent?: (agent: Chat['agent']) => void;
+  model: string;
+  onModel: (value: string) => void;
+  effort: string;
+  onEffort: (value: string) => void;
+  attach?: (files: File[]) => void;
+  allowEmpty?: boolean;
+  files?: File[];
+  removeFile?: (file: File) => void;
+  projectId?: string | null;
+  pcId?: string | null;
+  editLastQueued?: () => void;
+};

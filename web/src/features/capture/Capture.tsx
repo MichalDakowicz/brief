@@ -1,10 +1,14 @@
 import { CaptureEditor } from './CaptureEditor';
 import { CropDialog } from './CropDialog';
+import { cropCaptureFile } from './captureFileState';
 import { Button } from '../../ui/Button';
-import { Icon } from '../../ui/Icon';
 import { BriefList } from '../briefs/BriefList';
 import { useCapture } from './useCapture';
 import { CaptureFiling } from './CaptureFiling';
+import { CaptureFiles } from './CaptureFiles';
+import { CaptureKinds } from './CaptureKinds';
+import { PrototypeIcon } from '../../ui/PrototypeIcon';
+import { useEffect, useId, useRef, useState } from 'react';
 type Props = {
   projectId?: string;
   compact?: boolean;
@@ -15,6 +19,20 @@ type Props = {
 };
 export function Capture({ projectId, compact = false, quick = false, initial = '', initialFiles = [], onDone }: Props) {
   const capture = useCapture({ projectId, compact, quick, initial, initialFiles, onDone });
+  const hintId = useId(),
+    [focused, setFocused] = useState(!compact),
+    [online, setOnline] = useState(navigator.onLine),
+    [dragging, setDragging] = useState(false),
+    dragDepth = useRef(0);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
+  }, []);
   const {
     crop,
     setCrop,
@@ -22,7 +40,9 @@ export function Capture({ projectId, compact = false, quick = false, initial = '
     draft,
     busy,
     files,
-    setFiles,
+    replaceFile,
+    removeFiles,
+    ui,
     splitPaste,
     setSplitPaste,
     input: inputRef,
@@ -37,7 +57,18 @@ export function Capture({ projectId, compact = false, quick = false, initial = '
   return (
     <div className={'dump-layout ' + (compact ? 'compact ' : '') + (quick ? 'quick' : '')}>
       <div
-        className="capture-column"
+        className={'capture-column ' + (dragging ? 'file-landing' : '')}
+        onDragEnter={(e) => {
+          if (e.dataTransfer.types.includes('Files')) {
+            e.preventDefault();
+            dragDepth.current++;
+            setDragging(true);
+          }
+        }}
+        onDragLeave={() => {
+          dragDepth.current = Math.max(0, dragDepth.current - 1);
+          if (!dragDepth.current) setDragging(false);
+        }}
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes('Files')) e.preventDefault();
         }}
@@ -45,63 +76,37 @@ export function Capture({ projectId, compact = false, quick = false, initial = '
           if (e.dataTransfer.files.length) {
             e.preventDefault();
             e.stopPropagation();
+            dragDepth.current = 0;
+            setDragging(false);
             attach([...e.dataTransfer.files]);
           }
         }}
       >
         <div className="capture-field">
-          {draft.raw ? (
-            <textarea
-              ref={(node) => {
-                inputRef.current = node;
-              }}
-              data-capture
-              autoFocus={!compact}
-              aria-label="raw list, one brief per line"
-              aria-describedby="capture-hint"
-              placeholder={
-                projectId
-                  ? 'drop into ' + (store.data.projects.find((p) => p.id === projectId)?.name ?? 'project') + '…'
-                  : draft.raw
-                    ? 'one thought per line…'
-                    : 'what just hit you?'
-              }
-              rows={compact ? 1 : Math.max(3, Math.min(9, draft.text.split('\n').length + 1))}
-              value={draft.text}
-              onChange={(e) => update({ text: e.target.value })}
-              onKeyDown={onKey}
-              onPaste={paste}
-            />
-          ) : (
-            <CaptureEditor
-              value={draft.text}
-              inputRef={inputRef}
-              onText={(text) => update({ text })}
-              onKey={onKey}
-              onPaste={paste}
-              autoFocus={!compact}
-              placeholder={
-                projectId
-                  ? 'drop into ' + (store.data.projects.find((p) => p.id === projectId)?.name ?? 'project') + '…'
+          <CaptureEditor
+            raw={draft.raw}
+            value={draft.text}
+            inputRef={inputRef}
+            onText={(text) => update({ text })}
+            onKey={onKey}
+            onPaste={paste}
+            autoFocus={!compact}
+            hintId={hintId}
+            onFocusChange={setFocused}
+            placeholder={
+              projectId
+                ? 'drop into ' + (store.data.projects.find((p) => p.id === projectId)?.name ?? 'project') + '…'
+                : draft.raw
+                  ? 'one thought per line…'
                   : 'what just hit you?'
-              }
-            />
-          )}
+            }
+          />
           {files.length > 0 && (
-            <div className="attachment-tray">
-              {files.map((file, i) => (
-                <span className="chip" key={i}>
-                  <Icon name={file.type.startsWith('image/') ? 'image' : 'doc'} size={16} />
-                  {file.name}
-                  <button
-                    aria-label={'remove ' + file.name}
-                    onClick={() => setFiles((old) => old.filter((_, n) => n !== i))}
-                  >
-                    ×
-                  </button>
-                </span>
-              ))}
-            </div>
+            <CaptureFiles
+              files={files.map((entry) => entry.file)}
+              remove={(index) => void removeFiles([files[index]]).catch(ui.report)}
+              crop={(file) => setCrop(files.find((entry) => entry.file === file) ?? null)}
+            />
           )}
         </div>
         <div className="capture-hint-row">
@@ -111,10 +116,10 @@ export function Capture({ projectId, compact = false, quick = false, initial = '
             aria-label="add a picture or file"
             onClick={() => fileInput.current?.click()}
           >
-            <Icon name="image" size={18} />
+            <PrototypeIcon source="capture" name="image" size={18} />
           </button>
-          <span className="mono muted" id="capture-hint">
-            {!navigator.onLine ? (
+          <span className="mono muted" id={hintId}>
+            {!online ? (
               'saved in this browser · syncs when you’re back'
             ) : splitPaste ? (
               <>
@@ -127,7 +132,20 @@ export function Capture({ projectId, compact = false, quick = false, initial = '
                 >
                   split into briefs <kbd>tab</kbd>
                 </button>{' '}
-                · keep as notes <kbd>esc</kbd>
+                ·{' '}
+                <button
+                  className="text-button"
+                  onClick={() => {
+                    setSplitPaste(false);
+                    inputRef.current?.focus();
+                  }}
+                >
+                  keep as notes <kbd>esc</kbd>
+                </button>
+              </>
+            ) : !focused ? (
+              <>
+                <kbd>n</kbd> or click to start
               </>
             ) : draft.raw ? (
               <>
@@ -145,8 +163,8 @@ export function Capture({ projectId, compact = false, quick = false, initial = '
             disabled={busy || (!parsed.length && !files.length)}
             onClick={() => void submit()}
           >
+            <PrototypeIcon source="capture" name="dump" size={18} />
             {draft.raw && parsed.length > 1 ? 'drop ' + parsed.length : 'drop'}
-            <Icon name="downArrow" size={16} />
           </Button>
         </div>
         <input
@@ -160,10 +178,17 @@ export function Capture({ projectId, compact = false, quick = false, initial = '
           }}
         />
         {!compact && <CaptureFiling capture={capture} />}
+        {compact && <CaptureKinds capture={capture} />}
       </div>
       {!compact && !quick && (
         <aside className="lately">
           <h2 className="section-label">lately</h2>
+          {!store.data.briefs.some((brief) => !brief.archived) && (
+            <div className="lately-empty">
+              <strong>nothing dropped yet</strong>
+              <p>Your latest twenty briefs will appear here.</p>
+            </div>
+          )}
           <BriefList
             briefs={[...store.data.briefs]
               .filter((b) => !b.archived)
@@ -176,9 +201,10 @@ export function Capture({ projectId, compact = false, quick = false, initial = '
       )}
       {crop && (
         <CropDialog
-          file={crop}
+          file={crop.original ?? crop.file}
+          initial={crop.crop}
           close={() => setCrop(null)}
-          use={(file) => setFiles((old) => old.map((f) => (f === crop ? file : f)))}
+          onUse={(file, coordinates) => replaceFile(crop, cropCaptureFile(crop, file, coordinates))}
         />
       )}{' '}
     </div>

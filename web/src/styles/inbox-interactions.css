@@ -1,0 +1,17 @@
+/* Source picked folds and keyboard controls override generic brief-row styling. */
+.inbox-page .inbox-row.picked {
+  background: #16181b;
+  box-shadow: none;
+}
+.inbox-row.picked::after,
+.inbox-row.fresh::after {
+  border: 0;
+  border-top-right-radius: 0;
+}
+.inbox-row:focus-within .kind-glyph {
+  opacity: 0;
+}
+.inbox-row:focus-within .pick-box {
+  display: grid;
+  place-items: center;
+}

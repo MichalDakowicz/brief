@@ -1,5 +1,5 @@
 import { Highlight } from '../../ui/Highlight';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { stateLabels, kinds, type State } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
@@ -11,22 +11,29 @@ export function Search({ params }: { params: URLSearchParams }) {
   const store = useStore(),
     ui = useUI(),
     nav = useNavigation(),
-    [query, setQuery] = useState(params.get('q') ?? ''),
-    [filters, setFilters] = useState<Filters>({
-      project: params.getAll('project'),
-      kind: params.getAll('kind'),
-      state: params.getAll('state'),
-      time: params.get('time') ?? '',
-      from: params.get('from') ?? '',
-    }),
+    query = params.get('q') ?? '',
+    filters = useMemo<Filters>(
+      () => ({
+        project: params.getAll('project'),
+        kind: params.getAll('kind'),
+        state: params.getAll('state'),
+        time: params.get('time') ?? '',
+        from: params.get('from') ?? '',
+      }),
+      [params],
+    ),
     [index, setIndex] = useState(0),
-    [order, setOrder] = useState('by project');
-  const results = useMemo(() => search(store.data, query, filters), [store.data, query, filters]);
+    [order, setOrder] = useState('by project'),
+    resultList = useRef<HTMLDivElement>(null);
+  const projectSearch = params.get('type') === 'projects';
+  const results = useMemo(
+    () => search(store.data, query, filters).filter((hit) => !projectSearch || hit.type === 'project'),
+    [store.data, query, filters, projectSearch],
+  );
   const update = (q: string, f = filters) => {
-    setQuery(q);
-    setFilters(f);
     setIndex(0);
     const p = new URLSearchParams();
+    if (projectSearch) p.set('type', 'projects');
     if (q) p.set('q', q);
     for (const key of ['project', 'kind', 'state'] as const) for (const value of f[key]) p.append(key, value);
     if (f.time) p.set('time', f.time);
@@ -81,22 +88,27 @@ export function Search({ params }: { params: URLSearchParams }) {
     if (key === 'from')
       ui.menu(
         'from',
-        ['everything', 'briefs', 'chats', 'debriefs', 'docs'].map((from) => ({
+        ['everything', 'briefs', 'projects', 'chats', 'debriefs', 'docs'].map((from) => ({
           label: from,
           action: () => update(query, { ...filters, from: from === 'everything' ? '' : from }),
         })),
       );
   };
-  const projects = [...store.data.projects.map((p) => p.id), null],
+  const projects = [...new Set([...store.data.projects.map((p) => p.id), ...results.map((r) => r.projectId), null])],
     groups =
       order === 'by project'
         ? projects.map((id) => ({
             id: id ?? 'unfiled',
-            label: store.data.projects.find((p) => p.id === id)?.name ?? 'to brief',
+            label: store.data.projects.find((p) => p.id === id)?.name ?? (id ? 'project unavailable' : 'to brief'),
             rows: results.filter((r) => r.projectId === id),
           }))
         : [{ id: 'all', label: 'all', rows: results }];
   const displayed = groups.flatMap((group) => group.rows);
+  const resultPath = (path: string) =>
+    path + (query.trim() && path.startsWith('/brief/') ? '?highlight=' + encodeURIComponent(query) : '');
+  useEffect(() => {
+    resultList.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+  }, [index]);
   return (
     <div className="search-page">
       <div className="search-field">
@@ -110,7 +122,7 @@ export function Search({ params }: { params: URLSearchParams }) {
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown') {
               e.preventDefault();
-              setIndex((n) => Math.min(results.length - 1, n + 1));
+              setIndex((n) => Math.max(0, Math.min(results.length - 1, n + 1)));
             }
             if (e.key === 'ArrowUp') {
               e.preventDefault();
@@ -118,7 +130,7 @@ export function Search({ params }: { params: URLSearchParams }) {
             }
             if (e.key === 'Enter' && displayed[index]) {
               e.preventDefault();
-              nav.open(displayed[index].path, displayed[index].title, { beside: e.ctrlKey || e.metaKey });
+              nav.open(resultPath(displayed[index].path), displayed[index].title, { beside: e.ctrlKey || e.metaKey });
             }
           }}
         />
@@ -177,7 +189,7 @@ export function Search({ params }: { params: URLSearchParams }) {
           <Icon name="down" size={12} />
         </button>
       </div>
-      <div className="search-results" role="listbox" aria-label="search results">
+      <div ref={resultList} className="search-results" role="listbox" aria-label="search results">
         {groups.map(
           (group) =>
             group.rows.length > 0 && (
@@ -196,16 +208,21 @@ export function Search({ params }: { params: URLSearchParams }) {
                     }
                     key={result.id}
                     onClick={(e) =>
-                      nav.open(result.path, result.title, { beside: e.ctrlKey || e.metaKey, newTab: e.shiftKey })
+                      nav.open(resultPath(result.path), result.title, {
+                        beside: e.ctrlKey || e.metaKey,
+                        newTab: e.shiftKey,
+                      })
                     }
                   >
                     <Icon
                       name={
                         result.type === 'chat' || result.type === 'debrief'
                           ? 'chats'
-                          : result.type === 'doc'
-                            ? 'doc'
-                            : 'arrow'
+                          : result.type === 'project'
+                            ? 'projects'
+                            : result.type === 'doc'
+                              ? 'doc'
+                              : 'arrow'
                       }
                       size={18}
                     />
@@ -216,7 +233,13 @@ export function Search({ params }: { params: URLSearchParams }) {
                       <small>
                         {result.type}
                         {result.archived ? ' · archive' : ''}
-                        {result.detail ? ' · ' + result.detail : ''}
+                        {result.fuzzy ? ' · close match' : ''}
+                        {result.detail && (
+                          <>
+                            {' '}
+                            · <Highlight text={result.detail} query={query} />
+                          </>
+                        )}
                       </small>
                     </span>
                     <Icon name="next" size={16} />

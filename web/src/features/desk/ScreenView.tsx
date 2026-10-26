@@ -9,7 +9,7 @@ export function ScreenView({ pc }: { pc: PC }) {
       <header className="page-heading">
         <div>
           <h1>{pc.name} · screen</h1>
-          <p className="mono muted">{isOnline(pc) ? 'online' : 'offline'} · watching</p>
+          <p className="mono muted">{isOnline(pc) ? 'online · not connected' : 'offline'}</p>
         </div>
         <Button onClick={() => document.documentElement.requestFullscreen().catch(ui.report)} icon="fullscreen">
           full window

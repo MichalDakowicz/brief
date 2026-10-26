@@ -1,0 +1,162 @@
+.brief-detail .section-label > span {
+  margin-left: auto;
+}
+.thread-question {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 0 12px;
+}
+.question-stamp {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: var(--muted);
+}
+.thread-question.answered .question-stamp {
+  color: var(--live);
+}
+.thread-question .question-copy {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.thread-question.waiting .question-copy {
+  font:
+    13px/1.5 'Geist Mono',
+    monospace;
+  color: var(--amber);
+}
+.question-answer {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  align-self: start;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #fbbf2459;
+  background: #fbbf2412;
+  color: var(--amber);
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+}
+.question-option {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--quiet);
+}
+.question-option.picked {
+  color: var(--text);
+}
+.question-option.picked svg {
+  color: var(--live);
+}
+.question-note {
+  margin: 0;
+  padding-left: 27px;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.thread-question.off .question-copy {
+  color: var(--muted);
+}
+.brief-detail .thread-line:hover,
+.brief-detail .thread-line:focus-within {
+  padding-inline: 10px;
+  margin-inline: -10px;
+  background: var(--panel);
+  border-radius: 12px;
+}
+.attach-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.attach-box > input {
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid #a3e63599;
+  background: var(--ground);
+  padding: 0 12px;
+  font:
+    12.5px 'Geist Mono',
+    monospace;
+  width: 100%;
+}
+.brief-detail .history-lines {
+  position: relative;
+  padding-left: 20px;
+}
+.brief-detail .history-lines::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  width: 1.5px;
+  background: #2c3036;
+}
+.brief-detail .history-lines > div {
+  position: relative;
+  font:
+    12px/1.5 'Geist Mono',
+    monospace;
+  color: var(--secondary);
+  padding: 5px 0;
+}
+.brief-detail .history-lines > div::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4a4f57;
+}
+@container (min-width:1180px) {
+  .brief-detail .brief-aside {
+    position: sticky;
+    top: 96px;
+    height: max-content;
+  }
+}
+.brief-detail .thread-line time {
+  padding-right: 0;
+}
+.line-quick {
+  position: absolute;
+  right: 0;
+  top: 4px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 80ms;
+}
+.line-quick button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #2e3238;
+}
+.brief-detail .thread-line:hover .line-quick,
+.brief-detail .thread-line:focus-within .line-quick {
+  opacity: 1;
+  pointer-events: auto;
+}
+.brief-detail .thread-line:focus-within time {
+  visibility: hidden;
+}

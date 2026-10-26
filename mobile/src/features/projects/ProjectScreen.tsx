@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
+import { projectAgentPrompt } from '../../../../packages/core/src/agentPrompt';
 import * as Crypto from 'expo-crypto';
 import { useData } from '../data/DataProvider';
 import { useDraft } from '../data/useDraft';
@@ -50,8 +51,9 @@ function ProjectView({ id }: { id: string }) {
     } catch (error) { ui.toast({ text: String(error), tone: 'error' }); throw error; }
     finally { setBusy(false); }
   };
-  const copy = () => { void Clipboard.setStringAsync([project.name, project.repo_url, project.repo_path, ...allBriefs.filter(b => !b.archived && ['open', 'doing', 'blocked'].includes(b.state)).map(b => b.text)].filter(Boolean).join('\n')).then(() => ui.toast({ text: 'prompt copied · paste it into any agent', tone: 'done' })).catch(error => ui.toast({ text: String(error), tone: 'error' })); };
+  const copy = () => { void Clipboard.setStringAsync(projectAgentPrompt(project)).then(() => ui.toast({ text: 'prompt copied · paste it into an agent with Brief MCP', tone: 'done' })).catch(error => ui.toast({ text: String(error), tone: 'error' })); };
   const more = () => ui.menu(project.name, [
+    { label: 'copy a prompt', icon: 'copy', action: copy },
     { label: 'figures', icon: 'list', action: () => setFigures(true) },
     { label: 'rename', icon: 'edit', action: () => setEdit(true) },
     { label: 'icon or picture', icon: 'picture', action: () => setEdit(true) },

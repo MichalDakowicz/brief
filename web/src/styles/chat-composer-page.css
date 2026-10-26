@@ -1,0 +1,268 @@
+.chat-composer {
+  position: relative;
+}
+.chat-composer > textarea {
+  resize: none;
+}
+.composer-controls {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.composer-controls .composer-tool {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--plate);
+}
+.composer-controls .send-button {
+  width: 38px;
+  height: 38px;
+  margin-left: 0;
+}
+.composer-controls .composer-access,
+.composer-controls .model-word,
+.composer-controls .composer-effort {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 6px;
+  width: auto;
+  border-radius: 999px;
+  background: none;
+  color: var(--secondary);
+  font:
+    12px 'Geist Mono',
+    monospace;
+  white-space: nowrap;
+}
+.composer-access > svg {
+  color: var(--live);
+}
+.composer-controls .composer-effort {
+  color: var(--muted);
+}
+.composer-spacer {
+  flex: 1;
+}
+.composer-hint {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.composer-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 9px;
+}
+.composer-attachment {
+  height: 42px;
+  max-width: 100%;
+  border-radius: 10px;
+  background: var(--selected);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 10px;
+  font-size: 13px;
+  position: relative;
+}
+.composer-attachment > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.composer-attachment small {
+  flex: none;
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: var(--muted);
+}
+.composer-attachment > button {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+}
+.composer-attachment.picture-attachment {
+  width: 56px;
+  padding: 0;
+  margin-right: 6px;
+}
+.picture-attachment > img {
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.picture-attachment > button {
+  position: absolute;
+  right: -6px;
+  top: -4px;
+  background: var(--selected);
+  border: 1.5px solid var(--panel);
+}
+.composer-references {
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  font:
+    11.5px/1.5 'Geist Mono',
+    monospace;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.composer-drop {
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed var(--live);
+  background: #16181bf5;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 25;
+}
+.composer-drop b {
+  font-size: 20px;
+}
+.composer-drop span,
+.voice-status {
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: var(--live);
+}
+.token-picker {
+  width: min(480px, 100%);
+  padding: 0;
+}
+.token-picker > header,
+.token-picker > footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font:
+    11px/1.6 'Geist Mono',
+    monospace;
+  color: var(--muted);
+}
+.token-picker > header {
+  border-bottom: 1px solid var(--line);
+}
+.token-picker > header > button {
+  margin-left: auto;
+  color: var(--live);
+}
+.token-picker > div {
+  max-height: min(220px, 30dvh);
+  overflow: auto;
+  padding: 4px;
+}
+.token-picker [role='option'] {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.token-picker [aria-selected='true'] {
+  background: var(--selected);
+}
+.token-picker > div > p {
+  padding: 12px;
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: var(--muted);
+}
+.chat-queue {
+  margin: 0 12px -18px;
+  padding: 4px 10px 20px;
+  border: 1px solid #2c3036;
+  border-radius: 16px 16px 0 0;
+  background: var(--plate);
+  max-height: 150px;
+  overflow: auto;
+}
+.queued-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  font-size: 14px;
+}
+.queued-line > span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.queued-line > div {
+  display: flex;
+  gap: 4px;
+}
+.queued-line button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--plate);
+  color: var(--secondary);
+  font-size: 12.5px;
+}
+.queued-line:hover,
+.queued-line:focus-within {
+  background: var(--selected);
+  border-radius: 9px;
+}
+.queue-hint {
+  font:
+    10px/1.5 'Geist Mono',
+    monospace;
+  color: var(--quiet);
+  padding-top: 4px;
+}
+.queue-editing {
+  display: flex;
+  gap: 10px;
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: var(--muted);
+  padding: 6px 0;
+}
+.queue-editing button {
+  color: var(--live);
+}
+@container (max-width:450px) {
+  .composer-controls .model-word,
+  .composer-controls .composer-access,
+  .composer-controls .composer-effort {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  .composer-controls {
+    gap: 2px;
+  }
+}

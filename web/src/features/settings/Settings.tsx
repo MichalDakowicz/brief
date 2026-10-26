@@ -75,7 +75,15 @@ export function Settings({ section = 'dump' }: { section?: string }) {
           <section key={group.group}>
             <h2 className="section-label">{group.group}</h2>
             {group.items
-              .filter(([, name]) => name.includes(find.toLowerCase()))
+              .filter(([key, name]) =>
+                (
+                  name +
+                  ' ' +
+                  (schemas[key]?.controls.map((control) => control.label + ' ' + (control.help ?? '')).join(' ') ?? '')
+                )
+                  .toLowerCase()
+                  .includes(find.toLowerCase()),
+              )
               .map(([key, name]) => (
                 <button
                   className={key === section ? 'active' : ''}
@@ -88,6 +96,18 @@ export function Settings({ section = 'dump' }: { section?: string }) {
               ))}
           </section>
         ))}
+        {find &&
+          !sections.some((group) =>
+            group.items.some(([key, name]) =>
+              (
+                name +
+                ' ' +
+                (schemas[key]?.controls.map((control) => control.label + ' ' + (control.help ?? '')).join(' ') ?? '')
+              )
+                .toLowerCase()
+                .includes(find.toLowerCase()),
+            ),
+          ) && <p className="mono muted">no matching settings</p>}
         <p className="version mono muted">brief · web</p>
         <button className="text-button sign-out" onClick={() => void signout().catch(ui.report)}>
           sign out

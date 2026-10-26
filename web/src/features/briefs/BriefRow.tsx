@@ -1,9 +1,11 @@
-import { age, linkedChats, type Brief } from '@brief/core';
+import { age, briefLane, linkedChats, stateLabels, type State, type Brief } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useNavigation } from '../../navigation/Navigation';
 import { Icon, KindGlyph } from '../../ui/Icon';
 import { useBriefActions } from './useBriefActions';
 import type { MouseEvent } from 'react';
+import { useBriefArrival } from './useBriefArrival';
+import { PrototypeIcon } from '../../ui/PrototypeIcon';
 export function BriefRow({
   brief,
   picked = false,
@@ -12,6 +14,13 @@ export function BriefRow({
   recent = false,
   dragIds,
   onReorder,
+  onMenu,
+  actionBriefs,
+  projectContext = false,
+  showState = false,
+  inbox = false,
+  onFile,
+  tabIndex = 0,
 }: {
   brief: Brief;
   picked?: boolean;
@@ -20,14 +29,23 @@ export function BriefRow({
   recent?: boolean;
   dragIds?: string[];
   onReorder?: (ids: string[]) => void;
+  onMenu?: (point?: { x: number; y: number }) => void;
+  actionBriefs?: Brief[];
+  projectContext?: boolean;
+  showState?: boolean;
+  inbox?: boolean;
+  onFile?: (briefs: Brief[]) => void;
+  tabIndex?: number;
 }) {
   const store = useStore(),
+    fresh = useBriefArrival(recent || inbox, brief.created_at),
     nav = useNavigation(),
     actions = useBriefActions(),
     project = store.data.projects.find((p) => p.id === brief.project_id),
     notes = store.data.brief_lines.filter((l) => l.brief_id === brief.id).length,
     question = store.data.questions.find((q) => q.brief_id === brief.id && !q.answered_at && !q.dismissed_at);
-  const chat = linkedChats(brief.id, store.data)[0];
+  const chat = linkedChats(brief.id, store.data)[0],
+    targets = actionBriefs ?? [brief];
   const open = (beside = false, newTab = false) =>
     nav.open('/brief/' + brief.id, brief.text, {
       beside,
@@ -37,18 +55,26 @@ export function BriefRow({
   return (
     <div
       className={
-        'brief-row ' + (picked ? 'picked ' : '') + (question && !recent ? 'waiting' : '') + (recent ? ' recent' : '')
+        'brief-row ' +
+        (picked ? 'picked ' : '') +
+        (question && !recent ? 'waiting ' : '') +
+        (chat?.state === 'running' ? 'working ' : '') +
+        (recent ? ' recent' + (fresh ? ' fresh' : '') : '') +
+        (inbox ? ' inbox-row' + (fresh ? ' fresh' : '') : '')
       }
       data-brief-id={brief.id}
       role="option"
       aria-selected={picked}
       aria-label={brief.text + ', ' + brief.state + ', ' + (project?.name ?? 'to brief')}
-      tabIndex={0}
-      draggable
+      tabIndex={tabIndex}
+      draggable={!(inbox && question)}
+      data-needs-answer={(inbox && !!question) || undefined}
       onDragStart={(e) => {
         e.dataTransfer.setData('application/brief', JSON.stringify(dragIds ?? [brief.id]));
         e.dataTransfer.effectAllowed = 'move';
+        e.currentTarget.classList.add('dragging');
       }}
+      onDragEnd={(e) => e.currentTarget.classList.remove('dragging')}
       onDragOver={(e) => {
         if (onReorder && e.dataTransfer.types.includes('application/brief')) {
           e.preventDefault();
@@ -60,10 +86,19 @@ export function BriefRow({
         if (onReorder && raw) {
           e.preventDefault();
           e.stopPropagation();
-          onReorder(JSON.parse(raw));
+          try {
+            const parsed: unknown = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.every((id) => typeof id === 'string')) onReorder(parsed);
+          } catch {
+            /* Ignore foreign or malformed drag payloads. */
+          }
         }
       }}
       onClick={(e) => {
+        if (inbox && (e.ctrlKey || e.metaKey) && !e.shiftKey) {
+          open(false, true);
+          return;
+        }
         if (e.shiftKey || e.ctrlKey || e.metaKey) {
           onPick?.(e);
           return;
@@ -78,27 +113,30 @@ export function BriefRow({
       }}
       onContextMenu={(e) => {
         e.preventDefault();
-        actions.menu([brief], { x: e.clientX, y: e.clientY });
+        if (onMenu) onMenu({ x: e.clientX, y: e.clientY });
+        else actions.menu([brief], { x: e.clientX, y: e.clientY });
       }}
       onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
         if (e.key === 'Enter') {
           e.preventDefault();
           open(e.ctrlKey || e.metaKey);
         }
         if (e.key === 'Delete') {
           e.preventDefault();
-          void actions.drop([brief]);
+          void actions.drop(targets);
         }
-        if (e.key === 'x') {
+        if (e.key.toLowerCase() === 'x' && !e.ctrlKey && !e.metaKey) {
           e.preventDefault();
           onPick?.(e as unknown as MouseEvent);
         }
-        if (e.key === 's') actions.setState([brief]);
-        if (e.key === 'a' && question) actions.answer(brief);
-        if (e.key === 'F10' && e.shiftKey) {
+        if (e.key.toLowerCase() === 's' && !e.ctrlKey && !e.metaKey) actions.setState(targets);
+        if (e.key.toLowerCase() === 'a' && !e.ctrlKey && !e.metaKey && question) actions.answer(brief);
+        if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) {
           e.preventDefault();
           const r = e.currentTarget.getBoundingClientRect();
-          actions.menu([brief], { x: r.left, y: r.bottom + 6 });
+          if (onMenu) onMenu({ x: r.left, y: r.bottom + 6 });
+          else actions.menu([brief], { x: r.left, y: r.bottom + 6 });
         }
       }}
     >
@@ -120,16 +158,41 @@ export function BriefRow({
       </div>
       <div className="brief-copy">
         <span className="brief-title">{brief.text}</span>
+        {projectContext && !recent && chat?.state === 'done' && chat.debrief && !chat.debrief_read_at && (
+          <button
+            className="project-debrief"
+            onClick={(e) => {
+              e.stopPropagation();
+              nav.open('/chats/' + chat.id, chat.title, { beside: true });
+            }}
+          >
+            debrief
+          </button>
+        )}
         {question && !recent ? (
           <p className="question-preview">
             {question.agent ?? 'agent'} asks: {question.question}
           </p>
         ) : null}
         <div className="brief-meta">
-          {!recent && brief.importance === 'high' && <span className="amber">high · </span>}
-          {project?.name ?? 'to brief'} · {!recent && brief.agent && brief.agent + ' · '}
-          {age(brief.created_at)}
-          {!recent && notes > 0 && ' · ' + notes + ' notes'}
+          {inbox && question ? (project?.name ?? 'to brief') : null}
+          {!(inbox && question) && (
+            <>
+              {showState && (
+                <span className="card-state">
+                  {briefLane(brief, store.data) === 'back'
+                    ? 'back'
+                    : stateLabels[briefLane(brief, store.data) as State]}{' '}
+                  ·{' '}
+                </span>
+              )}
+              {!recent && brief.importance === 'high' && <span className="amber">high · </span>}
+              {!projectContext && !inbox && <>{project?.name ?? 'to brief'} · </>}
+              {!recent && (brief.agent ? brief.agent + ' · ' : brief.state === 'doing' ? 'you · ' : '')}
+              {age(brief.created_at)}
+              {!recent && notes > 0 && ' · ' + notes + ' notes'}
+            </>
+          )}
         </div>
         {!recent && chat?.state === 'running' && chat.step && <div className="run-step">› {chat.step}</div>}
         {question && !recent && (
@@ -140,48 +203,87 @@ export function BriefRow({
               actions.answer(brief);
             }}
           >
-            {question.options.length} choices <kbd>a</kbd>
+            {question.options.length ? question.options.length + ' choices' : 'write an answer'} <kbd>a</kbd>
           </button>
         )}
       </div>
-      <div className="row-actions">
-        <button
-          title="send to agent"
-          aria-label="send to agent"
-          onClick={(e) => {
-            e.stopPropagation();
-            actions.send([brief]);
-          }}
-        >
-          <Icon name="send" size={16} />
-        </button>
-        <button
-          title={recent ? 'copy with notes' : 'set state'}
-          aria-label={recent ? 'copy with notes' : 'set state'}
-          onClick={(e) => {
-            e.stopPropagation();
-            if (recent) void actions.copy([brief]);
-            else actions.setState([brief]);
-          }}
-        >
-          <Icon name={recent ? 'copy' : 'down'} size={16} />
-        </button>
-        <button
-          aria-label="brief options"
-          onClick={(e) => {
-            e.stopPropagation();
-            actions.menu([brief], { x: e.clientX, y: e.clientY });
-          }}
-        >
-          <Icon name="more" size={18} />
-        </button>
-      </div>
-      {file && (
+      {!inbox && (
+        <div className="row-actions">
+          <button
+            title="send to agent"
+            aria-label="send to agent"
+            onClick={(e) => {
+              e.stopPropagation();
+              actions.send(targets);
+            }}
+          >
+            {recent ? <PrototypeIcon source="capture" name="desk" size={16} /> : <Icon name="send" size={16} />}
+          </button>
+          <button
+            title={recent ? 'copy with notes' : 'set state'}
+            aria-label={recent ? 'copy with notes' : 'set state'}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (recent) void actions.copy(targets);
+              else actions.setState(targets);
+            }}
+          >
+            <Icon name={recent ? 'copy' : 'down'} size={16} />
+          </button>
+          <button
+            aria-label="brief options"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onMenu) onMenu({ x: e.clientX, y: e.clientY });
+              else actions.menu(targets, { x: e.clientX, y: e.clientY });
+            }}
+          >
+            <Icon name="more" size={18} />
+          </button>
+        </div>
+      )}
+      {inbox && !question && (
+        <div className="inbox-row-actions">
+          <div className="inbox-hover-actions">
+            <button
+              aria-label="open brief"
+              tabIndex={-1}
+              onClick={(e) => {
+                e.stopPropagation();
+                open();
+              }}
+            >
+              <PrototypeIcon source="inbox" name="ext" size={14} />
+            </button>
+            <button
+              aria-label="brief options"
+              tabIndex={-1}
+              onClick={(e) => {
+                e.stopPropagation();
+                onMenu?.({ x: e.clientX, y: e.clientY });
+              }}
+            >
+              <PrototypeIcon source="inbox" name="more" size={15} />
+            </button>
+          </div>
+          <button
+            className="file-pill"
+            onClick={(e) => {
+              e.stopPropagation();
+              (onFile ?? actions.file)(targets);
+            }}
+          >
+            <PrototypeIcon source="inbox" name="fileto" size={15} />
+            file
+          </button>
+        </div>
+      )}
+      {file && !inbox && (
         <button
           className="chip file-pill"
           onClick={(e) => {
             e.stopPropagation();
-            actions.file([brief]);
+            actions.file(targets);
           }}
         >
           file

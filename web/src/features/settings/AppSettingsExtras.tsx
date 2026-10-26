@@ -33,6 +33,7 @@ export function AppSettingsExtras({ section, save }: { section: string; save: (p
               <button
                 className={'chip ' + ((settings?.default_kind ?? 'idea') === kind ? 'picked' : '')}
                 key={kind}
+                aria-pressed={(settings?.default_kind ?? 'idea') === kind}
                 onClick={() => void save({ default_kind: kind }).catch(ui.report)}
               >
                 {kind}
@@ -42,6 +43,14 @@ export function AppSettingsExtras({ section, save }: { section: string; save: (p
           <h2 className="section-label">outside the app</h2>
           <Button onClick={() => ui.toast('install brief from your browser’s address bar')}>install brief</Button>
           <p className="secondary">paste or drop from anywhere · shift n opens a quick dump</p>
+          <h2 className="section-label">browser extension</h2>
+          <p className="secondary">
+            Chrome and Edge · capture a selected quote, link or picture from the current page.
+          </p>
+          <p className="mono muted">
+            Load the Brief extension package from your browser’s extensions page. Keep a signed-in Brief tab open to
+            receive captures.
+          </p>
         </>
       )}
       {section === 'display' && (
@@ -57,6 +66,7 @@ export function AppSettingsExtras({ section, save }: { section: string; save: (p
                 onDrop={(e) => {
                   e.preventDefault();
                   const source = e.dataTransfer.getData('application/kind');
+                  if (!kinds.includes(source as typeof kind)) return;
                   const order = [...(settings?.kind_order ?? kinds)].filter((k) => k !== source);
                   order.splice(i, 0, source as typeof kind);
                   void save({ kind_order: order }).catch(ui.report);
@@ -66,6 +76,15 @@ export function AppSettingsExtras({ section, save }: { section: string; save: (p
                     ui.report,
                   )
                 }
+                onKeyDown={(e) => {
+                  if (e.altKey && ['ArrowUp', 'ArrowDown'].includes(e.key)) {
+                    e.preventDefault();
+                    const order = [...(settings?.kind_order ?? kinds)],
+                      next = Math.max(0, Math.min(order.length - 1, i + (e.key === 'ArrowUp' ? -1 : 1)));
+                    [order[i], order[next]] = [order[next], order[i]];
+                    void save({ kind_order: order }).catch(ui.report);
+                  }
+                }}
               >
                 <span className="mono muted">{i + 1}</span>
                 {kind}
@@ -107,7 +126,15 @@ export function AppSettingsExtras({ section, save }: { section: string; save: (p
                 {pc.name}
                 <small className="mono muted">{pc.platform}</small>
               </span>
-              <Button onClick={() => nav.open('/desk', pc.name)}>open desk</Button>
+              <Button
+                onClick={() =>
+                  void save({ selected_pc_id: pc.id })
+                    .then(() => nav.open('/desk', pc.name))
+                    .catch(ui.report)
+                }
+              >
+                open desk
+              </Button>
             </div>
           ))}
           <Button tone="live" onClick={() => nav.open('/desk?pair=1', 'pair a pc')}>

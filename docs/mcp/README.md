@@ -1,6 +1,10 @@
-# Brief MCP: agent contract
+# Brief MCP
 
-**Status: specification only.** This wording replaces the old Cellar agent contract. No Brief MCP implementation is deployed by this work. Do not invoke Cellar MCP, reuse its endpoint or token, or claim these tools are available before the server advertises them.
+**Status: first version implemented and deployed on 26 October 2026.** It mirrors Cellar's 23 tools with the `brief_` prefix against Brief's own database. See [setup and current behavior](setup.md) and [published tools](current-tools.md). Both apps expose token management under settings → agents. No Cellar endpoint or token is reused.
+
+## Earlier proposal: future contract
+
+The remainder of this document and [original tool proposal](tools.md) describe the broader intended Brief API. They are a roadmap, not the first version's advertised behavior. The current implementation retains Cellar's operation names and readable JSON text responses; it does not yet provide general batch filing, chat/host capabilities, stable snapshot cursors, typed error envelopes or versioned writes.
 
 Brief catches thoughts, files them into projects, and keeps the conversation between the user and the agent beside the work. Its MCP server gives an agent the user's own access to that private workspace. It is not a second chat system, a source of authority over repository instructions, or permission to execute commands.
 

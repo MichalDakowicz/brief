@@ -5,7 +5,8 @@ import { getRecord, putRecord, updateRecord } from './persistence';
 import type { StoreValue } from './storeTypes';
 import { queueChanges, removeBatch } from './queue';
 import { fetchSnapshot } from './fetchSnapshot';
-import { attachmentPath, syncAttachments } from './attachments';
+import { syncAttachments } from './attachments';
+import { saveWithFiles, type FileWrite } from './saveWithFiles';
 import { createSyncRetry } from './syncRetry';
 const Context = createContext<StoreValue | null>(null);
 export function Store({ userId, preview, children }: { userId: string; preview: boolean; children: ReactNode }) {
@@ -159,26 +160,13 @@ export function Store({ userId, preview, children }: { userId: string; preview: 
       void persist((old) => removeBatch(old, batch)).catch((e) => setError(String(e)));
     };
   };
-  const upload = async (file: File, parent: { brief_id?: string; chat_id?: string }) => {
-    if (file.size > 50 * 1024 * 1024) throw new Error('files can be up to 50 MB');
-    const id = crypto.randomUUID(),
-      path = attachmentPath(userId, id, file.name);
-    await putRecord(key + ':file:' + id, file);
-    await transact([
-      {
-        table: 'attachments',
-        verb: 'upsert',
-        row: {
-          id,
-          ...parent,
-          storage_path: path,
-          name: file.name,
-          mime_type: file.type || 'application/octet-stream',
-          size_bytes: file.size,
-        },
-      },
-    ]);
-  };
+  const saveFiles = (changes: Change[], files: FileWrite[]) =>
+    saveWithFiles(userId, changes, files, {
+      id: () => crypto.randomUUID(),
+      saveBlob: (id, file) => putRecord(key + ':file:' + id, file),
+      saveCrop: (id, crop) => putRecord(key + ':file:' + id + ':crop', crop),
+      transact,
+    });
   useEffect(() => {
     alive.current = true;
     const peer = 'BroadcastChannel' in window ? new BroadcastChannel(key) : null;
@@ -207,7 +195,10 @@ export function Store({ userId, preview, children }: { userId: string; preview: 
         ]);
         if (!alive.current) return;
         const initial =
-          cached ?? (preview && import.meta.env.DEV ? (await import('./fixture')).designFixture() : emptySnapshot());
+          cached ??
+          (preview && import.meta.env.DEV
+            ? await (await import('./previewFixture')).previewFixture(userId)
+            : emptySnapshot());
         current.current = initial;
         setBase(initial);
         pending.current = outbox ?? [];
@@ -267,7 +258,10 @@ export function Store({ userId, preview, children }: { userId: string; preview: 
         defer,
         refresh,
         retry: () => flushRef.current(true),
-        upload,
+        upload: async (file, parent) => {
+          await saveFiles([], [{ file, parent }]);
+        },
+        saveWithFiles: saveFiles,
         mutate: (table, verb, row, key) => transact([{ table, verb, row, key }]),
       }}
     >

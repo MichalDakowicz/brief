@@ -1,29 +1,61 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Button, IconButton } from '../../ui/Button';
 import { useUI } from '../../ui/UI';
-type Box = { x: number; y: number; width: number; height: number };
-const full: Box = { x: 0, y: 0, width: 1, height: 1 };
-export function CropDialog({ file, close, use }: { file: File; close: () => void; use: (file: File) => void }) {
+import {
+  cropRatios,
+  fullCrop as full,
+  readPictureCrop,
+  type CropBox as Box,
+  type PictureCrop,
+} from '../../data/pictureCrop';
+import { cropPicture } from './cropPicture';
+import { useDialogFocus } from '../../ui/useDialogFocus';
+export function CropDialog({
+  file,
+  initial,
+  close,
+  onUse,
+}: {
+  file: File;
+  initial?: PictureCrop;
+  close: () => void;
+  onUse: (file: File, crop: PictureCrop) => void | Promise<void>;
+}) {
   const ui = useUI(),
     canvas = useRef<HTMLCanvasElement>(null),
     image = useRef<HTMLImageElement | null>(null),
     stage = useRef<HTMLDivElement>(null),
+    saving = useRef(false),
+    dialog = useRef<HTMLDivElement>(null),
     drag = useRef<{ startX: number; startY: number; box: Box; corner: string } | null>(null);
-  const [rotation, setRotation] = useState(0),
-    [box, setBox] = useState<Box>(full),
+  const [restored] = useState(() => readPictureCrop(initial)),
+    [rotation, setRotation] = useState(restored?.rotation ?? 0),
+    [box, setBox] = useState<Box>(restored?.box ?? full),
     [size, setSize] = useState({ width: 1, height: 1 }),
-    [ratio, setRatio] = useState('free'),
+    [ratio, setRatio] = useState<PictureCrop['ratio']>(restored?.ratio ?? 'free'),
+    [loaded, setLoaded] = useState(false),
     [busy, setBusy] = useState(false);
+  const loadFailed = useEffectEvent(() => ui.toast('the picture could not be opened', undefined, true));
+  useDialogFocus(dialog);
   useEffect(() => {
+    let active = true;
     const url = URL.createObjectURL(file),
       img = new Image();
     img.onload = () => {
+      if (!active) return;
       image.current = img;
       setSize({ width: img.naturalWidth, height: img.naturalHeight });
+      setLoaded(true);
+    };
+    img.onerror = () => {
+      if (active) loadFailed();
     };
     img.src = url;
-    return () => URL.revokeObjectURL(url);
+    return () => {
+      active = false;
+      URL.revokeObjectURL(url);
+    };
   }, [file]);
   useEffect(() => {
     const img = image.current,
@@ -37,35 +69,23 @@ export function CropDialog({ file, close, use }: { file: File; close: () => void
     context.rotate((rotation * Math.PI) / 180);
     context.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
   }, [size, rotation]);
-  const save = () => {
+  const save = async () => {
     const source = canvas.current;
-    if (!source) return;
+    if (!source || !loaded || saving.current) return;
+    saving.current = true;
     setBusy(true);
-    const output = document.createElement('canvas');
-    output.width = Math.max(1, Math.round(source.width * box.width));
-    output.height = Math.max(1, Math.round(source.height * box.height));
-    output
-      .getContext('2d')!
-      .drawImage(
-        source,
-        source.width * box.x,
-        source.height * box.y,
-        source.width * box.width,
-        source.height * box.height,
-        0,
-        0,
-        output.width,
-        output.height,
-      );
-    output.toBlob((blob) => {
-      if (blob) {
-        use(new File([blob], file.name.replace(/\.[^.]+$/, '') + '.png', { type: 'image/png' }));
-        close();
-      } else ui.toast('the picture could not be cropped', undefined, true);
+    try {
+      const cropped = await cropPicture(source, file, box);
+      await onUse(cropped, { box: { ...box }, rotation, ratio });
+      close();
+    } catch (error) {
+      ui.report(error);
+    } finally {
+      saving.current = false;
       setBusy(false);
-    }, 'image/png');
+    }
   };
-  const pickRatio = (value: string) => {
+  const pickRatio = (value: PictureCrop['ratio']) => {
     setRatio(value);
     if (value === 'free') {
       setBox(full);
@@ -121,6 +141,7 @@ export function CropDialog({ file, close, use }: { file: File; close: () => void
     <div className="backdrop crop-backdrop">
       <div
         className="dialog crop-dialog"
+        ref={dialog}
         role="dialog"
         aria-modal="true"
         aria-label="crop the picture"
@@ -130,9 +151,9 @@ export function CropDialog({ file, close, use }: { file: File; close: () => void
             e.stopPropagation();
             close();
           }
-          if (e.key === 'Enter') {
+          if (e.key === 'Enter' && !(e.target as HTMLElement).closest('button')) {
             e.preventDefault();
-            save();
+            void save();
           }
           if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
             e.preventDefault();
@@ -205,7 +226,7 @@ export function CropDialog({ file, close, use }: { file: File; close: () => void
         </div>
         <div className="row spread crop-options">
           <div className="chips">
-            {['free', 'square', '4:3', '3:2', '16:9'].map((r) => (
+            {cropRatios.map((r) => (
               <button key={r} className={'chip small ' + (r === ratio ? 'picked' : '')} onClick={() => pickRatio(r)}>
                 {r}
               </button>
@@ -237,7 +258,7 @@ export function CropDialog({ file, close, use }: { file: File; close: () => void
           <Button onClick={close}>
             skip <kbd>esc</kbd>
           </Button>
-          <Button tone="live" disabled={busy} onClick={save}>
+          <Button tone="live" disabled={busy || !loaded} onClick={() => void save()}>
             use it <kbd>enter</kbd>
           </Button>
         </div>

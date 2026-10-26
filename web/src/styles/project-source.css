@@ -1,0 +1,224 @@
+/* W302 source column and full-height figures. Board remains its own W303 layout. */
+.project-page:not(.board-page) {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+}
+.project-page.has-figures:not(.board-page) {
+  grid-template-columns: minmax(0, 1fr) var(--figures-width, 300px);
+}
+.project-page:not(.board-page) > .project-main {
+  width: 640px;
+  max-width: 100%;
+  padding: 50px 20px 40px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.project-source-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  margin: 0;
+}
+.project-source-heading .project-head-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #15171a;
+}
+.project-name-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.project-name-stack h1 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f1f2f3;
+  line-height: 1.1;
+  margin: 0 84px 0 0;
+}
+.project-repo-line {
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.project-repo-line a {
+  color: #c8cbd0;
+}
+.project-head-actions {
+  position: absolute;
+  right: -8px;
+  top: 0;
+  display: flex;
+}
+.project-head-actions > button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.project-head-actions > button:hover {
+  background: #1c1f23;
+}
+.project-page:not(.board-page) .live-line {
+  height: 36px;
+  min-height: 36px;
+  width: 100%;
+  margin: 0;
+  border: 1px solid #24272c;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px 0 13px;
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: #c8cbd0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.live-who {
+  color: #a3e635;
+}
+.live-step {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.live-pages {
+  display: flex;
+  gap: 4px;
+  padding: 0 8px 0 4px;
+}
+.live-pages i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #33373e;
+}
+.live-pages i.active {
+  background: #a3e635;
+}
+.project-capture-prompt {
+  height: 50px;
+  width: 100%;
+  border-radius: 999px;
+  background: #16181b;
+  border: 1px solid #2c3036;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 5px 0 18px;
+  font-size: 16px;
+  color: #6e737b;
+}
+.prompt-mark {
+  font-family: 'Geist Mono', monospace;
+  color: #a3e635;
+  margin-right: 2px;
+}
+.prompt-drop {
+  margin-left: auto;
+  height: 40px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: #1c1f23;
+  border: 1px solid #2c3036;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.project-main .dump-layout.compact {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+.project-main .compact .capture-field,
+.project-main .compact .capture-editable {
+  min-height: 90px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+.project-main .compact .capture-hint-row {
+  margin: 12px 0;
+}
+.project-main .compact .capture-hint-row > .round {
+  display: none;
+}
+.project-main .compact .capture-kinds {
+  margin: 12px 0 0;
+}
+.project-main .compact .capture-kinds .section-label {
+  font:
+    13px 'Geist Mono',
+    monospace;
+  margin-bottom: 12px;
+}
+.project-main .compact .capture-kinds .chip {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #33373e;
+  background: #1c1f23;
+  font-size: 14px;
+}
+.project-main .compact .capture-kinds svg {
+  width: 16px;
+  height: 16px;
+}
+.project-main .compact .capture-kinds .chip[aria-pressed='true'] {
+  background: #2e3238;
+  box-shadow: inset 0 0 0 1.5px #a3e63573;
+}
+.project-page:not(.board-page) .project-controls {
+  height: 36px;
+  margin: 0;
+  gap: 6px;
+  display: flex;
+  align-items: center;
+}
+.project-controls > .chip {
+  height: 36px;
+  padding: 0 8px 0 11px;
+  font-size: 14px;
+  gap: 5px;
+}
+.project-controls .project-filters {
+  margin: 0;
+  display: flex;
+  flex: 1;
+  gap: 6px;
+}
+.project-controls .project-filters > button:first-child {
+  order: 2;
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+}

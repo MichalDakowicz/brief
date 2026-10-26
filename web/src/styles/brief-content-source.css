@@ -1,0 +1,178 @@
+.brief-detail .thread-section {
+  margin-top: 0;
+}
+.brief-detail .section-label {
+  font:
+    400 12px 'Geist Mono',
+    monospace;
+  margin: 0;
+  padding: 16px 0 4px;
+  color: var(--muted);
+}
+.brief-detail .thread-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  border: 0;
+  margin: 0;
+  padding: 7px 0;
+  font-size: 15px;
+  line-height: 1.45;
+  border-radius: 8px;
+}
+.brief-detail .thread-line::before {
+  display: none;
+}
+.brief-detail .thread-line > p {
+  line-height: 1.45;
+}
+.brief-detail .thread-line time {
+  font-size: 11px;
+  padding-top: 3px;
+  margin: 0;
+  color: var(--quiet);
+}
+.brief-detail .thread-line:hover time {
+  visibility: hidden;
+}
+.brief-detail .thread-line:focus-within .line-remove {
+  opacity: 1;
+}
+.brief-detail .add-line {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid #2c3036;
+  gap: 8px;
+  padding: 0 5px 0 16px;
+  margin-top: 4px;
+}
+.brief-detail .add-line textarea {
+  height: 42px;
+  min-height: 42px;
+  border: 0;
+  padding: 10px 0;
+  resize: none;
+  line-height: 20px;
+}
+.brief-detail .add-line .icon-button {
+  width: 36px;
+  height: 36px;
+  background: var(--plate);
+  border-radius: 999px;
+}
+.brief-detail .brief-aside {
+  grid-column: 1;
+  position: static;
+  margin: 0 20px 60px;
+  padding: 0;
+}
+.brief-detail .brief-aside section + section {
+  margin-top: 8px;
+}
+.brief-detail .doc-card {
+  position: relative;
+  background: var(--panel);
+  border: 0;
+  border-radius: 16px;
+  margin-top: 8px;
+}
+.brief-detail .doc-card > button:first-child {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  align-items: center;
+}
+.brief-detail .doc-card > button:first-child > svg:first-child {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  background: var(--plate);
+  border-radius: 11px;
+}
+.brief-detail .doc-card strong {
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.brief-detail .doc-card small {
+  display: block;
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.brief-detail .doc-card > .text-button {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  opacity: 0;
+}
+.brief-detail .doc-card:hover > .text-button,
+.brief-detail .doc-card:focus-within > .text-button {
+  opacity: 1;
+}
+.brief-aside .attach-doc {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px dashed #33373e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 15px;
+  font-size: 14px;
+  color: var(--secondary);
+  margin-top: 6px;
+}
+.brief-related {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  column-gap: 10px;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 10px;
+  margin: 0 -10px;
+  border-radius: 11px;
+  font-size: 14px;
+  text-align: left;
+  width: calc(100% + 20px);
+}
+.brief-related:hover {
+  background: var(--panel);
+}
+.brief-related > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.brief-related small {
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: var(--muted);
+}
+@container (min-width:1180px) {
+  .brief-detail {
+    max-width: 980px;
+    grid-template-columns: 640px 300px;
+    column-gap: 40px;
+  }
+  .brief-detail .brief-main {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .brief-detail .brief-aside {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 8px 0 60px;
+  }
+  .brief-detail .brief-aside section:first-child > .section-label {
+    padding-top: 0;
+  }
+}

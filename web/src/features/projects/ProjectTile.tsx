@@ -1,93 +1,98 @@
-import { orderBefore, orderStep } from '../../lib/order';
-import type { Project } from '@brief/core';
+import { projectAgentPrompt, type Project } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useNavigation } from '../../navigation/Navigation';
 import { useUI } from '../../ui/UI';
 import { Icon } from '../../ui/Icon';
 import { ProjectEditor } from './ProjectEditor';
-export function ProjectTile({ project: p }: { project: Project }) {
+import { ProjectGlyph } from './ProjectGlyph';
+import { Artwork, artworkMap } from './ProjectArtwork';
+import { fileDraggedBriefs } from '../capture/fileDraggedBriefs';
+import { applyShelfMove, shelfStepTarget } from './shelfMove';
+export function ProjectTile({ project: p, fresh = false }: { project: Project; fresh?: boolean }) {
   const store = useStore(),
     nav = useNavigation(),
     ui = useUI(),
-    folders = store.data.folders.filter((f) => f.shelf_id === p.shelf_id);
+    art = artworkMap(store.data.user_settings[0]?.preferences.webProjectArt)[p.id];
   const edit = (project: Project) =>
     ui.dialog({ title: 'project', wide: true, body: <ProjectEditor project={project} /> });
+  const changeProject = async (patch: Partial<Project>, label: string) => {
+    const before = Object.fromEntries(Object.keys(patch).map((key) => [key, p[key as keyof Project]]));
+    await store.mutate('projects', 'update', { id: p.id, ...patch });
+    ui.toast(label, () => void store.mutate('projects', 'update', { id: p.id, ...before }).catch(ui.report));
+  };
+  const drop = async () => {
+    if (await ui.confirm('drop ' + p.name + '?', 'its briefs return to the inbox.')) {
+      const undo = await store.defer([{ table: 'projects', verb: 'delete', row: { id: p.id } }]);
+      ui.toast('project dropped', undo);
+    }
+  };
   const projectMenu = (p: Project, x: number, y: number) =>
     ui.menu(
       p.name,
       [
-        { label: 'open', action: () => nav.open('/projects/' + p.id, p.name) },
-        { label: 'open beside', action: () => nav.open('/projects/' + p.id, p.name, { beside: true }) },
-        { label: 'edit', detail: 'e', action: () => edit(p) },
+        { label: 'open', detail: 'enter', action: () => nav.open('/projects/' + p.id, p.name) },
         {
-          label: p.pinned ? 'unpin' : 'pin',
-          icon: 'pin',
-          action: () => store.mutate('projects', 'update', { id: p.id, pinned: !p.pinned }),
+          label: 'open in a new tab',
+          detail: 'ctrl click',
+          action: () => nav.open('/projects/' + p.id, p.name, { newTab: true }),
         },
         {
-          label: 'move to shelf',
+          label: 'open beside',
+          detail: 'ctrl enter',
+          action: () => nav.open('/projects/' + p.id, p.name, { beside: true }),
+        },
+        { label: 'edit project…', detail: 'e', action: () => edit(p) },
+        {
+          label: 'move to a shelf',
           items: store.data.shelves.map((s) => ({
             label: s.name,
-            action: () => store.mutate('projects', 'update', { id: p.id, shelf_id: s.id, folder_id: null }),
+            icon: 'folder',
+            checked: p.shelf_id === s.id,
+            action: () => changeProject({ shelf_id: s.id, folder_id: null }, 'moved to ' + s.name),
           })),
         },
         {
-          label: 'move to folder',
-          items: [
-            { label: 'out of folder', action: () => store.mutate('projects', 'update', { id: p.id, folder_id: null }) },
-            ...folders.map((f) => ({
-              label: f.name,
-              action: () => store.mutate('projects', 'update', { id: p.id, folder_id: f.id }),
-            })),
-          ],
+          label: p.pinned ? 'unpin' : 'pin',
+          action: () => changeProject({ pinned: !p.pinned }, p.pinned ? 'unpinned' : 'pinned'),
+        },
+        {
+          label: 'copy a prompt',
+          action: async () => {
+            await navigator.clipboard.writeText(projectAgentPrompt(p));
+            ui.toast('prompt copied · paste it into an agent with Brief MCP');
+          },
         },
         {
           label: 'drop project',
           danger: true,
-          action: async () => {
-            if (await ui.confirm('drop ' + p.name + '?', 'its briefs return to the inbox.')) {
-              const undo = await store.defer([{ table: 'projects', verb: 'delete', row: { id: p.id } }]);
-              ui.toast('project dropped', undo);
-            }
-          },
+          detail: 'del',
+          separatorBefore: true,
+          action: drop,
         },
       ],
-      { x, y },
+      {
+        x,
+        y,
+        variant: 'shelf',
+        detail: `${store.data.shelves.find((s) => s.id === p.shelf_id)?.name ?? 'projects'} · ${store.data.briefs.filter((b) => b.project_id === p.id && !b.archived).length} briefs${p.pinned ? ' · pinned' : ''}`,
+      },
     );
   return (
     <div
-      className="project-tile"
+      className={'project-tile' + (fresh ? ' new' : '')}
       role="gridcell"
+      data-shelf-id={p.id}
+      data-shelf-type="project"
+      data-shelf-parent={p.folder_id ?? undefined}
+      data-shelf-band={p.shelf_id + ':' + (p.folder_id ?? '') + ':' + p.pinned}
       key={p.id}
-      draggable
-      onDragStart={(e) => e.dataTransfer.setData('application/project', p.id)}
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
         e.preventDefault();
-        const id = e.dataTransfer.getData('application/project');
-        if (id && id !== p.id)
-          void store
-            .transact([
-              { table: 'projects', verb: 'update', row: { id, shelf_id: p.shelf_id, folder_id: p.folder_id } },
-              ...orderBefore(
-                store.data.projects.filter(
-                  (row) => (row.folder_id === p.folder_id && row.shelf_id === p.shelf_id) || row.id === id,
-                ),
-                [id],
-                p.id,
-              ).map((row) => ({ table: 'projects' as const, verb: 'update' as const, row })),
-            ])
-            .catch(ui.report);
         const briefIds = e.dataTransfer.getData('application/brief');
         if (briefIds)
-          void store
-            .transact(
-              (JSON.parse(briefIds) as string[]).map((id) => ({
-                table: 'briefs',
-                verb: 'update',
-                row: { id, project_id: p.id },
-              })),
-            )
+          void fileDraggedBriefs(store, briefIds, p.id)
+            .then((undo) => ui.toast('filed to ' + p.name, () => void undo().catch(ui.report)))
             .catch(ui.report);
       }}
       onContextMenu={(e) => {
@@ -97,28 +102,58 @@ export function ProjectTile({ project: p }: { project: Project }) {
     >
       <button
         className="tile-main"
-        onClick={() => nav.open('/projects/' + p.id, p.name)}
+        aria-label={
+          p.name + ', ' + store.data.briefs.filter((b) => b.project_id === p.id && !b.archived).length + ' briefs'
+        }
+        onClick={(e) => nav.open('/projects/' + p.id, p.name, { beside: e.shiftKey, newTab: e.ctrlKey || e.metaKey })}
+        onAuxClick={(e) => {
+          if (e.button === 1) {
+            e.preventDefault();
+            nav.open('/projects/' + p.id, p.name, { newTab: true });
+          }
+        }}
         onKeyDown={(e) => {
-          if (e.key === 'e') edit(p);
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            nav.open('/projects/' + p.id, p.name, { beside: e.ctrlKey || e.metaKey });
+          }
+          if (e.key === 'Delete') {
+            e.preventDefault();
+            void drop();
+          }
+          if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) {
+            e.preventDefault();
+            const box = e.currentTarget.getBoundingClientRect();
+            projectMenu(p, box.left, box.bottom + 6);
+          }
+          if (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            e.preventDefault();
+            e.stopPropagation();
+            edit(p);
+          }
           if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
             e.preventDefault();
-            void store
-              .transact(
-                orderStep(
-                  store.data.projects.filter((row) => row.folder_id === p.folder_id && row.shelf_id === p.shelf_id),
-                  p.id,
-                  e.key === 'ArrowRight' ? 1 : -1,
-                ).map((row) => ({ table: 'projects', verb: 'update', row })),
-              )
-              .catch(ui.report);
+            const target = shelfStepTarget(store.data, p.id, e.key === 'ArrowRight' ? 1 : -1);
+            if (target)
+              void applyShelfMove(store, p.id, target)
+                .then((undo) => {
+                  if (undo) ui.toast('moved ' + p.name, () => void undo().catch(ui.report));
+                })
+                .catch(ui.report);
           }
         }}
       >
         <div className="project-art" style={{ background: p.color }}>
-          <Icon name={p.icon} size={54} />
-          {store.data.briefs.some((b) => b.project_id === p.id && b.state === 'blocked') && (
+          {art ? <Artwork art={art} /> : <ProjectGlyph name={p.icon} />}
+          {p.pinned && (
+            <span className="project-pin">
+              <Icon name="pin" size={12} />
+            </span>
+          )}
+          {store.data.briefs.some((b) => b.project_id === p.id && b.kind === 'glitch' && !b.archived) && (
             <span className="tile-badge">
-              {store.data.briefs.filter((b) => b.project_id === p.id && b.state === 'blocked').length}
+              <ProjectGlyph name="k-glitch" size={13} />
+              {store.data.briefs.filter((b) => b.project_id === p.id && b.kind === 'glitch' && !b.archived).length}
             </span>
           )}
         </div>
@@ -127,6 +162,7 @@ export function ProjectTile({ project: p }: { project: Project }) {
       </button>
       <button
         className="tile-more"
+        tabIndex={-1}
         aria-label={p.name + ' options'}
         onClick={(e) => projectMenu(p, e.clientX, e.clientY)}
       >

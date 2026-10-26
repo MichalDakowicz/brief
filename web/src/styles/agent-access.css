@@ -1,0 +1,8 @@
+.agent-access { display: grid; gap: 16px; margin-bottom: 36px; }
+.agent-access > .mono { overflow-wrap: anywhere; }
+.agent-access form { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.agent-access label { display: grid; gap: 8px; flex: 1; }
+.agent-access input, .agent-access textarea { width: 100%; padding: 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--ground); color: inherit; }
+.agent-access textarea { font-family: var(--mono); resize: vertical; margin-bottom: 12px; }
+.agent-access .setting-row { display: flex; align-items: center; gap: 16px; justify-content: space-between; }
+.agent-access .setting-row p { font-size: 11px; }

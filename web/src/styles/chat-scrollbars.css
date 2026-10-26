@@ -1,0 +1,56 @@
+.chat-thread,
+.chat-thread *,
+.chat-code-review {
+  scrollbar-width: thin;
+  scrollbar-color: #3c4149 transparent;
+}
+
+/* Chromium's standard scrollbar rules take precedence over its pseudo-elements.
+   Reset them here so the rounded thumb and hidden buttons apply together. */
+@supports selector(::-webkit-scrollbar) {
+  .chat-thread,
+  .chat-thread *,
+  .chat-code-review {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  .chat-thread::-webkit-scrollbar,
+  .chat-thread *::-webkit-scrollbar,
+  .chat-code-review::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  .chat-thread::-webkit-scrollbar-thumb,
+  .chat-thread *::-webkit-scrollbar-thumb,
+  .chat-code-review::-webkit-scrollbar-thumb {
+    background: #3c4149;
+    background-clip: padding-box;
+    border: 1px solid transparent;
+    border-radius: 999px;
+  }
+
+  .chat-thread::-webkit-scrollbar-thumb:hover,
+  .chat-thread *::-webkit-scrollbar-thumb:hover,
+  .chat-code-review::-webkit-scrollbar-thumb:hover {
+    background-color: #626974;
+  }
+
+  .chat-thread::-webkit-scrollbar-track,
+  .chat-thread *::-webkit-scrollbar-track,
+  .chat-code-review::-webkit-scrollbar-track,
+  .chat-thread::-webkit-scrollbar-corner,
+  .chat-thread *::-webkit-scrollbar-corner,
+  .chat-code-review::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  .chat-thread::-webkit-scrollbar-button,
+  .chat-thread *::-webkit-scrollbar-button,
+  .chat-code-review::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}

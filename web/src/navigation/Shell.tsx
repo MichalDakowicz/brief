@@ -31,12 +31,13 @@ export function Shell() {
           e.target instanceof HTMLElement && !!e.target.closest('input,textarea,select,[contenteditable="true"]'),
         ctrl = e.ctrlKey || e.metaKey;
       if (e.defaultPrevented) return;
+      if (document.querySelector('[aria-modal="true"],[role="menu"]')) return;
       if (ctrl && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         palette();
         return;
       }
-      if (ctrl && e.key.toLowerCase() === 'b' && !typing) {
+      if (ctrl && e.key.toLowerCase() === 'b' && !typing && innerWidth >= 1024) {
         e.preventDefault();
         nav.toggleWide();
         return;
@@ -62,6 +63,11 @@ export function Shell() {
         nav.closeTab(pane.id, pane.active);
         return;
       }
+      if (ctrl && e.shiftKey && e.key.toLowerCase() === 't' && !typing) {
+        e.preventDefault();
+        nav.reopenTab();
+        return;
+      }
       if (typing || ctrl) return;
       const prefs = readLocal<Record<string, unknown>>('brief-web:preferences', {});
       if (prefs.bareKeys === false && !e.altKey) return;
@@ -75,15 +81,8 @@ export function Shell() {
       if (e.key === 'n' || e.key === 'N') {
         e.preventDefault();
         if (e.shiftKey) quick();
-        else if (path.startsWith('/chats')) nav.open('/chats/new', 'new chat');
-        else if (path.startsWith('/projects/'))
-          document.querySelector<HTMLTextAreaElement>('.pane.focused [data-capture]')?.focus();
-        else {
-          nav.open('/dump');
-          requestAnimationFrame(() =>
-            document.querySelector<HTMLTextAreaElement>('.pane.focused [data-capture]')?.focus(),
-          );
-        }
+        else if (path.startsWith('/dump')) document.querySelector<HTMLElement>('.pane.focused [data-capture]')?.focus();
+        else document.querySelector<HTMLButtonElement>('.rail-action')?.click();
       }
       if (e.key === '/') {
         e.preventDefault();
@@ -92,7 +91,15 @@ export function Shell() {
         else nav.open('/search' + (path.startsWith('/projects/') ? '?project=' + path.split('/')[2] : ''), 'search');
       }
     };
-    const newProject = () => ui.dialog({ title: 'new project', wide: true, body: <ProjectEditor /> });
+    const newProject = () => {
+      const pane = nav.panes.find((p) => p.id === nav.focused) ?? nav.panes[0];
+      const path = pane.tabs.find((t) => t.id === pane.active)?.path ?? '/projects',
+        url = new URL(path, location.origin);
+      const folder = store.data.folders.find((f) => f.id === url.searchParams.get('folder'));
+      const picked = readLocal<string>('brief-web:' + store.userId + ':shelf', '');
+      const shelfId = folder?.shelf_id ?? store.data.shelves.find((s) => s.id === picked)?.id;
+      ui.dialog({ title: 'new project', wide: true, body: <ProjectEditor shelfId={shelfId} folderId={folder?.id} /> });
+    };
     const paste = (e: ClipboardEvent) => {
       if (e.target instanceof HTMLElement && e.target.closest('input,textarea,[contenteditable]')) return;
       if (e.clipboardData?.files.length) {
@@ -107,6 +114,11 @@ export function Shell() {
       }
     };
     const dragEnter = (e: DragEvent) => {
+      if (e.defaultPrevented) {
+        depth.current = 0;
+        setDrop(false);
+        return;
+      }
       if (e.dataTransfer?.types.includes('Files')) {
         e.preventDefault();
         depth.current++;
@@ -118,6 +130,11 @@ export function Shell() {
       if (depth.current <= 0) setDrop(false);
     };
     const dragOver = (e: DragEvent) => {
+      if (e.defaultPrevented) {
+        depth.current = 0;
+        setDrop(false);
+        return;
+      }
       if (e.dataTransfer?.types.includes('Files')) e.preventDefault();
     };
     const onDrop = (e: DragEvent) => {
@@ -146,6 +163,12 @@ export function Shell() {
     };
   });
   const split = nav.panes.length > 1;
+  const fractions =
+    nav.panes.length === 3
+      ? [nav.cuts[0], nav.cuts[1] - nav.cuts[0], 1 - nav.cuts[1]]
+      : split
+        ? [nav.ratio, 1 - nav.ratio]
+        : [1];
   return (
     <div className={'app-shell ' + (nav.wide ? 'wide-rail' : '') + (split ? ' split' : '')}>
       <ExtensionBridge />
@@ -153,7 +176,7 @@ export function Shell() {
       <div
         className="panes"
         ref={splitRef}
-        style={{ gridTemplateColumns: split ? nav.ratio + 'fr 1px ' + (1 - nav.ratio) + 'fr' : '1fr' }}
+        style={{ gridTemplateColumns: fractions.map((fraction) => Math.max(0.01, fraction) + 'fr').join(' 1px ') }}
       >
         {nav.panes.map((pane, i) => (
           <div className="pane-wrap" key={pane.id} style={{ display: 'contents' }}>
@@ -162,15 +185,17 @@ export function Shell() {
                 className={'pane-divider ' + (dragging ? 'dragging' : '')}
                 role="slider"
                 tabIndex={0}
-                aria-label="pane width"
-                aria-valuemin={25}
-                aria-valuemax={75}
-                aria-valuenow={Math.round(nav.ratio * 100)}
-                onDoubleClick={() => nav.setRatio(0.5)}
+                aria-label={'pane divider ' + i}
+                aria-valuemin={nav.panes.length === 3 ? 20 : 25}
+                aria-valuemax={nav.panes.length === 3 ? 80 : 75}
+                aria-valuenow={Math.round((nav.panes.length === 3 ? nav.cuts[i - 1] : nav.ratio) * 100)}
+                onDoubleClick={() => nav.setDivider(i - 1, nav.panes.length === 3 ? i / 3 : 0.5)}
                 onKeyDown={(e) => {
-                  if (e.key === 'ArrowLeft') nav.setRatio(nav.ratio - 0.01);
-                  if (e.key === 'ArrowRight') nav.setRatio(nav.ratio + 0.01);
-                  if (e.key === 'Home') nav.setRatio(0.5);
+                  const value = nav.panes.length === 3 ? nav.cuts[i - 1] : nav.ratio;
+                  if (['ArrowLeft', 'ArrowRight', 'Home'].includes(e.key)) e.preventDefault();
+                  if (e.key === 'ArrowLeft') nav.setDivider(i - 1, value - 0.01);
+                  if (e.key === 'ArrowRight') nav.setDivider(i - 1, value + 0.01);
+                  if (e.key === 'Home') nav.setDivider(i - 1, nav.panes.length === 3 ? i / 3 : 0.5);
                 }}
                 onPointerDown={(e) => {
                   e.currentTarget.setPointerCapture(e.pointerId);
@@ -181,11 +206,13 @@ export function Shell() {
                   const r = splitRef.current!.getBoundingClientRect();
                   let fraction = (e.clientX - r.left) / r.width;
                   for (const snap of [1 / 3, 0.5, 2 / 3]) if (Math.abs(fraction - snap) < 0.025) fraction = snap;
-                  nav.setRatio(fraction);
+                  nav.setDivider(i - 1, fraction);
                 }}
                 onPointerUp={() => setDragging(false)}
+                onPointerCancel={() => setDragging(false)}
+                onLostPointerCapture={() => setDragging(false)}
               >
-                <span>{Math.round(nav.ratio * 100)}%</span>
+                <span>{Math.round((nav.panes.length === 3 ? nav.cuts[i - 1] : nav.ratio) * 100)}%</span>
               </div>
             )}
             <Pane pane={pane} />

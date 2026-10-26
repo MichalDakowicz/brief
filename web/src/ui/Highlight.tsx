@@ -4,7 +4,7 @@ export function Highlight({ text, query }: { text: string; query: string }) {
       .replace(/\b\w+:("[^"]+"|\S+)/g, '')
       .match(/\S+/g)
       ?.map((word) => word.replaceAll('"', '').toLowerCase())
-      .filter(Boolean) ?? [];
+      .filter((word) => !!word && !word.startsWith('-')) ?? [];
   const pieces: { text: string; match: boolean }[] = [];
   let remaining = text;
   while (remaining && words.length) {

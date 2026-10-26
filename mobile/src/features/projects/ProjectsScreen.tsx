@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import * as Clipboard from 'expo-clipboard';
+import { projectAgentPrompt } from '../../../../packages/core/src/agentPrompt';
 import { Pressable, View, useWindowDimensions, Platform, PanResponder } from 'react-native';
 import { useDraft } from '../data/useDraft';
 import { useData } from '../data/DataProvider';
@@ -36,6 +38,7 @@ export function ProjectsScreen({ create, onCreateDone }: { create: boolean; onCr
   const columns = dimensions.fontScale > 1.25 ? 2 : 3;
   const width = ((Platform.OS === 'web' ? Math.min(dimensions.width, 430) : dimensions.width) - 40 - 12 * (columns - 1)) / columns;
   const menu = (p: Project) => ui.menu(p.name, [
+    { label: 'copy a prompt', icon: 'copy', action: () => { void Clipboard.setStringAsync(projectAgentPrompt(p)).then(() => ui.toast({ text: 'prompt copied · paste it into an agent with Brief MCP', tone: 'done' })).catch(error => ui.toast({ text: String(error), tone: 'error' })); } },
     { label: 'open', icon: 'projects', action: () => nav.go({ screen: 'project', id: p.id }) },
     { label: p.pinned ? 'unpin' : 'pin', icon: 'pin', action: () => { void store.mutate('projects', 'update', { id: p.id, pinned: !p.pinned }); } },
     { label: 'rename', icon: 'edit', action: () => setEdit(p) },

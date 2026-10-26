@@ -1,0 +1,58 @@
+.ui-surface {
+  display: contents;
+}
+.menu-head {
+  position: sticky;
+  top: -6px;
+  z-index: 1;
+  background: var(--panel);
+}
+.context-menu > button[aria-checked='true'] {
+  background: #2e3238;
+}
+.menu-separator {
+  height: 1px;
+  background: #2c3036;
+  margin: 5px 6px;
+}
+.context-menu > button:disabled {
+  opacity: 1;
+  color: var(--quiet);
+}
+.context-menu > button:disabled > small {
+  color: var(--amber);
+}
+.context-menu > button.danger {
+  border-top: 1px solid var(--line);
+  margin-top: 5px;
+  border-radius: 0 0 10px 10px;
+}
+.dialog {
+  overflow-wrap: anywhere;
+}
+.context-menu {
+  max-width: calc(100vw - 16px);
+}
+.context-submenu {
+  z-index: 1;
+}
+.context-menu > button.submenu-active {
+  background: var(--raised);
+}
+[data-menu-target='true'] {
+  outline: 2px solid var(--live) !important;
+  outline-offset: 2px !important;
+}
+.toast {
+  height: auto;
+  min-height: 46px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.toast > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.toast > button {
+  flex: none;
+}

@@ -2,6 +2,119 @@
 
 All active web component boards now have prototypes. Combined prototypes cover the sources below. W00 is the catalog, not another product screen. W1102 outside-capture UI is scrapped by user decision; its retirement note is in the head of W1103 source and prototype. Do not implement W1102's retired UI. This list records production work; completed prototypes do not imply production features are implemented or accepted.
 
+Desktop repair progress and browser evidence: [25 October fullscreen pass](../../docs/web-desktop-repair.md). Primary viewport: 1920 × 1080. Composite items below remain unchecked where acceptance is partial.
+
+Primary release: [26 October, W201–203 / W301 / W302 / W501–502](../../docs/web-priority-release.md). Includes per-screen changes, browser evidence and remaining parity gaps.
+
+## File-by-file prototype parity
+
+Implementation workflow: deliver whole routed pages, including their component boards, before moving to the next page. Use the cleaner HTML/CSS/JavaScript in `prototype/` as the implementation reference; `.dc.html` boards are design context, not the code to port. Record one page review covering layout, states, interactions and responsive behavior together.
+
+Current page pass: **Chats index (W701)** — prototype sidebar/rows, grouped actual chats, project/agent scopes, real transcript search/excerpts/counts, roving keyboard flow, rename, archive/restore/undo and honest scoped stop requests. Browser-reviewed at 1920 px, split desktop, 800 px and 420 px. [Page evidence](../../docs/web-chats-index-page.md). Next routed page: **New Chat (W702)**; W304 remains part of Shelf editor acceptance. Previous passes: [Chat thread/composer](../../docs/web-chat-page.md), [Brief](../../docs/web-brief-page.md), [Inbox](../../docs/web-inbox-page.md), [Project list/board](../../docs/web-project-page.md), Shelf (W301), [Dump](../../docs/web-dump-page.md). Production acceptance boxes below retain specific integration/native-input work still outstanding.
+
+Complete files one at a time, fullscreen desktop first. Check a file only after its UI matches the source/prototype (geometry, typography, colors, artwork, glyphs, states and motion), its interactions work with application records, and browser verification is recorded. Functional repairs alone do not complete a file. Checked subitems record shipped, specifically verified portions; unchecked parent boxes mean full file acceptance is still open. The feature checklists below remain separate integration requirements. Evidence: [primary release report](../../docs/web-priority-release.md).
+
+- [ ] [W001 — rail](W001-rail.dc.html)
+- [ ] [W002 — palette](W002-palette.dc.html)
+- [ ] [W003 — panes](W003-panes.dc.html)
+- [ ] [W004 — overlays](W004-overlays.dc.html)
+- [ ] [W101 — login](W101-login.dc.html)
+- [ ] [W201 — dump field](W201-dump-field.dc.html) — partial, desktop core released
+  - [x] Shipped desktop 600 px capture field, note stems, raw bullets and source hint/drop controls.
+  - [x] Fixed source CSS overriding pane-width layout: narrow panes stack Lately below capture, attachment chips wrap and small-pane hint controls reflow. Visually inspected split view with attachments, 319 px capture width and full-width 600/340 px columns; build/lint pass. [Screenshot](../../docs/screenshots/capture-split-fixed.jpg).
+  - [x] Browser-verified thought plus notes, raw Enter/Ctrl+Enter, multi-project batch submission, undo and text persistence after reload.
+  - [x] Browser-verified unsent attachment restore after reload, file-only submission, undo/reload and removal; ordered draft writes and restore-race regression tests added. Evidence: [draft recovery follow-up](../../docs/web-capture-drafts.md).
+  - [x] Preserved original picture, normalized crop box, rotation and ratio in local drafts and submitted attachments; browser-verified draft reload and brief recrop. Evidence: [crop persistence follow-up](../../docs/web-capture-drafts.md#picture-crop-persistence).
+  - [x] Added atomic attachment-draft edits with stable identities/revisions and same-tab/cross-tab refresh; browser-verified concurrent additions, peer removal, split-pane updates and stale-crop rejection. Evidence: [shared draft follow-up](../../docs/web-capture-drafts.md#shared-attachment-drafts).
+  - [x] Whole-page prototype pass: canonical editor line splitting, matching live/restored note typography, selected-text markdown, paste split/keep, N focus, raw batch save/undo, crop focus trap and normal cross-view submission serialization/revalidation. [Page evidence](../../docs/web-dump-page.md).
+  - [ ] Finish crash/retry receipt deduplication, cross-device crop/original recovery and native file/clipboard/gesture acceptance.
+- [ ] [W202 — file it](W202-file-it.dc.html) — partial, desktop core released
+  - [x] Shipped project/kind pills, shelf switching/stepping, guessed/manual kind and unfiled destination.
+  - [x] Browser-verified project filing and modifier-click multi-project filing.
+  - [x] Whole-page prototype pass: every-shelf view, cross-shelf search/no matches, real shelf create/rename, empty shelf, roving/wrapped chip focus, editor/project/kind/history Tab flow and manual-kind reset. [Page evidence](../../docs/web-dump-page.md).
+  - [ ] Complete native swipe/wheel shelf gestures and exhaustive keyboard/motion acceptance.
+- [ ] [W203 — lately](W203-lately.dc.html) — partial, desktop core released
+  - [x] Shipped 340 px lately column, source row typography/glyphs and hover actions.
+  - [x] Browser-verified newly captured records appearing in lately and opening their saved brief.
+  - [x] Whole-page prototype pass: roving recent-row focus, Home/End, Shift+arrow ranges, X/select-all/clear, native copy event with ordered notes, context-menu key, empty state, picked folds/arrival motion and undoable pin filing. [Page evidence](../../docs/web-dump-page.md).
+  - [ ] Complete real pointer drag/pin, every menu target/state and reduced-motion device acceptance.
+- [ ] [W301 — shelf](W301-shelf.dc.html) — partial, desktop core released
+  - [x] Shipped fitted grid, source folder artwork, pin/count badges and wrapped folder outlines; browser-verified opening/collapse.
+  - [x] Browser-verified project creation after pins, arrival corner and keyboard editor shortcut.
+  - [x] Shipped source project editor, custom colours and uploaded SVG/picture artwork; browser-verified colour save/reopen and picture recrop.
+  - [x] Whole-page prototype pass: custom pointer ghost/slot, persisted reorder within shelf/folder/pin bands, project-to-folder and breadcrumb moves, keyboard reorder and undo; folder flight/grid movement and one roving tile tab stop with spatial arrows/Home/End. SVG gallery reuses up to twelve sanitized uploads across projects and reloads. Pin/shelf menu changes and brief filing support undo.
+  - [x] Browser-verified actual pointer reorder, folder drop/undo and breadcrumb drop/undo; folder Space/Enter, keyboard folder reorder/undo, SVG upload/reuse/reload, empty-shelf creation, project drop with initial Keep focus and undo. Visually inspected [1920 desktop](../../docs/screenshots/shelf-page-1920.jpg), [split view](../../docs/screenshots/shelf-page-split.jpg), [420 px grid](../../docs/screenshots/shelf-page-420.jpg) and [uploaded-icon editor](../../docs/screenshots/shelf-icon-gallery.jpg). A fresh tab starts without console errors. All 91 web tests, production build/TypeScript and web lint pass; eight new regressions cover reorder boundaries, move/undo integrity and gallery reuse.
+  - [ ] Finish exact per-frame folder-motion parity, OS/touch drag cancellation and interrupted/reconnect/cross-device editor acceptance; validate every menu/state on real devices. Parent remains open for full production acceptance. This local page pass was not deployed.
+- [ ] [W302 — project](W302-project.dc.html) — partial, desktop core released
+  - [x] Shipped 640 px project column, header/activity pill, collapsed capture prompt, grouped rows and full-height figures.
+  - [x] Browser-verified inline capture saving to current project and collapsing after success; clicking the prompt now autofocuses the field and accepts immediate typing.
+  - [x] Browser-verified grouping changes, glitch filtering, filter removal and return to state grouping.
+  - [x] Whole-page prototype pass with W303: pointer up-next reorder/state/finished targets, keyboard reorder and undo, compact sticky header, filtered finished/archive counts, kind/day finished visibility, cross-section keyboard navigation, range selection and one roving row tab stop. Equal-position captures retain visible recency order. [Page evidence](../../docs/web-project-page.md).
+  - [x] Browser-verified list reorder/undo, compact scroll header, finished disclosure, split desktop and 420 px layout. Shared state menus now atomically resolve unread debriefs and undo restores both brief and chat fields; browser-verified back → done → undo.
+  - [ ] Finish native touch/OS drag and interrupted-gesture acceptance, exhaustive menus/answers/capture states, real-device motion parity and offline/reconnect/cross-device recovery. This local pass was not deployed.
+- [ ] [W303 — board](W303-board.dc.html) — whole-page local pass, production acceptance open
+  - [x] Ported prototype header/artwork, 280 px lanes, source card typography, scrolling lane bodies, 52 px folded lanes and wrapped narrow header. State/kind grouping, figures, shared selection/actions and independent axis folds use actual records.
+  - [x] Pointer ghost/slot and edge scroll support in-lane reorder and permitted state/kind movement with undo. Agent-owned destinations and unanswered-question state moves remain blocked; explicit moves do not start agents. Back/debrief acknowledgment is atomic with state moves. Added 200 ms row movement respecting reduced motion.
+  - [x] Browser-verified state move/undo, pointer reorder/undo, keyboard kind move/undo, grouping/fold reload, 1920 px and 420 px geometry. 101 tests, build/TypeScript and lint pass; ten new Project regressions cover filtered/finished visibility, fold isolation, move validation, debrief resolution and reorder integrity. [Page evidence](../../docs/web-project-page.md).
+  - [ ] Finish native touch/OS drag, interrupted/reconnect/cross-device acceptance, exhaustive per-target menus and real-device per-frame/reduced-motion review. No deployment performed.
+- [ ] [W304 — folder options](W304-folder-options.dc.html)
+- [ ] [W401 — inbox](W401-inbox.dc.html) — whole-page local pass, production acceptance open
+  - [x] Whole routed-page pass with W402–403: prototype 640 px column, needs-you/to-brief counts, date/type grouping, source rows/actions/picked folds, empty state and arrival/movement styling. Actual pending approvals link to existing chat review.
+  - [x] Page-wide roving focus, cross-section ranges, F filing/S sorting, native copy, target-specific menus, destructive confirmation/undo and mouse/pen project-pin filing/undo. Browser-verified one row tab stop, mixed waiting/eligible selection, actual pin drop and sort focus retention.
+  - [x] Browser-reviewed desktop, split, 420 px and empty states. 114 tests, build/TypeScript and lint pass; thirteen new Inbox regressions. [Page evidence](../../docs/web-inbox-page.md).
+  - [ ] Finish native OS/touch/interrupt acceptance, exhaustive device/zoom/reduced-motion variants, source metadata acquisition and cross-device/offline conflict recovery. No deployment performed.
+- [ ] [W402 — filing](W402-filing.dc.html) — whole-page local pass, production acceptance open
+  - [x] Ported anchored 340 px filing popover, shelf/every-shelf search, keyboard choice and no-match/new-project confirmation. Real creation plus filing preserves pin ordering in one transaction; undo restores prior records. Stale/archived briefs, removed projects/shelves and duplicate names reject before writes.
+  - [x] Batch and modifier-click multi-project filing retain shared dependent-record copy behavior. Browser-verified two-project filing/undo, create-and-file/undo, creation Escape and 420 px viewport-edge placement. [Page evidence](../../docs/web-inbox-page.md).
+  - [ ] Finish native suggestion/clipboard/device acceptance, cross-tab/cross-device concurrent edits and interrupted/reconnect receipt recovery.
+- [ ] [W403 — answering](W403-answering.dc.html) — whole-page local pass, production acceptance open
+  - [x] Ported source answer sheet, numbered multi-picks, note-only answers, visible paging/bracket navigation, option-to-note Tab, dynamic send label, readable expanding notes and per-question persistent drafts. Shared records/outbox validate question state, parent and choices; send guard prevents duplicate local events.
+  - [x] Browser-verified picks/note across paging and reload, first-answer advance with remaining question pending, wave-off Keep/Escape/focus return, final-question removal and mobile note-only submission. No agent execution or host delivery is claimed. [Page evidence](../../docs/web-inbox-page.md).
+  - [ ] Finish crash/retry/cross-device answer deduplication and receipts, authenticated host approval/stop/retry integration and exhaustive real-device keyboard/motion acceptance.
+- [ ] [W501 — brief top](W501-brief-top.dc.html) — partial, desktop core released
+  - [x] Shipped sticky header, 24 px thought, three property pills and source action circles/state strips.
+  - [x] Browser-verified thought save/reload, Escape cancellation followed by another save, done/reopen and related-brief navigation.
+  - [x] Browser-verified picture upload, crop, full viewer, original retained locally for recrop, removal and undo.
+  - [x] Persisted cover crop coordinates, rotation and ratio locally before accepting replacement; browser-verified reload, repeated recrop from original and undo restoring prior crop. Evidence: [crop persistence follow-up](../../docs/web-capture-drafts.md#picture-crop-persistence).
+  - [x] Whole-page prototype pass with W502: growing thought editor/focus return and stale-wording rejection, authoritative pending-question state, identity-stable cover paging/reorder, live viewer removal handling, captured crop target and Ctrl+Enter chat handoff. Browser-reviewed desktop, split, 800 px and 420 px. [Page evidence](../../docs/web-brief-page.md).
+  - [ ] Finish cross-device crop/original recovery, server-side concurrent edit protection and native drag/state/menu/motion acceptance. No deployment performed.
+- [ ] [W502 — brief thread](W502-brief-thread.dc.html) — partial, desktop core released
+  - [x] Shipped source line layout/hover controls and browser-verified append, edit, removal confirmation, undo and reload persistence.
+  - [x] Shipped inline link/repo-path attachment and compact related briefs; browser-verified attaching a repo path and reopening a related brief.
+  - [x] Whole-page prototype pass: durable paired picture notes/captions, paste/drop/picker inputs, multi-project pair copies, roving thread keys and page-lifetime removal undo, doc open/beside/copy/detach/undo and safe reference parsing, actual history/related rows, targeted questions and atomic done/debrief acknowledgment. Browser-verified note reload/remove/restore, question handoff, cover paging, docs/history and debrief completion. 123 tests, build/TypeScript and lint pass. [Page evidence](../../docs/web-brief-page.md).
+  - [ ] Finish acquired link metadata, other-client picture-note placement, server edit-history delivery, native input/motion, host and cross-device/live-conflict acceptance. No deployment performed.
+- [ ] [W601 — chat thread](W601-chat-thread.dc.html) — whole-page local pass, production acceptance open
+  - [x] Prototype 720 px routed thread with actual grouped tool logs/exit codes, code copy/review/path handoff, message actions, Brief/file attachments, settled records and scroll-follow/Latest. Waiting content scrolls independently of the composer; browser-reviewed desktop, split, 800 px and 420 px. [Page evidence](../../docs/web-chat-page.md).
+  - [x] Stop records a request awaiting host acknowledgment. Failed-run messages request queued retry. Chat-only rewind validates transcript/run state, preserves draft/files, clears stale debriefs and supports undo; code restore remains explicitly unavailable without host support. Approval decisions reject changed/resolved commands and stopped/stopping runs.
+  - [ ] Complete real streaming/host delivery and permission enforcement, stop/retry receipts, code/checkpoint rollback, cross-device conflicts and exhaustive native/device acceptance. No deployment performed.
+- [ ] [W602 — chat composer](W602-chat-composer.dc.html) — whole-page local pass, production acceptance open
+  - [x] Prototype growing composer, file previews, caret-aware Brief/path/command pickers, stable reference ranges, model/access/effort menus and agent lock. Text/references/queued-edit identity restore together; files retain shared durable draft handling. Browser-verified reference reload, queue edit/reload/steer, cancellation/undo, file-only sends and mobile waiting flow.
+  - [x] Per-chat ordinary send serialization, captured draft/file revalidation, explicit message attachment IDs and one durable acceptance batch. Queued edits retain message identity and existing files; cancellation undo rejects later changes. 138 tests, build/TypeScript and lint pass. [Page evidence](../../docs/web-chat-page.md).
+  - [ ] Complete authenticated queue consumption/receipts, crash-safe delivery deduplication, host file previews, provider capability discovery, actual dictation/native input and cross-device/reconnect acceptance.
+- [ ] [W701 — chats](W701-chats.dc.html) — whole-page local pass, production acceptance open
+  - [x] Ported prototype sidebar, source rows/glyphs, needs-you/on-it/lately grouping, scopes, actual transcript search/excerpts/counts, empty/sync-error states and saved sidebar visibility. Queued chats stay in on-it; unread debriefs remain unread until opened.
+  - [x] Added one roving row tab stop, displayed-order arrows/Home/End, slash/search Escape/focus flow, modifier navigation and keyboard menus. Rename, archive/restore/undo use actual records; missing settings create with the user_id key. Scoped stop-all rechecks current records and requests host acknowledgment without fabricating stopped state.
+  - [x] Browser-reviewed 1920 px, split desktop, 800 px and 420 px; verified search, scope reset, keyboard menus, rename, archive/reload/restore/undo, pending stops and hidden-list reload. 144 tests, build/TypeScript and lint pass. [Page evidence](../../docs/web-chats-index-page.md).
+  - [ ] Finish authenticated permanent cleanup, actual worktree/Git review/lifecycle, host stop/status acknowledgments, server-wide paginated message search, cross-device preference conflicts and exhaustive native device/reconnect acceptance. Unavailable delete/worktree actions have explicit disabled reasons. No deployment performed.
+- [ ] [W702 — new chat](W702-new-chat.dc.html)
+- [ ] [W801 — desk](W801-desk.dc.html)
+- [ ] [W802 — look](W802-look.dc.html)
+- [ ] [W803 — pairing](W803-pairing.dc.html)
+- [ ] [W901 — settings](W901-settings.dc.html)
+- [ ] [W902 — sections](W902-sections.dc.html)
+- [ ] [W903 — new settings](W903-new-settings.dc.html)
+- [ ] [W904 — branches](W904-branches.dc.html)
+- [ ] [W905 — more settings](W905-more-settings.dc.html)
+- [ ] [W1001 — search](W1001-search.dc.html)
+- [ ] [W1002 — filters](W1002-filters.dc.html)
+- [ ] [W1003 — more search](W1003-more-search.dc.html)
+- [ ] [W1101 — capture](W1101-capture.dc.html)
+- [ ] [W1103 — extension](W1103-extension.dc.html)
+- [ ] [W1201 — menus](W1201-menus.dc.html)
+- [ ] [W1202 — menus in place](W1202-menus-in-place.dc.html)
+
+W00 is the catalog. W1102 is retired; neither is an implementation checkbox.
+
 ## Foundations and navigation
 
 References: [W001](W001-rail.dc.html), [prototype](prototype/W001-rail.html); [W002](W002-palette.dc.html), [prototype](prototype/W002-palette.html); [W004](W004-overlays.dc.html), [prototype](prototype/W004-overlays.html).
