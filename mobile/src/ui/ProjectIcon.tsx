@@ -1,4 +1,3 @@
-import { Image } from 'react-native';
 import Svg, { Path, Circle, Rect } from 'react-native-svg';
 import { colors } from '../design/tokens';
 
@@ -22,7 +21,6 @@ const glyphs = {
 };
 export const projectIcons = Object.keys(glyphs) as (keyof typeof glyphs)[];
 export function ProjectIcon({ name, size = 32, color = colors.ground }: { name: string; size?: number; color?: string }) {
-  if (name.startsWith('data:image/')) return <Image source={{ uri: name }} style={{ width: size, height: size, borderRadius: size / 5 }} resizeMode="contain" accessible={false} />;
-  const key = name === 'terminal' ? 'term' : name;
+  const key = name === 'terminal' ? 'term' : name.replace(/^p-/, '');
   return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>{glyphs[key as keyof typeof glyphs] ?? glyphs.term}</Svg>;
 }

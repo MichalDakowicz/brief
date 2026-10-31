@@ -2,7 +2,7 @@ import path from 'node:path';
 import { parse as parseToml, stringify as stringifyToml } from 'smol-toml';
 import { parse as parseJsonc, modify, applyEdits } from 'jsonc-parser';
 
-export const endpoint = 'https://brcwbinkffupgsebwbpl.supabase.co/functions/v1/mcp';
+export const endpoint = 'https://brief-api.dakowicz.xyz/functions/v1/mcp';
 export const clients = [
   { id: 'claude', name: 'Claude Code', config: '.claude.json', local: '.mcp.json', skills: ['.claude/skills/brief'], localSkills: ['.claude/skills/brief'], commands: true },
   { id: 'codex', name: 'Codex', config: '.codex/config.toml', local: '.codex/config.toml', skills: ['.agents/skills/brief'], localSkills: ['.agents/skills/brief'], toml: true },

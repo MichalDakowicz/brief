@@ -8,7 +8,7 @@ import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprot
 const token = process.env.BRIEF_TOKEN;
 if (!token?.match(/^brf_[a-f0-9]{64}$/)) throw new Error('Set BRIEF_TOKEN to a token minted in Brief settings → agents');
 const client = new Client({ name: 'brief-stdio', version: '0.1.0' });
-await client.connect(new StreamableHTTPClientTransport(new URL('https://brcwbinkffupgsebwbpl.supabase.co/functions/v1/mcp'), {
+await client.connect(new StreamableHTTPClientTransport(new URL('https://brief-api.dakowicz.xyz/functions/v1/mcp'), {
   requestInit: { headers: { Authorization: `Bearer ${token}`, 'x-brief-agent': process.env.BRIEF_AGENT ?? 'agent' } },
 }));
 const server = new Server({ name: 'brief', version: '0.1.0' }, { capabilities: { tools: {} }, instructions: client.getInstructions() });

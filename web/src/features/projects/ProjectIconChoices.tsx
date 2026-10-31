@@ -2,21 +2,21 @@ import type { RefObject } from 'react';
 import { Artwork, type ProjectArtwork } from './ProjectArtwork';
 import { ProjectGlyph } from './ProjectGlyph';
 const icons = [
-  'p-sun',
-  'p-term',
-  'p-radar',
-  'p-pulse',
-  'p-globe',
-  'p-house',
-  'p-note',
-  'p-cube',
-  'p-spark',
-  'p-layers',
-  'p-server',
-  'p-sigma',
-  'p-cap',
-  'p-lidar',
-  'p-sonar',
+  'sun',
+  'term',
+  'radar',
+  'pulse',
+  'globe',
+  'house',
+  'note',
+  'cube',
+  'spark',
+  'layers',
+  'server',
+  'sigma',
+  'cap',
+  'lidar',
+  'sonar',
 ];
 
 export function ProjectIconChoices({

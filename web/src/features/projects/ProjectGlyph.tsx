@@ -1,6 +1,14 @@
 import { Icon } from '../../ui/Icon';
 const glyphs: Record<string, string> = {
   terminal: 'term',
+  term: 'term',
+  cap: 'cap',
+  cube: 'cube',
+  lidar: 'lidar',
+  note: 'note',
+  pulse: 'pulse',
+  sonar: 'sonar',
+  spark: 'spark',
   sun: 'sun',
   sigma: 'sigma',
   globe: 'globe',

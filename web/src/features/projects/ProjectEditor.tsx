@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Project, Change } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
@@ -7,7 +7,9 @@ import { ProjectGlyph } from './ProjectGlyph';
 import { ProjectColour } from './ProjectColour';
 import { projectInsertion } from './projectOrder';
 import { ProjectIconChoices } from './ProjectIconChoices';
-import { Artwork, artworkMap, readProjectFile, svgArtwork, type ProjectArtwork } from './ProjectArtwork';
+import { Artwork, readProjectFile, svgArtwork, type ProjectArtwork } from './ProjectArtwork';
+import { noArtColumns } from './projectArtworkValue';
+import { loadArtwork, uploadArtwork, useProjectArtworks } from './projectArtStorage';
 import { ProjectPictureCrop } from './ProjectPictureCrop';
 import { projectIconGallery } from './projectIconGallery';
 const palette = ['#A3E635', '#8B5CF6', '#3B82F6', '#10B981', '#22D3EE', '#F59E0B', '#F43F5E', '#F97316', '#64748B'];
@@ -24,24 +26,37 @@ export function ProjectEditor({
     ui = useUI(),
     [name, setName] = useState(project?.name ?? ''),
     [color, setColor] = useState(project?.color ?? '#22D3EE'),
-    [icon, setIcon] = useState(project?.icon ?? 'p-spark'),
+    [icon, setIcon] = useState(project?.icon ?? 'spark'),
     [pinned, setPinned] = useState(project?.pinned ?? false),
     [path, setPath] = useState(project?.repo_path ?? ''),
     [url, setUrl] = useState(project?.repo_url ?? ''),
     [shelf, setShelf] = useState(project?.shelf_id ?? shelfId ?? store.data.shelves[0]?.id ?? ''),
     [busy, setBusy] = useState(false),
     [customColours, setCustomColours] = useState<string[]>(() =>
-      Array.isArray(store.data.user_settings[0]?.preferences.webProjectColours)
-        ? (store.data.user_settings[0].preferences.webProjectColours as unknown[])
-            .filter((value): value is string => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value))
-            .slice(-3)
-        : [],
+      (store.data.user_settings[0]?.project_colours ?? []).filter((value) => /^#[0-9a-f]{6}$/i.test(value)).slice(-3),
     ),
-    [art, setArt] = useState<ProjectArtwork | null>(
-      artworkMap(store.data.user_settings[0]?.preferences.webProjectArt)[project?.id ?? ''] ?? null,
-    ),
+    [art, setArt] = useState<ProjectArtwork | null>(null),
+    [baseArt, setBaseArt] = useState<ProjectArtwork | null>(null),
+    gallery = useProjectArtworks(store.data.projects.filter((p) => p.art_kind === 'svg')),
     upload = useRef<HTMLInputElement>(null),
     saving = useRef(false);
+  useEffect(() => {
+    if (!project?.art_path) return;
+    let active = true;
+    void loadArtwork(project, true).then(
+      (loaded) => {
+        if (active && loaded) {
+          setArt(loaded);
+          setBaseArt(loaded);
+        }
+      },
+      () => {},
+    );
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [project?.id, project?.art_path]);
   const readFile = async (file?: File) => {
     if (!file) return;
     try {
@@ -81,6 +96,13 @@ export function ProjectEditor({
             folder_id: destinationFolder,
             repo_path: path.trim() || null,
             repo_url: url.trim() || null,
+            ...(art === baseArt
+              ? project
+                ? {}
+                : noArtColumns
+              : art
+                ? await uploadArtwork(store.userId, id, art)
+                : noArtColumns),
             ...(!project
               ? {
                   position: insertion.position,
@@ -94,23 +116,15 @@ export function ProjectEditor({
       if (!project)
         changes.push(...insertion.updates.map((row) => ({ table: 'projects' as const, verb: 'update' as const, row })));
       const settings = store.data.user_settings[0];
-      if (art || customColours.length || (project && artworkMap(settings?.preferences.webProjectArt)[project.id]))
+      const added = customColours.filter((c) => !(settings?.project_colours ?? []).includes(c.toUpperCase()));
+      if (added.length)
         changes.push({
           table: 'user_settings',
           verb: settings ? 'update' : 'upsert',
           key: 'user_id',
           row: {
             user_id: store.userId,
-            preferences: {
-              ...settings?.preferences,
-              webProjectColours: customColours,
-              webProjectArt: { ...artworkMap(settings?.preferences.webProjectArt), [id]: art },
-              webProjectIconGallery: projectIconGallery(
-                settings?.preferences.webProjectIconGallery,
-                settings?.preferences.webProjectArt,
-                art,
-              ),
-            },
+            project_colours: [...(settings?.project_colours ?? []), ...added.map((c) => c.toUpperCase())].slice(-12),
           },
         });
       await store.transact(changes);
@@ -225,11 +239,7 @@ export function ProjectEditor({
             setArt(null);
           }}
           art={art}
-          gallery={projectIconGallery(
-            store.data.user_settings[0]?.preferences.webProjectIconGallery,
-            store.data.user_settings[0]?.preferences.webProjectArt,
-            art,
-          )}
+          gallery={projectIconGallery(Object.values(gallery), art)}
           chooseArt={setArt}
           upload={upload}
           readFile={readFile}

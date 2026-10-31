@@ -5,7 +5,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const env = Object.fromEntries(fs.readFileSync('.env', 'utf8').split(/\r?\n/).filter(line => line.includes('=')).map(line => { const at = line.indexOf('='); return [line.slice(0, at), line.slice(at + 1).trim().replace(/^['"]|['"]$/g, '')]; }));
 const url = env.EXPO_PUBLIC_SUPABASE_URL;
-assert.equal(new URL(url).hostname, 'brcwbinkffupgsebwbpl.supabase.co');
+assert.equal(new URL(url).hostname, 'brief-api.dakowicz.xyz');
 const options = { auth: { persistSession: false, autoRefreshToken: false } };
 const admin = createClient(url, env.SUPABASE_SERVICE_ROLE_KEY, options);
 const clients = []; const ids = []; const objects = [];

@@ -1,4 +1,4 @@
-export const briefMcpEndpoint = 'https://brcwbinkffupgsebwbpl.supabase.co/functions/v1/mcp';
+export const briefMcpEndpoint = 'https://brief-api.dakowicz.xyz/functions/v1/mcp';
 export type AgentToken = { id: string; label: string; created_at: string; last_used_at: string | null; revoked_at: string | null };
 export type MintedAgentToken = AgentToken & { token: string };
 export function agentConfig(token: string, agent = 'agent') {

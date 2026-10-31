@@ -6,7 +6,7 @@ import { createClient } from '@supabase/supabase-js';
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 if (!url || !key) throw new Error('Missing Brief public Supabase environment');
-if (new URL(url).hostname !== 'brcwbinkffupgsebwbpl.supabase.co') throw new Error('This build must use the dedicated Brief database');
+if (new URL(url).hostname !== 'brief-api.dakowicz.xyz') throw new Error('This build must use the dedicated Brief database');
 
 const secureStorage = {
   getItem: (name: string) => SecureStore.getItemAsync(name),

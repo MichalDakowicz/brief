@@ -1,3 +1,4 @@
+import { overlay } from '../../packages/core/src/rules.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { emptySnapshot, type Project, type Change } from '../../packages/core/src/model.ts';
@@ -67,8 +68,16 @@ test('move undo restores exact original destination/pin/order fields', async () 
   const undo = await applyShelfMove(
     {
       data: snapshot,
+      getSnapshot: () => snapshot,
       transact: async (changes) => {
         batches.push(changes);
+        Object.assign(
+          snapshot,
+          overlay(
+            snapshot,
+            changes.map((c) => ({ ...c, key: c.key ?? 'id' })),
+          ),
+        );
       },
     },
     'pin',
@@ -98,10 +107,10 @@ test('failed move never returns accepted undo', async () => {
 test('uploaded SVG gallery merges existing project artwork and deduplicates sources', () => {
   const art = { kind: 'svg', source: 'data:image/svg+xml;base64,QQ==', name: 'first.svg', original: 'original' },
     renamed = { ...art, name: 'latest.svg' };
-  assert.deepEqual(projectIconGallery([art], { project: art }, renamed), [renamed]);
+  assert.deepEqual(projectIconGallery([art], renamed), [renamed]);
   assert.deepEqual(
     projectIconGallery(
-      [null, {}, { ...art, kind: 'picture' }, { ...art, source: 'https://example.com/icon.svg' }],
+      [{ ...art, kind: 'picture' }, { ...art, source: 'https://example.com/icon.svg' }] as never,
       null,
     ),
     [],
@@ -114,7 +123,7 @@ test('uploaded gallery keeps twelve recent unique SVGs', () => {
     source: 'data:image/svg+xml;base64,' + i,
     name: i + '.svg',
   }));
-  const gallery = projectIconGallery(items, {});
+  const gallery = projectIconGallery(items as never);
   assert.equal(gallery.length, 12);
   assert.equal(gallery[0].name, '3.svg');
 });

@@ -5,14 +5,15 @@ import { useUI } from '../../ui/UI';
 import { Icon } from '../../ui/Icon';
 import { ProjectEditor } from './ProjectEditor';
 import { ProjectGlyph } from './ProjectGlyph';
-import { Artwork, artworkMap } from './ProjectArtwork';
+import { Artwork } from './ProjectArtwork';
+import { useProjectArtwork } from './projectArtStorage';
 import { fileDraggedBriefs } from '../capture/fileDraggedBriefs';
 import { applyShelfMove, shelfStepTarget } from './shelfMove';
 export function ProjectTile({ project: p, fresh = false }: { project: Project; fresh?: boolean }) {
   const store = useStore(),
     nav = useNavigation(),
     ui = useUI(),
-    art = artworkMap(store.data.user_settings[0]?.preferences.webProjectArt)[p.id];
+    art = useProjectArtwork(p);
   const edit = (project: Project) =>
     ui.dialog({ title: 'project', wide: true, body: <ProjectEditor project={project} /> });
   const changeProject = async (patch: Partial<Project>, label: string) => {

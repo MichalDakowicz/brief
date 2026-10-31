@@ -1,11 +1,10 @@
 import type { Project } from '@brief/core';
-import { useStore } from '../../data/Store';
-import { Artwork, artworkMap } from './ProjectArtwork';
+import { Artwork } from './ProjectArtwork';
+import { useProjectArtworks } from './projectArtStorage';
 import { ProjectGlyph } from './ProjectGlyph';
 export function FolderArt({ id, opened, projects }: { id: string; opened: boolean; projects: Project[] }) {
-  const store = useStore(),
-    children = projects.filter((project) => project.folder_id === id),
-    artwork = artworkMap(store.data.user_settings[0]?.preferences.webProjectArt);
+  const children = projects.filter((project) => project.folder_id === id),
+    artwork = useProjectArtworks(children);
   return (
     <div className="folder-art">
       <span className="folder-tab-back" />

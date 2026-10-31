@@ -13,6 +13,8 @@ export function planCurrentFiling(
     destinations = [...new Set(targets)];
   const briefs = requested.map((key) => data.briefs.find((b) => b.id === key && !b.archived));
   if (!requested.length || briefs.some((b) => !b)) throw new Error('briefs changed · reopen filing');
+  if (data.questions.some((q) => requested.includes(q.brief_id) && !q.answered_at && !q.dismissed_at))
+    throw new Error('answer questions first · filing stays open');
   if (destinations.some((key) => !data.projects.some((p) => p.id === key))) throw new Error('project not here');
   const changes: Change[] = [],
     undo: Change[] = [];
@@ -37,11 +39,16 @@ export function planCurrentFiling(
       shelf_id: shelf.id,
       folder_id: null,
       pinned: false,
-      icon: 'p-spark',
+      icon: 'spark',
       color: '#22D3EE',
       position: insertion.position,
       view: 'state',
       folded_sections: [],
+      art_kind: null,
+      art_path: null,
+      art_original_path: null,
+      art_name: null,
+      art_crop: null,
       repo_path: null,
       repo_url: null,
     };
