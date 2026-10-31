@@ -1,3 +1,4 @@
+import * as Crypto from 'expo-crypto';
 import type { Change } from '../data/DataProvider';
 import type { DraftPhoto } from '../../lib/draftPicture';
 import type { Project } from '../../lib/model';
@@ -12,7 +13,7 @@ type Fields = Record<string, unknown>;
 export function projectArtChange(input: { userId: string; id: string; icon: string; picture: DraftPhoto | null; keepArt: boolean; project?: Project }) {
   const { userId, id, icon, picture, keepArt, project } = input;
   if (keepArt && project?.art_path) return { fields: { icon: project.icon } as Fields, upload: undefined, extra: [] as Change[] };
-  const base = `${userId}/project-art/${id}/${globalThis.crypto.randomUUID()}`;
+  const base = `${userId}/project-art/${id}/${Crypto.randomUUID()}`;
   if (icon.startsWith('svg:')) {
     const fields: Fields = { icon: 'term', art_kind: 'svg', art_path: base, art_original_path: null, art_name: 'icon.svg', art_crop: null };
     return { fields, upload: { base64: utf8Base64(icon.slice(4)), path: base, mime: 'image/svg+xml' }, extra: [] as Change[] };
