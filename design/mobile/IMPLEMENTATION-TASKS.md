@@ -12,9 +12,9 @@ Whole-board checkboxes below remain open until their complete criteria pass.
 References: [R01](R01-nav-islands.dc.html), [prototype](prototype/R01-nav-islands.html); [R02](R02-undo-toast.dc.html), [prototype](prototype/R02-undo-toast.html); [R03](R03-confirm.dc.html), [prototype](prototype/R03-confirm.html).
 
 - [ ] Implement shared mobile tokens, exact SVG glyphs, typography, colors, geometry, safe areas, compact/large text, and reduced motion.
-- [ ] Implement island navigation, pressed/selected states, hold-name bubbles, and back behavior across pushed screens.
-- [ ] Implement toast lifecycle and action-specific undo; preserve recoverable data for each allowed undo window.
-- [ ] Implement destructive confirmation with keep as initial focus, correct consequences, keyboard dismissal, and focus return.
+- [x] Implement island navigation, pressed/selected states, hold-name bubbles, and back behavior across pushed screens. [R01 acceptance](../../docs_dev/mobile-r01-acceptance/verification.md).
+- [x] Implement toast lifecycle and action-specific undo; preserve recoverable data for each allowed undo window. R02 accepted; [verification](../../docs_dev/mobile-r02-acceptance/verification.md).
+- [x] Implement destructive confirmation with keep as initial focus, correct consequences, keyboard dismissal, and focus return. R03 accepted; automatic Keep highlight removed at user request. [Verification](../../docs_dev/mobile-r03-acceptance/verification.md).
 
 ## Launch and authentication
 
@@ -22,7 +22,11 @@ References: [R11](R11-launch.dc.html), [prototype](prototype/R11-launch.html); [
 
 - [ ] Handle cold/warm launch, notification and shared-in entry, session restoration, offline startup, and destination restoration.
 - [ ] Implement provider and email sign-in states, validation, failures, loading, and pending-capture recovery.
-- [ ] Preserve review note identifying launch fixtures with no animation, including notification/shared-in cases.
+- [x] Preserve review note identifying launch fixtures with no animation, including notification/shared-in cases.
+
+  Review note preserved in [entry verification](../../docs_dev/mobile-entry-routing/verification.md#reviewed-launch-fixture-note).
+  Durable destination routing and native link/share checks landed in the 24 October
+  continuation; full auth/notification acceptance remains open.
 
 ## Dump, filing, and lately
 
@@ -34,14 +38,25 @@ References: [R21](R21-dump-field.dc.html), [R22](R22-file-it.dc.html), [R23](R23
 - [ ] File idempotently into selected projects or to brief; support offline queue, reconnect, errors, undo, and recent history.
 - [ ] Apply phone dump preferences without overwriting active drafts.
 
+  Draft ordering, active-input preservation and same-session retry continuation:
+  [capture recovery verification](../../docs_dev/mobile-capture-recovery/verification.md).
+  Complete cross-process submission and project/quick-capture device acceptance remain open.
+
 ## Projects and brief lists
 
 References: [R31](R31-projects.dc.html), [prototype](prototype/R31-projects.html); [R32](R32-project.dc.html), [R33](R33-briefs.dc.html), [combined prototype](prototype/R32-project.html).
 
 - [ ] Implement shelves, folder groups, project metadata, artwork/crops, pinning, creation, rename, movement, and deletion while preserving briefs.
+- [x] Animate folder opening/closing: front drop, sheets lifting and flying into cells 70 ms apart, following-tile movement, neutral loop drawing, reversible taps and reduced motion. [Verification](../../docs_dev/mobile-folder-motion/verification.md).
+- [x] Separate project appearance controls into mobile sheets while preserving W301 custom colours, saved swatches, monochrome SVG import and cropped image import. [Batch verification](../../docs_dev/mobile-project-flow/verification.md).
 - [ ] Implement project activity, inline dump, compact header, list/board alternatives, grouping, filters, folds, and finished sections.
 - [ ] Implement multi-select hold bar and send/state/move/copy/drop actions. Phone preserves order; drag reorder remains web/desktop only.
 - [ ] Connect project and global search entry points, scoped queries, navigation context, and scroll restoration.
+
+  R31–R33 batch now covers staged project editing/creation, artwork, inline capture
+  tools, filter wrapping/archive state, finished subgroups, fixed held toolbar and
+  project-scoped search. Device/browser evidence and remaining acceptance live in
+  [project flow verification](../../docs_dev/mobile-project-flow/verification.md).
 
 ## Inbox, filing, and answers
 
@@ -97,6 +112,7 @@ References: [R91](R91-settings.dc.html), [R92](R92-on-phone.dc.html), [R93](R93-
 - [ ] Preserve recipe controls: agent pills, joined access segment, compact rectangular load/after tags, dashed add controls, lime prompt placeholders, and exact edit glyph.
 - [ ] Implement fixed/custom keys, project commands, devices, night-shift constraints, usage meters, accounts/limits, and plan-out continuation within same agent.
 - [ ] Preserve version row’s separate 30px check/update pill, exact download glyph/colors, checking progress, and update receipt behavior.
+- [ ] R92: connect the real release feed to R02 update notices and release-note handoff. User explicitly deferred this integration from R02 on 2026-10-25; notice rendering/actions and per-version Later memory are complete.
 
 ## Search and asking
 
@@ -138,3 +154,47 @@ References: [R121](R121-hold-menu.dc.html), [R122](R122-menus.dc.html), [combine
 - [ ] Exercise offline/reconnect, repeated taps, app termination/restart, expired pairing, changed permissions, stale/removed data, and idempotent receipts.
 - [ ] Verify text scaling, wrapping pills, keyboard/safe-area behavior, screen-reader labels, focus/selection, touch and gesture cancellation, reduced motion, and exact icons against source boards.
 - [ ] Run device tests for native share, widget/tile pinning, deep links, notifications, crash recovery, screenshots, attachments, and PC consent/remote actions.
+
+## R-file implementation tracker
+
+Inventory: **35 source boards and 20 prototype files**. Each source board gets its own acceptance checkbox, including boards sharing a combined prototype. Prototype existence does not mean production implementation is complete.
+
+Status key: **Partial** = implementation/evidence exists, remaining criteria still open; **Needs audit** = existing code has not received a complete board-by-board acceptance review; **Catalog** = reference inventory, not a product screen. All board checkboxes remain open until every applicable state, interaction, motion and device check passes. Update this tracker and the relevant section above together.
+
+- [ ] [R00-index.dc.html](R00-index.dc.html) — Catalog — verify board/prototype coverage; no standalone prototype.
+- [x] [R01-nav-islands.dc.html](R01-nav-islands.dc.html) · [R01-nav-islands.html](prototype/R01-nav-islands.html) — Complete — visual review accepted with grey selected unpaired Desk glyph; route, motion and device evidence in [R01 acceptance](../../docs_dev/mobile-r01-acceptance/verification.md).
+- [x] [R02-undo-toast.dc.html](R02-undo-toast.dc.html) · [R02-undo-toast.html](prototype/R02-undo-toast.html) — Complete; user visually approved 2026-10-25. [Evidence](../../docs_dev/mobile-r02-acceptance/verification.md). Real release feed explicitly deferred by user to R92.
+- [x] [R03-confirm.dc.html](R03-confirm.dc.html) · [R03-confirm.html](prototype/R03-confirm.html) — Complete; user approved 2026-10-25 with automatic Keep highlight removed. [Evidence](../../docs_dev/mobile-r03-acceptance/verification.md). Includes explicit composer discard.
+- [ ] [R11-launch.dc.html](R11-launch.dc.html) · [R11-launch.html](prototype/R11-launch.html) — Partial — appearance approved 2026-10-25; full/short/reduced motion, native states, hardware-key skip and live offline startup pass. Live notification/auth handoff remains. [Evidence](../../docs_dev/mobile-r11-acceptance/verification.md).
+- [ ] [R12-signin-phone.dc.html](R12-signin-phone.dc.html) · [R12-signin-phone.html](prototype/R12-signin-phone.html) — Needs audit — complete production acceptance not established.
+- [ ] [R13-email-phone.dc.html](R13-email-phone.dc.html) · [R12-signin-phone.html](prototype/R12-signin-phone.html) — Needs audit — complete production acceptance not established.
+- [ ] [R21-dump-field.dc.html](R21-dump-field.dc.html) · [R21-dump-field.html](prototype/R21-dump-field.html) — Partial — capture editing/draft recovery; full acquisition/offline acceptance open.
+- [ ] [R22-file-it.dc.html](R22-file-it.dc.html) · [R21-dump-field.html](prototype/R21-dump-field.html) — Partial — filing and same-session retry guards; cross-process uncertain acknowledgement open.
+- [ ] [R23-lately.dc.html](R23-lately.dc.html) · [R21-dump-field.html](prototype/R21-dump-field.html) — Partial — lately rendering and capture/undo checks; full history/menu audit open.
+- [ ] [R31-projects.dc.html](R31-projects.dc.html) · [R31-projects.html](prototype/R31-projects.html) — Partial — folder motion, project editor/artwork and large-text layout; full board acceptance open.
+- [ ] [R32-project.dc.html](R32-project.dc.html) · [R32-project.html](prototype/R32-project.html) — Partial — header/search, capture tools, views/filters and menus; full state matrix open.
+- [ ] [R33-briefs.dc.html](R33-briefs.dc.html) · [R32-project.html](prototype/R32-project.html) — Partial — row states, finished groups and held toolbar; run/answer/accessibility matrix open.
+- [ ] [R41-inbox.dc.html](R41-inbox.dc.html) · [R41-inbox.html](prototype/R41-inbox.html) — Needs audit — complete production acceptance not established.
+- [ ] [R42-filing.dc.html](R42-filing.dc.html) · [R41-inbox.html](prototype/R41-inbox.html) — Needs audit — complete production acceptance not established.
+- [ ] [R43-answers.dc.html](R43-answers.dc.html) · [R41-inbox.html](prototype/R41-inbox.html) — Needs audit — complete production acceptance not established.
+- [ ] [R51-brief-top.dc.html](R51-brief-top.dc.html) · [R51-brief-top.html](prototype/R51-brief-top.html) — Needs audit — complete production acceptance not established.
+- [ ] [R52-brief-thread.dc.html](R52-brief-thread.dc.html) · [R51-brief-top.html](prototype/R51-brief-top.html) — Needs audit — complete production acceptance not established.
+- [ ] [R61-chat.dc.html](R61-chat.dc.html) · [R61-chat.html](prototype/R61-chat.html) — Needs audit — complete production acceptance not established.
+- [ ] [R62-composer.dc.html](R62-composer.dc.html) · [R61-chat.html](prototype/R61-chat.html) — Needs audit — complete production acceptance not established.
+- [ ] [R63-mcp.dc.html](R63-mcp.dc.html) · [R61-chat.html](prototype/R61-chat.html) — Needs audit — complete production acceptance not established.
+- [ ] [R71-chats.dc.html](R71-chats.dc.html) · [R71-chats.html](prototype/R71-chats.html) — Needs audit — complete production acceptance not established.
+- [ ] [R72-new-chat.dc.html](R72-new-chat.dc.html) · [R72-new-chat.html](prototype/R72-new-chat.html) — Needs audit — complete production acceptance not established.
+- [ ] [R81-desk.dc.html](R81-desk.dc.html) · [R81-desk.html](prototype/R81-desk.html) — Needs audit — complete production acceptance not established.
+- [ ] [R82-pairing.dc.html](R82-pairing.dc.html) · [R81-desk.html](prototype/R81-desk.html) — Needs audit — complete production acceptance not established.
+- [ ] [R91-settings.dc.html](R91-settings.dc.html) · [R91-settings.html](prototype/R91-settings.html) — Needs audit — complete production acceptance not established.
+- [ ] [R92-on-phone.dc.html](R92-on-phone.dc.html) · [R91-settings.html](prototype/R91-settings.html) — Needs audit — complete production acceptance not established.
+- [ ] [R93-agents-pc.dc.html](R93-agents-pc.dc.html) · [R91-settings.html](prototype/R91-settings.html) — Needs audit — complete production acceptance not established.
+- [ ] [R101-search.dc.html](R101-search.dc.html) · [R101-search.html](prototype/R101-search.html) — Partial — project search entry and scoped query device-verified; complete search/ask audit open.
+- [ ] [R102-search-filters.dc.html](R102-search-filters.dc.html) · [R101-search.html](prototype/R101-search.html) — Needs audit — complete production acceptance not established.
+- [ ] [R111-share.dc.html](R111-share.dc.html) · [R111-share.html](prototype/R111-share.html) — Partial — native text share and restart recovery verified; pictures/receipts/source return open.
+- [ ] [R112-crash.dc.html](R112-crash.dc.html) · [R112-crash.html](prototype/R112-crash.html) — Partial — repeated false crash prompt fixed; complete evidence capture/file-once flow open.
+- [ ] [R113-widget.dc.html](R113-widget.dc.html) · [R113-widget.html](prototype/R113-widget.html) — Needs audit — complete production acceptance not established.
+- [ ] [R121-hold-menu.dc.html](R121-hold-menu.dc.html) · [R121-hold-menu.html](prototype/R121-hold-menu.html) — Needs audit — complete production acceptance not established.
+- [ ] [R122-menus.dc.html](R122-menus.dc.html) · [R121-hold-menu.html](prototype/R121-hold-menu.html) — Needs audit — complete production acceptance not established.
+
+Completion order: finish and verify one R board before starting the next. **R01 and R02 complete; R02 visually approved 2026-10-25. R03 complete; user approved 2026-10-25 with automatic Keep highlight removed. R11 current: appearance approved 2026-10-25; remaining live checks in [R11 evidence](../../docs_dev/mobile-r11-acceptance/verification.md).** Earlier R31–R33 work remains partial, including the user-selected W301 artwork behavior adapted into separate mobile sheets. Keep folder open/close animations. Evidence: [R02](../../docs_dev/mobile-r02-acceptance/verification.md), [project flow](../../docs_dev/mobile-project-flow/verification.md), [folder motion](../../docs_dev/mobile-folder-motion/verification.md), [capture recovery](../../docs_dev/mobile-capture-recovery/verification.md), [entry routing](../../docs_dev/mobile-entry-routing/verification.md), [desk navigation](../../docs_dev/mobile-desk-nav/verification.md), [lifecycle](../../docs_dev/mobile-foundation-lifecycle/verification.md).

@@ -8,6 +8,35 @@ Standalone database/auth and the mobile rewrite. This is an unfinished preview, 
 
 ## Verified
 
+### R01 desk navigation correction · 24 October 2026
+
+User review caught an incorrect inset dashed SVG ring. Offline/unpaired desk now
+uses the button's actual dashed border. This also corrects desk-selected dimming,
+Chats-only waiting count, stale offline-running indicators, arc geometry and
+pressed colors against R01. Earlier shell lifecycle verification did not establish
+complete visual acceptance.
+
+Typecheck/lint, 55 tests and standalone ARM64 build pass. Fresh APK installed;
+native screenshots verify unpaired outer border and selected desk styling. Other
+PC states were verified through the real-component browser fixture, since no PC
+is paired on the phone. [Evidence and limits](../docs_dev/mobile-desk-nav/verification.md).
+
+### R11 external entry and launch timing · 24 October 2026
+
+Initial/live links and notification responses now share a durable pending target
+above the auth UI boundary. Explicit capture/inbox/brief/question/chat/project
+routes wait for navigation/data hydration, preserve account-tagged targets and
+deduplicate notification responses. Launch waits for entry/share inspection and
+bypasses animation for external entry; asynchronously restored sessions can use
+the reviewed short path. Interrupted native sheet dismissal settles reliably.
+
+Workspace checks, all 55 tests, web export and final standalone ARM64 build pass.
+Fresh installed APK passed cold/warm links, repeat capture, capture-to-inbox,
+missing/malformed chat, Android text share and share restoration after restart.
+The disposable share was filed then undone and absent after cold start. No crash
+popup/backdrop returned; filtered process error logs were empty. Real OS push taps,
+signed-out callback handoff and the rest of auth acceptance remain open.
+[Entry verification and no-animation fixture note](../docs_dev/mobile-entry-routing/verification.md).
 ### Terminal multi-agent installer and local scope · 26 October 2026
 
 The install command now opens a keyboard-driven terminal picker for Claude Code,

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Animated, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors } from '../../design/tokens';
+import { colors, fonts } from '../../design/tokens';
 import { oauth } from './useAuth';
 import { DeviceScanner } from './DeviceScanner';
 import { EmailScreen } from './EmailScreen';
@@ -10,11 +10,13 @@ import { Text } from '../../ui/Text';
 import { Button } from '../../ui/Button';
 import { useUI, useToastAnchor } from '../../ui/UIProvider';
 import { AuthLockup } from './AuthLockup';
+import { useTextScale } from '../../ui/DisplayPreferences';
 
 export function LoginScreen({ reset, onRecovered, entry }: { reset?: boolean; onRecovered: () => void; entry?: { elapsed: number; reduced: boolean } }) {
   const [scan, setScan] = useState(false); const [email, setEmail] = useState(false); const [busy, setBusy] = useState<'google' | 'github' | null>(null);
   const [last, setLast] = useState<string | null>(null); const [height, setHeight] = useState(280);
   const insets = useSafeAreaInsets(); const ui = useUI();
+  const textScale = useTextScale();
   useToastAnchor(scan || email || reset ? null : height + insets.bottom + 16);
   useEffect(() => { void AsyncStorage.getItem('brief:last-provider').then(setLast); }, []);
   const signIn = async (provider: 'google' | 'github') => {
@@ -26,13 +28,14 @@ export function LoginScreen({ reset, onRecovered, entry }: { reset?: boolean; on
   if (scan) return <DeviceScanner onBack={() => setScan(false)} />;
   if (email || reset) return <EmailScreen onBack={() => { setEmail(false); if (reset) onRecovered(); }} recovery={reset} onRecovered={onRecovered} />;
   const option = (index: number, content: React.ReactNode) => <Option key={index} progress={entry ? entry.reduced ? 1 : Math.max(0, Math.min(1, (entry.elapsed - 6620 - index * 60) / 320)) : 1}>{content}</Option>;
+  const labelStyle = { fontSize: 14 * textScale, fontFamily: fonts.semibold };
   return <View style={{ flex: 1, backgroundColor: entry ? 'transparent' : colors.ground }}>
     {!entry && <AuthLockup waiting={!!busy} />}
-    <View onLayout={event => setHeight(event.nativeEvent.layout.height)} style={{ position: 'absolute', left: 24, right: 24, bottom: insets.bottom + 16, gap: 10 }}>
-      {option(0, <View><Button label={busy === 'google' ? 'google opening' : 'google'} brand="google" tone="white" disabled={!!busy} onPress={() => { void signIn('google'); }} style={{ opacity: busy && busy !== 'google' ? .42 : 1 }} />{last === 'google' && <LastUsed />}</View>)}
-      {option(1, <View><Button label={busy === 'github' ? 'github opening' : 'github'} brand="github" disabled={!!busy} onPress={() => { void signIn('github'); }} style={{ opacity: busy && busy !== 'github' ? .42 : 1 }} />{last === 'github' && <LastUsed />}</View>)}
-      {option(2, <View><Button label="email" icon="email" tone="outline" disabled={!!busy} onPress={() => setEmail(true)} />{last === 'email' && <LastUsed />}</View>)}
-      {option(3, <Button label="scan a code" icon="qr" tone="ghost" disabled={!!busy} onPress={() => setScan(true)} style={{ minHeight: 44, paddingVertical: 8 }} />)}
+    <View onLayout={event => setHeight(event.nativeEvent.layout.height)} style={{ position: 'absolute', left: 24, right: 24, bottom: insets.bottom + 16, gap: 9 }}>
+      {option(0, <View><Button label={busy === 'google' ? 'google opening' : 'google'} brand="google" labelStyle={labelStyle} tone="white" disabled={!!busy} onPress={() => { void signIn('google'); }} style={{ opacity: busy && busy !== 'google' ? .42 : 1 }} />{last === 'google' && <LastUsed />}</View>)}
+      {option(1, <View><Button label={busy === 'github' ? 'github opening' : 'github'} brand="github" labelStyle={labelStyle} disabled={!!busy} onPress={() => { void signIn('github'); }} style={{ borderWidth: 1, borderColor: colors.edge, opacity: busy && busy !== 'github' ? .42 : 1 }} />{last === 'github' && <LastUsed />}</View>)}
+      {option(2, <View><Button label="email" labelStyle={labelStyle} icon="email" tone="outline" disabled={!!busy} onPress={() => setEmail(true)} />{last === 'email' && <LastUsed />}</View>)}
+      {option(3, <Button label="scan a code" icon="qr" tone="ghost" disabled={!!busy} onPress={() => setScan(true)} labelStyle={{ fontSize: 14 * textScale, color: colors.secondary }} />)}
       {option(4, <Text mono size={9.5} color={colors.quiet} style={{ textAlign: 'center' }} onPress={() => ui.toast({ text: 'terms and privacy are not published for this development build', tone: 'waiting' })}>continuing means you accept the terms and privacy</Text>)}
     </View>
   </View>;

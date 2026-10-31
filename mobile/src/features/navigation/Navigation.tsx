@@ -1,9 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { BackHandler, Platform } from 'react-native';
 import type { Route } from '../../lib/model';
-import { navigationState, type NavigationAction, type NavigationState, type RootScreen } from './navigationState';
+import { navigationRoot, navigationState, type NavigationAction, type NavigationState, type RootScreen } from './navigationState';
 
-const Context = createContext<{ route: Route; go: (r: Route) => void; back: () => void; root: (r: Route) => void; selectTab: (screen: RootScreen) => void; scrollRequest: number; scrollOffset: number; saveScroll: (y: number) => void } | null>(null);
+const Context = createContext<{ route: Route; activeRoot: RootScreen; go: (r: Route) => void; back: () => void; root: (r: Route) => void; selectTab: (screen: RootScreen) => void; scrollRequest: number; scrollOffset: number; saveScroll: (y: number) => void } | null>(null);
 export function Navigation({ children }: { children: ReactNode }) {
   const [state, setState] = useState<NavigationState>({ stack: [{ screen: 'dump' }], scrollRequest: 0 });
   const { stack, scrollRequest } = state;
@@ -50,7 +50,8 @@ export function Navigation({ children }: { children: ReactNode }) {
     };
     window.addEventListener('popstate', handler); return () => window.removeEventListener('popstate', handler);
   }, [dispatch, history, writeHistory]);
-  const value = useMemo(() => ({ route, go, back, root, selectTab, scrollRequest, scrollOffset, saveScroll }), [route, go, back, root, selectTab, scrollRequest, scrollOffset, saveScroll]);
+  const activeRoot = navigationRoot(stack);
+  const value = useMemo(() => ({ route, activeRoot, go, back, root, selectTab, scrollRequest, scrollOffset, saveScroll }), [route, activeRoot, go, back, root, selectTab, scrollRequest, scrollOffset, saveScroll]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 export function useNavigation() { const nav = useContext(Context); if (!nav) throw new Error('Navigation missing'); return nav; }

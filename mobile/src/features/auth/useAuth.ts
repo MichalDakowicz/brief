@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../../lib/supabase';
+import { authReturn } from './authReturn';
 
 WebBrowser.maybeCompleteAuthSession();
 export function authRedirect(reset = false) {
@@ -14,8 +15,8 @@ export function authRedirect(reset = false) {
 const consumed = new Set<string>();
 export async function acceptAuthURL(url: string) {
   const parsed = new URL(url);
-  const valid = Platform.OS === 'web' ? parsed.origin === window.location.origin && ['/auth/callback', '/reset'].includes(parsed.pathname) : parsed.protocol === 'brief:' && (parsed.hostname === 'reset' || `${parsed.hostname}${parsed.pathname}` === 'auth/callback');
-  if (!valid) return false;
+  const kind = authReturn(url, Platform.OS === 'web' ? window.location.origin : undefined);
+  if (!kind) return false;
   const error = parsed.searchParams.get('error_description');
   if (error) throw new Error(error);
   const code = parsed.searchParams.get('code');
@@ -41,11 +42,15 @@ export function useAuth() {
   const [ready, setReady] = useState(false);
   const [reset, setReset] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [returning, setReturning] = useState(false); const returns = useRef(0);
   useEffect(() => {
     let active = true;
     const handle = async (url: string) => {
+      if (!authReturn(url, Platform.OS === 'web' ? window.location.origin : undefined)) return;
+      returns.current++; if (active) setReturning(true);
       try { const recovery = await acceptAuthURL(url); if (active && recovery) setReset(true); }
       catch (err) { if (active) setError(err instanceof Error ? err.message : String(err)); }
+      finally { returns.current--; if (active) setReturning(returns.current > 0); }
     };
     const listener = Linking.addEventListener('url', ({ url }) => { void handle(url); });
     const subscription = supabase.auth.onAuthStateChange((event, next) => {
@@ -55,13 +60,13 @@ export function useAuth() {
       if (event === 'PASSWORD_RECOVERY') setReset(true);
     }).data.subscription;
     void (async () => {
-      const url = await Linking.getInitialURL();
+      const url = await Linking.getInitialURL().catch(() => null);
       if (url) await handle(url);
       const result = await supabase.auth.getSession();
       if (active) { setSession(result.data.session); setReady(true); if (result.error) setError(result.error.message); }
-    })();
+    })().catch(err => { if (active) { setError(err instanceof Error ? err.message : String(err)); setReady(true); } });
     return () => { active = false; listener.remove(); subscription.unsubscribe(); };
   }, []);
   const clearError = useCallback(() => setError(null), []);
-  return { session, ready, reset, setReset, error, clearError };
+  return { session, ready, returning, reset, setReset, error, clearError };
 }

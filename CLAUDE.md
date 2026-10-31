@@ -152,11 +152,34 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 - Current integration: merge committed mobile and web branches at the user's
   request. Keep documented mobile/web acceptance gaps open; integration is not
   acceptance of a finished rewrite. Web coverage: `docs/web-implementation.md`.
-- Current subtask: continue `design/mobile/IMPLEMENTATION-TASKS.md` from R01–R03,
-  including the user's requested repeated/blank crash-popup fix. Fresh standalone
-  APK and remaining acceptance are recorded in
-  `docs_dev/mobile-foundation-lifecycle/verification.md`. Earlier capture fixes
+- Current subtask: finish `design/mobile/IMPLEMENTATION-TASKS.md` one R board at
+  a time. User explicitly rejected partial work followed by moving to later boards.
+  R01 completion evidence: `docs_dev/mobile-r01-acceptance/verification.md`.
+  Selected unpaired Desk glyph must stay grey; user withdrew the earlier white
+  choice. R02 implementation and technical verification are complete; user visually
+  approved R02 on 2026-10-25. Evidence: `docs_dev/mobile-r02-acceptance/verification.md`.
+  User explicitly deferred the real update feed to R92; R02's notice behavior is
+  implemented. R03 is complete; confirmation layout/state, consequence copy and
+  explicit chat-composer discard are implemented. Native checks pass;
+  user approved 2026-10-25 with automatic Keep highlight removed. Evidence: `docs_dev/mobile-r03-acceptance/verification.md`.
+  R11 is current; appearance approved 2026-10-25. Full/short/reduced entry,
+  auth-return hold, native states, hardware-key skip and live offline startup pass.
+  Live notification/auth handoff remains open. Evidence:
+  `docs_dev/mobile-r11-acceptance/verification.md`. Finish R11 before R12.
+  R01–R03 lifecycle and the user's repeated/blank crash-popup fix landed in PR #10.
+  R11 external entry/launch timing continuation and fresh standalone APK evidence
+  are recorded in `docs_dev/mobile-entry-routing/verification.md`; preceding
+  shell evidence remains in `docs_dev/mobile-foundation-lifecycle/verification.md`.
+  Earlier capture fixes
   remain recorded in `docs_dev/mobile-capture-fixes/verification.md`.
+  Current capture draft recovery and R31 folder motion continuation are recorded
+  in `docs_dev/mobile-capture-recovery/verification.md` and
+  `docs_dev/mobile-folder-motion/verification.md`. Retain the folder open/close
+  animations; the user explicitly approved their appearance. Broader board
+  acceptance remains open.
+  Larger R31–R33 prototype batch: `docs_dev/mobile-project-flow/verification.md`.
+  User selected W301's custom-colour/SVG/image behavior, separated into mobile
+  sheets. Retain custom colour controls and native SVG/raster picker workflows.
   Previous R01/R02/R03 verification remains in
   `docs_dev/mobile-audit-followup/verification.md`. Preserve the remaining audit
   boundaries; the full mobile rewrite is not accepted.

@@ -20,7 +20,7 @@ export function ProjectGlyph({ name, size = 16, color = colors.secondary }: { na
 export function ProjectSpinner({ size = 13 }: { size?: number }) {
   const reduced = useReducedMotion(); const [rotation] = useState(() => new Animated.Value(0));
   useEffect(() => {
-    if (reduced) return;
+    if (reduced !== false) return;
     const loop = Animated.loop(Animated.timing(rotation, { toValue: 1, duration: 1100, easing: Easing.linear, useNativeDriver: Platform.OS !== 'web' }));
     loop.start(); return () => { loop.stop(); rotation.setValue(0); };
   }, [reduced, rotation]);

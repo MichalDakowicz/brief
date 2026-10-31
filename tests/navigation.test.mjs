@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 
 const source = fs.readFileSync(new URL('../mobile/src/features/navigation/navigationState.ts', import.meta.url), 'utf8');
-const { navigationState } = await import(`data:text/javascript,${encodeURIComponent(stripTypeScriptTypes(source))}`);
+const { navigationState, navigationRoot } = await import(`data:text/javascript,${encodeURIComponent(stripTypeScriptTypes(source))}`);
 
 test('a repeat tab tap requests scroll without replacing the route or history', () => {
   for (const screen of ['dump', 'projects', 'inbox', 'chats', 'desk']) {
@@ -44,4 +44,12 @@ test('browser history restores original route instances without replaying old sc
   assert.equal(forward.stack[0], list); assert.equal(forward.stack[1], detail);
   assert.equal(forward.scrollRequest, 8);
   assert.equal(navigationState(current, { type: 'restore', stack: [] }), current);
+});
+
+test('pushed briefs retain their originating selected root through deeper routes and history', () => {
+  for (const screen of ['dump', 'projects', 'inbox', 'chats', 'desk']) {
+    assert.equal(navigationRoot([{ screen }, { screen: 'brief', id: 'b' }]), screen);
+  }
+  assert.equal(navigationRoot([{ screen: 'dump' }, { screen: 'project', id: 'p' }, { screen: 'brief', id: 'b' }]), 'projects');
+  assert.equal(navigationRoot([{ screen: 'brief', id: 'external' }]), 'projects');
 });

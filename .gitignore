@@ -16,6 +16,7 @@ out/
 *.tsbuildinfo
 
 # local tooling
+/.tmp/
 .claude/settings.local.json
 
 # os / editor

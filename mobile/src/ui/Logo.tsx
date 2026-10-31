@@ -17,10 +17,10 @@ export function Logo({ animate = false, waiting = false, size = 60, elapsed, sho
   const frame = logoFrame(reduced || !animate ? 7000 : ms, short);
   const typing = animate && !reduced && !short && ms < 6520;
   const blink = reduced ? true : typing ? ms >= 3400 && (ms < 4420 || ms >= 4951 && ms < 5480 || ms >= 6011 && ms < 6489) : Math.floor(ms / (waiting ? 265 : 530)) % 2 === 0;
-  const wordSize = size * .56;
+  const wordSize = size * 34 / 60;
   const count = frame.letters;
   const wordStyle = { fontFamily: fonts.monoMedium, fontSize: wordSize, color: colors.text, letterSpacing: -.03 * wordSize, lineHeight: wordSize * 1.3, includeFontPadding: false };
-  const cursorGap = wordSize * .1; const cursorWidth = wordSize * .05;
+  const cursorGap = wordSize * .02; const cursorWidth = wordSize * .05;
   return <View accessible={!markOnly} accessibilityLabel="brief" style={{ flexDirection: 'row', alignItems: 'center', gap: size * 14 / 60, overflow: 'visible' }}>
     <View style={{ width: size, height: size, overflow: 'visible' }}>
     {/* Native SVG clips to its viewport even when the parent allows overflow. */}
@@ -32,7 +32,7 @@ export function Logo({ animate = false, waiting = false, size = 60, elapsed, sho
       {frame.cursorVisible && <Path d="M62 79H88" stroke={frame.cursorLime ? colors.live : colors.text} strokeDasharray={26} strokeDashoffset={26 * (1 - frame.cursor)} />}
     </Svg>
     </View>
-    {!markOnly && <View style={{ position: 'relative', paddingRight: cursorGap + cursorWidth, overflow: 'visible' }}>
+    {!markOnly && <View style={{ position: 'relative', overflow: 'visible' }}>
       <NativeText allowFontScaling={false} style={[wordStyle, { opacity: 0 }]}>brief</NativeText>
       <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, flexDirection: 'row', alignItems: 'center' }}>
         <NativeText allowFontScaling={false} style={wordStyle}>{'brief'.slice(0, count)}</NativeText>
