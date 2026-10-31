@@ -1,0 +1,36 @@
+
+<div class="pg9w" style="left: 416px; top: 64px">
+<div class="phd9"><b>branches and commits</b><span>what an agent names its branches and commits, and what it does with them when it's done</span></div>
+<div class="g9">
+<div class="gh9">branches</div>
+<div class="lc9"><b>a chat's branch</b>
+<div class="gp9">brief/<span class="tk9">{kind}</span>-<span class="tk9">{slug}</span></div><span class="gv9"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9B9FA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-tree"></use></svg>fix the redirect loop → <b>brief/glitch-fix-the-redirect-loop</b></span><span class="ht9">type { for a piece: kind, slug, agent, id, date; races add -claude, -codex</span></div>
+<div class="lc9"><b>branch from</b>
+<div class="sg9"><span class="on">main</span><span class="">where you are</span><span class="">ask</span></div></div>
+<div class="lc9"><b>a worktree per chat</b>
+<div class="sg9"><span class="on">always</span><span class="">races and night shift</span><span class="">never</span></div><span class="ht9">each chat works in a folder of its own, so two never trip over each other</span></div></div>
+<div class="g9">
+<div class="gh9">commits</div>
+<div class="lc9"><b>style</b>
+<div class="sg9"><span class="on">conventional</span><span class="">plain</span><span class="">your own</span></div></div>
+<div class="cm9w"><span><span class="sha">4f2a9c1</span><span class="h">fix(auth): run the session check once on the callback</span></span><span><span class="sha">9b1e07d</span><span class="h">test(auth): cover the callback redirect</span></span><span class="t">        Brief: fix the redirect loop · brf-142</span><span class="t">        Co-authored-by: claude</span></div>
+<div class="lc9"><b>how often</b>
+<div class="sg9"><span class="on">as it goes</span><span class="">one at the end</span><span class="">squashed</span></div><span class="ht9">as it goes: small commits you can step back through</span></div>
+<div class="r9"><span class="ri9"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#C8CBD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-link"></use></svg></span><span class="rt9"><b>a Brief: line in each commit</b><span class="rs9">which brief it was for, so git log finds it</span></span><span class="rr9"><span class="sw9 on" role="switch"><i></i></span></span></div>
+<div class="r9"><span class="ri9"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#C8CBD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bot"></use></svg></span><span class="rt9"><b>co-authored-by the agent</b><span class="rs9">Co-authored-by: claude</span></span><span class="rr9"><span class="sw9 on" role="switch"><i></i></span></span></div></div>
+<div class="g9">
+<div class="gh9">when it's done</div>
+<div class="lc9"><b>push</b>
+<div class="sg9"><span class="">keep it local</span><span class="">push its branch</span><span class="on">open a pull request</span></div></div>
+<div class="r9"><span class="ri9"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#C8CBD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-pencil"></use></svg></span><span class="rt9"><b>as a draft</b><span class="rs9">you mark it ready for review</span></span><span class="rr9"><span class="sw9 on" role="switch"><i></i></span></span></div>
+<div class="r9"><span class="ri9"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#C8CBD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-debrief"></use></svg></span><span class="rt9"><b>the debrief as its description</b><span class="rs9">what it did, the files, the tests</span></span><span class="rr9"><span class="sw9 on" role="switch"><i></i></span></span></div>
+<div class="lc9"><b>merge</b>
+<div class="sg9"><span class="on">you merge</span><span class="">when checks pass</span></div><span class="ht9">it never pushes to main; that rule lives in recipes and rules</span></div></div>
+<div class="g9">
+<div class="gh9">cleaning up</div>
+<div class="r9"><span class="ri9"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#C8CBD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-tree"></use></svg></span><span class="rt9"><b>remove a worktree when its chat is archived</b><span class="rs9">its branch stays until it's merged</span></span><span class="rr9"><span class="sw9 on" role="switch"><i></i></span></span></div>
+<div class="r9"><span class="ri9"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#C8CBD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bin"></use></svg></span><span class="rt9"><b>delete merged branches</b><span class="rs9">local ones, a week after they merge</span></span><span class="rr9"><span class="sw9" role="switch"><i></i></span></span></div></div>
+<div class="g9">
+<div class="gh9">per project</div>
+<div class="r9"><span class="ri9"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#C8CBD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-proj"></use></svg></span><span class="rt9"><b>solar names its own way</b><span class="rs9">solar/{slug} · plain · keep it local</span></span><span class="rr9"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E737B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"></use></svg></span></div>
+<div class="att"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C8CBD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-plus"></use></svg>a project names its own way</div></div></div>

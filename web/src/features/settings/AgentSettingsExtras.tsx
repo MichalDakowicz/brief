@@ -2,6 +2,7 @@ import { type Row } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { Recipes } from './Recipes';
+import { AgentAccess } from './AgentAccess';
 export function AgentSettingsExtras({ section, save }: { section: string; save: (patch: Row) => Promise<void> }) {
   const store = useStore(),
     ui = useUI(),
@@ -12,6 +13,7 @@ export function AgentSettingsExtras({ section, save }: { section: string; save: 
       {' '}
       {section === 'agents' && (
         <>
+          <AgentAccess />
           <h2 className="section-label">agent</h2>
           <div className="segments">
             {['claude', 'codex', 'antigravity'].map((agent) => (

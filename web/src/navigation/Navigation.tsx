@@ -1,18 +1,34 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { readLocal, writeLocal } from '../lib/storage';
-export type Tab = { id: string; path: string; label: string };
-export type Pane = { id: string; tabs: Tab[]; active: string };
+import {
+  cleanPath,
+  validPanes,
+  focusRoute,
+  collapsePanes,
+  panePaths,
+  routeLabel,
+  validRatio,
+  validCuts,
+  type Tab,
+  type Pane,
+} from './paneState';
+import { writePaneLocation as url } from './paneLocation';
+export type { Tab, Pane } from './paneState';
 type Options = { beside?: boolean; newTab?: boolean; replace?: boolean; follow?: { path: string; label: string } };
 type Value = {
   panes: Pane[];
   focused: string;
   ratio: number;
+  cuts: number[];
+  setDivider: (index: number, value: number) => void;
+  preview: () => void;
   wide: boolean;
   follow: boolean;
   toggleFollow: () => void;
   open: (path: string, label?: string, options?: Options) => void;
   activate: (paneId: string, tabId: string) => void;
   closeTab: (paneId: string, tabId: string) => void;
+  reopenTab: () => void;
   split: () => void;
   setFocused: (id: string) => void;
   setRatio: (ratio: number) => void;
@@ -21,18 +37,6 @@ type Value = {
   swap: () => void;
 };
 const Context = createContext<Value | null>(null);
-export function routeLabel(path: string) {
-  const p = path.split('?')[0].split('/').filter(Boolean);
-  return p.at(-1) === 'new'
-    ? 'new chat'
-    : p[0] === 'projects' && p[1]
-      ? 'project'
-      : p[0] === 'brief'
-        ? 'brief'
-        : p[0] === 'settings'
-          ? (p[1]?.replaceAll('-', ' ') ?? 'settings')
-          : (p[0] ?? 'dump');
-}
 const makeTab = (path: string, label?: string): Tab => ({
   id: crypto.randomUUID(),
   path,
@@ -45,10 +49,20 @@ const makePane = (tab: Tab): Pane => ({
 });
 export function Navigation({ children, userId }: { children: ReactNode; userId: string }) {
   const [initial] = useState(() => {
-    const cached = readLocal<Pane[]>('brief-web:' + userId + ':panes', []);
-    const query = new URLSearchParams(location.search);
-    query.delete('preview');
-    const path = (location.pathname === '/' ? '/dump' : location.pathname) + (query.size ? '?' + query : '');
+    const cached = validPanes(readLocal<unknown>('brief-web:' + userId + ':panes', []));
+    const requested = panePaths(location.hash, innerWidth);
+    if (requested.length > 1) {
+      if (
+        requested.length === cached.length &&
+        cached.every((p, i) => p.tabs.find((t) => t.id === p.active)?.path === requested[i])
+      )
+        return cached;
+      return requested.map((path) => {
+        const saved = cached.find((p) => p.tabs.some((t) => t.path === path));
+        return saved ? { ...saved, active: saved.tabs.find((t) => t.path === path)!.id } : makePane(makeTab(path));
+      });
+    }
+    const path = cleanPath(location.pathname + location.search);
     if (!cached.length) return [makePane(makeTab(path))];
     const existing = cached.find((p) => p.tabs.some((t) => t.path === path));
     if (existing)
@@ -73,7 +87,8 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
           (p) => new URL(p.tabs.find((t) => t.id === p.active)!.path, location.origin).pathname === location.pathname,
         )?.id ?? initial[0].id,
     ),
-    [ratio, saveRatio] = useState(() => readLocal('brief-web:ratio', 0.5)),
+    [ratio, saveRatio] = useState(() => validRatio(readLocal('brief-web:ratio', 0.5))),
+    [cuts, saveCuts] = useState<number[]>(() => validCuts(readLocal('brief-web:cuts', [1 / 3, 2 / 3]))),
     [wide, setWide] = useState(() =>
       readLocal(
         'brief-web:rail',
@@ -81,15 +96,7 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
       ),
     ),
     [follow, setFollow] = useState(() => readLocal('brief-web:follow', true));
-  const url = (next: Pane[], paneId: string, replace = false) => {
-    const pane = next.find((p) => p.id === paneId) ?? next[0],
-      tab = pane.tabs.find((t) => t.id === pane.active) ?? pane.tabs[0];
-    const preview = new URLSearchParams(location.search).get('preview');
-    const path = new URL(tab.path, location.origin);
-    if (preview) path.searchParams.set('preview', preview);
-    history[replace ? 'replaceState' : 'pushState']({ pane: paneId }, '', path.pathname + path.search);
-    document.title = tab.label + ' · brief';
-  };
+  const closed = useRef<{ tab: Tab; paneId: string }[]>([]);
   const change = (next: Pane[], paneId = focused, replace = false) => {
     setPanes(next);
     setFocused(paneId);
@@ -97,6 +104,7 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
     url(next, paneId, replace);
   };
   const open = (path: string, label?: string, options: Options = {}) => {
+    path = cleanPath(path);
     let target = panes.find((p) => p.id === focused) ?? panes[0],
       next = panes;
     if (options.beside && innerWidth >= 1024) {
@@ -106,7 +114,7 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
         return;
       }
     }
-    const existing = target.tabs.find((t) => t.path === path);
+    const existing = options.newTab ? undefined : target.tabs.find((t) => t.path === path);
     if (existing && !options.follow) {
       change(
         panes.map((p) => (p.id === target.id ? { ...p, active: existing.id } : p)),
@@ -144,6 +152,8 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
     change(next, target.id, options.replace);
   };
   const closeTab = (paneId: string, tabId: string) => {
+    const tab = panes.find((p) => p.id === paneId)?.tabs.find((t) => t.id === tabId);
+    if (tab) closed.current = [...closed.current, { tab, paneId }].slice(-20);
     const next = panes.flatMap((p) => {
       if (p.id !== paneId) return [p];
       const tabs = p.tabs.filter((t) => t.id !== tabId);
@@ -161,20 +171,19 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
     change(next, next.some((p) => p.id === focused) ? focused : next[0].id);
   };
   useEffect(() => {
-    const pop = () => {
-      const path = location.pathname + location.search;
+    const pop = (event: PopStateEvent) => {
+      const saved = validPanes(event.state?.panes);
+      if (saved.length) {
+        setPanes(saved);
+        setFocused(saved.some((p) => p.id === event.state.focused) ? event.state.focused : saved[0].id);
+        writeLocal('brief-web:' + userId + ':panes', saved);
+        const pane = saved.find((p) => p.id === event.state.focused) ?? saved[0];
+        document.title = pane.tabs.find((t) => t.id === pane.active)!.label + ' · brief';
+        return;
+      }
+      const path = cleanPath(location.pathname + location.search);
       setPanes((old) => {
-        const pane = old.find((p) => p.id === focused) ?? old[0],
-          tab = makeTab(path);
-        const next = old.map((p) =>
-          p.id === pane.id
-            ? {
-                ...p,
-                tabs: p.tabs.map((t) => (t.id === p.active ? tab : t)),
-                active: tab.id,
-              }
-            : p,
-        );
+        const next = focusRoute(old, focused, path, makeTab(path));
         writeLocal('brief-web:' + userId + ':panes', next);
         return next;
       });
@@ -182,12 +191,41 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
     addEventListener('popstate', pop);
     return () => removeEventListener('popstate', pop);
   }, [focused, userId]);
+  const historyReady = useRef(false);
+  useEffect(() => {
+    if (!historyReady.current) {
+      historyReady.current = true;
+      url(initial, focused, true);
+    }
+  }, [initial, focused]);
   return (
     <Context.Provider
       value={{
         panes,
         focused,
         ratio,
+        cuts,
+        setDivider: (index, value) => {
+          if (panes.length === 2) {
+            const next = Math.max(0.25, Math.min(0.75, value));
+            saveRatio(next);
+            writeLocal('brief-web:ratio', next);
+          } else {
+            const next = [...cuts];
+            next[index] =
+              index === 0
+                ? Math.max(0.2, Math.min(cuts[1] - 0.2, value))
+                : Math.max(cuts[0] + 0.2, Math.min(0.8, value));
+            saveCuts(next);
+            writeLocal('brief-web:cuts', next);
+          }
+        },
+        preview: () => {
+          if (innerWidth >= 1440 && panes.length === 2) {
+            const pane = makePane(makeTab('/preview', 'preview'));
+            change([...panes, pane], pane.id);
+          }
+        },
         wide,
         follow,
         toggleFollow: () =>
@@ -197,7 +235,21 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
           }),
         open,
         closeTab,
-        setFocused,
+        reopenTab: () => {
+          const last = closed.current.pop();
+          if (!last) return;
+          const target = panes.find((p) => p.id === last.paneId) ?? panes.find((p) => p.id === focused) ?? panes[0];
+          change(
+            panes.map((p) => (p.id === target.id ? { ...p, tabs: [...p.tabs, last.tab], active: last.tab.id } : p)),
+            target.id,
+          );
+        },
+        setFocused: (id) => {
+          if (id !== focused && panes.some((p) => p.id === id)) {
+            setFocused(id);
+            url(panes, id, true);
+          }
+        },
         setRatio: (r) => {
           const value = Math.max(0.25, Math.min(0.75, r));
           saveRatio(value);
@@ -214,7 +266,7 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
             paneId,
           ),
         split: () => {
-          if (panes.length > 1) change([panes.find((p) => p.id === focused) ?? panes[0]], focused);
+          if (panes.length > 1) change(collapsePanes(panes, focused), focused);
           else if (innerWidth >= 1024) change([...panes, makePane(makeTab('/chats'))], focused);
         },
         moveTab: (paneId, tabId, target) => {

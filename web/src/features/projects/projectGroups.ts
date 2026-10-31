@@ -10,16 +10,12 @@ export function projectGroups(
   filters: ProjectFilters,
   finished: boolean,
 ): ProjectGroup[] {
-  const rows = briefs
-    .filter(
-      (brief) =>
-        (!filters.kinds.length || filters.kinds.includes(brief.kind)) &&
-        (!filters.states.length || filters.states.includes(briefLane(brief, data))) &&
-        (!filters.agents.length ||
-          filters.agents.includes(linkedChats(brief.id, data)[0]?.agent ?? brief.agent ?? 'you')),
-    )
-    .sort((a, b) => a.position - b.position || b.created_at.localeCompare(a.created_at));
-  const active = rows.filter((b) => !b.archived);
+  const rows = filterProjectBriefs(data, briefs, filters);
+  const active = rows.filter(
+    (b) =>
+      !b.archived &&
+      ((view === 'board' ? boardBy === 'state' : finished) || !['done', 'parked'].includes(briefLane(b, data))),
+  );
   if (view === 'kind' || (view === 'board' && boardBy === 'kind'))
     return [...(data.user_settings[0]?.kind_order ?? kinds)].map((kind) => ({
       id: kind,
@@ -43,6 +39,19 @@ export function projectGroups(
     }),
   );
 }
+export function filterProjectBriefs(data: Snapshot, briefs: Brief[], filters: ProjectFilters) {
+  return briefs
+    .filter(
+      (brief) =>
+        (!filters.kinds.length || filters.kinds.includes(brief.kind)) &&
+        (!filters.states.length || filters.states.includes(briefLane(brief, data))) &&
+        (!filters.agents.length ||
+          filters.agents.includes(linkedChats(brief.id, data)[0]?.agent ?? brief.agent ?? 'you')),
+    )
+    .sort((a, b) => a.position - b.position || b.created_at.localeCompare(a.created_at));
+}
+export const projectFoldKey = (view: string, axis: string, group: string) =>
+  view === 'board' ? `board:${axis}:${group}` : group;
 function dayLabel(iso: string) {
   const today = new Date(),
     date = new Date(iso + 'T12:00:00'),

@@ -1,4 +1,85 @@
 import { emptySnapshot, type Brief, type Snapshot } from '@brief/core';
+export function briefFixture(): Snapshot {
+  const data = designFixture();
+  data.questions = [
+    {
+      ...data.questions[0],
+      id: 'brief-question-1',
+      brief_id: 'brief-0',
+      question: 'keep the old route while the new one settles?',
+      options: ['keep it for a week', 'remove it now'],
+    },
+    {
+      ...data.questions[0],
+      id: 'brief-question-2',
+      brief_id: 'brief-0',
+      question: 'what should the fallback message say?',
+      options: [],
+      created_at: new Date(Date.now() + 1000).toISOString(),
+    },
+  ];
+  data.brief_history = [
+    {
+      id: 'brief-history-1',
+      brief_id: 'brief-0',
+      action: 'updated',
+      before_value: { text: 'check the sign-in redirect', kind: 'glitch', state: 'open' },
+      after_value: { text: 'fix the redirect loop', kind: 'glitch', state: 'doing' },
+      created_at: new Date().toISOString(),
+    },
+  ];
+  return data;
+}
+// Isolated development preview for whole Inbox filing/answering acceptance.
+export function inboxEmptyFixture(): Snapshot {
+  const data = designFixture();
+  data.briefs = data.briefs.map((b) => ({
+    ...b,
+    project_id: data.projects[0].id,
+    state: b.state === 'blocked' ? 'open' : b.state,
+  }));
+  data.questions = [];
+  data.approvals = [];
+  return data;
+}
+export function inboxFixture(): Snapshot {
+  const data = designFixture();
+  data.questions.push(
+    {
+      ...data.questions[0],
+      id: 'question-2',
+      question: 'which fallback should follow sign-in?',
+      options: ['stay on this page', 'return to the last project'],
+      created_at: new Date(Date.now() + 1000).toISOString(),
+    },
+    {
+      ...data.questions[0],
+      id: 'question-text',
+      brief_id: 'brief-14',
+      question: 'what should the offline message say?',
+      options: [],
+    },
+  );
+  data.briefs = data.briefs.map((b) =>
+    b.id === 'brief-14'
+      ? { ...b, state: 'blocked' }
+      : b.id === 'brief-15'
+        ? { ...b, created_at: new Date(Date.now() - 86400000).toISOString() }
+        : b.id === 'brief-16'
+          ? { ...b, created_at: new Date(Date.now() - 86400000 * 6).toISOString() }
+          : b,
+  );
+  data.approvals = [
+    {
+      id: 'approval-inbox',
+      chat_id: 'chat-1',
+      command: 'npm test',
+      state: 'waiting',
+      answered_at: null,
+    },
+  ];
+  return data;
+}
 export function designFixture(): Snapshot {
   const data = emptySnapshot(),
     now = new Date().toISOString(),
@@ -14,14 +95,19 @@ export function designFixture(): Snapshot {
     name,
     shelf_id: shelf,
     folder_id: i > 3 ? 'ping' : null,
-    color: ['#3B69CA', '#C46B39', '#7762C6', '#6D9670', '#407F8C', '#845DA2', '#B89B55'][i],
-    icon: ['layers', 'sun', 'sigma', 'square', 'radar', 'audio', 'map'][i],
-    pinned: i < 3,
+    color: ['#A3E635', '#8B5CF6', '#F43F5E', '#F59E0B', '#3B82F6', '#10B981', '#2E3238'][i],
+    icon: ['term', 'sun', 'sigma', 'globe', 'radar', 'sonar', 'lidar'][i],
+    pinned: i < 2,
     position: i + 2,
     repo_path: '~/dev/' + name,
     repo_url: i === 0 ? 'https://github.com/MichalDakowicz/brief' : null,
     view: 'state',
     folded_sections: [],
+    art_kind: null,
+    art_path: null,
+    art_original_path: null,
+    art_name: null,
+    art_crop: null,
   }));
   const specs: [string, Brief['kind'], Brief['state'], string | null][] = [
     ['fix the redirect loop', 'glitch', 'doing', 'claude'],

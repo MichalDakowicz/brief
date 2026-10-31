@@ -1,6 +1,6 @@
-# Tool catalog
+# Future tool proposal
 
-This is the desired published contract, not a claim of deployed tools. Unless stated otherwise, every write accepts a unique `request_id` and an expected record version. The authenticated account is derived from the token; caller-supplied `user_id` is never accepted as authority.
+This is the broader future contract, not the current tool catalog. The deployed Cellar-equivalent first version is documented in [published tools](current-tools.md) and [setup](setup.md). Unless stated otherwise, the future API proposes that every write accepts a unique `request_id` and an expected record version. The authenticated account is derived from the token; caller-supplied `user_id` is never accepted as authority.
 
 ## Orient, find and read
 

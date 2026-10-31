@@ -1,0 +1,74 @@
+.desk-job {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  padding: 4px 8px;
+  border-radius: 14px;
+}
+.desk-job:hover,
+.desk-job:focus-within {
+  background: #16181b;
+}
+.desk-job b {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+.desk-job em {
+  display: block;
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.desk-job time {
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+  white-space: nowrap;
+  text-align: right;
+}
+.job-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.job-more {
+  display: grid !important;
+  visibility: hidden;
+}
+.desk-job:hover .job-more,
+.desk-job:focus-within .job-more {
+  visibility: visible;
+}
+.folder-row,
+.look-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 46px;
+  padding: 2px 4px 2px 6px;
+}
+.folder-row b,
+.look-row b {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.folder-row em,
+.look-row em {
+  display: block;
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+  margin-top: 2px;
+}

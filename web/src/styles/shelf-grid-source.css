@@ -1,0 +1,273 @@
+@import './shelf-motion.css';
+.folder-page .page-heading h1 > button {
+  color: #6e737b;
+}
+.folder-page .page-heading h1 > button > .shelf-picker-arrow {
+  display: none;
+}
+.shelf-picker-arrow {
+  font-size: 23px;
+  font-weight: 400;
+  color: #9b9fa6;
+}
+.shelf-folder-name::before {
+  content: '›';
+  color: #6e737b;
+  padding-right: 12px;
+}
+.shelf-grid .folder-group.open {
+  display: contents;
+}
+.shelf-grid .folder-group > .project-tile {
+  height: 170px;
+  z-index: 2;
+}
+.folder-outlines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.shelf-page {
+  max-width: none;
+  padding: 30px 32px;
+  margin: 0;
+}
+.shelf-page > .page-heading {
+  height: 32px;
+  margin-bottom: 22px;
+  gap: 8px;
+}
+.shelf-page .page-heading h1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.shelf-page .page-heading h1 button {
+  font: inherit;
+}
+.shelf-count {
+  color: #9b9fa6;
+  font:
+    13px 'Geist Mono',
+    monospace;
+  letter-spacing: 0;
+}
+.shelf-grid {
+  gap: 18px;
+  grid-auto-rows: 170px;
+  position: relative;
+}
+.shelf-grid .project-tile {
+  max-width: none;
+  container-type: inline-size;
+}
+.shelf-grid .tile-main {
+  gap: 7px;
+  align-items: stretch;
+}
+.shelf-grid .project-art {
+  color: rgba(14, 15, 17, 0.75);
+  box-shadow: none;
+}
+.shelf-grid .project-art::after {
+  display: none;
+}
+.shelf-grid .project-tile.new .project-art {
+  overflow: hidden;
+}
+.shelf-grid .project-tile.new .project-art::before,
+.shelf-grid .project-tile.new .project-art::after {
+  content: '';
+  display: block;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-bottom-left-radius: 20px;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.shelf-grid .project-tile.new .project-art::before {
+  background: #0004;
+  transform: translate(-2px, 2px);
+  filter: blur(2px);
+}
+.shelf-grid .project-tile.new .project-art::after {
+  inset: 0 0 auto auto;
+  background-color: inherit;
+  background-image: linear-gradient(225deg, #ffffff57, #ffffff8f);
+}
+.shelf-grid .project-tile.new .tile-badge {
+  right: 34px;
+}
+.shelf-grid .project-custom-svg {
+  width: 70%;
+  height: 70%;
+}
+.shelf-grid .project-art > svg {
+  width: 32px;
+  height: 32px;
+  opacity: 1;
+  filter: none;
+}
+.shelf-grid .tile-main strong {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shelf-grid .tile-main small {
+  font:
+    11px 'Geist Mono',
+    monospace;
+  margin-top: -4px;
+}
+.shelf-grid .tile-main strong svg {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+.shelf-grid .tile-main:hover .project-art {
+  box-shadow: 0 12px 26px #0008;
+}
+.shelf-grid .tile-main:focus-visible {
+  outline: none;
+}
+.shelf-grid .tile-main:focus-visible .project-art,
+.shelf-grid .tile-main:focus-visible .folder-art {
+  box-shadow:
+    0 0 0 2px #0e0f11,
+    0 0 0 4px #a3e635;
+}
+.shelf-grid .project-pin {
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0e0f11;
+  color: #f1f2f3;
+  display: grid;
+  place-items: center;
+}
+.shelf-grid .tile-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  height: 22px;
+  width: auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 7px 0 5px;
+  border-radius: 999px;
+  background: #0e0f11;
+  color: #fb7185;
+  font:
+    11px 'Geist Mono',
+    monospace;
+  clip-path: none;
+}
+.shelf-grid .tile-more {
+  right: 6px;
+  top: calc(100cqw - 34px);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0e0f11;
+}
+.shelf-grid .folder-art {
+  border-radius: 20px;
+  color: rgba(14, 15, 17, 0.75);
+}
+.shelf-grid .folder-tab-back {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 48%;
+  height: 22%;
+  border-radius: 12px 12px 0 0;
+  background: #1c1f23;
+}
+.shelf-grid .folder-back {
+  inset: 9% 0 0;
+  border-radius: 0 20px 20px 20px;
+  background: #1c1f23;
+}
+.shelf-grid .folder-back::before {
+  display: none;
+}
+.shelf-grid .folder-art > i {
+  top: 14%;
+  width: 58%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px #0005;
+}
+.shelf-grid .folder-front {
+  inset: auto 0 0;
+  height: 48%;
+  border-radius: 12px 12px 20px 20px;
+  background: #2a2e34;
+  border: 0;
+  box-shadow: 0 -8px 16px #0006;
+  backdrop-filter: none;
+  z-index: 2;
+  transform-origin: bottom;
+}
+.shelf-grid .folder-group.open .folder-front {
+  height: 48%;
+  transform: scaleY(0.8333333333333334);
+  background: #2a2e34;
+}
+.folder-count {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 4;
+  color: #c8cbd0;
+  font:
+    12px 'Geist Mono',
+    monospace;
+}
+.new-project-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1.5px dashed #33373e;
+  border-radius: 20px;
+  color: #9b9fa6;
+  font:
+    11px 'Geist Mono',
+    monospace;
+}
+.shelf-page > .empty-state {
+  margin-top: 150px;
+  padding: 0;
+  gap: 10px;
+}
+.shelf-page > .empty-state h2 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #c8cbd0;
+}

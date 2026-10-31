@@ -38,6 +38,11 @@ export type Project = {
   repo_url: string | null;
   view: "state" | "kind" | "days";
   folded_sections: string[];
+  art_kind: "svg" | "picture" | null;
+  art_path: string | null;
+  art_original_path: string | null;
+  art_name: string | null;
+  art_crop: { x: number; y: number; size: number } | null;
 };
 export type Brief = {
   id: string;
@@ -105,6 +110,7 @@ export type Chat = {
   debrief_read_at: string | null;
   updated_at: string;
   created_at: string;
+  stop_requested_at?: string | null;
 };
 export type Message = {
   id: string;
@@ -139,6 +145,7 @@ export type Settings = {
   default_access: Chat["access"];
   preferences: Row;
   search_order: string;
+  project_colours: string[];
 };
 export type Snapshot = {
   shelves: Shelf[];
@@ -195,6 +202,7 @@ export type Mutation = Change & {
   key: string;
   held?: boolean;
   releaseAt?: number;
+  holdId?: string;
 };
 export type Route = { path: string; label: string };
 export function emptySnapshot(): Snapshot {

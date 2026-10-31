@@ -23,7 +23,7 @@ export function useProjectSelection(briefs: Brief[]) {
     { label: 'archive', disabled: waiting, action: () => { void update({ archived: true }, 'archived'); } },
   ], { subtitle: 'on it and back come from sending to an agent' });
   return { held: ids, toggle,
-    footer: ids.length ? <ProjectHoldBar count={ids.length} clear={clear} send={() => nav.go({ screen: 'new-chat', briefIds: ids })} state={state} move={() => setMoving(true)} copy={() => { void actions.copy(selected).catch(error => ui.toast({ text: String(error), tone: 'error' })); }} drop={() => { void actions.drop(selected).then(dropped => { if (dropped) clear(); }).catch(error => ui.toast({ text: String(error), tone: 'error' })); }} /> : undefined,
+    footer: ids.length ? <ProjectHoldBar count={ids.length} clear={clear} send={() => nav.go({ screen: 'new-chat', briefIds: ids })} state={state} move={() => setMoving(true)} copy={() => { void actions.copyPrompt(selected).catch(error => ui.toast({ text: String(error), tone: 'error' })); }} drop={() => { void actions.drop(selected).then(dropped => { if (dropped) clear(); }).catch(error => ui.toast({ text: String(error), tone: 'error' })); }} /> : undefined,
     dialogs: moving && <ProjectMoveSheet ids={ids} close={moved => { setMoving(false); if (moved) clear(); }} />,
   };
 }

@@ -1,0 +1,182 @@
+.thread-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  padding: 7px 0;
+  font-size: 15px;
+  line-height: 1.45;
+  border-radius: 12px;
+}
+.thread-line:hover,
+.thread-line:focus-within {
+  background: #16181b;
+  padding-inline: 10px;
+  margin-inline: -10px;
+}
+.line-time {
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: #6e737b;
+  padding-top: 3px;
+}
+.line-quick {
+  position: absolute;
+  right: 0;
+  top: 4px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 80ms;
+}
+.line-quick button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #2e3238;
+}
+.thread-line:hover .line-time,
+.thread-line:focus-within .line-time {
+  visibility: hidden;
+}
+.thread-line:hover .line-quick,
+.thread-line:focus-within .line-quick {
+  opacity: 1;
+  pointer-events: auto;
+}
+.line-body {
+  min-width: 0;
+}
+.thread-hint {
+  display: block;
+  font:
+    11px/1.6 'Geist Mono',
+    monospace;
+  color: #6e737b;
+  margin: 6px 0 0;
+}
+.line-field {
+  height: 46px;
+  border: 1px solid #a3e63599;
+  border-radius: 999px;
+  background: #16181b;
+  padding: 0 5px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.line-field textarea {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  resize: none;
+  color: #f1f2f3;
+  font:
+    15px/1.45 Geist,
+    sans-serif;
+}
+.line-field button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #1c1f23;
+}
+.note-image {
+  width: 220px;
+  height: 134px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  margin-bottom: 6px;
+}
+.note-words {
+  width: 300px;
+  max-width: 100%;
+  height: 30px;
+  border: 0;
+  border-bottom: 1.5px solid #a3e63599;
+  background: transparent;
+  color: #f1f2f3;
+  font:
+    13.5px Geist,
+    sans-serif;
+  outline: 0;
+}
+.new-line {
+  background: #a3e63512;
+}
+#line-undo {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 6px 0;
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: #c8cbd0;
+}
+#line-confirm {
+  width: 420px;
+}
+#line-confirm .line-quote {
+  color: #f1f2f3;
+  background: #0e0f11;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+#line-menu {
+  width: 172px;
+}
+#line-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#line-confirm button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #23262b;
+}
+#line-confirm [data-remove-line] {
+  background: #fb7185;
+  color: #0e0f11;
+}
+body[data-motion='full'] .new-line {
+  animation: thread-enter 200ms ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not([data-motion='reduced']) .new-line {
+    animation: thread-enter 200ms ease-out;
+  }
+}
+body[data-motion='reduced'] .line-quick {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not([data-motion='full']) .line-quick {
+    transition: none;
+  }
+}
+@keyframes thread-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

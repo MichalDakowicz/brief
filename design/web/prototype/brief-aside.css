@@ -1,0 +1,137 @@
+.brief-aside {
+  width: auto;
+  margin: 0 20px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.brief-aside > .sl:first-child {
+  padding-top: 0;
+}
+.brief-aside .sl {
+  padding-top: 14px;
+}
+.brief-aside .aside-label {
+  width: 100%;
+}
+.lkc {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #16181b;
+  text-align: left;
+}
+.fav {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #23262b;
+  display: grid;
+  place-items: center;
+  color: #c8cbd0;
+}
+.doc-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lkc b {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.lkc .site {
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+  margin-top: 2px;
+}
+.lkc .ds {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #9b9fa6;
+  margin-top: 5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rp2 {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #16181b;
+  text-align: left;
+}
+.rp2 .doc-copy {
+  gap: 2px;
+}
+.rp2 b {
+  font:
+    400 13px 'Geist Mono',
+    monospace;
+}
+.rp2 .doc-copy > span {
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+.lkc:hover,
+.rp2:hover {
+  background: #1c1f23;
+}
+.att {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px dashed #33373e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 15px;
+  font-size: 14px;
+  color: #c8cbd0;
+  margin-top: 6px;
+}
+.mr5 {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  column-gap: 10px;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 10px;
+  margin: -4px -10px;
+  border-radius: 11px;
+  font-size: 14px;
+  text-align: left;
+}
+.mr5 > span:first-child {
+  color: #9b9fa6;
+  display: flex;
+}
+.mr5 .t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mr5 .m {
+  font:
+    11px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+.mr5 .lm {
+  color: #a3e635;
+}
+.mr5 .am {
+  color: #fbbf24;
+}
+.mr5:hover {
+  background: #16181b;
+}

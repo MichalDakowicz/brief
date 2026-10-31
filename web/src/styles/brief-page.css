@@ -1,0 +1,238 @@
+.brief-detail .line-body {
+  min-width: 0;
+}
+.line-undo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+  color: var(--secondary);
+  font:
+    12px 'Geist Mono',
+    monospace;
+}
+.brief-detail .thread-questions .section-label.amber,
+.thread-question.waiting .question-stamp {
+  color: var(--amber);
+}
+.brief-aside > section > button.section-label {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 7px;
+}
+.brief-aside > section > button.section-label > span {
+  color: var(--quiet);
+}
+.brief-related small.live {
+  color: var(--live);
+}
+.brief-related small.amber {
+  color: var(--amber);
+}
+.brief-detail.picture-drop {
+  outline: 1.5px dashed var(--live);
+  outline-offset: -8px;
+  border-radius: 20px;
+}
+.brief-detail .line-body p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.line-start,
+.line-field {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 23px;
+  background: var(--panel);
+  border: 1px solid #2c3036;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 5px 4px 16px;
+  margin-top: 4px;
+  font-size: 15px;
+}
+.line-start {
+  color: var(--quiet);
+  text-align: left;
+}
+.line-start > span {
+  margin-left: auto;
+}
+.line-start > span,
+.line-field button {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--plate);
+}
+.line-field {
+  border-color: #a3e63599;
+}
+.line-field textarea {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  resize: none;
+  background: transparent;
+  font:
+    15px/1.45 Geist,
+    sans-serif;
+}
+.thread-hint {
+  display: block;
+  margin: 6px 0 0;
+  color: var(--quiet);
+  font:
+    11px/1.6 'Geist Mono',
+    monospace;
+}
+.thought-hint {
+  margin-top: -6px;
+}
+.line-composer.dragging {
+  outline: 1.5px dashed var(--live);
+  outline-offset: 6px;
+  border-radius: 18px;
+}
+.note-picture {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.note-picture img {
+  display: block;
+  width: 100%;
+  height: 134px;
+  object-fit: cover;
+}
+.note-full {
+  display: block;
+  max-width: 100%;
+  max-height: 70dvh;
+  margin: auto;
+  object-fit: contain;
+}
+.brief-detail .thread-line:focus-visible {
+  outline: 1.5px solid var(--live);
+  outline-offset: 3px;
+}
+.brief-detail .brief-doc {
+  position: relative;
+  margin-top: 8px;
+  background: var(--panel);
+  border-radius: 16px;
+}
+.brief-doc-main {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  padding: 12px;
+  gap: 12px;
+  text-align: left;
+}
+.brief-doc-main > span:last-child {
+  min-width: 0;
+}
+.brief-doc-main b {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.brief-doc-main small {
+  display: block;
+  color: var(--muted);
+  font:
+    11.5px/1.5 'Geist Mono',
+    monospace;
+  overflow-wrap: anywhere;
+  margin-top: 3px;
+}
+.doc-favicon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--plate);
+  border-radius: 11px;
+}
+.doc-tools {
+  display: flex;
+  gap: 3px;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 9px;
+  background: var(--panel);
+}
+.doc-tools button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: #2e3238;
+  border-radius: 8px;
+}
+.brief-doc:hover .doc-tools,
+.brief-doc:focus-within .doc-tools {
+  opacity: 1;
+  pointer-events: auto;
+}
+.brief-detail .debrief-copy {
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.brief-archive-note {
+  grid-column: 1 / -1;
+  padding: 0 20px;
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: var(--muted);
+}
+.brief-archive-note button {
+  margin-left: 12px;
+  color: var(--live);
+}
+.brief-detail .head-project {
+  min-width: 0;
+}
+.brief-detail .head-project button {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: none) {
+  .doc-tools {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    padding: 0 12px 10px;
+  }
+  .cover-tools,
+  .picture-arrow:not(:disabled) {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brief-doc,
+  .brief-detail .thread-line {
+    transition: background 160ms ease-out;
+  }
+}

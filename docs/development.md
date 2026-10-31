@@ -8,6 +8,8 @@ Install from the repository root with `npm ci`. Copy only `EXPO_PUBLIC_SUPABASE_
 
 - `npm run typecheck` — strict TypeScript.
 - `npm run lint` — Expo/React hooks lint.
+- `npm run test:mcp` — MCP SDK handshake, tool discovery, HTTP/auth errors, path scoping and mutation forwarding.
+- `node scripts/verify-mcp.mjs` — live 23-tool MCP workflow, two-account isolation, claim races, replay protection, app/chat answers, pictures and token revocation; disposable accounts removed in `finally`.
 - `npm test` — capture parsing, draft hydration/route races and offline parent preservation behavior.
 - `node scripts/verify-api.mjs` — real two-account auth, atomic writes, RLS, answers, history, pairing, private files and device-login checks against Brief only. Creates disposable, confirmed fixture accounts and deletes them in `finally`. Requires root service-role key; never runs in the client.
 - `npx supabase db query --linked --file supabase/tests/ownership.sql` — rollback-only database lifecycle tests.

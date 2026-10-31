@@ -1,0 +1,187 @@
+.chat-thread .message {
+  position: relative;
+  padding: 0;
+  margin: 0 0 18px;
+  outline-offset: 5px;
+}
+.chat-thread .message.user {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 0;
+  background: none;
+  border-radius: 0;
+}
+.chat-thread .message.user > .message-body {
+  max-width: 84%;
+  background: var(--plate);
+  border-radius: 18px 18px 6px 18px;
+  padding: 10px 14px 11px;
+}
+.chat-thread .message.user:hover > .message-body,
+.chat-thread .message.user:focus-within > .message-body {
+  background: var(--selected);
+}
+.chat-thread .message.agent .message-body {
+  color: var(--secondary);
+}
+.chat-thread .message-body {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.chat-thread .message-body p {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chat-thread .message-body p code {
+  font:
+    13px 'Geist Mono',
+    monospace;
+  color: var(--live);
+}
+.chat-thread .message-body strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.chat-thread .message-body a {
+  color: var(--live);
+  text-decoration: underline;
+}
+.chat-thread .message-actions {
+  position: static;
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 80ms;
+}
+.chat-thread .message:hover .message-actions,
+.chat-thread .message:focus-within .message-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+.chat-thread .message-actions > button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid #2c3036;
+  border-radius: 8px;
+  background: var(--plate);
+  color: var(--secondary);
+  font-size: 12.5px;
+}
+.chat-thread .code-block {
+  margin: 14px 0;
+  background: #121316;
+  border-color: #24272c;
+}
+.chat-thread .code-block header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border-bottom: 1px solid #24272c;
+  color: var(--muted);
+  font:
+    11px 'Geist Mono',
+    monospace;
+}
+.chat-thread .code-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+.chat-thread .code-actions button {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--selected);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.chat-thread .code-block pre {
+  font:
+    12px/1.55 'Geist Mono',
+    monospace;
+  padding: 10px 0;
+  margin: 0;
+  max-width: 100%;
+}
+.chat-thread .code-block pre > div {
+  padding: 0 12px;
+}
+.chat-code-review {
+  white-space: pre;
+  overflow: auto;
+  max-height: 65dvh;
+  font:
+    12px/1.6 'Geist Mono',
+    monospace;
+}
+.chat-steps {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font:
+    12px/1.5 'Geist Mono',
+    monospace;
+}
+.chat-steps > summary {
+  padding: 4px 0;
+  cursor: pointer;
+}
+.chat-step-list {
+  border-left: 1.5px solid var(--line);
+  margin: 4px 0 0 6px;
+  padding-left: 6px;
+}
+.chat-step-list .tool-step {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: none;
+}
+.chat-step-list .tool-step > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  min-width: 0;
+  cursor: pointer;
+}
+.chat-step-list .tool-step > summary > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.chat-step-list .tool-step small {
+  flex: none;
+}
+.chat-step-list pre {
+  max-height: 300px;
+  overflow: auto;
+  padding: 10px;
+  white-space: pre;
+  font:
+    12px/1.55 'Geist Mono',
+    monospace;
+  background: var(--panel);
+  border-radius: 10px;
+}
+.tool-actions {
+  display: flex;
+  gap: 12px;
+  padding: 4px;
+}
+.tool-actions button {
+  color: var(--secondary);
+}

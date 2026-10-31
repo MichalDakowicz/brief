@@ -1,234 +1,238 @@
-import { useRef, useState } from 'react';
-import type { Chat } from '@brief/core';
-import { useStore } from '../../data/Store';
-import { useUI } from '../../ui/UI';
-import { Icon, Mark } from '../../ui/Icon';
-import { IconButton } from '../../ui/Button';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { Icon } from '../../ui/Icon';
+import { PrototypeIcon } from '../../ui/PrototypeIcon';
 import { useDictation } from './useDictation';
-type Props = {
-  text: string;
-  onText: (value: string) => void;
-  send: (steer?: boolean) => void;
-  busy?: boolean;
-  disabled?: boolean;
-  running?: boolean;
-  access: Chat['access'];
-  onAccess: (access: Chat['access']) => void;
-  agent: Chat['agent'];
-  onAgent?: (agent: Chat['agent']) => void;
-  model: string;
-  onModel: (value: string) => void;
-  effort: string;
-  onEffort: (value: string) => void;
-  attach?: (files: File[]) => void;
-};
-export function ChatComposer(p: Props) {
-  const store = useStore(),
-    ui = useUI(),
-    file = useRef<HTMLInputElement>(null),
-    [picker, setPicker] = useState(''),
+import { ComposerOptions } from './ComposerOptions';
+import { ComposerFiles } from './ComposerFiles';
+import { useComposerTokens } from './useComposerTokens';
+import type { ComposerProps } from './composerTypes';
+
+export function ChatComposer(p: ComposerProps) {
+  const file = useRef<HTMLInputElement>(null),
+    field = useRef<HTMLTextAreaElement>(null),
     voice = useDictation(p.text, p.onText),
-    [choice, setChoice] = useState(0);
-  const insert = (token: string) => {
-    p.onText(p.text.replace(/[$@/][^\s]*$/, token + ' '));
-    setPicker('');
-  };
-  const needle = p.text.match(/[$@/]([^\s]*)$/)?.[1]?.toLowerCase() ?? '';
-  const choices =
-    picker === '$'
-      ? store.data.briefs.filter((b) => !b.archived).map((b) => ({ label: b.text, token: '$' + b.text }))
-      : picker === '@'
-        ? store.data.projects.map((p) => ({
-            label: p.name,
-            token: '@' + p.name,
-          }))
-        : ['debug', 'review', 'test', 'plan'].map((s) => ({
-            label: '/' + s,
-            token: '/' + s,
-          }));
-  const tokens = choices.filter((choice) => choice.label.toLowerCase().includes(needle));
-  const models =
-    p.agent === 'claude'
-      ? ['opus 5.5', 'sonnet 5', 'haiku 5']
-      : p.agent === 'codex'
-        ? ['gpt-6.1', 'gpt-6', 'gpt-5.6']
-        : ['gemini 3 pro', 'gemini 3 flash'];
+    tokens = useComposerTokens(p, field),
+    [drag, setDrag] = useState(false);
+  useLayoutEffect(() => {
+    if (!field.current) return;
+    field.current.style.height = 'auto';
+    field.current.style.height = Math.min(140, Math.max(22, field.current.scrollHeight)) + 'px';
+  }, [p.text]);
+  const blocked = p.busy || p.disabled;
+  const hint = voice.listening
+    ? 'listening · ctrl m stops · esc discards'
+    : p.running
+      ? 'enter queues · ctrl enter steers'
+      : 'enter sends · shift enter a new line';
   return (
     <div className="composer-wrap">
-      {picker && (
-        <div
-          className="token-picker"
-          role="listbox"
-          aria-label={picker === '@' ? 'projects' : picker === '$' ? 'briefs' : 'loads'}
-        >
-          {tokens.slice(0, 10).map((t, i) => (
-            <button
-              key={t.token}
-              role="option"
-              aria-selected={choice === i}
-              className={choice === i ? 'active' : ''}
-              onClick={() => insert(t.token)}
-            >
-              {t.label}
-            </button>
-          ))}
-          <div className="mono muted">enter puts it in · esc closes</div>
+      {tokens.match && (
+        <div className="token-picker">
+          <header>
+            {tokens.match.kind === '$' ? '$ briefs' : tokens.match.kind === '@' ? '@ saved paths' : '/ commands'}
+            {tokens.match.kind === '$' && p.projectId && (
+              <button onMouseDown={(event) => event.preventDefault()} onClick={() => tokens.setOther(!tokens.other)}>
+                {tokens.other ? 'this project' : 'other projects'}
+              </button>
+            )}
+          </header>
+          <div
+            id={tokens.listId}
+            role="listbox"
+            aria-label={tokens.match.kind === '$' ? 'briefs' : tokens.match.kind === '@' ? 'files' : 'commands'}
+          >
+            {tokens.rows.map((row, index) => (
+              <button
+                key={row.id}
+                role="option"
+                id={tokens.listId + '-' + index}
+                aria-selected={tokens.choice === index}
+                className={tokens.choice === index ? 'active' : ''}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => tokens.choose(index)}
+              >
+                <Icon name={row.kind === 'brief' ? 'doc' : row.kind === 'file' ? 'attach' : 'terminal'} size={14} />
+                {row.label}
+              </button>
+            ))}
+            {!tokens.rows.length && (
+              <p>
+                no matching{' '}
+                {tokens.match.kind === '$' ? 'briefs' : tokens.match.kind === '@' ? 'saved paths' : 'commands'}
+              </p>
+            )}
+          </div>
+          <footer>
+            ↑ ↓ move · enter inserts ·{' '}
+            {tokens.match.kind === '$'
+              ? 'tab other projects · '
+              : tokens.match.kind === '@'
+                ? 'ctrl enter opens beside · '
+                : ''}
+            esc closes
+          </footer>
         </div>
       )}
       <div
-        className="chat-composer"
-        onDragOver={(e) => e.preventDefault()}
-        onDrop={(e) => {
-          e.preventDefault();
-          p.attach?.([...e.dataTransfer.files]);
+        className={'chat-composer' + (drag ? ' dragging' : '')}
+        onDragOver={(event) => {
+          if ([...event.dataTransfer.types].includes('Files') && !blocked) {
+            event.preventDefault();
+            setDrag(true);
+          }
+        }}
+        onDragLeave={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDrag(false);
+        }}
+        onDrop={(event) => {
+          event.preventDefault();
+          setDrag(false);
+          if (!blocked) p.attach?.([...event.dataTransfer.files]);
         }}
       >
+        <ComposerFiles files={p.files ?? []} remove={(file) => p.removeFile?.(file)} />
+        {voice.listening && (
+          <p className="voice-status" role="status">
+            listening · ctrl m stops · esc discards
+          </p>
+        )}
         <textarea
+          ref={field}
+          rows={1}
           aria-label={'reply to ' + p.agent}
           placeholder={'reply to ' + p.agent + '…'}
+          disabled={blocked}
           value={p.text}
-          onChange={(e) => {
-            p.onText(e.target.value);
-            const m = e.target.value.match(/(?:^|\s)([$@/])[^\s]*$/);
-            setPicker(m?.[1] ?? '');
-            setChoice(0);
+          aria-expanded={!!tokens.match}
+          aria-haspopup="listbox"
+          aria-controls={tokens.match ? tokens.listId : undefined}
+          aria-activedescendant={tokens.match && tokens.rows.length ? tokens.listId + '-' + tokens.choice : undefined}
+          onChange={(event) => {
+            p.onText(event.target.value);
+            tokens.inspect(event.target.value, event.target.selectionStart);
           }}
-          onPaste={(e) => {
-            if (e.clipboardData.files.length) {
-              e.preventDefault();
-              p.attach?.([...e.clipboardData.files]);
+          onClick={() => tokens.inspect()}
+          onSelect={() => {
+            if (tokens.match) tokens.inspect();
+          }}
+          onBlur={() => tokens.close()}
+          onPaste={(event) => {
+            if (event.clipboardData.files.length && p.attach) {
+              event.preventDefault();
+              p.attach([...event.clipboardData.files]);
             }
           }}
-          onKeyDown={(e) => {
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'm') {
-              e.preventDefault();
+          onKeyDown={(event) => {
+            if (event.nativeEvent.isComposing) return;
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'm') {
+              event.preventDefault();
+              tokens.close();
               voice.toggle();
               return;
             }
-            if (picker && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-              e.preventDefault();
-              setChoice(
-                (i) =>
-                  (i + (e.key === 'ArrowDown' ? 1 : -1) + Math.min(10, tokens.length)) %
-                  Math.max(1, Math.min(10, tokens.length)),
-              );
-              return;
-            }
-            if (e.key === 'Escape') {
+            if (event.key === 'Escape') {
               if (voice.listening) {
                 voice.cancel();
-                e.preventDefault();
+                event.preventDefault();
               }
-              setPicker('');
-              e.stopPropagation();
+              if (tokens.match) {
+                tokens.close();
+                event.preventDefault();
+              }
+              event.stopPropagation();
+              return;
             }
-            if (e.key === 'Enter' && !e.shiftKey) {
-              e.preventDefault();
-              if (picker && tokens.length) insert(tokens[choice]?.token ?? tokens[0].token);
-              else if (!picker && !p.disabled && !p.busy) p.send(e.ctrlKey || e.metaKey);
+            if (tokens.match) {
+              if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
+                event.preventDefault();
+                tokens.setChoice(
+                  (old) =>
+                    (old + (event.key === 'ArrowDown' ? 1 : -1) + tokens.rows.length) % Math.max(1, tokens.rows.length),
+                );
+                return;
+              }
+              if (event.key === 'Tab' && tokens.match.kind === '$') {
+                event.preventDefault();
+                tokens.setOther(!tokens.other);
+                tokens.setChoice(0);
+                return;
+              }
+              if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                if ((event.ctrlKey || event.metaKey) && tokens.match.kind === '@') tokens.openFile();
+                else tokens.choose(tokens.choice);
+                return;
+              }
+              if (event.key === 'Tab') tokens.close();
+            }
+            if (event.key === 'ArrowUp' && !p.text && !voice.listening && p.editLastQueued) {
+              event.preventDefault();
+              p.editLastQueued();
+              return;
+            }
+            if (event.key === 'Enter' && !event.shiftKey) {
+              event.preventDefault();
+              if (!blocked && !voice.listening) p.send(event.ctrlKey || event.metaKey);
             }
           }}
         />
+        {!!p.references?.length && (
+          <div className="composer-references">
+            {p.references.map((ref) => (
+              <span key={ref.start + ':' + ref.id}>{ref.token}</span>
+            ))}
+          </div>
+        )}
         <div className="composer-controls">
-          <IconButton name="attach" label="attach files" onClick={() => file.current?.click()} />
           <button
-            className="composer-access"
-            onClick={() =>
-              ui.menu(
-                'access',
-                (['ask', 'edit', 'full'] as const).map((access) => ({
-                  label: access,
-                  detail:
-                    access === 'full'
-                      ? 'everything in the trusted folder'
-                      : access === 'edit'
-                        ? 'ask before commands'
-                        : 'read and ask',
-                  action: () => p.onAccess(access),
-                })),
-              )
-            }
+            className="composer-tool"
+            aria-label="attach files"
+            disabled={blocked}
+            onClick={() => file.current?.click()}
           >
-            {p.access}
-            <Icon name="down" size={10} />
+            <PrototypeIcon source="chat" name="plus" size={17} />
           </button>
+          <ComposerOptions p={p} />
+          <span className="composer-spacer" />
           <button
-            className="model-word"
-            onClick={() =>
-              ui.menu(
-                'model',
-                [
-                  p.onAgent
-                    ? {
-                        label: 'agent',
-                        items: (['claude', 'codex', 'antigravity'] as const).map((agent) => ({
-                          label: agent,
-                          action: () => p.onAgent?.(agent),
-                        })),
-                      }
-                    : null,
-                  ...models.map((model) => ({
-                    label: model,
-                    action: () => p.onModel(model),
-                  })),
-                ].filter((x) => x !== null),
-              )
-            }
-          >
-            <Mark size={15} />
-            {p.model || p.agent}
-            <Icon name="down" size={10} />
-          </button>
-          <span className="muted">·</span>
-          <button
-            className="text-button mono muted"
-            onClick={() =>
-              ui.menu(
-                'effort',
-                ['low', 'medium', 'high', 'extra high'].map((effort) => ({
-                  label: effort,
-                  action: () => p.onEffort(effort),
-                })),
-              )
-            }
-          >
-            {p.effort}
-            <Icon name="down" size={10} />
-          </button>
-          <IconButton
-            name="mic"
-            label={voice.listening ? 'stop dictation, ctrl m' : 'dictate, ctrl m'}
-            disabled={!voice.supported}
+            className="composer-tool"
+            aria-label={voice.listening ? 'stop dictation, ctrl m' : 'dictate, ctrl m'}
+            disabled={!voice.supported || blocked}
             aria-pressed={voice.listening}
-            onClick={voice.toggle}
-          />
+            onClick={() => {
+              tokens.close();
+              voice.toggle();
+            }}
+          >
+            <PrototypeIcon source="chat" name="mic" size={17} />
+          </button>
           <button
             className="send-button"
             aria-label={p.running ? 'queue message' : 'send message'}
-            disabled={p.disabled || p.busy || !p.text.trim()}
+            disabled={blocked || voice.listening || (!p.text.trim() && !p.allowEmpty)}
             onClick={() => p.send(false)}
           >
-            <Icon name="up" size={19} />
+            <PrototypeIcon source="chat" name="send" size={18} />
           </button>
         </div>
         <input
-          type="file"
           ref={file}
+          type="file"
           hidden
           multiple
-          onChange={(e) => {
-            p.attach?.([...(e.target.files ?? [])]);
-            e.target.value = '';
+          onChange={(event) => {
+            if (!blocked) p.attach?.([...(event.target.files ?? [])]);
+            event.target.value = '';
           }}
         />
+        {drag && (
+          <div className="composer-drop">
+            <b>drop files here</b>
+            <span>kept with this message</span>
+          </div>
+        )}
       </div>
-      <div className="composer-hint mono muted">
-        {voice.listening
-          ? 'listening · ctrl m stops · esc discards'
-          : p.running
-            ? 'enter queues · ctrl enter steers'
-            : 'enter sends · shift enter a new line'}
-      </div>
+      <div className="composer-hint mono muted">{hint}</div>
     </div>
   );
 }

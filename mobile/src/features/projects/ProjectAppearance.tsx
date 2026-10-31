@@ -9,12 +9,17 @@ import { ProjectArt } from './ProjectArt';
 import { ProjectColourSheet } from './ProjectColourSheet';
 import { ProjectIconSheet } from './ProjectIconSheet';
 import { useProjectArtwork } from './useProjectArtwork';
-import { useDraft } from '../data/useDraft';
+import { useData } from '../data/DataProvider';
+import type { Project } from '../../lib/model';
 
-export function ProjectAppearance({ icon, color, picture, setColor, setIcon, setPicture }: { icon: string; color: string; picture: DraftPhoto | null; setColor: (value: string) => void; setIcon: (value: string) => void; setPicture: (value: DraftPhoto) => void }) {
+export function ProjectAppearance({ icon, color, picture, saved, setColor, setIcon, setPicture }: { icon: string; color: string; picture: DraftPhoto | null; saved: Pick<Project, 'art_kind' | 'art_path'> | null; setColor: (value: string) => void; setIcon: (value: string) => void; setPicture: (value: DraftPhoto) => void }) {
   const pick = usePicturePicker(); const ui = useUI(); const [panel, setPanel] = useState<'colour' | 'icon'>();
-  const [customColours, setCustomColours] = useDraft('project-custom-colours', { values: [] as string[] });
-  const photo = icon.startsWith('data:image/');
+  const store = useData(); const customColours = store.data.user_settings[0]?.project_colours ?? [];
+  const addColour = (value: string) => {
+    const settings = store.data.user_settings[0]; const next = [...new Set([...customColours, value.toUpperCase()])].slice(-12);
+    void store.mutate('user_settings', settings ? 'update' : 'upsert', { user_id: store.userId, project_colours: next }, 'user_id');
+  };
+  const photo = icon.startsWith('data:image/'); const filled = photo || !!saved?.art_path;
   const uploaded = useProjectArtwork(value => { setIcon(value); setPanel(undefined); }, value => { setPicture(value); setPanel(undefined); });
   const choosePicture = async (recrop: boolean) => {
     try {
@@ -28,12 +33,13 @@ export function ProjectAppearance({ icon, color, picture, setColor, setIcon, set
     } catch (error) { ui.toast({ text: String(error), tone: 'error' }); }
   };
   return <>
-    <View style={{ alignItems: 'center', gap: 10, paddingVertical: 10 }}><ProjectArt project={{ icon, color }} size={88} radius={24} glyphSize={42} /><Text mono muted size={12}>{photo ? 'picture' : icon.startsWith('svg:') ? 'custom svg' : icon === 'terminal' ? 'term' : icon} · {color.toUpperCase()}</Text></View>
+    <View style={{ alignItems: 'center', gap: 10, paddingVertical: 10 }}><ProjectArt project={{ icon, color, ...saved }} size={88} radius={24} glyphSize={42} /><Text mono muted size={12}>{photo || saved?.art_kind === 'picture' ? 'picture' : icon.startsWith('svg:') || saved?.art_kind === 'svg' ? 'custom svg' : icon === 'terminal' ? 'term' : icon} · {color.toUpperCase()}</Text></View>
     <ProjectOption label="colour" icon="design" onPress={() => setPanel('colour')} />
     <ProjectOption label="icon" icon="projects" onPress={() => setPanel('icon')} />
     <ProjectOption label="choose a picture" icon="picture" onPress={() => { void choosePicture(false); }} />
-    {photo && <><ProjectOption label="crop picture" icon="picture" onPress={() => { void choosePicture(true); }} /><ProjectOption label="remove picture" icon="close" onPress={() => setIcon('term')} /></>}
-    {panel === 'colour' && <ProjectColourSheet color={color} customColours={customColours.values} onCustom={value => setCustomColours(old => ({ values: [...new Set([...old.values, value])].slice(-16) }))} choose={value => { setColor(value); if (photo) setIcon('term'); }} close={() => setPanel(undefined)} />}
+    {photo && <ProjectOption label="crop picture" icon="picture" onPress={() => { void choosePicture(true); }} />}
+    {filled && <ProjectOption label="remove picture" icon="close" onPress={() => setIcon('term')} />}
+    {panel === 'colour' && <ProjectColourSheet color={color} customColours={customColours} onCustom={addColour} choose={value => { setColor(value); if (filled) setIcon('term'); }} close={() => setPanel(undefined)} />}
     {panel === 'icon' && <ProjectIconSheet icon={icon} choose={setIcon} upload={() => { void uploaded(); }} close={() => setPanel(undefined)} />}
   </>;
 }

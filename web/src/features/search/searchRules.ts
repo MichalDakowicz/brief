@@ -2,7 +2,7 @@ import { kinds, briefLane, type Snapshot } from '@brief/core';
 export type Filters = { project: string[]; kind: string[]; state: string[]; time: string; from: string };
 export type SearchItem = {
   id: string;
-  type: 'brief' | 'chat' | 'doc' | 'debrief';
+  type: 'brief' | 'chat' | 'doc' | 'debrief' | 'project';
   title: string;
   detail: string;
   path: string;
@@ -63,7 +63,7 @@ function closeWord(a: string, b: string) {
   return true;
 }
 function textMatch(text: string, terms: Term[]) {
-  const normalized = normalize(text.replace(/\x60\x60\x60[\s\S]*?\x60\x60\x60/g, ''));
+  const normalized = normalize(text);
   const words = normalized.match(/[\p{L}\p{N}_]+/gu) ?? [];
   let fuzzy = false;
   for (const term of terms) {
@@ -143,6 +143,32 @@ export function search(data: Snapshot, query: string, filters: Filters): SearchI
     if (fuzzy === null) return;
     found.push({ ...item, fuzzy, score: (fuzzy ? 0 : 4) + (textMatch(item.title, terms) === false ? 2 : 1) });
   };
+  if (
+    from('projects') &&
+    terms.some((term) => !term.exclude) &&
+    !kind.length &&
+    !state.length &&
+    !filters.time &&
+    !typed.made &&
+    !typed.changed &&
+    !typed.before &&
+    !typed.after
+  )
+    for (const project of data.projects) {
+      if (!projectOK(project.id)) continue;
+      add(
+        {
+          id: project.id,
+          type: 'project',
+          title: project.name,
+          detail: data.briefs.filter((b) => b.project_id === project.id && !b.archived).length + ' briefs',
+          path: '/projects/' + project.id,
+          projectId: project.id,
+          archived: false,
+        },
+        project.name + ' ' + (project.repo_path ?? '') + ' ' + (project.repo_url ?? ''),
+      );
+    }
   if (from('briefs'))
     for (const brief of data.briefs) {
       if (

@@ -14,7 +14,7 @@ import type { Project } from '../../mobile/src/lib/model';
 
 if (new URL(window.location.href).searchParams.get('motion') === 'reduce') AccessibilityInfo.isReduceMotionEnabled = async () => true;
 const folders = ['ping', 'home'].map((id, position) => ({ id, name: id, shelf_id: 'apps', pinned: false, position }));
-const projects: Project[] = ['general', 'radar', 'sonar', 'lidar', 'general', 'home server', 'notes', 'brief', 'solar', 'mathcoach'].map((name, index) => ({ id: `project-${index}`, name, color: ['#3B82F6', '#10B981', '#22D3EE', '#8B5CF6'][index % 4]!, icon: ['term', 'radar', 'sonar', 'lidar'][index % 4]!, folder_id: index < 4 ? 'ping' : index < 7 ? 'home' : null, shelf_id: 'apps', position: index, pinned: false, repo_path: null, repo_url: null, view: 'state', folded_sections: [] }));
+const projects: Project[] = ['general', 'radar', 'sonar', 'lidar', 'general', 'home server', 'notes', 'brief', 'solar', 'mathcoach'].map((name, index) => ({ id: `project-${index}`, name, color: ['#3B82F6', '#10B981', '#22D3EE', '#8B5CF6'][index % 4]!, icon: ['term', 'radar', 'sonar', 'lidar'][index % 4]!, folder_id: index < 4 ? 'ping' : index < 7 ? 'home' : null, shelf_id: 'apps', position: index, pinned: false, repo_path: null, repo_url: null, view: 'state', folded_sections: [], art_kind: null, art_path: null, art_original_path: null, art_name: null, art_crop: null }));
 function Fixture() {
   const [fonts] = useFonts({ Geist_400Regular, Geist_500Medium, Geist_600SemiBold, GeistMono: GeistMono_400Regular });
   const [open, setOpen] = useState<string[]>([]); const [columns, setColumns] = useState(3); const [opened, setOpened] = useState('');

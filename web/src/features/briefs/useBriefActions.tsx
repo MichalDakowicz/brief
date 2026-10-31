@@ -1,9 +1,11 @@
-import { kinds, stateLabels, type Brief, type Change, type State } from '@brief/core';
+import { briefAgentPrompt, kinds, stateLabels, type Brief, type Change, type State } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { useNavigation } from '../../navigation/Navigation';
 import { FileDialog } from './FileDialog';
 import { AnswerDialog } from './AnswerDialog';
+import { briefCopyText } from './briefCopyText';
+import { acknowledgeBriefDebriefs } from './briefStateChanges';
 export function useBriefActions() {
   const store = useStore(),
     ui = useUI(),
@@ -21,30 +23,28 @@ export function useBriefActions() {
   const file = (briefs: Brief[]) =>
     ui.dialog({
       title: 'file it',
-      wide: true,
+      variant: 'filing',
       body: <FileDialog briefs={briefs} />,
     });
-  const answer = (brief: Brief) =>
+  const answer = (brief: Brief, questionId?: string) =>
     ui.dialog({
-      title: 'answer',
-      wide: true,
-      body: <AnswerDialog brief={brief} />,
+      title: brief.text,
+      variant: 'answer',
+      body: <AnswerDialog brief={brief} initialQuestionId={questionId} />,
     });
   const copy = async (briefs: Brief[]) => {
-    await navigator.clipboard.writeText(
-      briefs
-        .map((b) =>
-          [
-            b.text,
-            ...store.data.brief_lines
-              .filter((l) => l.brief_id === b.id)
-              .sort((a, b) => a.position - b.position)
-              .map((l) => '  ' + l.text),
-          ].join('\n'),
-        )
-        .join('\n\n'),
-    );
+    await navigator.clipboard.writeText(briefCopyText(briefs, store.data));
     ui.toast('copied');
+  };
+  const copyPrompt = async (briefs: Brief[]) => {
+    const prompt = briefAgentPrompt(briefs, store.data.projects);
+    if (!prompt) return;
+    try {
+      await navigator.clipboard.writeText(prompt);
+      ui.toast('prompt copied · paste it into an agent with Brief MCP');
+    } catch (error) {
+      ui.report(error);
+    }
   };
   const drop = async (briefs: Brief[]) => {
     if (
@@ -75,7 +75,29 @@ export function useBriefActions() {
         label: stateLabels[state],
         disabled: waiting,
         detail: waiting ? 'answer questions first' : undefined,
-        action: () => update(briefs, { state, agent: null }),
+        action: async () => {
+          const changes: Change[] = [
+            ...briefs.map((brief): Change => ({
+              table: 'briefs',
+              verb: 'update',
+              row: { id: brief.id, state, agent: null },
+            })),
+            ...acknowledgeBriefDebriefs(
+              store.data,
+              briefs.map((b) => b.id),
+              new Date().toISOString(),
+            ),
+          ];
+          const restore: Change[] = changes.map((change) => {
+            const before = store.data[change.table].find((row) => row.id === change.row.id)!;
+            return {
+              ...change,
+              row: Object.fromEntries(Object.keys(change.row).map((key) => [key, before[key as keyof typeof before]])),
+            };
+          });
+          await store.transact(changes);
+          ui.toast(stateLabels[state], () => void store.transact(restore));
+        },
       })),
     );
   };
@@ -122,6 +144,7 @@ export function useBriefActions() {
             action: () => update(briefs, { importance }),
           })),
         },
+        { label: 'copy a prompt', icon: 'copy', action: () => copyPrompt(briefs) },
         { label: 'copy with notes', icon: 'copy', action: () => copy(briefs) },
         {
           label: 'copy a link',
@@ -159,6 +182,7 @@ export function useBriefActions() {
     file,
     answer,
     copy,
+    copyPrompt,
     drop,
     setState,
     menu,

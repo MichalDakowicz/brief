@@ -1,0 +1,41 @@
+.shelf-grid .drag-source {
+  display: none;
+}
+.shelf-drag-ghost {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  transform: rotate(-3deg) scale(1.05);
+}
+.shelf-drag-ghost .project-art,
+.shelf-drag-ghost .folder-art {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px #0009;
+}
+.shelf-drag-ghost strong,
+.shelf-drag-ghost small,
+.shelf-drag-ghost .tile-more {
+  visibility: hidden;
+}
+.shelf-drag-ghost .project-art > svg {
+  width: 32px;
+  height: 32px;
+  color: #0e0f11bf;
+  opacity: 1;
+}
+.shelf-drop-slot {
+  border-radius: 20px;
+  border: 2px solid #a3e63580;
+  background: #a3e6350d;
+  aspect-ratio: 1;
+  max-height: 140px;
+}
+.shelf-grid .drop-target .folder-art,
+.shelf-page .drop-target[data-shelf-back] {
+  box-shadow: 0 0 0 2px var(--live);
+}
+.shelf-grid .tile-main {
+  touch-action: pan-y;
+}

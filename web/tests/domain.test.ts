@@ -211,6 +211,38 @@ test('close search tolerates one typo while quoted search stays exact', () => {
   assert.equal(search(d, '"sesion"', emptyFilters).length, 0);
   assert.equal(search(d, 'sessions', emptyFilters).length, 1);
 });
+
+test('project search uses real project records and respects kind/source filters', () => {
+  const d = snapshot();
+  const hits = search(d, 'brief', emptyFilters);
+  assert.ok(hits.some((r) => r.type === 'project' && r.path === '/projects/project'));
+  assert.ok(!search(d, 'brief kind:glitch', emptyFilters).some((r) => r.type === 'project'));
+  assert.ok(search(d, 'brief', { ...emptyFilters, from: 'projects' }).every((r) => r.type === 'project'));
+});
+
+test('chat search includes code blocks instead of discarding their evidence', () => {
+  const d = snapshot();
+  d.chats = [
+    {
+      id: 'code-chat',
+      title: 'code review',
+      state: 'done',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      project_id: 'project',
+    } as Snapshot['chats'][number],
+  ];
+  d.chat_messages = [
+    {
+      id: 'code',
+      chat_id: 'code-chat',
+      role: 'agent',
+      text: '```ts\nconst recoveryMarker = true;\n```',
+      payload: {},
+    } as Snapshot['chat_messages'][number],
+  ];
+  assert.equal(search(d, 'recoveryMarker', emptyFilters)[0]?.path, '/chats/code-chat');
+});
 test('chat time filters and debrief source apply independently', () => {
   const d = snapshot();
   d.chats = [

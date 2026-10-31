@@ -19,7 +19,17 @@ export function App() {
         <Login />
       </UI>
     );
-  const userId = preview ? 'design-preview' : auth.session!.user.id;
+  const userId = preview
+    ? new URLSearchParams(location.search).get('fixture') === 'inbox'
+      ? 'design-preview-inbox'
+      : new URLSearchParams(location.search).get('fixture') === 'inbox-empty'
+        ? 'design-preview-inbox-empty'
+        : new URLSearchParams(location.search).get('fixture') === 'brief'
+          ? 'design-preview-brief'
+          : new URLSearchParams(location.search).get('fixture') === 'chat'
+            ? 'design-preview-chat'
+            : 'design-preview'
+    : auth.session!.user.id;
   return (
     <Store key={userId} userId={userId} preview={preview}>
       <Workspace userId={userId} />

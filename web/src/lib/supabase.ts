@@ -1,11 +1,11 @@
 import { createClient } from '@supabase/supabase-js';
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
-if (url && new URL(url).hostname !== 'brcwbinkffupgsebwbpl.supabase.co')
+if (url && new URL(url).hostname !== 'brief-api.dakowicz.xyz')
   throw new Error('This build must use the dedicated Brief database');
 export const configured = !!url && !!key;
 export const supabase = createClient(
-  url || 'https://brcwbinkffupgsebwbpl.supabase.co',
+  url || 'https://brief-api.dakowicz.xyz',
   key || 'unconfigured-public-key',
   {
     auth: {

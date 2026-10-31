@@ -19,7 +19,7 @@ import { navigationData } from './navigationData';
 
 function Shell() {
   const ui = useUI(); const [raw, setRaw] = useState(false);
-  const [data, setData] = useState<Snapshot>(() => ({ ...navigationData('unpaired'), user_settings: [{ user_id: 'capture-fixture', default_kind: 'idea' as const, default_agent: 'codex' as const, default_access: 'ask' as const, kind_order: ['idea','glitch','removal','question','research','copy','design'], preferences: {}, search_order: 'relevance', selected_pc_id: null }] }));
+  const [data, setData] = useState<Snapshot>(() => ({ ...navigationData('unpaired'), user_settings: [{ user_id: 'capture-fixture', default_kind: 'idea' as const, default_agent: 'codex' as const, default_access: 'ask' as const, kind_order: ['idea','glitch','removal','question','research','copy','design'], preferences: {}, search_order: 'relevance', project_colours: [], selected_pc_id: null }] }));
   const [pending, setPending] = useState<{ changes: Change[]; resolve: () => void; reject: (error: Error) => void }>();
   const [lastIds, setLastIds] = useState('none'); const [attempts, setAttempts] = useState(0);
   const save = async (changes: Change[]) => {

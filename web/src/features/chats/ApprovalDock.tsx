@@ -1,50 +1,51 @@
-import { useState } from 'react';
-import type { Approval, Chat, Change } from '@brief/core';
+import { useLayoutEffect, useRef, useState } from 'react';
+import type { Approval, Chat } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { useDraft } from '../../lib/useDraft';
 import { Button } from '../../ui/Button';
+import { approvalPlan } from './approvalPlan';
 export function ApprovalDock({ approval, chat }: { approval: Approval; chat: Chat }) {
   const store = useStore(),
     ui = useUI(),
     [note, setNote] = useDraft('brief-web:' + store.userId + ':approval-note:' + approval.id, ''),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    deciding = useRef(false),
+    latest = useRef(store),
+    messageId = useRef(crypto.randomUUID());
+  useLayoutEffect(() => {
+    latest.current = store;
+  }, [store]);
   const decide = async (allow: boolean) => {
-    if (busy) return;
+    if (deciding.current) return;
+    deciding.current = true;
     setBusy(true);
     try {
-      const now = new Date().toISOString(),
-        changes: Change[] = [
-          {
-            table: 'approvals',
-            verb: 'update',
-            row: { id: approval.id, state: allow && !note.trim() ? 'allowed' : 'denied', answered_at: now },
-          },
-        ];
-      if (note.trim())
-        changes.push({
-          table: 'chat_messages',
-          verb: 'upsert',
-          row: {
-            id: crypto.randomUUID(),
-            chat_id: chat.id,
-            role: 'user',
-            text: note.trim(),
-            payload: { approval_id: approval.id, delivery: 'send' },
-            created_at: now,
-          },
-        });
-      await store.transact(changes);
+      await store.transact(
+        approvalPlan(
+          latest.current.data,
+          chat.id,
+          approval.id,
+          approval.command,
+          note,
+          allow,
+          messageId.current,
+          new Date().toISOString(),
+        ),
+      );
+      ui.toast('decision saved · waiting for host');
       setNote('');
     } catch (error) {
       ui.report(error);
     } finally {
+      deciding.current = false;
       setBusy(false);
     }
   };
   return (
     <div
       className="approval-dock"
+      data-ui-busy={busy ? 'true' : undefined}
       onKeyDown={(event) => {
         const typing = event.target instanceof HTMLElement && event.target.closest('input,textarea');
         if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
@@ -66,10 +67,10 @@ export function ApprovalDock({ approval, chat }: { approval: Approval; chat: Cha
         onChange={(event) => setNote(event.target.value)}
       />
       <div className="row">
-        <Button disabled={busy} onClick={() => void decide(false)}>
+        <Button disabled={busy || !!chat.stop_requested_at} onClick={() => void decide(false)}>
           deny <kbd>d</kbd>
         </Button>
-        <Button tone="live" disabled={busy} onClick={() => void decide(true)}>
+        <Button tone="live" disabled={busy || !!chat.stop_requested_at} onClick={() => void decide(true)}>
           {note.trim() ? 'send note' : 'allow once'} <kbd>ctrl enter</kbd>
         </Button>
         <span className="mono muted">this command only</span>

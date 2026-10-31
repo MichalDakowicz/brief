@@ -1,6 +1,7 @@
 import { kinds, stateLabels } from '@brief/core';
 import { useUI } from '../../ui/UI';
 import { Icon } from '../../ui/Icon';
+import { PrototypeIcon } from '../../ui/PrototypeIcon';
 import type { ProjectFilters as Filters } from './projectGroups';
 export function ProjectFilters({
   value,
@@ -43,8 +44,7 @@ export function ProjectFilters({
           )
         }
       >
-        <Icon name="filter" size={14} />
-        filter
+        <PrototypeIcon name="funnel" size={16} />
       </button>
       {(['kinds', 'states', 'agents'] as const).flatMap((key) =>
         value[key].map((item) => (

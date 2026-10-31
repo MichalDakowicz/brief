@@ -8,7 +8,16 @@ import { ScreenView } from './ScreenView';
 import { Button, IconButton } from '../../ui/Button';
 import { Icon } from '../../ui/Icon';
 import { NameDialog } from '../projects/NameDialog';
-export function Desk({ screen = false, initialPair = false }: { screen?: boolean; initialPair?: boolean }) {
+import { CommandDialog, type HostCommand } from './CommandDialog';
+export function Desk({
+  screen = false,
+  initialPair = false,
+  commandName = '',
+}: {
+  screen?: boolean;
+  initialPair?: boolean;
+  commandName?: string;
+}) {
   const store = useStore(),
     ui = useUI(),
     nav = useNavigation(),
@@ -64,48 +73,10 @@ export function Desk({ screen = false, initialPair = false }: { screen?: boolean
       (c) => c.pc_id === pc.id && store.data.chat_messages.some((m) => m.chat_id === c.id && m.payload.command),
     );
   const commands = Array.isArray(pc.settings.commands)
-    ? (pc.settings.commands as { name: string; project_id?: string; command: string }[])
+    ? (pc.settings.commands as HostCommand[]).filter(
+        (c) => typeof c?.name === 'string' && typeof c.command === 'string',
+      )
     : [];
-  const run = async (command: (typeof commands)[number]) => {
-    const id = crypto.randomUUID(),
-      project = store.data.projects.find((p) => p.id === command.project_id);
-    if (!project?.repo_path) {
-      ui.toast('set the project’s repo path first');
-      return;
-    }
-    const now = new Date().toISOString();
-    await store.transact([
-      {
-        table: 'chats',
-        verb: 'upsert',
-        row: {
-          id,
-          pc_id: pc.id,
-          project_id: project.id,
-          folder_path: project.repo_path,
-          title: '$' + command.name,
-          agent: settings?.default_agent ?? 'claude',
-          access: settings?.default_access ?? 'edit',
-          state: 'queued',
-          created_at: now,
-          updated_at: now,
-        },
-      },
-      {
-        table: 'chat_messages',
-        verb: 'upsert',
-        row: {
-          id: crypto.randomUUID(),
-          chat_id: id,
-          role: 'user',
-          text: command.command,
-          payload: { command: command.name },
-          created_at: now,
-        },
-      },
-    ]);
-    ui.toast('$' + command.name + ' queued');
-  };
   return (
     <div className="desk-page">
       <main className="desk-main">
@@ -145,7 +116,11 @@ export function Desk({ screen = false, initialPair = false }: { screen?: boolean
         <h2 className="section-label">commands</h2>
         <div className="command-grid">
           {commands.map((c) => (
-            <button className="command-tile" key={c.name} onClick={() => void run(c).catch(ui.report)}>
+            <button
+              className={'command-tile ' + (commandName === c.name ? 'requested' : '')}
+              key={c.name}
+              onClick={() => ui.dialog({ title: '$' + c.name, body: <CommandDialog pc={pc} command={c} /> })}
+            >
               <Icon name="command" size={20} />
               <span>${c.name}</span>
             </button>
@@ -178,7 +153,21 @@ export function Desk({ screen = false, initialPair = false }: { screen?: boolean
               </span>
             </div>
           ))}
-        <Button tone="ghost" onClick={() => ui.toast('trust another folder in brief on ' + pc.name)}>
+        <Button
+          tone="ghost"
+          className="trust-folder-button"
+          onClick={() =>
+            ui.dialog({
+              title: 'trust another folder',
+              body: (
+                <p>
+                  Open Brief on {pc.name} and choose the folder there. Trust and command permissions are approved on
+                  that PC.
+                </p>
+              ),
+            })
+          }
+        >
           trust another folder
         </Button>
       </main>
@@ -191,7 +180,7 @@ export function Desk({ screen = false, initialPair = false }: { screen?: boolean
           <Icon name="desk" size={38} />
           <span>{isOnline(pc) ? 'open screen host on the pc' : 'offline'}</span>
         </button>
-        <p className="mono muted">same wi-fi · control asks on {pc.name}</p>
+        <p className="mono muted">screen sharing needs approval on {pc.name}</p>
         <h2 className="section-label">agents</h2>
         {pc.agents.map((a) => (
           <div className="agent-line" key={a}>

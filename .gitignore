@@ -34,3 +34,6 @@ mobile/.preview-fixture.json
 /artifacts/
 /web/.tmp/
 /.firebase/
+
+.tmp/
+/web/public/skill/

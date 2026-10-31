@@ -1,0 +1,73 @@
+.phone-stage {
+  position: absolute;
+  inset: 70px 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.test-phone {
+  width: 300px;
+  height: 620px;
+  max-height: 100%;
+  border-radius: 34px;
+  border: 2px solid #2c3036;
+  background: linear-gradient(#141922, #0e0f11);
+  position: relative;
+  overflow: hidden;
+}
+.test-phone.controlling {
+  border-color: #a3e635;
+}
+.test-phone.rotated {
+  width: 620px;
+  height: 300px;
+  max-width: 90%;
+}
+.phone-camera {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  margin-left: -32px;
+  width: 64px;
+  height: 7px;
+  border-radius: 4px;
+  background: #23262b;
+}
+.phone-block {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  height: 100px;
+  border-radius: 10px;
+  background: #1e2a22;
+}
+.phone-block.one {
+  top: 80px;
+}
+.phone-block.two {
+  top: 200px;
+  height: 180px;
+}
+.phone-line {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  margin-left: -45px;
+  width: 90px;
+  height: 4px;
+  border-radius: 2px;
+  background: #6e737b;
+}
+.phone-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.phone-buttons .icon-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid #2c3036;
+  background: #16181b;
+}

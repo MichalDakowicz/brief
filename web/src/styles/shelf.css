@@ -1,0 +1,32 @@
+/* W301: geometry and artwork copied from shelf.css, shelf-tiles.css and shelf-art.css. */
+.context-menu[aria-label='shelves'] {
+  width: 280px;
+}
+.shelf-menu {
+  width: 280px;
+}
+.shelf-menu > .menu-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 10px 12px;
+  border: 0;
+  margin: 0;
+}
+.shelf-menu > .menu-head b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.shelf-menu > .menu-head span {
+  color: #9b9fa6;
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+}
+.context-menu[aria-label='shelves'] > .menu-head {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 10px 12px;
+  border: 0;
+  margin: 0;
+}

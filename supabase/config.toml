@@ -1,5 +1,12 @@
 project_id = "brief"
 
+[functions.mcp]
+enabled = true
+# Custom brf_ tokens are validated on every request by agent_execute.
+verify_jwt = false
+import_map = "./functions/mcp/deno.json"
+entrypoint = "./functions/mcp/index.ts"
+
 [api]
 enabled = true
 port = 54321

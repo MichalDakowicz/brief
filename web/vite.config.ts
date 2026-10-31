@@ -12,7 +12,11 @@ export default defineConfig(({ mode }) => {
         env.VITE_SUPABASE_ANON_KEY || env.EXPO_PUBLIC_SUPABASE_ANON_KEY || '',
       ),
     },
-    server: { fs: { allow: ['..'] }, strictPort: true },
+    server: {
+      fs: { allow: ['..'] },
+      strictPort: true,
+      watch: { awaitWriteFinish: { stabilityThreshold: 250, pollInterval: 50 } },
+    },
     build: { outDir: 'dist' },
   };
 });

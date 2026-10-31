@@ -1,0 +1,32 @@
+body { margin: 0; background: #F6F5F2; color: #F1F2F3; font-family: 'Geist', sans-serif; }
+#extension-article { position: absolute; inset: 34px 0 0; }
+#extension-popup[hidden], #extension-menu[hidden] { display: none; }
+.xpw11 { max-width: calc(100vw - 24px); max-height: calc(100dvh - 52px); overflow: auto; }
+.xpw11 .wf { resize: none; width: 100%; outline: none; font: 15px/1.45 'Geist', sans-serif; color: #F1F2F3; }
+.xpw11 .wf::placeholder { color: #6E737B; opacity: 1; }
+.xpw11 .q { display: block; padding-left: 10px; border-left: 2px solid #4A4F57; color: #C8CBD0; font-size: 14px; line-height: 1.45; margin: -6px 0 0; }
+.xpw11 .im11 { height: 90px; flex-shrink: 0; }
+[role='button'], [role='radio'], [role='menuitem'] { cursor: pointer; }
+[role='button']:focus-visible, [role='radio']:focus-visible, [role='menuitem']:focus-visible { outline: 2px solid #A3E635; outline-offset: 3px; }
+.xpw11 .chp svg { flex: none; }
+.xpw11 .go { flex: none; }
+.xpw11 .lk11w .u { overflow-wrap: anywhere; }
+.arw11 .ac11 { max-width: calc(100vw - 40px); }
+.arw11 .ac11 > span { user-select: text; }
+.exw11 > span { cursor: pointer; }
+.simulation { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; align-items: center; gap: 8px; color: #6E737B; font: 11px 'Geist Mono', monospace; }
+.simulation select { font: inherit; color: #C8CBD0; background: #16181B; border: 1px solid #33373E; border-radius: 7px; padding: 5px 7px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@keyframes extension-swap { from { opacity: 0; } to { opacity: 1; } }
+.xpw11.swapping { animation: extension-swap 160ms ease-out; }
+.xpw11 .bar i { width: 100%; transform-origin: left; animation: extension-count 4s linear forwards; }
+@keyframes extension-count { to { transform: scaleX(0); } }
+.xpw11.paused .bar i { animation-play-state: paused; }
+@media (max-width: 700px) { .bbar .tb1 { display: none; } .bbar .url { margin-right: 100px; overflow: hidden; white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion='full']) * { animation: none !important; transition: none !important; } }
+html[data-motion='reduced'] * { animation: none !important; transition: none !important; }
+
+.xpw11 .wf { width: auto; }
+.xpw11 .wf textarea { display: block; resize: none; width: 100%; min-height: 22px; box-sizing: border-box; padding: 0; border: 0; outline: none; background: transparent; font: inherit; color: inherit; }
+.xpw11 .wf textarea::placeholder { color: #6E737B; opacity: 1; }
+.xpw11 .wf .q { margin-top: 6px; }

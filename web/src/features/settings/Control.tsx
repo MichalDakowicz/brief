@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Control as Definition } from './schema';
 export function Control({
   definition: d,
@@ -9,7 +9,10 @@ export function Control({
   value: unknown;
   onChange: (value: unknown) => void;
 }) {
-  const [text, setText] = useState(String(value ?? d.value ?? ''));
+  const source = String(value ?? d.value ?? ''),
+    [draft, setDraft] = useState({ source, text: source }),
+    cancel = useRef(false);
+  const text = draft.source === source ? draft.text : source;
   return (
     <div className={'setting-control ' + d.type}>
       <div className="setting-copy">
@@ -46,15 +49,18 @@ export function Control({
           type={d.type === 'time' ? 'time' : 'text'}
           aria-label={d.label}
           value={text}
-          onChange={(e) => setText(e.target.value)}
-          onBlur={() => text !== String(value ?? d.value ?? '') && onChange(text)}
+          onChange={(e) => setDraft({ source, text: e.target.value })}
+          onBlur={() => {
+            if (!cancel.current && text !== source) onChange(text);
+            cancel.current = false;
+          }}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
-              onChange(text);
               e.currentTarget.blur();
             }
             if (e.key === 'Escape') {
-              setText(String(value ?? d.value ?? ''));
+              cancel.current = true;
+              setDraft({ source, text: source });
               e.currentTarget.blur();
             }
           }}

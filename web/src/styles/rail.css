@@ -1,0 +1,199 @@
+/* W001: desktop rail geometry and state signals. */
+.rail-brand {
+  height: 34px;
+  min-width: 44px;
+  margin-bottom: 8px;
+  justify-content: center;
+  border-radius: 12px;
+  padding: 0 6px;
+}
+.rail-brand:hover {
+  background: var(--plate);
+}
+.rail-brand:active {
+  background: var(--raised);
+}
+.rail {
+  padding-top: 12px;
+}
+.rail-slot {
+  border-radius: 16px;
+}
+.rail-slot.lit {
+  box-shadow: inset 0 0 0 1.5px #a3e63573;
+}
+.rail-slot.rail-action {
+  border-radius: 999px;
+}
+.rail-slot.rail-action:active {
+  filter: brightness(0.88);
+  transform: scale(0.97);
+}
+.rail-top {
+  gap: 8px;
+}
+.rail-slot:active {
+  background: var(--raised);
+}
+.rail-count {
+  margin-left: auto;
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: var(--muted);
+}
+.rail-project-color {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 3px;
+}
+.rail-pin[aria-current] {
+  color: var(--text);
+  background: var(--plate);
+}
+.rail-desk[data-state='offline'] {
+  color: var(--quiet);
+}
+.desk-signal {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.desk-signal.offline {
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1.5px var(--quiet);
+}
+.desk-signal.waiting {
+  background: var(--amber);
+  box-shadow: 0 0 0 2px var(--ground);
+}
+.desk-signal.running {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 1.5px solid transparent;
+  border-top-color: var(--live);
+  border-radius: inherit;
+  animation: desk-run 1.1s linear infinite;
+}
+.rail-desk > span > small {
+  display: block;
+  color: var(--muted);
+  font:
+    11px 'Geist Mono',
+    monospace;
+  margin-top: 3px;
+}
+.rail-desk[data-state='running'] > span > small {
+  color: var(--live);
+}
+.rail-desk[data-state='waiting'] > span > small {
+  color: var(--amber);
+}
+.rail-tooltip {
+  position: fixed;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 5px 8px 5px 12px;
+  border: 1px solid #3a3f46;
+  border-radius: 11px;
+  background: var(--selected);
+  box-shadow: 0 8px 24px #0007;
+  font-size: 14px;
+  pointer-events: none;
+}
+@keyframes desk-run {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (min-width: 1024px) {
+  .rail.wide {
+    padding-top: 12px;
+  }
+  .rail.wide .rail-brand {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .rail.wide .rail-brand .wordmark {
+    font:
+      15px 'Geist Mono',
+      monospace;
+  }
+  .rail.wide .rail-brand > svg {
+    width: 20px;
+    height: 20px;
+  }
+  .rail.wide .rail-action {
+    border-radius: 12px;
+    font-weight: 600;
+  }
+  .rail.wide .rail-slot {
+    padding: 0 10px;
+    gap: 10px;
+  }
+  .rail.wide .rail-slot > .rail-icon > svg {
+    width: 18px;
+    height: 18px;
+  }
+  .rail.wide .rail-badge {
+    position: static;
+    margin-left: auto;
+    border: 0;
+    order: 2;
+    flex: none;
+  }
+  .rail.wide .rail-icon:has(.rail-badge, .unread-dot) {
+    display: contents;
+  }
+  .rail.wide .unread-dot {
+    position: static;
+    order: 2;
+    margin-left: auto;
+  }
+  .rail.wide .rail-desk {
+    height: 46px;
+  }
+  .rail.wide .rail-desk > span {
+    text-align: left;
+  }
+  .rail.wide .desk-signal {
+    top: 10px;
+    right: 8px;
+  }
+  .rail.wide .desk-signal.running {
+    inset: auto 8px auto auto;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+  .rail.wide .rail-projects {
+    margin: 0 0 8px;
+  }
+  .rail.wide .rail-pin {
+    margin-left: 16px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  .rail.wide .rail-pin small {
+    padding-right: 0;
+  }
+  .rail.wide .shelf-line {
+    padding: 4px 12px;
+    font-size: 11.5px;
+  }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .rail.wide .rail-count {
+    display: none;
+  }
+}

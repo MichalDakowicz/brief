@@ -1,5 +1,7 @@
 # Web implementation ledger
 
+Latest desktop repairs and browser acceptance: [25 October fullscreen pass](web-desktop-repair.md). That dated report supersedes the older local test counts and browser-access limitation below; backend and host gaps remain explicit.
+
 Original branch: `feat/web-app`. Worktree: `C:/Users/MSI/.codex/worktrees/brief-web/brief`.
 
 The initial draft review base was `chore/web-foundation-base`, a fixed ref at the pre-existing `4cec495` checkpoint. The foundation/audit history has now been reconciled with main. On 22 October 2026 the user explicitly requested pushing and merging all branches, including this development checkpoint. This integration preserves the acceptance gaps below; it does not mark the web app complete.
@@ -68,3 +70,32 @@ checks. Mobile capture runtime sources are preserved. The separate web checkout'
 uncommitted Firebase configuration files were not included in this merge.
 
 Close each remaining canvas group with browser evidence. Complete browser-only behavior first, then coordinate the missing Brief host/device-login contracts without importing Cellar UI. The user's integration request changes the branch merge gate, not these acceptance requirements.
+
+
+## Attachment sync recovery — 25 October 2026
+
+Clipboard image filenames containing braces were used verbatim in Storage keys.
+Supabase rejects these keys, leaving the persisted attachment mutation at the
+front of the web outbox. Later briefs and the final cloud refresh were blocked,
+which let web and mobile views diverge. Object keys are now normalized while
+original display filenames remain intact. Existing invalid queued uploads and
+their queued copies are repaired durably before upload. Successful batches still
+leave the outbox only after apply_changes succeeds. Failures back off from two
+seconds to one minute; explicit retry bypasses that wait. Incoming snapshots can
+refresh after a failed upload while the local outbox remains overlaid.
+
+Validation: 43 web regression tests, web lint/extension checks, TypeScript and
+production build passed. The dedicated-backend script
+web/scripts/verify-attachment-sync.mjs reproduced the actual InvalidKey response,
+uploaded a repaired PNG, applied its metadata and a following brief, then checked
+both rows plus identical image bytes through a second signed-in client. Reverse
+client-to-web readback passed. Only disposable fixture rows/files were created,
+then cleaned up. No schema, policy, or mobile code changes were needed.
+
+Existing user's browser outbox and actual phone convergence remain unverified.
+Automatic approval review rejected a screenshot of Comet while an unrelated
+tab was active. No browser transport workaround was used. The backend checks
+used a separate disposable account and do not establish recovery of that user's
+existing browser outbox.
+
+Primary desktop release and latest browser evidence: [26 October release](web-priority-release.md).

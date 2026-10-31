@@ -1,0 +1,133 @@
+.project-heading-marker {
+  height: 1px;
+  flex: none;
+  margin-bottom: -13px;
+  pointer-events: none;
+}
+.board-page .project-heading-marker {
+  display: none;
+}
+.project-source-heading.compact-heading {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--ground);
+  height: 44px;
+  min-height: 44px;
+  padding: 4px 0;
+}
+.compact-heading .project-head-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+.compact-heading .project-name-stack h1 {
+  font-size: 18px;
+}
+.compact-heading .project-repo-line {
+  display: none;
+}
+.project-empty {
+  font-size: 13px;
+  padding: 20px 6px;
+}
+.project-page .finished-line {
+  flex-wrap: wrap;
+  text-align: left;
+}
+.project-page .finished-line > span {
+  font-size: 12px;
+}
+.project-row-ghost {
+  position: fixed !important;
+  z-index: 10000;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  padding: 11px 10px 12px 6px;
+  border-radius: 14px;
+  background: #23262b;
+  box-shadow:
+    0 14px 36px #0008,
+    inset 0 0 0 1.5px #a3e63599;
+  opacity: 0.95;
+  transform: rotate(-1.2deg);
+}
+.project-row-ghost .row-actions,
+.project-row-ghost .pick-box {
+  display: none;
+}
+.project-row-ghost .brief-title {
+  font-size: 16px;
+}
+.project-row-ghost .brief-meta {
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+.project-drag-source {
+  opacity: 0.22;
+}
+.project-row-slot {
+  height: 4px;
+  min-height: 4px;
+  border-radius: 3px;
+  background: #a3e635;
+  margin: 2px 6px;
+  pointer-events: none;
+}
+.project-drag-count {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  border-radius: 999px;
+  padding: 3px 7px;
+  color: #0e0f11;
+  background: #a3e635;
+  font:
+    600 12px 'Geist Mono',
+    monospace;
+}
+.project-page .brief-row:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: -2px;
+}
+.project-page .project-debrief {
+  position: absolute;
+  right: 8px;
+  top: 10px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #a3e635;
+  color: #0e0f11;
+  font:
+    600 13px Geist,
+    sans-serif;
+}
+.project-page .brief-copy:has(.project-debrief) .brief-title {
+  padding-right: 80px;
+}
+.project-page .question-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.project-page .brief-copy > .text-button.amber {
+  border: 1px solid #fbbf2480;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font:
+    12px 'Geist Mono',
+    monospace;
+}
+.board-lanes.dragging .board-lane[data-drop-allowed='false']::after {
+  content: 'agents move these';
+  padding: 8px 6px;
+  font:
+    11px 'Geist Mono',
+    monospace;
+}

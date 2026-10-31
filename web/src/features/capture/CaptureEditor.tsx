@@ -1,22 +1,46 @@
 import { readEditorText } from './editorText';
+import { insertCaptureLine, normalizeCaptureEditor } from './editorLines';
 import { useLayoutEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent, type RefObject } from 'react';
 import { useUI } from '../../ui/UI';
 type Props = {
   value: string;
+  raw?: boolean;
   placeholder: string;
   inputRef: RefObject<HTMLElement | null>;
   onText: (text: string) => void;
   onKey: (event: KeyboardEvent<HTMLElement>) => void;
   onPaste: (event: ClipboardEvent) => void;
   autoFocus: boolean;
+  hintId: string;
+  onFocusChange: (focused: boolean) => void;
 };
-export function CaptureEditor({ value, placeholder, inputRef, onText, onKey, onPaste, autoFocus }: Props) {
+export function CaptureEditor({
+  raw = false,
+  value,
+  placeholder,
+  inputRef,
+  onText,
+  onKey,
+  onPaste,
+  autoFocus,
+  hintId,
+  onFocusChange,
+}: Props) {
   const element = useRef<HTMLDivElement>(null),
     ui = useUI(),
     [selected, setSelected] = useState(false);
   const read = () => {
     const node = element.current;
     if (!node) return '';
+    normalizeCaptureEditor(node);
+    let firstLine = true;
+    for (const child of node.childNodes) {
+      if (child.nodeType === Node.TEXT_NODE && child.textContent) firstLine = false;
+      if (child instanceof HTMLElement && child.tagName !== 'BR') {
+        child.toggleAttribute('data-note', !firstLine);
+        firstLine = false;
+      }
+    }
     return readEditorText(node);
   };
   useLayoutEffect(() => {
@@ -25,8 +49,10 @@ export function CaptureEditor({ value, placeholder, inputRef, onText, onKey, onP
     inputRef.current = node;
     if (read() !== value) {
       node.replaceChildren(
-        ...value.split('\n').map((text) => {
+        ...value.split('\n').map((text, index) => {
           const line = document.createElement('div');
+          line.dataset.line = '';
+          if (index) line.setAttribute('data-note', '');
           if (text) line.textContent = text;
           else line.append(document.createElement('br'));
           return line;
@@ -63,11 +89,16 @@ export function CaptureEditor({ value, placeholder, inputRef, onText, onKey, onP
             });
         }}
         data-capture
-        className="capture-editable"
+        className={'capture-editable' + (raw ? ' raw' : '')}
         role="textbox"
         aria-multiline="true"
-        aria-label="one thought, with notes"
-        aria-describedby="capture-hint"
+        aria-label={raw ? 'raw list, one brief per line' : 'one thought, with notes'}
+        aria-describedby={hintId}
+        onFocus={() => onFocusChange(true)}
+        onBlur={() => {
+          onFocusChange(false);
+          setSelected(false);
+        }}
         contentEditable
         suppressContentEditableWarning
         tabIndex={0}
@@ -83,14 +114,15 @@ export function CaptureEditor({ value, placeholder, inputRef, onText, onKey, onP
           }
         }}
         onKeyDown={(e) => {
+          if (e.nativeEvent.isComposing) return;
           if ((e.ctrlKey || e.metaKey) && ['b', 'i'].includes(e.key)) {
             e.preventDefault();
             format(e.key === 'b' ? '**' : '*');
             return;
           }
-          if (e.key === 'Enter' && e.shiftKey) {
+          if (e.key === 'Enter' && (e.shiftKey || (raw && !e.ctrlKey && !e.metaKey))) {
             e.preventDefault();
-            document.execCommand('insertParagraph');
+            if (element.current) insertCaptureLine(element.current);
             onText(read());
             return;
           }

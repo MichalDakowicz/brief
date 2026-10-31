@@ -1,0 +1,89 @@
+.dialog:has(.palette) {
+  margin-top: 60px;
+  max-height: calc(100dvh - 108px);
+  display: flex;
+  flex-direction: column;
+}
+.palette {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.palette-input {
+  height: 56px;
+  flex: none;
+  padding: 0 18px;
+  gap: 10px;
+}
+.palette-input input {
+  width: 100%;
+  min-width: 0;
+  caret-color: var(--live);
+}
+.palette-results {
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 8px 4px;
+}
+.palette-group {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  color: var(--muted);
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+}
+.palette-group > span {
+  margin-left: auto;
+}
+.palette-results > button {
+  min-height: 42px;
+  padding: 8px 10px;
+  gap: 10px;
+}
+.palette-results > button.active {
+  box-shadow: inset 0 0 0 1.5px #a3e63573;
+}
+.palette-results > button > span {
+  min-width: 0;
+  gap: 3px;
+}
+.palette-results strong,
+.palette-results small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.palette-results strong {
+  font-size: 14.5px;
+  font-weight: 400;
+}
+.palette-results small {
+  font-size: 11.5px;
+}
+.palette mark {
+  background: #a3e63533;
+  color: var(--text);
+  border-radius: 4px;
+  box-shadow: inset 0 -1.5px #a3e635b3;
+}
+.palette footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: none;
+  margin-top: 4px;
+  flex: none;
+}
+.palette-close {
+  border-radius: 6px;
+}
+.palette-close:focus-visible {
+  outline-offset: 3px;
+}
+.palette-empty {
+  padding: 12px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}

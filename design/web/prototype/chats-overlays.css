@@ -1,0 +1,175 @@
+#chats-menu {
+  position: fixed;
+  z-index: 35;
+  width: 260px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid #2c3036;
+  background: #16181b;
+  box-shadow: 0 18px 44px #0009;
+}
+#chats-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  width: 100%;
+  padding: 0 9px;
+  border-radius: 9px;
+  font-size: 13.5px;
+}
+#chats-menu button:hover,
+#chats-menu button:focus {
+  background: #2e3238;
+}
+#chats-dialog input {
+  height: 36px;
+  width: 100%;
+  background: #0e0f11;
+  border: 1px solid #33373e;
+  border-radius: 10px;
+  padding: 0 10px;
+  color: #f1f2f3;
+}
+.dialog-copy {
+  color: #c8cbd0;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+#chats-dialog .danger {
+  background: #fb7185;
+  color: #0e0f11;
+}
+#chats-dialog.answer-popup {
+  width: 540px;
+  max-width: calc(100% - 40px);
+}
+.popup-head {
+  color: #9b9fa6;
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  margin-bottom: 14px;
+}
+.popup-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  text-align: left;
+  font-size: 15px;
+  border-radius: 12px;
+}
+.popup-choice[aria-pressed='true'] {
+  background: #1c1f23;
+}
+.popup-choice[aria-pressed='true'] kbd {
+  background: #a3e635;
+  color: #0e0f11;
+}
+#chats-toast {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 170px;
+  z-index: 30;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #23262b;
+  border: 1px solid #33373e;
+  box-shadow: 0 8px 22px #0007;
+  font:
+    12px 'Geist Mono',
+    monospace;
+  white-space: nowrap;
+}
+#chats-toast button {
+  margin-left: 12px;
+  color: #a3e635;
+}
+#race-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+#race-panel > section {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-right: 1px solid #24272c;
+  min-width: 0;
+}
+#race-panel h2 {
+  font-size: 16px;
+}
+#race-panel header p {
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  color: #9b9fa6;
+}
+.race-body {
+  flex: 1;
+  padding-top: 70px;
+  overflow: auto;
+}
+.race-body .me {
+  margin-left: auto;
+  font-size: 15px;
+}
+.race-body p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.race-body pre {
+  overflow: auto;
+  font:
+    12px/1.55 'Geist Mono',
+    monospace;
+  padding: 12px;
+  background: #121316;
+  border: 1px solid #24272c;
+  border-radius: 14px;
+}
+.race-body pre span {
+  color: #fb7185;
+}
+.race-body pre em {
+  color: #a3e635;
+  font-style: normal;
+}
+#race-panel footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#race-panel footer span em {
+  display: block;
+  color: #9b9fa6;
+  font:
+    11px 'Geist Mono',
+    monospace;
+}
+#race-panel footer button {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+#race-panel .kept-race {
+  width: 100%;
+}
+.model-options nav button[aria-selected='true'] {
+  background: #23262b;
+  box-shadow: inset 2px 0 #a3e635;
+}
+body:has(.chats-shell) .chat-simulation {
+  max-width: 170px;
+}

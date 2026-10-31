@@ -1,0 +1,232 @@
+#chat-waiting {
+  background: #16181b;
+  border: 1px solid #fbbf2459;
+  border-radius: 22px;
+  padding: 12px 14px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: calc(100dvh - 230px);
+  overflow: auto;
+}
+#chat-waiting:focus-within {
+  outline: 2px solid #a3e635;
+  outline-offset: 1px;
+}
+#chat-waiting header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  color: #c8cbd0;
+  font-size: 13px;
+}
+#chat-waiting header > .amber {
+  display: flex;
+}
+#chat-waiting header [data-later]:first-of-type {
+  margin-left: auto;
+}
+[data-later] {
+  color: #9b9fa6;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+[data-later][aria-label] {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+.question-pager {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #9b9fa6;
+  font:
+    11.5px 'Geist Mono',
+    monospace;
+  white-space: nowrap;
+}
+.question-pager button {
+  width: 18px;
+  height: 24px;
+  border-radius: 5px;
+  background: #23262b;
+}
+#chat-waiting h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 4px 0 6px;
+}
+.wait-choices {
+  display: flex;
+  flex-direction: column;
+}
+.wait-choices button {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px;
+  margin: 0 -8px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+  color: #c8cbd0;
+}
+.wait-choices b {
+  color: #f1f2f3;
+  font-weight: 600;
+}
+.pick-number {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 7px;
+  background: #23262b;
+  border: 1px solid #33373e;
+  display: grid;
+  place-items: center;
+  font:
+    12px 'Geist Mono',
+    monospace;
+  color: #c8cbd0;
+}
+.wait-choices [aria-pressed='true'] {
+  background: #1c1f23;
+}
+.wait-choices [aria-pressed='true'] .pick-number {
+  background: #a3e635;
+  border-color: #a3e635;
+  color: #0e0f11;
+}
+.wait-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #24272c;
+}
+.wait-note input {
+  flex: 1;
+  min-width: 100px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f1f2f3;
+  font:
+    15px Geist,
+    sans-serif;
+  height: 34px;
+}
+.wait-note input::placeholder {
+  color: #6e737b;
+}
+.wait-note button {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #33373e;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.approval-command {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 12px;
+  margin: 6px 0 4px;
+  border: 1px solid #24272c;
+  border-radius: 12px;
+  background: #0e0f11;
+  font:
+    12.5px 'Geist Mono',
+    monospace;
+  color: #f1f2f3;
+  overflow: auto;
+  white-space: nowrap;
+}
+.approval-buttons {
+  display: flex;
+  gap: 6px;
+}
+.primary {
+  background: #a3e635 !important;
+  border-color: #a3e635 !important;
+  color: #0e0f11 !important;
+}
+.primary kbd {
+  background: #0003;
+  color: #0e0f11;
+}
+[data-send-answer]:disabled {
+  background: #23262b !important;
+  border-color: #23262b !important;
+  color: #6e737b !important;
+}
+#chat-tucked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid #fbbf2466;
+  border-radius: 16px 16px 0 0;
+  background: #1c1f23;
+  margin: 0 24px -10px;
+  font-size: 14px;
+}
+#chat-tucked > .amber {
+  font:
+    12px 'Geist Mono',
+    monospace;
+  white-space: nowrap;
+}
+#chat-tucked > span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#chat-tucked button {
+  margin-left: auto;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 6px 0 12px;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #0e0f11;
+  font-size: 13px;
+  font-weight: 600;
+}
+#chat-tucked kbd {
+  background: #0002;
+  color: #0e0f11;
+}
+@media (max-width: 850px) {
+  .wait-note {
+    flex-wrap: wrap;
+  }
+  .wait-note input {
+    flex-basis: 100%;
+  }
+  .approval-buttons {
+    margin-left: auto;
+  }
+  .wait-note > [data-wave-off] {
+    margin-left: auto;
+  }
+}

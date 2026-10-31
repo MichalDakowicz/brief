@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- W1102 outside-capture UI is scrapped; skip its prototype. W1103 extension capture remains in scope. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W1103 · browser extension</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="extension-source-1.css" />
+    <link rel="stylesheet" href="extension-layout.css" />
+    <script type="module" src="extension-app.js"></script>
+  </head>
+  <body>
+    <div id="extension-icons"></div>
+    <header id="extension-toolbar"></header>
+    <main id="extension-article"></main>
+    <section id="extension-popup" aria-label="Send to Brief"></section>
+    <div id="extension-menu"></div>
+    <div id="extension-status" class="sr-only" role="status" aria-live="polite"></div>
+    <label class="simulation">simulate
+      <select id="extension-scene" aria-label="Simulate extension state">
+        <option value="page">this page</option>
+        <option value="selection">selection menu</option>
+        <option value="picture">picture menu</option>
+        <option value="signed-out">signed out</option>
+        <option value="offline">offline</option>
+        <option value="online">reconnect</option>
+      </select>
+    </label>
+  </body>
+</html>

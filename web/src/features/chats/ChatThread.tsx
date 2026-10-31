@@ -1,220 +1,234 @@
-import { useEffect, useRef, useState } from 'react';
-import { type Message as ChatMessage } from '@brief/core';
+import { useEffect, useRef } from 'react';
+import { linkedChats, type Message as ChatMessage } from '@brief/core';
 import { useStore } from '../../data/Store';
-import { useNavigation } from '../../navigation/Navigation';
 import { useUI } from '../../ui/UI';
-import { useDraft } from '../../lib/useDraft';
-import { useDraftFiles } from '../capture/useDraftFiles';
-import { IconButton } from '../../ui/Button';
 import { Icon } from '../../ui/Icon';
 import { ChatComposer } from './ChatComposer';
 import { Message } from './Message';
 import { ChatWaiting } from './ChatWaiting';
-import { NameDialog } from '../projects/NameDialog';
+import { ChatHeader } from './ChatHeader';
+import { ChatQueue } from './ChatQueue';
+import { ChatRecords } from './ChatRecords';
+import { ToolSteps } from './ToolSteps';
+import { ChatEditDialog } from './ChatEditDialog';
+import { MessageAttachments } from './MessageAttachments';
+import { useChatSend } from './useChatSend';
+import { useChatScroll } from './useChatScroll';
+import { chatMessages, queuedMessage, visibleMessage, stopChatPlan } from './chatPlan';
+import type { ComposerReference } from './composerReferences';
 export function ChatThread({ id }: { id: string }) {
   const store = useStore(),
-    nav = useNavigation(),
     ui = useUI(),
-    chat = store.data.chats.find((c) => c.id === id),
-    [text, setText] = useDraft('brief-web:' + store.userId + ':chat:' + id, ''),
-    [busy, setBusy] = useState(false),
-    [files, setFiles] = useDraftFiles('brief-web:' + store.userId + ':chat-files:' + id),
-    [follow, setFollow] = useState(true),
-    bottom = useRef<HTMLDivElement>(null),
-    esc = useRef(0);
-  const messages = store.data.chat_messages
-    .filter((m) => m.chat_id === id)
-    .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
-  const approvals = store.data.approvals.filter((a) => a.chat_id === id && a.state === 'waiting');
-  const lastMessage = messages.at(-1)?.text;
+    chat = store.data.chats.find((chat) => chat.id === id),
+    composer = useChatSend(id),
+    root = useRef<HTMLDivElement>(null),
+    esc = useRef(0),
+    messages = chatMessages(store.data, id),
+    queue = messages.filter(queuedMessage),
+    visible = messages.filter(visibleMessage),
+    { stream, follow, jump, onScroll } = useChatScroll(visible.map((message) => message.id + message.text).join('\n'));
+  const stop = () => {
+    try {
+      void store
+        .transact(stopChatPlan(store.data, id, new Date().toISOString()))
+        .then(() => ui.toast('stop requested · waiting for host'))
+        .catch(ui.report);
+    } catch (error) {
+      ui.report(error);
+    }
+  };
   useEffect(() => {
-    if (follow) bottom.current?.scrollIntoView({ block: 'end' });
-  }, [messages.length, lastMessage, follow]);
-  useEffect(() => {
-    const key = (e: KeyboardEvent) => {
+    const key = (event: KeyboardEvent) => {
       if (
-        e.key === 'Escape' &&
-        !e.defaultPrevented &&
-        document.activeElement?.closest('.pane.focused') &&
-        !(e.target instanceof HTMLElement && e.target.closest('input,textarea,[contenteditable]')) &&
-        chat?.state === 'running' &&
-        !approvals.length
-      ) {
-        if (Date.now() - esc.current < 1800)
-          void store.mutate('chats', 'update', { id, state: 'stopped' }).catch(ui.report);
-        else ui.toast('esc again to stop this run');
-        esc.current = Date.now();
-      }
+        event.key !== 'Escape' ||
+        event.defaultPrevented ||
+        !root.current?.closest('.pane.focused') ||
+        document.querySelector('[aria-modal="true"],[role="menu"]') ||
+        (event.target instanceof HTMLElement && event.target.closest('input,textarea,[contenteditable]')) ||
+        !chat ||
+        chat.stop_requested_at ||
+        !['running', 'queued', 'needs_you'].includes(chat.state)
+      )
+        return;
+      if (Date.now() - esc.current < 1800) stop();
+      else ui.toast('esc again to request stop');
+      esc.current = Date.now();
     };
-    addEventListener('keydown', key);
-    return () => removeEventListener('keydown', key);
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
   });
   if (!chat)
     return (
       <div className="empty-state">
-        <p>chat not here</p>
+        <h2>chat not here</h2>
+        <p>it may have been removed on another device</p>
       </div>
     );
-  const project = store.data.projects.find((p) => p.id === chat.project_id),
-    pc = store.data.pcs.find((p) => p.id === chat.pc_id);
-  const send = async (steer = false) => {
-    if (!text.trim() || busy) return;
-    setBusy(true);
-    try {
-      const messageId = crypto.randomUUID();
-      await store.mutate('chat_messages', 'upsert', {
-        id: messageId,
-        chat_id: id,
-        role: 'user',
-        text: text.trim(),
-        payload: {
-          delivery: chat.state === 'running' ? (steer ? 'steer' : 'queue') : 'send',
-        },
-        created_at: new Date().toISOString(),
-      });
-      for (const f of files) await store.upload(f, { chat_id: id });
-      setText('');
-      setFiles([]);
-      if (['done', 'stopped', 'failed'].includes(chat.state))
-        await store.mutate('chats', 'update', { id, state: 'queued' });
-      setFollow(true);
-    } catch (e) {
-      ui.report(e);
-    } finally {
-      setBusy(false);
+  const pc = store.data.pcs.find((pc) => pc.id === chat.pc_id);
+  const editQueued = (message: ChatMessage) => {
+    if (composer.busy) return;
+    if (composer.draft.text || composer.files.length || composer.draft.retainedAttachments?.length) {
+      ui.toast('send or clear this draft before editing a queued message');
+      return;
     }
+    composer.setEditing(message.id);
+    composer.onText(
+      message.text,
+      Array.isArray(message.payload.references) ? (message.payload.references as ComposerReference[]) : [],
+    );
+    requestAnimationFrame(() => root.current?.querySelector<HTMLTextAreaElement>('.chat-composer textarea')?.focus());
   };
-  const edit = async (message: ChatMessage) => {
-    if (
-      await ui.confirm(
-        'edit from here?',
-        'this starts a new turn from your words. the original chat stays saved.',
-        'edit',
-      )
-    )
-      setText(message.text);
+  const edit = (message: ChatMessage) => {
+    if (composer.draft.text || composer.files.length || composer.draft.retainedAttachments?.length) {
+      ui.toast('send or clear this draft before editing chat history');
+      return;
+    }
+    ui.dialog({
+      title: 'edit from here?',
+      body: <ChatEditDialog message={message} draft={composer.useAsDraft} />,
+    });
   };
+  const waitingIds = store.data.briefs
+    .filter((brief) => linkedChats(brief.id, store.data).some((chat) => chat.id === id))
+    .map((brief) => brief.id);
+  const waitingKey = [
+    ...store.data.approvals
+      .filter((approval) => approval.chat_id === id && approval.state === 'waiting')
+      .map((approval) => approval.id),
+    ...store.data.questions
+      .filter((question) => waitingIds.includes(question.brief_id) && !question.answered_at && !question.dismissed_at)
+      .map((question) => question.id),
+  ].join(',');
+  const content = [];
+  for (let index = 0; index < visible.length; index++) {
+    const message = visible[index];
+    if (message.role === 'tool') {
+      const tools = [message];
+      while (visible[index + 1]?.role === 'tool') tools.push(visible[++index]);
+      content.push(<ToolSteps key={message.id} messages={tools} />);
+    } else
+      content.push(
+        <Message
+          key={message.id}
+          message={message}
+          agent={chat.agent}
+          onEdit={edit}
+          quote={(text) => {
+            const quoted =
+              text
+                .split('\n')
+                .map((line) => '> ' + line)
+                .join('\n') + '\n\n';
+            composer.onText(composer.draft.text + (composer.draft.text ? '\n\n' : '') + quoted);
+            requestAnimationFrame(() =>
+              root.current?.querySelector<HTMLTextAreaElement>('.chat-composer textarea')?.focus(),
+            );
+          }}
+        />,
+      );
+  }
   return (
-    <div className="chat-thread">
-      <header className="chat-header">
-        <div>
-          <h1>{chat.title}</h1>
-          <p className="mono muted">
-            {project?.name ?? chat.folder_path} · {chat.agent} · {pc?.name ?? 'no pc'} · {chat.state.replace('_', ' ')}
-          </p>
-        </div>
-        <div className="row">
-          <IconButton
-            name="split"
-            label="brief beside"
-            onClick={() => {
-              const ids = store.data.chat_briefs.filter((r) => r.chat_id === id).map((r) => String(r.brief_id));
-              const msg = messages.find((m) => Array.isArray(m.payload.brief_ids));
-              const briefId = ids[0] ?? (msg?.payload.brief_ids as string[] | undefined)?.[0];
-              if (briefId)
-                nav.open('/brief/' + briefId, store.data.briefs.find((b) => b.id === briefId)?.text, { beside: true });
-              else ui.toast('no brief attached');
-            }}
-          />
-          {['running', 'queued'].includes(chat.state) && (
-            <IconButton
-              name="stop"
-              label="stop, esc twice"
-              onClick={() => void store.mutate('chats', 'update', { id, state: 'stopped' }).catch(ui.report)}
-            />
-          )}
-          <IconButton
-            name="more"
-            label="chat options"
-            onClick={() =>
-              ui.menu(chat.title, [
-                {
-                  label: 'copy chat as markdown',
-                  icon: 'copy',
-                  action: async () => {
-                    await navigator.clipboard.writeText(
-                      messages
-                        .map((m) => '## ' + (m.role === 'user' ? 'you' : chat.agent) + '\n\n' + m.text)
-                        .join('\n\n'),
-                    );
-                    ui.toast('copied');
-                  },
-                },
-                {
-                  label: 'rename',
-                  icon: 'edit',
-                  action: () =>
-                    ui.dialog({
-                      title: 'rename chat',
-                      body: (
-                        <NameDialog
-                          initial={chat.title}
-                          save={(title) => store.mutate('chats', 'update', { id, title })}
-                        />
-                      ),
-                    }),
-                },
-              ])
-            }
-          />
-        </div>
-      </header>
+    <div className="chat-thread" ref={root}>
+      <ChatHeader
+        chat={chat}
+        messages={visible}
+        stop={stop}
+        draft={!!composer.draft.text || !!composer.files.length || !!composer.draft.retainedAttachments?.length}
+      />
       <div
         className="chat-stream"
+        ref={stream}
         role="log"
         aria-label="chat messages"
         aria-live="polite"
-        onScroll={(e) =>
-          setFollow(e.currentTarget.scrollHeight - e.currentTarget.scrollTop - e.currentTarget.clientHeight < 100)
-        }
+        onScroll={onScroll}
       >
-        {messages.map((m) => (
-          <Message key={m.id} message={m} agent={chat.agent} onEdit={(m) => void edit(m).catch(ui.report)} />
-        ))}
-        {chat.state === 'queued' && (
-          <p className="system-message mono muted">queued on {pc?.name ?? 'the pc'} · waiting for the desktop host</p>
-        )}
-        {chat.state === 'running' && chat.step && (
-          <div className="stream-status mono live">
-            <Icon name="spinner" size={16} className="spin" />
-            {chat.agent} {chat.step}
-          </div>
-        )}
-        {chat.state === 'stopped' && <p className="system-message mono muted">stopped · your work stays here</p>}
-        {chat.debrief && (
-          <section className="debrief">
-            <h2 className="section-label">debrief · {chat.agent}</h2>
-            <p>{chat.debrief}</p>
-          </section>
-        )}
-        <div ref={bottom} />
+        <div className="chat-log-content">
+          {content}
+          <ChatRecords id={id} />
+          {!messages.length && <p className="system-message mono muted">no messages yet · write the first one below</p>}
+          {chat.stop_requested_at ? (
+            <p className="system-message mono muted">stop requested · waiting for host acknowledgment</p>
+          ) : chat.state === 'running' && chat.step ? (
+            <div className="stream-status mono live">
+              <Icon name="spinner" size={14} className="spin" />
+              {chat.agent} · {chat.step}
+            </div>
+          ) : null}
+          {chat.state === 'queued' && (
+            <p className="system-message mono muted">queued on {pc?.name ?? 'the pc'} · waiting for the desktop host</p>
+          )}
+          {chat.state === 'stopped' && <p className="system-message mono muted">stopped · files stay as they are</p>}
+          {chat.state === 'failed' && (
+            <p className="system-message mono rose">
+              run failed · review output above; a new message requests another turn
+            </p>
+          )}
+          {chat.debrief && (
+            <section className="debrief">
+              <h2 className="section-label">debrief · {chat.agent}</h2>
+              <p>{chat.debrief}</p>
+            </section>
+          )}
+        </div>
       </div>
+      {!follow && (
+        <button className="chat-jump" onClick={jump}>
+          latest <Icon name="down" size={13} />
+        </button>
+      )}
       <div className="thread-bottom">
-        <ChatWaiting
-          key={
-            approvals.map((a) => a.id).join(',') +
-            store.data.questions
-              .filter((q) => !q.answered_at && !q.dismissed_at)
-              .map((q) => q.id)
-              .join(',')
-          }
-          chat={chat}
-        />
-        {files.length > 0 && (
-          <div className="chips">
-            {files.map((f, i) => (
-              <button className="chip" key={i} onClick={() => setFiles(files.filter((_, n) => n !== i))}>
-                {f.name} ×
-              </button>
-            ))}
+        {!!composer.draft.retainedAttachments?.length && (
+          <MessageAttachments
+            message={{
+              id: 'draft',
+              chat_id: id,
+              role: 'user',
+              text: '',
+              payload: { attachment_ids: composer.draft.retainedAttachments },
+              created_at: '',
+            }}
+          />
+        )}
+        {!!composer.draft.retainedAttachments?.length && (
+          <button className="retained-clear text-button mono muted" onClick={composer.clearRetainedFiles}>
+            remove files from this draft
+          </button>
+        )}
+        <ChatWaiting key={waitingKey} chat={chat} />
+        <ChatQueue messages={queue.filter((message) => message.id !== composer.editing)} edit={editQueued} />
+        {composer.editing && (
+          <div className="queue-editing">
+            editing queued message{' '}
+            <button
+              onClick={() => {
+                composer.setEditing(undefined);
+                composer.onText('');
+              }}
+            >
+              cancel edit
+            </button>
           </div>
         )}
         <ChatComposer
-          text={text}
-          onText={setText}
-          send={(steer) => void send(steer)}
-          busy={busy}
-          running={chat.state === 'running'}
+          text={composer.draft.text}
+          onText={composer.onText}
+          references={composer.draft.references}
+          send={(steer) => {
+            void composer.send(steer).then((sent) => {
+              if (sent) {
+                jump();
+                requestAnimationFrame(() =>
+                  root.current?.querySelector<HTMLTextAreaElement>('.chat-composer textarea')?.focus(),
+                );
+              }
+            });
+          }}
+          busy={composer.busy || !composer.filesReady}
+          allowEmpty={composer.files.length > 0 || !!composer.draft.retainedAttachments?.length || !!composer.editing}
+          projectId={chat.project_id}
+          pcId={chat.pc_id}
+          running={['running', 'needs_you'].includes(chat.state)}
           access={chat.access}
           onAccess={(access) => void store.mutate('chats', 'update', { id, access }).catch(ui.report)}
           agent={chat.agent}
@@ -222,7 +236,12 @@ export function ChatThread({ id }: { id: string }) {
           onModel={(model) => void store.mutate('chats', 'update', { id, model }).catch(ui.report)}
           effort={chat.effort ?? 'high'}
           onEffort={(effort) => void store.mutate('chats', 'update', { id, effort }).catch(ui.report)}
-          attach={(incoming) => setFiles([...files, ...incoming])}
+          files={composer.files}
+          removeFile={(file) => composer.setFiles((files) => files.filter((item) => item !== file))}
+          attach={(incoming) => composer.setFiles((files) => [...files, ...incoming])}
+          editLastQueued={() => {
+            if (queue.length) editQueued(queue[queue.length - 1]);
+          }}
         />
       </div>
     </div>
