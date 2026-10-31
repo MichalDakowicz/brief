@@ -28,6 +28,8 @@ Pending: migration `20261031120000_brief_project_artwork.sql` (project artwork) 
 ssh michu@192.168.100.6 'docker exec -i sb-brief-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1' < supabase/migrations/20261031120000_brief_project_artwork.sql
 ```
 
+Verified over the public URL after the move: GitHub sign-in returned the existing account (662 briefs visible, anonymous sees none), `apply_changes` upsert and delete worked as that user, and a stored file was readable.
+
 ## OAuth
 
 - Google: a new project `Brief` with its own consent screen (External, Testing) and web client `Brief self-hosted`, authorised redirect URI as above. Only listed test users can sign in until the app is published.
