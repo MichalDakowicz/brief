@@ -2,7 +2,8 @@ import { createClient } from '@supabase/supabase-js';
 import { createHandler } from './handler.ts';
 
 const url = Deno.env.get('SUPABASE_URL')!;
-if (new URL(url).hostname !== 'brcwbinkffupgsebwbpl.supabase.co') throw new Error('Brief MCP requires the dedicated Brief database');
+const dedicatedHost = Deno.env.get('BRIEF_SUPABASE_HOST') ?? 'brcwbinkffupgsebwbpl.supabase.co';
+if (new URL(url).hostname !== dedicatedHost) throw new Error('Brief MCP requires the dedicated Brief database');
 const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false, autoRefreshToken: false } });
 Deno.serve(createHandler(async (token, agent) => {
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token))), b => b.toString(16).padStart(2, '0')).join('');
