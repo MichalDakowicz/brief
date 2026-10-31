@@ -1,5 +1,3 @@
-import { useShelfMutations } from './useShelfMutations';
-import { projectPatchPlan } from './shelfMutationPlan';
 import { projectAgentPrompt, type Project } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useNavigation } from '../../navigation/Navigation';
@@ -15,16 +13,19 @@ export function ProjectTile({ project: p, fresh = false }: { project: Project; f
   const store = useStore(),
     nav = useNavigation(),
     ui = useUI(),
-    mutations = useShelfMutations(),
     art = useProjectArtwork(p);
   const edit = (project: Project) =>
     ui.dialog({ title: 'project', wide: true, body: <ProjectEditor project={project} /> });
   const changeProject = async (patch: Partial<Project>, label: string) => {
-    const undo = await mutations.run(projectPatchPlan(store.getSnapshot(), p.id, patch, p));
-    ui.toast(label, undo);
+    const before = Object.fromEntries(Object.keys(patch).map((key) => [key, p[key as keyof Project]]));
+    await store.mutate('projects', 'update', { id: p.id, ...patch });
+    ui.toast(label, () => void store.mutate('projects', 'update', { id: p.id, ...before }).catch(ui.report));
   };
   const drop = async () => {
-    await mutations.drop('projects', p.id);
+    if (await ui.confirm('drop ' + p.name + '?', 'its briefs return to the inbox.')) {
+      const undo = await store.defer([{ table: 'projects', verb: 'delete', row: { id: p.id } }]);
+      ui.toast('project dropped', undo);
+    }
   };
   const projectMenu = (p: Project, x: number, y: number) =>
     ui.menu(
@@ -119,7 +120,7 @@ export function ProjectTile({ project: p, fresh = false }: { project: Project; f
           }
           if (e.key === 'Delete') {
             e.preventDefault();
-            void drop().catch(ui.report);
+            void drop();
           }
           if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) {
             e.preventDefault();
