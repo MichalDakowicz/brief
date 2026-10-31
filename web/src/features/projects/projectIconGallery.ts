@@ -1,11 +1,7 @@
 import type { ProjectArtwork } from './ProjectArtwork';
 
-export function projectIconGallery(saved: unknown, projects: unknown, added?: ProjectArtwork | null): ProjectArtwork[] {
-  const entries = [
-    ...(Array.isArray(saved) ? saved : []),
-    ...(projects && typeof projects === 'object' && !Array.isArray(projects) ? Object.values(projects) : []),
-    added,
-  ];
+export function projectIconGallery(projects: ProjectArtwork[], added?: ProjectArtwork | null): ProjectArtwork[] {
+  const entries = [...projects, added];
   const unique = new Map<string, ProjectArtwork>();
   for (const value of entries) {
     if (!value || typeof value !== 'object') continue;

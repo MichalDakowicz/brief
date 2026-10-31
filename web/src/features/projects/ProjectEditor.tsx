@@ -1,132 +1,51 @@
-import { useRef, useState } from 'react';
-import type { Project, Change } from '@brief/core';
-import { useStore } from '../../data/Store';
-import { useUI } from '../../ui/UI';
+import { useId } from 'react';
+import type { Project } from '@brief/core';
 import { Button } from '../../ui/Button';
 import { ProjectGlyph } from './ProjectGlyph';
 import { ProjectColour } from './ProjectColour';
-import { projectInsertion } from './projectOrder';
 import { ProjectIconChoices } from './ProjectIconChoices';
-import { Artwork, artworkMap, readProjectFile, svgArtwork, type ProjectArtwork } from './ProjectArtwork';
-import { ProjectPictureCrop } from './ProjectPictureCrop';
+import { Artwork } from './ProjectArtwork';
+import { useProjectEditor, projectPalette as palette } from './useProjectEditor';
+import { useProjectArtworks } from './projectArtStorage';
 import { projectIconGallery } from './projectIconGallery';
-const palette = ['#A3E635', '#8B5CF6', '#3B82F6', '#10B981', '#22D3EE', '#F59E0B', '#F43F5E', '#F97316', '#64748B'];
 export function ProjectEditor({
   project,
   shelfId,
   folderId,
+  onSaved,
 }: {
   project?: Project;
   shelfId?: string;
   folderId?: string;
+  onSaved?: (id: string) => void;
 }) {
-  const store = useStore(),
-    ui = useUI(),
-    [name, setName] = useState(project?.name ?? ''),
-    [color, setColor] = useState(project?.color ?? '#22D3EE'),
-    [icon, setIcon] = useState(project?.icon ?? 'p-spark'),
-    [pinned, setPinned] = useState(project?.pinned ?? false),
-    [path, setPath] = useState(project?.repo_path ?? ''),
-    [url, setUrl] = useState(project?.repo_url ?? ''),
-    [shelf, setShelf] = useState(project?.shelf_id ?? shelfId ?? store.data.shelves[0]?.id ?? ''),
-    [busy, setBusy] = useState(false),
-    [customColours, setCustomColours] = useState<string[]>(() =>
-      Array.isArray(store.data.user_settings[0]?.preferences.webProjectColours)
-        ? (store.data.user_settings[0].preferences.webProjectColours as unknown[])
-            .filter((value): value is string => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value))
-            .slice(-3)
-        : [],
-    ),
-    [art, setArt] = useState<ProjectArtwork | null>(
-      artworkMap(store.data.user_settings[0]?.preferences.webProjectArt)[project?.id ?? ''] ?? null,
-    ),
-    upload = useRef<HTMLInputElement>(null),
-    saving = useRef(false);
-  const readFile = async (file?: File) => {
-    if (!file) return;
-    try {
-      const original = await readProjectFile(file);
-      if (file.type === 'image/svg+xml') setArt(await svgArtwork(file, original));
-      else
-        ui.dialog({
-          title: 'crop the picture',
-          body: <ProjectPictureCrop source={original} name={file.name} pick={setArt} />,
-        });
-    } catch (error) {
-      ui.report(error);
-    }
-  };
-  const save = async () => {
-    if (!name.trim() || !shelf || saving.current) return;
-    saving.current = true;
-    setBusy(true);
-    try {
-      const destinationFolder =
-        store.data.folders.find((f) => f.id === (project?.folder_id ?? folderId) && f.shelf_id === shelf)?.id ?? null;
-      const id = project?.id ?? crypto.randomUUID();
-      const insertion = projectInsertion(
-        store.data.projects.filter((p) => p.shelf_id === shelf && p.folder_id === destinationFolder),
-      );
-      const changes: Change[] = [
-        {
-          table: 'projects',
-          verb: project ? 'update' : 'upsert',
-          row: {
-            id,
-            name: name.trim(),
-            color,
-            icon,
-            pinned,
-            shelf_id: shelf,
-            folder_id: destinationFolder,
-            repo_path: path.trim() || null,
-            repo_url: url.trim() || null,
-            ...(!project
-              ? {
-                  position: insertion.position,
-                  view: 'state',
-                  folded_sections: [],
-                }
-              : {}),
-          },
-        },
-      ];
-      if (!project)
-        changes.push(...insertion.updates.map((row) => ({ table: 'projects' as const, verb: 'update' as const, row })));
-      const settings = store.data.user_settings[0];
-      if (art || customColours.length || (project && artworkMap(settings?.preferences.webProjectArt)[project.id]))
-        changes.push({
-          table: 'user_settings',
-          verb: settings ? 'update' : 'upsert',
-          key: 'user_id',
-          row: {
-            user_id: store.userId,
-            preferences: {
-              ...settings?.preferences,
-              webProjectColours: customColours,
-              webProjectArt: { ...artworkMap(settings?.preferences.webProjectArt), [id]: art },
-              webProjectIconGallery: projectIconGallery(
-                settings?.preferences.webProjectIconGallery,
-                settings?.preferences.webProjectArt,
-                art,
-              ),
-            },
-          },
-        });
-      await store.transact(changes);
-      if (!project) document.dispatchEvent(new CustomEvent('brief:project-created', { detail: id }));
-      ui.close();
-      ui.toast(project ? 'project saved' : 'project made');
-    } catch (e) {
-      ui.report(e);
-    } finally {
-      saving.current = false;
-      setBusy(false);
-    }
-  };
+  const {
+    store,
+    ui,
+    draft,
+    update,
+    busy,
+    upload,
+    save,
+    readFile,
+    chooseArt,
+    crop,
+    form,
+    reading,
+    recovered,
+    failure,
+    error,
+    ready,
+    drop,
+  } = useProjectEditor(project, shelfId, folderId, onSaved);
+  const { name, color, icon, pinned, path, url, shelf, art, customColours } = draft,
+    gallery = useProjectArtworks(store.data.projects.filter((p) => p.art_kind === 'svg'));
+  const inputId = useId();
   return (
     <form
       className="project-editor"
+      ref={form}
+      data-dialog-busy={busy || reading}
       onDragOver={(e) => {
         if (e.dataTransfer.types.includes('Files')) e.preventDefault();
       }}
@@ -141,147 +60,144 @@ export function ProjectEditor({
         void save();
       }}
     >
-      <div className="project-dialog-head">
-        <span className="project-dialog-preview" style={{ background: color }}>
-          {art ? <Artwork art={art} /> : <ProjectGlyph name={icon} size={24} />}
+      {recovered && (
+        <span role="status" className="field-label">
+          recovered unsaved changes
         </span>
-        <div>
-          <b>{project ? project.name : 'new project'}</b>
-          <span className="mono muted">
-            {project
-              ? `${store.data.shelves.find((s) => s.id === shelf)?.name} · ${store.data.briefs.filter((b) => b.project_id === project.id && !b.archived).length} briefs`
-              : `on ${store.data.shelves.find((s) => s.id === shelf)?.name} · after the pinned ones`}
+      )}
+      {(failure || error) && <p role="alert">{failure || error}</p>}
+      <fieldset disabled={busy || !ready} className="project-editor-fields">
+        <div className="project-dialog-head">
+          <span className="project-dialog-preview" style={{ background: color }}>
+            {art ? <Artwork art={art} /> : <ProjectGlyph name={icon} size={24} />}
           </span>
-        </div>
-        <label className="project-pin-label">
-          pinned
-          <button
-            type="button"
-            role="switch"
-            aria-label="Pinned"
-            aria-checked={pinned}
-            onClick={() => setPinned(!pinned)}
-          >
-            <i />
-          </button>
-        </label>
-      </div>
-      <label className="field-label" htmlFor="project-name">
-        name
-      </label>
-      <input
-        id="project-name"
-        autoFocus
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        required
-        placeholder="what is it called?"
-      />
-      <div className="project-look">
-        <div className="project-two">
           <div>
-            <span className="field-label">colour</span>
-            <div className="project-colours">
-              {[...palette, ...customColours.filter((c) => !palette.includes(c))].map((c) => (
-                <button
-                  type="button"
-                  key={c}
-                  aria-label={c}
-                  aria-pressed={color === c}
-                  style={{ background: c }}
-                  onClick={() => setColor(c)}
+            <b>{name.trim() || 'new project'}</b>
+            <span className="mono muted">
+              {project
+                ? `${store.data.shelves.find((s) => s.id === shelf)?.name} · ${store.data.briefs.filter((b) => b.project_id === project.id && !b.archived).length} briefs`
+                : `on ${store.data.shelves.find((s) => s.id === shelf)?.name} · after the pinned ones`}
+            </span>
+          </div>
+          <label className="project-pin-label">
+            pinned
+            <button
+              type="button"
+              role="switch"
+              aria-label="Pinned"
+              aria-checked={pinned}
+              onClick={() => update({ pinned: !pinned })}
+            >
+              <i />
+            </button>
+          </label>
+        </div>
+        <label className="field-label" htmlFor={inputId + '-name'}>
+          name
+        </label>
+        <input
+          id={inputId + '-name'}
+          autoFocus
+          value={name}
+          onChange={(e) => update({ name: e.target.value })}
+          required
+          placeholder="what is it called?"
+        />
+        <div className="project-look">
+          <div className="project-two">
+            <div>
+              <span className="field-label">colour</span>
+              <div className="project-colours">
+                {[...palette, ...customColours.filter((c) => !palette.includes(c))].map((c) => (
+                  <button
+                    type="button"
+                    key={c}
+                    aria-label={c}
+                    aria-pressed={color === c}
+                    style={{ background: c }}
+                    onClick={() => update({ color: c })}
+                  />
+                ))}
+                <ProjectColour
+                  value={color}
+                  change={(value) => {
+                    update({
+                      color: value,
+                      customColours: palette.includes(value)
+                        ? customColours
+                        : [...customColours.filter((c) => c !== value), value].slice(-3),
+                    });
+                  }}
                 />
-              ))}
-              <ProjectColour
-                value={color}
-                change={(value) => {
-                  setColor(value);
-                  if (!palette.includes(value))
-                    setCustomColours((old) => [...old.filter((c) => c !== value), value].slice(-3));
-                }}
-              />
+              </div>
+            </div>
+            <div>
+              <label className="field-label" htmlFor={inputId + '-shelf'}>
+                shelf
+              </label>
+              <select
+                id={inputId + '-shelf'}
+                value={shelf}
+                onChange={(e) => update({ shelf: e.target.value, folderId: null })}
+              >
+                {store.data.shelves.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
-          <div>
-            <label className="field-label" htmlFor="project-shelf">
-              shelf
-            </label>
-            <select id="project-shelf" value={shelf} onChange={(e) => setShelf(e.target.value)}>
-              {store.data.shelves.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
+          <div className="field-label project-icon-label">
+            icon <span>an svg is drawn in one colour like these · a png or jpg becomes a picture, cropped</span>
+          </div>
+          <ProjectIconChoices
+            icon={icon}
+            choose={(value) => {
+              update({ icon: value });
+              chooseArt(null);
+            }}
+            art={art}
+            gallery={projectIconGallery(Object.values(gallery), art)}
+            chooseArt={chooseArt}
+            upload={upload}
+            readFile={readFile}
+            recrop={() => {
+              if (art?.kind === 'picture') crop(art.original, art.name, art.crop);
+            }}
+          />
+          <span className="field-label">repo &amp; path</span>
+          <div className="project-two">
+            <input
+              aria-label="Repository"
+              placeholder="optional · repository"
+              value={url}
+              onChange={(e) => update({ url: e.target.value })}
+            />
+            <input
+              aria-label="Local path"
+              placeholder="where the code lives"
+              value={path}
+              onChange={(e) => update({ path: e.target.value })}
+            />
           </div>
         </div>
-        <div className="field-label project-icon-label">
-          icon <span>an svg is drawn in one colour like these · a png or jpg becomes a picture, cropped</span>
-        </div>
-        <ProjectIconChoices
-          icon={icon}
-          choose={(value) => {
-            setIcon(value);
-            setArt(null);
-          }}
-          art={art}
-          gallery={projectIconGallery(
-            store.data.user_settings[0]?.preferences.webProjectIconGallery,
-            store.data.user_settings[0]?.preferences.webProjectArt,
-            art,
+        <footer>
+          {project ? (
+            <button type="button" className="danger project-drop" onClick={() => void drop()}>
+              drop project
+            </button>
+          ) : (
+            <span className="project-new-hint">a colour and an icon are picked for you</span>
           )}
-          chooseArt={setArt}
-          upload={upload}
-          readFile={readFile}
-          recrop={() => {
-            if (art?.kind === 'picture')
-              ui.dialog({
-                title: 'crop the picture',
-                body: <ProjectPictureCrop source={art.original} name={art.name} initial={art.crop} pick={setArt} />,
-              });
-          }}
-        />
-        <span className="field-label">repo &amp; path</span>
-        <div className="project-two">
-          <input
-            aria-label="Repository"
-            placeholder="optional · repository"
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-          />
-          <input
-            aria-label="Local path"
-            placeholder="where the code lives"
-            value={path}
-            onChange={(e) => setPath(e.target.value)}
-          />
-        </div>
-      </div>
-      <footer>
-        {project ? (
-          <button
-            type="button"
-            className="danger project-drop"
-            onClick={async () => {
-              if (await ui.confirm('drop ' + project.name + '?', 'its briefs return to the inbox.')) {
-                const undo = await store.defer([{ table: 'projects', verb: 'delete', row: { id: project.id } }]);
-                ui.close();
-                ui.toast('project dropped', undo);
-              }
-            }}
-          >
-            drop project
+          <button type="button" onClick={() => ui.close()}>
+            cancel <kbd>esc</kbd>
           </button>
-        ) : (
-          <span className="project-new-hint">a colour and an icon are picked for you</span>
-        )}
-        <button type="button" onClick={() => ui.close()}>
-          cancel <kbd>esc</kbd>
-        </button>
-        <Button tone="live" type="submit" disabled={busy || !name.trim() || !shelf}>
-          {busy ? 'saving…' : project ? 'save' : 'make it'}
-        </Button>
-      </footer>
+          <Button tone="live" type="submit" disabled={busy || reading || !ready || !name.trim() || !shelf}>
+            {reading ? 'reading…' : busy ? 'saving…' : project ? 'save' : 'make it'}
+          </Button>
+        </footer>
+      </fieldset>
     </form>
   );
 }

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Project } from '@brief/core';
 import { projectAgentPrompt, safeExternal } from '@brief/core';
-import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { useNavigation } from '../../navigation/Navigation';
 import { PrototypeIcon } from '../../ui/PrototypeIcon';
-import { Artwork, artworkMap } from './ProjectArtwork';
+import { Artwork } from './ProjectArtwork';
+import { useProjectArtwork } from './projectArtStorage';
 import { ProjectGlyph } from './ProjectGlyph';
 import { ProjectEditor } from './ProjectEditor';
 export function ProjectHeader({
@@ -32,10 +32,9 @@ export function ProjectHeader({
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
-  const store = useStore(),
-    ui = useUI(),
+  const ui = useUI(),
     nav = useNavigation(),
-    art = artworkMap(store.data.user_settings[0]?.preferences.webProjectArt)[project.id],
+    art = useProjectArtwork(project),
     repo = safeExternal(project.repo_url ?? '');
   const copy = async () => {
     await navigator.clipboard.writeText(projectAgentPrompt(project));

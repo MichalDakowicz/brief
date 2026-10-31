@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
 const env = Object.fromEntries(fs.readFileSync('.env','utf8').split(/\r?\n/).filter(s => s.includes('=')).map(s => { const i=s.indexOf('='); return [s.slice(0,i), s.slice(i+1).trim()]; }));
-if (new URL(env.EXPO_PUBLIC_SUPABASE_URL).hostname !== 'brcwbinkffupgsebwbpl.supabase.co') throw new Error('wrong project');
+if (new URL(env.EXPO_PUBLIC_SUPABASE_URL).hostname !== 'brief-api.dakowicz.xyz') throw new Error('wrong project');
 const client = createClient(env.EXPO_PUBLIC_SUPABASE_URL,env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
 const fixtureFile = 'mobile/.preview-fixture.json';
 if (process.argv.includes('--cleanup')) {

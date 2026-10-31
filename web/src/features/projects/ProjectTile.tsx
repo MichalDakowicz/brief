@@ -1,3 +1,5 @@
+import { useShelfMutations } from './useShelfMutations';
+import { projectPatchPlan } from './shelfMutationPlan';
 import { projectAgentPrompt, type Project } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useNavigation } from '../../navigation/Navigation';
@@ -5,26 +7,24 @@ import { useUI } from '../../ui/UI';
 import { Icon } from '../../ui/Icon';
 import { ProjectEditor } from './ProjectEditor';
 import { ProjectGlyph } from './ProjectGlyph';
-import { Artwork, artworkMap } from './ProjectArtwork';
+import { Artwork } from './ProjectArtwork';
+import { useProjectArtwork } from './projectArtStorage';
 import { fileDraggedBriefs } from '../capture/fileDraggedBriefs';
 import { applyShelfMove, shelfStepTarget } from './shelfMove';
 export function ProjectTile({ project: p, fresh = false }: { project: Project; fresh?: boolean }) {
   const store = useStore(),
     nav = useNavigation(),
     ui = useUI(),
-    art = artworkMap(store.data.user_settings[0]?.preferences.webProjectArt)[p.id];
+    mutations = useShelfMutations(),
+    art = useProjectArtwork(p);
   const edit = (project: Project) =>
     ui.dialog({ title: 'project', wide: true, body: <ProjectEditor project={project} /> });
   const changeProject = async (patch: Partial<Project>, label: string) => {
-    const before = Object.fromEntries(Object.keys(patch).map((key) => [key, p[key as keyof Project]]));
-    await store.mutate('projects', 'update', { id: p.id, ...patch });
-    ui.toast(label, () => void store.mutate('projects', 'update', { id: p.id, ...before }).catch(ui.report));
+    const undo = await mutations.run(projectPatchPlan(store.getSnapshot(), p.id, patch, p));
+    ui.toast(label, undo);
   };
   const drop = async () => {
-    if (await ui.confirm('drop ' + p.name + '?', 'its briefs return to the inbox.')) {
-      const undo = await store.defer([{ table: 'projects', verb: 'delete', row: { id: p.id } }]);
-      ui.toast('project dropped', undo);
-    }
+    await mutations.drop('projects', p.id);
   };
   const projectMenu = (p: Project, x: number, y: number) =>
     ui.menu(
@@ -119,7 +119,7 @@ export function ProjectTile({ project: p, fresh = false }: { project: Project; f
           }
           if (e.key === 'Delete') {
             e.preventDefault();
-            void drop();
+            void drop().catch(ui.report);
           }
           if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) {
             e.preventDefault();

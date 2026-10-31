@@ -6,7 +6,7 @@ if (process.argv[2]) process.loadEnvFile(process.argv[2]);
 const url = process.env.VITE_SUPABASE_URL || process.env.EXPO_PUBLIC_SUPABASE_URL;
 const publicKey = process.env.VITE_SUPABASE_ANON_KEY || process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-if (!url || new URL(url).hostname !== 'brcwbinkffupgsebwbpl.supabase.co' || !publicKey || !serviceKey)
+if (!url || new URL(url).hostname !== 'brief-api.dakowicz.xyz' || !publicKey || !serviceKey)
   throw new Error('dedicated Brief public and verification credentials are required');
 const options = { auth: { persistSession: false, autoRefreshToken: false } };
 const admin = createClient(url, serviceKey, options);

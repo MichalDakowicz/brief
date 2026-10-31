@@ -1,16 +1,6 @@
 import type { CSSProperties } from 'react';
-export type ProjectArtwork = {
-  kind: 'svg' | 'picture';
-  source: string;
-  original: string;
-  name: string;
-  crop?: { x: number; y: number; size: number };
-};
-export function artworkMap(value: unknown): Record<string, ProjectArtwork | null> {
-  return value && typeof value === 'object' && !Array.isArray(value)
-    ? (value as Record<string, ProjectArtwork | null>)
-    : {};
-}
+import { type ProjectArtwork } from './projectArtworkValue';
+export { type ProjectArtwork } from './projectArtworkValue';
 export function Artwork({ art }: { art: ProjectArtwork }) {
   if (!/^data:image\/(png|jpeg|webp|svg\+xml);base64,/.test(art.source)) return null;
   return art.kind === 'svg' ? (
