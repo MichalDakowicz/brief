@@ -17,7 +17,7 @@ Public routing: `brief-api.dakowicz.xyz` is an ingress rule in `~/supabase-hosti
 ## What was moved
 
 - Schema: migrations in `supabase/migrations/` applied in order, except `20261021154208_reset_legacy_brief.sql`, which is a one-time wipe of the old hosted project and must never run on the new server.
-- Data: `public` tables plus `auth.users` and `auth.identities`, loaded with `session_replication_role = replica` so the signup trigger did not create duplicate profiles. Row counts per public table matched the hosted project; RLS is enabled on every public table.
+- Data: `public` and `private` (agent tokens, device logins, PC pairing) tables plus `auth.users` and `auth.identities`, loaded with `session_replication_role = replica` so the signup trigger did not create duplicate profiles. Row counts per public table matched the hosted project; RLS is enabled on every public table.
 - Storage: bucket `brief-files` (private, 50 MiB limit) created by migrations; all 9 objects copied under the same paths. Object IDs are new; paths are unchanged.
 - Edge functions: `supabase/functions/device-login` and `supabase/functions/mcp` copied to `volumes/functions/`. The MCP function refuses to start unless `SUPABASE_URL`'s host equals `BRIEF_SUPABASE_HOST` (default: the hosted Brief host); the stack sets it to `api-gw`.
 - Auth: Site URL and redirect allow list copied from `supabase/config.toml`; Google and GitHub enabled in GoTrue through `GOOGLE_*` and `GITHUB_*` variables in the stack `.env`.
