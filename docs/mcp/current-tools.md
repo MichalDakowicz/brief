@@ -1,6 +1,6 @@
 # Published tools
 
-First version exposes Cellar's 23 operations with `brief_` names. Exact schemas live in `supabase/functions/mcp/server.ts` and MCP `tools/list`. All writes accept optional UUID `request_id` for replay protection. Targets accept full UUIDs, unique UUID prefixes of at least four characters, or exact project/shelf names. Ambiguous references fail without mutation.
+First version exposes Cellar's 23 operations with `brief_` names. Exact schemas live in `supabase/functions/mcp/server.ts` and MCP `tools/list`. All writes accept optional UUID `request_id` for replay protection. Targets accept full UUIDs, unique UUID prefixes of at least four characters, p-prefixed project UUID prefixes, or exact project/shelf names. Ambiguous references fail without mutation.
 
 | Tool | Inputs | Result |
 | --- | --- | --- |

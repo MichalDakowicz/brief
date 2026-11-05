@@ -6,16 +6,15 @@ const project = { id: '12345678-1111-4000-8000-000000000000', name: 'brief', rep
 const one = { id: 'abcdef12-1111-4000-8000-000000000000', text: 'fix login', project_id: project.id };
 const two = { ...one, id: 'abcdef12-2222-4000-8000-000000000000', text: 'fix capture' };
 
-test('one brief carries full MCP-resolvable ID, project and thought', () => {
+test('one brief carries short MCP-resolvable ID, project and thought', () => {
   const prompt = briefAgentPrompt([one], [project]);
-  assert.ok(prompt.startsWith(`Pick up Brief brief ${one.id} in "brief" — "fix login"`));
-  for (const tool of ['brief_get_entry', 'brief_claim_entry', 'brief_append_line', 'brief_finish_entry', 'brief_check_answers']) assert.ok(prompt.includes(tool));
+  assert.equal(prompt, 'Pick up Brief abcdef12 in "brief" — "fix login"');
   assert.ok(!prompt.includes('cellar'));
 });
-test('selections retain distinct full IDs even with colliding prefixes; deduplicate without reordering', () => {
+test('selections extend colliding prefixes and deduplicate without reordering', () => {
   const prompt = briefAgentPrompt([two, one, two], [project]);
-  assert.ok(prompt.startsWith(`Pick up Brief briefs ${two.id} ${one.id} in "brief"`));
-  assert.equal(prompt.split(two.id).length, 2);
+  assert.equal(prompt, 'Pick up Brief abcdef12-2 abcdef12-1 in "brief"');
+  assert.equal(prompt.split('abcdef12-2').length, 2);
   assert.equal(briefAgentPrompt([], [project]), '');
   assert.equal(briefAgentPrompt([one, one], [project]), briefAgentPrompt([one], [project]));
 });
@@ -25,15 +24,17 @@ test('mixed projects, unfiled and deleted projects never imply a shared project'
     assert.ok(!prompt.split('\n')[0].includes(' in '));
   }
 });
-test('project prompt uses server UUID, repo context and only available work with pagination', () => {
+test('project prompt uses prefixed short ID, repo context and only available work with pagination', () => {
   const prompt = projectAgentPrompt(project);
-  assert.ok(prompt.startsWith(`Pick up Brief project ${project.id}`));
+  assert.ok(prompt.startsWith('Pick up Brief project p-12345678'));
   assert.ok(prompt.includes(JSON.stringify(project.repo_path)));
   assert.ok(prompt.includes(project.repo_url));
-  assert.ok(prompt.includes(`project "${project.id}"`));
+  assert.ok(prompt.includes('project "p-12345678"'));
   assert.ok(prompt.includes('states ["open"] and archived false'));
   assert.ok(prompt.includes('pagination'));
-  assert.ok(!prompt.includes('p-12345678'));
+  assert.ok(!prompt.includes('Use Brief MCP'));
+  assert.ok(!prompt.includes('brief_claim_entry'));
+  assert.ok(!prompt.includes(project.id));
   const minimal = projectAgentPrompt({ ...project, repo_path: null, repo_url: null });
   assert.ok(!minimal.includes('null'));
 });

@@ -2,10 +2,14 @@ import type { Brief, Project } from './model.ts';
 
 type PromptBrief = Pick<Brief, 'id' | 'text' | 'project_id'>;
 type PromptProject = Pick<Project, 'id' | 'name' | 'repo_path' | 'repo_url'>;
-const workflow = 'Use Brief MCP. Call brief_orient with your actual working directory first and confirm the linked project before editing. Read the full context, notes, questions, documents and pictures with brief_get_entry. Claim each brief with brief_claim_entry before working; leave briefs held by another agent alone. Work one brief at a time, append findings with brief_append_line, and settle verified work with brief_finish_entry. Follow the repository instructions. Ask only when necessary; check brief_check_answers before finishing.';
 const singleLine = (value: string) => value.replace(/\s+/g, ' ').trim();
+const shortId = (id: string, peers: readonly { id: string }[] = []) => {
+  let length = 8;
+  while (length < id.length && peers.some(peer => peer.id !== id && peer.id.startsWith(id.slice(0, length)))) length++;
+  return id.slice(0, length);
+};
 
-/** Stable full IDs work even when names change or short prefixes collide. */
+/** Short references resolve through MCP; extend colliding selections as needed. */
 export function briefAgentPrompt(briefs: readonly PromptBrief[], projects: readonly Pick<Project, 'id' | 'name'>[]): string {
   const selected = [...new Map(briefs.map(brief => [brief.id, brief])).values()];
   if (!selected.length) return '';
@@ -14,21 +18,21 @@ export function briefAgentPrompt(briefs: readonly PromptBrief[], projects: reado
     ? projects.find(project => project.id === first.project_id) : undefined;
   const where = project ? ` in ${JSON.stringify(singleLine(project.name))}` : '';
   const task = selected.length === 1
-    ? `Pick up Brief brief ${first.id}${where} — ${JSON.stringify(singleLine(first.text))}`
-    : `Pick up Brief briefs ${selected.map(brief => brief.id).join(' ')}${where}`;
-  return `${task}\n\n${workflow}`;
+    ? `Pick up Brief ${shortId(first.id, selected)}${where} — ${JSON.stringify(singleLine(first.text))}`
+    : `Pick up Brief ${selected.map(brief => shortId(brief.id, selected)).join(' ')}${where}`;
+  return task;
 }
 
 export function projectAgentPrompt(project: PromptProject): string {
+  const reference = `p-${shortId(project.id)}`;
   const context = [
     project.repo_path ? `Checkout: ${JSON.stringify(project.repo_path)}` : '',
     project.repo_url ? `Repository: ${JSON.stringify(project.repo_url)}` : '',
   ].filter(Boolean);
   return [
-    `Pick up Brief project ${project.id} — ${JSON.stringify(singleLine(project.name))}`,
+    `Pick up Brief project ${reference} — ${JSON.stringify(singleLine(project.name))}`,
     ...context,
     '',
-    `Use brief_list_entries with project ${JSON.stringify(project.id)}, states ["open"] and archived false; follow pagination to find the available briefs. Leave already claimed, blocked, finished, parked and archived work alone.`,
-    workflow,
+    `Use brief_list_entries with project ${JSON.stringify(reference)}, states ["open"] and archived false; follow pagination to find the available briefs. Leave already claimed, blocked, finished, parked and archived work alone.`,
   ].join('\n');
 }

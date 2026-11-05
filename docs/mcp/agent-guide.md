@@ -6,9 +6,9 @@ Call `brief_orient` with the absolute directory you are working in. Read its pro
 
 Read the brief, follow-ups, attached docs and pictures before deciding what it asks. Approved design boards win over discarded concepts. Existing code explains behavior, not permission to preserve an obsolete design. Do not make a half-built feature look complete with static success states.
 
-## Claim one brief
+## Claim briefs
 
-Use `brief_claim_entry` before changing anything. If another agent holds it, choose other work or report the conflict. Give each concurrent worker a distinct `x-brief-agent` name. One agent claims one brief at a time. Claims are atomic. There is no separate claim handle in this first version.
+Use `brief_claim_entry` before changing anything. If another agent holds it, choose other work or report the conflict. Give each concurrent worker a distinct `x-brief-agent` name. An agent may hold any number of briefs. Each brief still has one claimant, and claims are atomic. There is no separate claim handle in this first version.
 
 Example: orient finds Brief, and an open brief says "fix the redirect loop after google sign-in". Read its notes and pictures, inspect the login code and provider config, then claim it. If the claimant says another run already owns it, do not edit the same auth flow anyway.
 

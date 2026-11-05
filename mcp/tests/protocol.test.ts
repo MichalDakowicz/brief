@@ -24,6 +24,9 @@ test('path scoping respects boundaries, nested checkouts and Windows casing', ()
 });
 test('ambiguous short IDs and duplicate names fail before writes', () => {
   assert.equal(resolveRow('b123', [brief], 'brief').id, brief.id);
+  assert.equal(resolveRow('p-a1234567', [project], 'project').id, project.id);
+  assert.throws(() => resolveRow('p-a1234567', [project, { ...project, id: 'a1234567-1111-4000-8000-000000000000' }], 'project'), /ambiguous/);
+  assert.throws(() => resolveRow('p-b1234567', [brief], 'brief'), /not found/);
   assert.throws(() => resolveRow('b123', [brief, { ...brief, id: 'b123-other' }], 'brief'), /ambiguous/);
   assert.throws(() => resolveRow('brief', [project, { ...project, id: 'other' }], 'project'), /ambiguous/);
   assert.throws(() => resolveRow('', [project], 'project'), /not found/);
