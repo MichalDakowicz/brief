@@ -9,19 +9,39 @@
   margin: 0 auto 18px;
 }
 
-.component-catalog section {
+.component-catalog > .catalog-card {
   padding: 20px;
   border: 1px solid var(--line, #303238);
   border-radius: 14px;
 }
 
-.component-catalog h1,
-.component-catalog h2 { margin: 0.4em 0; }
-.component-catalog p { margin: 0.6em 0; }
-.catalog-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 16px; }
-.component-catalog .catalog-art { position: relative; height: 84px; border-radius: 14px; background: #333745; }
-.component-catalog .catalog-reset { margin-top: 12px; text-decoration: underline; }
-.component-catalog .brief-copy { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-.component-catalog .catalog-debrief .project-debrief { position: static; }
-.component-catalog .inbox-empty { padding: 24px 0; min-height: 0; }
-.component-catalog :focus-visible { outline: 2px solid var(--live, #a9ed77); outline-offset: 3px; }
+.component-catalog > header h1 {
+  margin: 0.4em 0;
+}
+.catalog-card > h2 {
+  margin: 0 0 18px;
+}
+.catalog-card > p {
+  margin: 18px 0 0;
+}
+.catalog-tiles {
+  max-width: 640px;
+  margin: auto;
+  grid-auto-rows: auto;
+}
+.catalog-art {
+  background: #a3e635;
+}
+.catalog-content {
+  width: min(100%, 600px);
+  margin: auto;
+}
+.catalog-reset {
+  margin-top: 12px;
+  text-decoration: underline;
+}
+.component-catalog .catalog-project > .project-main,
+.component-catalog .catalog-inbox,
+.component-catalog .catalog-brief {
+  padding-block: 0;
+}

@@ -11,6 +11,7 @@ import { ProjectCaptureButton } from './features/projects/ProjectCapture';
 import { ProjectOverview } from './features/projects/ProjectOverview';
 import { designFixture } from './data/fixture';
 import { WebProjectTileIndicators } from './features/projects/ProjectTile';
+import { ProjectGlyph } from './features/projects/ProjectGlyph';
 import './styles/component-catalog.css';
 
 const states: (State | 'back')[] = ['open', 'doing', 'blocked', 'back', 'done', 'parked'];
@@ -40,74 +41,168 @@ export default function ComponentCatalog() {
         <h1>Shared UI catalog</h1>
         <p>Live web components with sample data. Use Tab and Enter to check focus and activation.</p>
       </header>
-      <section>
+      <section className="catalog-card">
         <h2>Project tile indicators</h2>
-        <div className="catalog-tiles">
+        <div className="shelf-grid catalog-tiles">
           {tiles.map(({ label, pinned, glitches }) => (
-            <div key={label} className="shelf-grid">
-              <div className="project-art catalog-art"><WebProjectTileIndicators pinned={pinned} glitches={glitches} /></div>
-              <p>{label}</p>
+            <div key={label} className="project-tile">
+              <div className="tile-main">
+                <div className="project-art catalog-art">
+                  <ProjectGlyph name={overview.project.icon} />
+                  <WebProjectTileIndicators pinned={pinned} glitches={glitches} />
+                </div>
+                <strong>{label}</strong>
+              </div>
             </div>
           ))}
         </div>
       </section>
-      <section className="brief-detail">
+      <section className="catalog-card">
         <h2>Brief status</h2>
-        <div className="chips properties">
-          {states.map((state) => (
-            <BriefStateButton key={state} state={state} amber={state === 'blocked'} onPress={() => setMessage('Status activated: ' + state)} />
-          ))}
+        <div className="brief-detail catalog-brief">
+          <div className="brief-content">
+            <div className="chips properties">
+              {states.map((state) => (
+                <BriefStateButton
+                  key={state}
+                  state={state}
+                  amber={state === 'blocked'}
+                  onPress={() => setMessage('Status activated: ' + state)}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
-      <section className="capture-kinds">
+      <section className="catalog-card">
         <h2>Capture kind choices</h2>
-        <ChipGroup className="chips" aria-label="Sample brief kind" onKeyDown={(event) => {
-          if (event.key !== 'Enter') filingKeys(event, () => {}, () => {});
-        }}>
-          <CaptureKindChoices order={kinds} selected={kind} guessed={guessed}
-            onChoose={(value) => { setKind(value); setGuessed(false); }}
-            render={(choice) => <CaptureKindButton {...choice} tabIndex={choice.index === 0 ? 0 : -1} />}
-          />
-        </ChipGroup>
-        <button className="catalog-reset" onClick={() => { setKind('idea'); setGuessed(true); }}>Reset guessed choice</button>
+        <div className="catalog-content">
+          <div className="filing-block capture-kinds">
+            <div className="section-label">kind it</div>
+            <ChipGroup
+              className="chips"
+              aria-label="Sample brief kind"
+              onKeyDown={(event) => {
+                if (event.key !== 'Enter')
+                  filingKeys(
+                    event,
+                    () => {},
+                    () => {},
+                  );
+              }}
+            >
+              <CaptureKindChoices
+                order={kinds}
+                selected={kind}
+                guessed={guessed}
+                onChoose={(value) => {
+                  setKind(value);
+                  setGuessed(false);
+                }}
+                render={(choice) => <CaptureKindButton {...choice} tabIndex={choice.index === 0 ? 0 : -1} />}
+              />
+            </ChipGroup>
+          </div>
+          <button
+            className="catalog-reset"
+            onClick={() => {
+              setKind('idea');
+              setGuessed(true);
+            }}
+          >
+            Reset guessed choice
+          </button>
+        </div>
       </section>
-      <section className="project-page catalog-debrief">
+      <section className="catalog-card">
         <h2>Project debrief</h2>
-        <div className="brief-copy">
-          <span>Unread result</span>
-          <ProjectDebriefAction available render={(copy) => <ProjectDebriefButton {...copy} onClick={() => setMessage('Debrief activated.')} />} />
+        <div className="project-page catalog-project">
+          <div className="project-main">
+            <div className="project-groups">
+              <div className="brief-row">
+                <div />
+                <div className="brief-copy">
+                  <span className="brief-title">Unread result</span>
+                  <ProjectDebriefAction
+                    available
+                    render={(copy) => (
+                      <ProjectDebriefButton {...copy} onClick={() => setMessage('Debrief activated.')} />
+                    )}
+                  />
+                </div>
+              </div>
+              <div className="brief-row">
+                <div />
+                <div className="brief-copy">
+                  <span className="brief-title">No unread result</span>
+                  <ProjectDebriefAction
+                    available={false}
+                    render={(copy) => (
+                      <ProjectDebriefButton {...copy} onClick={() => setMessage('Debrief activated.')} />
+                    )}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="brief-copy">
-          <span>No unread result</span>
-          <ProjectDebriefAction available={false} render={(copy) => <ProjectDebriefButton {...copy} onClick={() => setMessage('Debrief activated.')} />} />
-        </div>
-        <p role="status">{message}</p>
       </section>
-      <section className="project-page">
+      <section className="catalog-card">
         <h2>Project capture and answers</h2>
-        <ProjectOverview project={overview.project} shelfName="Sample shelf" briefs={overview.briefs}
-          openBrief={(brief) => setMessage('Brief activated: ' + brief.text)} />
-        <ProjectCaptureButton name="Sample project" onPress={() => setMessage('Project capture activated.')} />
-        <div className="chips">
-          {[0, 1, 3].map((optionCount) => (
-            <BriefAnswerButton key={optionCount} optionCount={optionCount} onPress={() => setMessage('Answer activated with ' + optionCount + ' options.')} />
-          ))}
+        <div className="project-page catalog-project">
+          <div className="project-main">
+            <ProjectOverview
+              project={overview.project}
+              shelfName="Sample shelf"
+              briefs={overview.briefs}
+              openBrief={(brief) => setMessage('Brief activated: ' + brief.text)}
+            />
+            <ProjectCaptureButton name="Sample project" onPress={() => setMessage('Project capture activated.')} />
+            <div className="project-groups">
+              {[0, 1, 3].map((optionCount) => (
+                <div key={optionCount} className="brief-row">
+                  <div />
+                  <div className="brief-copy">
+                    <p className="question-preview">Which approach should we use?</p>
+                    <BriefAnswerButton
+                      optionCount={optionCount}
+                      onPress={() => setMessage('Answer activated with ' + optionCount + ' options.')}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p role="status">{message}</p>
+          </div>
         </div>
       </section>
-      <section>
+      <section className="catalog-card">
         <h2>Inbox empty state</h2>
-        <div className="inbox-head">
-          <InboxSortButton sort={sort} onPress={() => setSortOpen(!sortOpen)} />
+        <div className="reading-page inbox-page catalog-inbox">
+          <header className="inbox-head">
+            <h1>inbox</h1>
+            <span className="inbox-count">0</span>
+            <InboxSortButton sort={sort} onPress={() => setSortOpen(!sortOpen)} />
+          </header>
+          {sortOpen && (
+            <div className="chips" aria-label="Inbox sort choices" role="group">
+              {inboxSorts.map((option) => (
+                <button
+                  key={option}
+                  className="chip"
+                  aria-pressed={sort === option}
+                  onClick={() => {
+                    setSort(option);
+                    setSortOpen(false);
+                  }}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+          )}
+          <InboxEmptyState count={0} render={(copy) => <InboxClear {...copy} />} />
         </div>
-        {sortOpen && <div className="chips" aria-label="Inbox sort choices" role="group">
-          {inboxSorts.map((option) => (
-            <button key={option} className="chip" aria-pressed={sort === option} onClick={() => {
-              setSort(option);
-              setSortOpen(false);
-            }}>{option}</button>
-          ))}
-        </div>}
-        <InboxEmptyState count={0} render={(copy) => <InboxClear {...copy} />} />
         <p>With 2 items, the empty state is hidden.</p>
         <InboxEmptyState count={2} render={(copy) => <InboxClear {...copy} />} />
       </section>
