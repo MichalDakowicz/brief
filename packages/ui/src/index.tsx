@@ -1,6 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
 import { stateLabels, type Kind, type State } from '@brief/core/model';
-export { projectOverviewGroups } from './projectOverview';
 export const projectOverviewLimit = 280;
 
 export const folderCorner = {
