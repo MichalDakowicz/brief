@@ -1,5 +1,5 @@
 import type { Project } from '@brief/core';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { useShelf } from './useShelf';
@@ -18,6 +18,7 @@ import { FolderArt } from './FolderArt';
 import { useShelfDrag } from './useShelfDrag';
 import { useShelfGrid } from './useShelfGrid';
 import { applyShelfMove, shelfStepTarget } from './shelfMove';
+import { shelfGroups } from './shelfGroups';
 export function Shelf({ folderId }: { folderId?: string }) {
   const store = useStore(),
     ui = useUI(),
@@ -33,8 +34,10 @@ export function Shelf({ folderId }: { folderId?: string }) {
       : store.data.folders.filter((f) => shelf.all || f.shelf_id === shelf.id).sort((a, b) => a.position - b.position),
     grid = useRef<HTMLDivElement>(null),
     [fresh, setFresh] = useState<string[]>([]);
+  const groups = shelfGroups(projects, folders, store.data.shelves, shelf.all && !folderId);
   const layout =
     (folderId ?? shelf.id ?? 'all') +
+    groups.map((group) => group.id + ':' + group.projects.map((p) => p.id).join(',')).join(';') +
     opened.join(',') +
     projects.map((p) => p.id + ':' + p.position + ':' + p.folder_id + ':' + p.pinned).join(',') +
     folders.map((f) => f.id + ':' + f.position).join(',');
@@ -155,93 +158,93 @@ export function Shelf({ folderId }: { folderId?: string }) {
         onKeyDown={shelfKeys}
         onFocusCapture={focusTile}
       >
-        <FolderOutlines
-          grid={grid}
-          layout={opened.join(',') + projects.map((p) => p.id + ':' + p.position + ':' + p.folder_id).join(',')}
-        />
-        {folders.map((f) => (
-          <div className={'folder-group ' + (opened.includes(f.id) ? 'open' : '')} key={f.id}>
-            <div
-              className="project-tile folder-tile"
-              data-shelf-id={f.id}
-              data-shelf-type="folder"
-              data-shelf-band={f.shelf_id + ':folder'}
-              role="gridcell"
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault();
-                const id = e.dataTransfer.getData('application/project');
-                if (id) void store.mutate('projects', 'update', { id, folder_id: f.id }).catch(ui.report);
-              }}
-              onContextMenu={(e) => {
-                e.preventDefault();
-                folderMenu(f, { x: e.clientX, y: e.clientY });
-              }}
-            >
-              <button
-                className="tile-main"
-                aria-label={f.name + ', folder, ' + projects.filter((p) => p.folder_id === f.id).length + ' projects'}
-                aria-expanded={opened.includes(f.id)}
-                onKeyDown={(e) => {
-                  if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        <FolderOutlines grid={grid} layout={layout} />
+        {groups.map((group) => (
+          <Fragment key={group.id}>
+            {group.folders.map((f) => (
+              <div className={'folder-group ' + (opened.includes(f.id) ? 'open' : '')} key={f.id}>
+                <div
+                  className="project-tile folder-tile"
+                  data-shelf-id={f.id}
+                  data-shelf-type="folder"
+                  data-shelf-band={f.shelf_id + ':folder'}
+                  role="gridcell"
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
                     e.preventDefault();
-                    const target = shelfStepTarget(store.data, f.id, e.key === 'ArrowRight' ? 1 : -1);
-                    if (target)
-                      void applyShelfMove(store, f.id, target)
-                        .then((undo) => {
-                          if (undo) ui.toast('moved ' + f.name, () => void undo().catch(ui.report));
-                        })
-                        .catch(ui.report);
-                  }
-                  if (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.metaKey) {
+                    const id = e.dataTransfer.getData('application/project');
+                    if (id) void store.mutate('projects', 'update', { id, folder_id: f.id }).catch(ui.report);
+                  }}
+                  onContextMenu={(e) => {
                     e.preventDefault();
-                    folderActions.edit(f);
-                  }
-                  if (e.key === 'Delete') {
-                    e.preventDefault();
-                    void folderActions.drop(f).catch(ui.report);
-                  }
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    nav.open('/projects?folder=' + f.id, f.name, { beside: e.ctrlKey || e.metaKey });
-                  }
-                  if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) {
-                    e.preventDefault();
-                    const box = e.currentTarget.getBoundingClientRect();
-                    folderMenu(f, { x: box.left, y: box.bottom + 6 });
-                  }
-                }}
-                onAuxClick={(e) => {
-                  if (e.button === 1) {
-                    e.preventDefault();
-                    nav.open('/projects?folder=' + f.id, f.name, { newTab: true });
-                  }
-                }}
-                onClick={(e) =>
-                  e.ctrlKey || e.metaKey
-                    ? nav.open('/projects?folder=' + f.id, f.name, { newTab: true })
-                    : setOpened(opened.includes(f.id) ? opened.filter((id) => id !== f.id) : [...opened, f.id])
-                }
-              >
-                <FolderArt id={f.id} opened={opened.includes(f.id)} projects={projects} />
-                <strong>
-                  <ProjectGlyph name="proj" size={13} />
-                  {f.name}
-                </strong>
-                <small>{'folder · ' + projects.filter((p) => p.folder_id === f.id).length}</small>
-              </button>
-            </div>
-            {opened.includes(f.id) &&
-              projects
-                .filter((p) => p.folder_id === f.id)
-                .sort((a, b) => a.position - b.position)
-                .map(tile)}
-          </div>
+                    folderMenu(f, { x: e.clientX, y: e.clientY });
+                  }}
+                >
+                  <button
+                    className="tile-main"
+                    aria-label={
+                      f.name + ', folder, ' + projects.filter((p) => p.folder_id === f.id).length + ' projects'
+                    }
+                    aria-expanded={opened.includes(f.id)}
+                    onKeyDown={(e) => {
+                      if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+                        e.preventDefault();
+                        const target = shelfStepTarget(store.data, f.id, e.key === 'ArrowRight' ? 1 : -1);
+                        if (target)
+                          void applyShelfMove(store, f.id, target)
+                            .then((undo) => {
+                              if (undo) ui.toast('moved ' + f.name, () => void undo().catch(ui.report));
+                            })
+                            .catch(ui.report);
+                      }
+                      if (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.metaKey) {
+                        e.preventDefault();
+                        folderActions.edit(f);
+                      }
+                      if (e.key === 'Delete') {
+                        e.preventDefault();
+                        void folderActions.drop(f).catch(ui.report);
+                      }
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        nav.open('/projects?folder=' + f.id, f.name, { beside: e.ctrlKey || e.metaKey });
+                      }
+                      if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) {
+                        e.preventDefault();
+                        const box = e.currentTarget.getBoundingClientRect();
+                        folderMenu(f, { x: box.left, y: box.bottom + 6 });
+                      }
+                    }}
+                    onAuxClick={(e) => {
+                      if (e.button === 1) {
+                        e.preventDefault();
+                        nav.open('/projects?folder=' + f.id, f.name, { newTab: true });
+                      }
+                    }}
+                    onClick={(e) =>
+                      e.ctrlKey || e.metaKey
+                        ? nav.open('/projects?folder=' + f.id, f.name, { newTab: true })
+                        : setOpened(opened.includes(f.id) ? opened.filter((id) => id !== f.id) : [...opened, f.id])
+                    }
+                  >
+                    <FolderArt id={f.id} opened={opened.includes(f.id)} projects={projects} />
+                    <strong>
+                      <ProjectGlyph name="proj" size={13} />
+                      {f.name}
+                    </strong>
+                    <small>{'folder · ' + projects.filter((p) => p.folder_id === f.id).length}</small>
+                  </button>
+                </div>
+                {opened.includes(f.id) &&
+                  projects
+                    .filter((p) => p.folder_id === f.id)
+                    .sort((a, b) => a.position - b.position)
+                    .map(tile)}
+              </div>
+            ))}
+            {group.projects.filter((p) => folderId || !p.folder_id).map(tile)}
+          </Fragment>
         ))}
-        {projects
-          .filter((p) => folderId || !p.folder_id)
-          .sort((a, b) => Number(b.pinned) - Number(a.pinned) || a.position - b.position)
-          .map(tile)}
         {folder && (
           <button className="new-project-tile" onClick={() => edit()}>
             <Icon name="plus" size={28} />
