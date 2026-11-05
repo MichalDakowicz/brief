@@ -54,3 +54,13 @@ The non-archived queue contained 31 open items, one doing, no blocked, 89 done a
 ## Final task
 
 - [ ] **Build the Brief display mod for the Claude app** (`ae58d46f`) — **for Claude only**. **Note added in Brief.** Use Claude's mod interface to display Brief data in the Claude app, building on the existing MCP connection. Start with one useful view, such as a brief card with status and project context.
+
+## Resume prompt
+
+```text
+Resume the Brief implementation roadmap for project p-08807b2a from docs/implementation-tasklist.md.
+
+Read AGENTS.md and the roadmap. Check the linked Brief entries, including their notes and claims, and compare the first unchecked task with the current code and open PRs. Pick the first task whose prerequisites are satisfied and work it through verification. Record what passed and what still needs evidence. Leave blocked tasks unchecked and say what would unblock them.
+
+Use one descriptive branch for the batch. Release and verify affected components using the repository workflow, then push and open a PR for review. Update the roadmap and relevant Brief entries with the outcome and the next actionable task. Keep desktop behind the mobile and web release gate and leave the final Claude-only task for Claude.
+```
