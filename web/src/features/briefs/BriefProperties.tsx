@@ -1,4 +1,5 @@
-import { briefLane, stateLabels, type State, type Brief } from '@brief/core';
+import { briefLane, type Brief } from '@brief/core';
+import { BriefStateBadge } from '@brief/ui';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { Icon, KindGlyph } from '../../ui/Icon';
@@ -15,28 +16,17 @@ export function BriefProperties({ brief }: { brief: Brief }) {
     : briefLane(brief, store.data);
   return (
     <div className="chips properties">
-      <button
-        className={'chip ' + (brief.state === 'blocked' ? 'amber' : '')}
-        onClick={() => actions.setState([brief])}
-      >
-        <PrototypeIcon
-          name={
-            (
-              {
-                blocked: 'fail',
-                doing: 'arcs',
-                back: 'back',
-                open: 'circ',
-                done: 'check',
-                parked: 'park',
-              } as Record<string, string>
-            )[lane]
-          }
-          size={15}
-        />
-        {lane === 'back' ? 'back' : stateLabels[lane as State]}
-        <Icon name="down" size={12} />
-      </button>
+      <BriefStateBadge
+        state={lane}
+        onPress={() => actions.setState([brief])}
+        render={({ label, onPress }) => (
+          <button className={'chip ' + (brief.state === 'blocked' ? 'amber' : '')} onClick={onPress}>
+            <PrototypeIcon name={{ blocked: 'fail', doing: 'arcs', back: 'back', open: 'circ', done: 'check', parked: 'park' }[lane]} size={15} />
+            {label}
+            <Icon name="down" size={12} />
+          </button>
+        )}
+      />
       <button
         className="chip"
         onClick={() =>

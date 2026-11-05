@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BriefStateBadge } from '@brief/ui';
 import { Image, Linking, Modal, Pressable, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import { useData } from '../data/DataProvider';
@@ -14,7 +15,7 @@ import { useUI } from '../../ui/UIProvider';
 import { useBriefActions } from './useBriefActions';
 import { FileSheet } from './FileSheet';
 import { AnswerSheet } from './AnswerSheet';
-import { kinds, age, stateLabels } from '../../lib/model';
+import { kinds, age } from '../../lib/model';
 import { colors } from '../../design/tokens';
 import { MarkdownText } from '../../ui/MarkdownText';
 import { BriefStatus } from './BriefStatus';
@@ -40,7 +41,7 @@ export function BriefScreen({ id, openAnswer = false }: { id: string; openAnswer
     { label: 'history', icon: 'clock', action: () => setHistory(true) }, { label: 'drop', icon: 'drop', destructive: true, action: () => { void actions.drop([brief]); } },
   ]);
   return <Page title={project?.name ?? 'to brief'} subtitle={`${brief.kind} · ${age(brief.created_at)}`} back action={<IconButton name="more" label="brief options" onPress={more} />}>
-    <MarkdownText size={24} weight="semibold" style={{ lineHeight: 30 }}>{brief.text}</MarkdownText><View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 7 }}><Chip label={stateLabels[brief.state]} onPress={() => actions.setState([brief])} /><Chip label={brief.kind} kind={brief.kind} onPress={() => ui.menu('kind', kinds.map(kind => ({ label: kind, icon: kind, action: () => update({ kind }) })))} /><Chip label={brief.importance} onPress={() => ui.menu('importance', ['low','normal','high'].map(importance => ({ label: importance, action: () => update({ importance }) })))} /><Chip label={project?.name ?? 'to brief'} icon="projects" onPress={() => setFile(true)} /></View>
+    <MarkdownText size={24} weight="semibold" style={{ lineHeight: 30 }}>{brief.text}</MarkdownText><View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 7 }}><BriefStateBadge state={brief.state} onPress={() => actions.setState([brief])} render={props => <Chip {...props} />} /><Chip label={brief.kind} kind={brief.kind} onPress={() => ui.menu('kind', kinds.map(kind => ({ label: kind, icon: kind, action: () => update({ kind }) })))} /><Chip label={brief.importance} onPress={() => ui.menu('importance', ['low','normal','high'].map(importance => ({ label: importance, action: () => update({ importance }) })))} /><Chip label={project?.name ?? 'to brief'} icon="projects" onPress={() => setFile(true)} /></View>
     {brief.state !== 'open' || brief.archived ? <BriefStatus brief={brief} answer={() => setAnswer(true)} /> : <View style={{ flexDirection: 'row', gap: 8 }}><Button label="send to agent" icon="send" tone="live" onPress={() => nav.go({ screen: 'new-chat', briefIds: [id] })} style={{ flex: 1 }} /><IconButton name="copy" label="copy a prompt" onPress={() => { void actions.copyPrompt([brief]); }} /><IconButton name="picture" label="add picture" onPress={() => { void media.attach(id); }} /><IconButton name="doc" label="attach doc" onPress={() => setDoc(true)} /></View>}
     <BriefCover pictures={pictures} selected={pictureIndex} onSelect={setPictureIndex} open={() => setFull(true)} />
 
