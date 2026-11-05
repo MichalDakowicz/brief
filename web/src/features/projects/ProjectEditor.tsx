@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Project, Change } from '@brief/core';
+import { projectOverviewLimit } from '@brief/ui';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { Button } from '../../ui/Button';
@@ -25,6 +26,7 @@ export function ProjectEditor({
   const store = useStore(),
     ui = useUI(),
     [name, setName] = useState(project?.name ?? ''),
+    [overview, setOverview] = useState(project?.overview ?? ''),
     [color, setColor] = useState(project?.color ?? '#22D3EE'),
     [icon, setIcon] = useState(project?.icon ?? 'spark'),
     [pinned, setPinned] = useState(project?.pinned ?? false),
@@ -89,6 +91,7 @@ export function ProjectEditor({
           row: {
             id,
             name: name.trim(),
+            ...(overview.trim() !== (project?.overview ?? '') ? { overview: overview.trim() || null } : {}),
             color,
             icon,
             pinned,
@@ -191,6 +194,10 @@ export function ProjectEditor({
         required
         placeholder="what is it called?"
       />
+      <label className="field-label" htmlFor="project-overview-field">overview</label>
+      <textarea id="project-overview-field" rows={2} maxLength={projectOverviewLimit}
+        value={overview} onChange={(event) => setOverview(event.target.value)}
+        placeholder="a short summary of what this project is" />
       <div className="project-look">
         <div className="project-two">
           <div>

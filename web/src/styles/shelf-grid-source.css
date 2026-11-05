@@ -223,7 +223,7 @@
 .shelf-grid .folder-front {
   inset: auto 0 0;
   height: 48%;
-  border-radius: 12px 12px 20px 20px;
+  border-radius: 12px 12px 0 20px;
   background: #2a2e34;
   border: 0;
   box-shadow: 0 -8px 16px #0006;
@@ -235,6 +235,12 @@
   height: 48%;
   transform: scaleY(0.8333333333333334);
   background: #2a2e34;
+}
+.shelf-grid .folder-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
 }
 .folder-count {
   position: absolute;
