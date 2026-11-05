@@ -11,7 +11,7 @@ const shelves: Shelf[] = [
   { id: 'first', name: 'first', position: 1 },
 ];
 
-test('every shelf keeps folders and projects together in shelf order, with local pinned order', () => {
+test('every shelf shows pinned projects first across shelves, then groups remaining tiles by shelf', () => {
   const projects = [
     project('second-pin', 'second', 0, true),
     project('first-later', 'first', 10),
@@ -27,13 +27,13 @@ test('every shelf keeps folders and projects together in shelf order, with local
     ...group.projects.filter((p) => !p.folder_id).map((p) => p.id),
   ]);
   assert.deepEqual(visible, [
+    'second-pin',
+    'first-pin',
     'first-folder',
     'first-child',
-    'first-pin',
     'first-earlier',
     'first-later',
     'second-folder',
-    'second-pin',
     'second-root',
   ]);
   assert.equal(projects[0].id, 'second-pin');
