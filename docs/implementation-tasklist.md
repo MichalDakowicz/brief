@@ -15,7 +15,8 @@ Start with sections 1 and 2. Section 3 is the recommended order for subsequent m
   - **First extraction.** Web and Android project tiles use `@brief/ui` for the pin and glitch count indicators. The shared component hides the pin for unpinned projects and the count when it is zero. Each client supplies its existing artwork, indicator styles and interaction handling.
   - **Brief detail.** The state badge shares its label and action contract through `@brief/ui`. Web keeps its pending-question and unread-debrief lanes. Android passes the brief's stored state and uses its native chip.
   - **Capture, Projects and Inbox.** Both clients share the kind picker selection, the project debrief action label and the Inbox empty state. Each client supplies its own controls and navigation.
-  - **Review page.** The web component catalog at `/components` renders all five shared elements with sample data, including tile variants, each brief status, guessed and selected kinds, debrief visibility and an empty Inbox.
+  - **Workflow controls.** Both clients share the project capture prompt, answer action labels, and Inbox sort labels. Android project capture also uses the shared kind picker. Free-text questions display an answer action without a choice count.
+  - **Review page.** The web component catalog at `/components` renders the shared elements with sample data, including tile variants, brief statuses, Capture kinds, debrief visibility, project capture, answer variants and Inbox states.
 
 ## 2. Stabilize and polish mobile and web
 

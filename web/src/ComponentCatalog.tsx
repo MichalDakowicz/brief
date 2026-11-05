@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { kinds, type Kind, type State } from '@brief/core';
-import { CaptureKindChoices, InboxEmptyState, ProjectDebriefAction } from '@brief/ui';
+import { CaptureKindChoices, InboxEmptyState, ProjectDebriefAction, inboxSorts } from '@brief/ui';
 import { CaptureKindButton } from './features/capture/CaptureKinds';
 import { ChipGroup } from './features/capture/ChipGroup';
 import { filingKeys } from './features/capture/filingKeys';
 import { BriefStateButton } from './features/briefs/BriefProperties';
-import { ProjectDebriefButton } from './features/briefs/BriefRow';
-import { InboxClear } from './features/briefs/Inbox';
+import { BriefAnswerButton, ProjectDebriefButton } from './features/briefs/BriefRow';
+import { InboxClear, InboxSortButton } from './features/briefs/Inbox';
+import { ProjectCaptureButton } from './features/projects/ProjectCapture';
 import { WebProjectTileIndicators } from './features/projects/ProjectTile';
 import './styles/component-catalog.css';
 
@@ -22,6 +23,8 @@ export default function ComponentCatalog() {
   const [kind, setKind] = useState<Kind>('idea');
   const [guessed, setGuessed] = useState(true);
   const [message, setMessage] = useState('Try a status or debrief button.');
+  const [sort, setSort] = useState<(typeof inboxSorts)[number]>('newest first');
+  const [sortOpen, setSortOpen] = useState(false);
 
   return (
     <main className="component-catalog">
@@ -73,8 +76,28 @@ export default function ComponentCatalog() {
         </div>
         <p role="status">{message}</p>
       </section>
+      <section className="project-page">
+        <h2>Project capture and answers</h2>
+        <ProjectCaptureButton name="Sample project" onPress={() => setMessage('Project capture activated.')} />
+        <div className="chips">
+          {[0, 1, 3].map((optionCount) => (
+            <BriefAnswerButton key={optionCount} optionCount={optionCount} onPress={() => setMessage('Answer activated with ' + optionCount + ' options.')} />
+          ))}
+        </div>
+      </section>
       <section>
         <h2>Inbox empty state</h2>
+        <div className="inbox-head">
+          <InboxSortButton sort={sort} onPress={() => setSortOpen(!sortOpen)} />
+        </div>
+        {sortOpen && <div className="chips" aria-label="Inbox sort choices" role="group">
+          {inboxSorts.map((option) => (
+            <button key={option} className="chip" aria-pressed={sort === option} onClick={() => {
+              setSort(option);
+              setSortOpen(false);
+            }}>{option}</button>
+          ))}
+        </div>}
         <InboxEmptyState count={0} render={(copy) => <InboxClear {...copy} />} />
         <p>With 2 items, the empty state is hidden.</p>
         <InboxEmptyState count={2} render={(copy) => <InboxClear {...copy} />} />

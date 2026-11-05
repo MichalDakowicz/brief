@@ -1,3 +1,4 @@
+import { inboxSorts } from '@brief/ui';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Keyboard, Platform, Pressable, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -35,7 +36,7 @@ export function NavIslands({ raw, sort, action }: { raw: boolean; sort: number; 
   const inboxWaiting = data.briefs.some(b => b.state === 'blocked' && !b.archived) || data.questions.some(q => !q.answered_at && !q.dismissed_at);
   const detail = screen === 'brief' || screen === 'project';
   const actionIcon: IconName = detail ? 'back' : screen === 'dump' ? raw ? 'raw' : 'normal' : screen === 'inbox' ? ['sort', 'sortUp', 'sortKind'][sort] as IconName : screen === 'projects' ? 'newProject' : screen === 'chats' || screen === 'desk' && pc ? 'newChat' : 'pair';
-  const actionLabel = detail ? 'back' : screen === 'dump' ? raw ? 'raw · switch to normal' : 'normal · switch to raw' : screen === 'inbox' ? ['newest first', 'oldest first', 'by type'][sort]! : screen === 'projects' ? 'new project' : screen === 'chats' || screen === 'desk' && pc ? 'new chat' : 'pair a pc';
+  const actionLabel = detail ? 'back' : screen === 'dump' ? raw ? 'raw · switch to normal' : 'normal · switch to raw' : screen === 'inbox' ? inboxSorts[sort]! : screen === 'projects' ? 'new project' : screen === 'chats' || screen === 'desk' && pc ? 'new chat' : 'pair a pc';
   const lastIcon = useRef(actionIcon);
   useEffect(() => {
     const show = Keyboard.addListener('keyboardDidShow', () => setKeyboard(true)); const hide = Keyboard.addListener('keyboardDidHide', () => setKeyboard(false));

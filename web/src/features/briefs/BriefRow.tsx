@@ -1,5 +1,5 @@
 import { age, briefLane, linkedChats, stateLabels, type State, type Brief } from '@brief/core';
-import { ProjectDebriefAction } from '@brief/ui';
+import { BriefAnswerAction, ProjectDebriefAction } from '@brief/ui';
 import type { MouseEvent, MouseEventHandler } from 'react';
 import { useStore } from '../../data/Store';
 import { useNavigation } from '../../navigation/Navigation';
@@ -12,6 +12,15 @@ export function ProjectDebriefButton({ label, accessibleLabel, onClick }: {
   label: string; accessibleLabel: string; onClick: MouseEventHandler<HTMLButtonElement>;
 }) {
   return <button className="project-debrief" aria-label={accessibleLabel} onClick={onClick}>{label}</button>;
+}
+
+export function BriefAnswerButton({ optionCount, onPress }: { optionCount: number; onPress: () => void }) {
+  return <BriefAnswerAction optionCount={optionCount} onPress={onPress} render={({ label, accessibleLabel, onPress: press }) => (
+    <button className="text-button amber" aria-label={accessibleLabel} onClick={(event) => {
+      event.stopPropagation();
+      press();
+    }}>{label} <kbd>a</kbd></button>
+  )} />;
 }
 
 export function BriefRow({
@@ -201,15 +210,7 @@ export function BriefRow({
         </div>
         {!recent && chat?.state === 'running' && chat.step && <div className="run-step">› {chat.step}</div>}
         {question && !recent && (
-          <button
-            className="text-button amber"
-            onClick={(e) => {
-              e.stopPropagation();
-              actions.answer(brief);
-            }}
-          >
-            {question.options.length ? question.options.length + ' choices' : 'write an answer'} <kbd>a</kbd>
-          </button>
+          <BriefAnswerButton optionCount={question.options.length} onPress={() => actions.answer(brief)} />
         )}
       </div>
       {!inbox && (
