@@ -24,19 +24,17 @@ test('mixed projects, unfiled and deleted projects never imply a shared project'
     assert.ok(!prompt.split('\n')[0].includes(' in '));
   }
 });
-test('project prompt uses prefixed short ID, repo context and only available work with pagination', () => {
+test('project prompt contains only prefixed short ID, name and repo context', () => {
   const prompt = projectAgentPrompt(project);
   assert.ok(prompt.startsWith('Pick up Brief project p-12345678'));
   assert.ok(prompt.includes(JSON.stringify(project.repo_path)));
   assert.ok(prompt.includes(project.repo_url));
-  assert.ok(prompt.includes('project "p-12345678"'));
-  assert.ok(prompt.includes('states ["open"] and archived false'));
-  assert.ok(prompt.includes('pagination'));
+  assert.equal(prompt, `Pick up Brief project p-12345678 — "brief"\nCheckout: ${JSON.stringify(project.repo_path)}\nRepository: ${JSON.stringify(project.repo_url)}`);
   assert.ok(!prompt.includes('Use Brief MCP'));
   assert.ok(!prompt.includes('brief_claim_entry'));
   assert.ok(!prompt.includes(project.id));
   const minimal = projectAgentPrompt({ ...project, repo_path: null, repo_url: null });
-  assert.ok(!minimal.includes('null'));
+  assert.equal(minimal, 'Pick up Brief project p-12345678 — "brief"');
 });
 test('multiline labels and thoughts stay quoted data in the prompt heading', () => {
   const prompt = briefAgentPrompt([{ ...one, text: 'fix login\nkeep fallback' }], [{ ...project, name: 'my "project"\nnext' }]);

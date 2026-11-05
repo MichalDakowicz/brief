@@ -32,7 +32,5 @@ export function projectAgentPrompt(project: PromptProject): string {
   return [
     `Pick up Brief project ${reference} — ${JSON.stringify(singleLine(project.name))}`,
     ...context,
-    '',
-    `Use brief_list_entries with project ${JSON.stringify(reference)}, states ["open"] and archived false; follow pagination to find the available briefs. Leave already claimed, blocked, finished, parked and archived work alone.`,
   ].join('\n');
 }
