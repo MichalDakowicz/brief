@@ -10,7 +10,7 @@ export type Gateway = {
 export const instructions = [
   'Brief is a mind dump: one-line thoughts about things the user is building, filed under projects.',
   'Call brief_orient first with your absolute working directory. Read the brief, claim it with brief_claim_entry before working, report findings with brief_append_line, and settle with brief_finish_entry.',
-  'Claim exactly one brief at a time. Leave work claimed by another agent alone. Use a distinct x-brief-agent name for each concurrent worker.',
+  'Agents may hold any number of claimed briefs. Leave work claimed by another agent alone. Use a distinct x-brief-agent name for each concurrent worker.',
   'Ask only when necessary: read the brief, follow-ups and repository first; proceed when intent is clear or a reasonable reversible default fits. Ask for material ambiguity, essential missing information, or an unauthorized destructive action.',
   'If the session has one task, ask in chat. For several tasks, brief_ask blocks one brief while you work elsewhere. Check brief_check_answers between tasks and before ending; record only actual user answers with brief_answer_question.',
   'Write findings lowercase, one line, no full stop or markdown. Keep the original thought intact; append context instead.',
@@ -35,7 +35,8 @@ export function pathScope(cwd: string, projects: Row[]): Row[] {
 export function resolveRow(value: string, rows: Row[], label: string): Row {
   const key = value.trim().toLowerCase();
   const exact = rows.filter(r => r.id.toLowerCase() === key || String(r.name ?? '').toLowerCase() === key);
-  const matches = exact.length ? exact : /^[0-9a-f-]{4,36}$/i.test(key) ? rows.filter(r => r.id.toLowerCase().startsWith(key)) : [];
+  const prefix = label === 'project' && key.startsWith('p-') ? key.slice(2) : key;
+  const matches = exact.length ? exact : /^[0-9a-f-]{4,36}$/i.test(prefix) ? rows.filter(r => r.id.toLowerCase().startsWith(prefix)) : [];
   if (!matches.length) throw new Error(`${label} not found`);
   if (matches.length > 1) throw new Error(`ambiguous ${label}: ${matches.map(r => `${r.id} ${r.name ?? r.text ?? ''}`).join('; ')}`);
   return matches[0];
@@ -135,7 +136,7 @@ export function createBriefServer(gateway: Gateway, agent: string): McpServer {
       } catch (error) { return { ...output(error instanceof Error ? error.message : 'write failed'), isError: true }; }
     });
   };
-  write('claim_entry', 'Atomically claim one open brief. Finish or unclaim your current brief before claiming another. Returns full context and pictures.', { entry });
+  write('claim_entry', 'Atomically claim an open brief. There is no per-agent claim limit. Returns full context and pictures.', { entry });
   write('append_line', 'Append one line of findings to your claimed brief. Lowercase, no full stop or markdown; preserve original thought.', { entry, text });
   write('ask', 'Ask a necessary question on your claimed brief and block it. For a single task ask in chat instead. Options become shared question cards in both apps.', { entry, question: text, options: z.array(text).max(8).optional() });
   write('answer_question', 'Record only an actual user answer from chat. Final answer unblocks brief. With multiple unresolved questions, specify question UUID.', { entry, question: z.string().uuid().optional(), answer: text.optional(), note: text.optional(), picks: z.array(text).max(8).optional() });

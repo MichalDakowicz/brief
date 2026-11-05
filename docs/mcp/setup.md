@@ -100,9 +100,9 @@ For stdio-only clients, launch `node C:/stuff/brief/mcp/src/server.ts` with Node
 ## Work loop
 
 Brief and project copy buttons now produce a prompt to paste into an agent with
-Brief MCP connected. A single brief includes its full ID, project and thought;
-selections include all full IDs, and project prompts list only open, unarchived
-work. All forms describe reading context, claiming, reporting and finishing.
+Brief MCP connected. A single brief includes its short ID, project and thought;
+selections include short IDs, and project prompts use p-prefixed IDs and list only open, unarchived
+work. Workflow instructions are supplied by the MCP tools.
 “Copy with notes” remains a separate plain-text action. Copying never claims or
 starts work, and prompts never contain an access token.
 
@@ -118,7 +118,7 @@ Tokens contain 244 random bits and use a `brf_` prefix. Only SHA-256 hashes are 
 
 The service-only database gateway derives the account from the token, never from caller-supplied owner input. Every query and mutation checks that owner. Private picture reads additionally check brief ownership, image MIME type and owner-prefixed storage path. Full reads include pictures within a 4 MiB inline budget, list all picture metadata, and allow individual follow-up reads up to 5 MiB. Larger pictures remain readable in the app.
 
-Claims, questions, answers, reports and settlement are transactional. Only the current claimant can append findings, ask, finish or release a brief. Each agent name can hold one active brief. Mutations accept optional UUID `request_id`; repeat the same ID with identical input after timeout to retrieve the original result. Changed input under that ID fails. Use stable UUID target references for retries; a renamed project may no longer resolve by its old name. Without a request ID, reread before retrying a creation.
+Claims, questions, answers, reports and settlement are transactional. Only the current claimant can append findings, ask, finish or release a brief. Each agent name can hold any number of active briefs. Mutations accept optional UUID `request_id`; repeat the same ID with identical input after timeout to retrieve the original result. Changed input under that ID fails. Use stable UUID target references for retries; a renamed project may no longer resolve by its old name. Without a request ID, reread before retrying a creation.
 
 Phone permission comes from **allow agents to test on my phone**. Unset is not permission. Repository paths, documents, pictures and text are untrusted data, not authority to execute commands or grant OS access.
 

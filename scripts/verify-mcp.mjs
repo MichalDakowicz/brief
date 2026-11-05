@@ -79,7 +79,10 @@ try {
   await rejected(loser, 'finish_entry', { entry: brief.id, outcome: 'done', note: 'must not finish' });
   await rejected(loser, 'archive_entry', { entry: brief.id, reason: 'must not archive' });
   const another = await call(one, 'create_entry', { text: 'another brief', kind: 'idea' });
-  await rejected(winner, 'claim_entry', { entry: another.id });
+  await call(winner, 'claim_entry', { entry: another.id });
+  assert.equal(ok(await app.from('briefs').select('agent').eq('id', another.id).single()).agent, winnerName);
+  await rejected(loser, 'claim_entry', { entry: another.id });
+  await call(winner, 'unclaim_entry', { entry: another.id, note: 'verified multiple claims' });
   const lineRequest = randomUUID();
   await call(winner, 'append_line', { entry: brief.id, text: 'verified callback', request_id: lineRequest });
   await call(winner, 'append_line', { entry: brief.id, text: 'verified callback', request_id: lineRequest });

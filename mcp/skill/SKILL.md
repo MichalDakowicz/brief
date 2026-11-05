@@ -19,7 +19,7 @@ must connect it from Brief settings → agents and restart the agent; do not use
 3. Read full context with `brief_get_entry`, including notes, questions, docs,
    recipe, rules and pictures. Fetch deferred pictures with `brief_get_picture`.
 4. Claim using `brief_claim_entry` before work. Claims are atomic; leave another
-   agent's claim alone. Hold one brief at a time.
+   agent's claim alone. An agent may hold any number of claimed briefs.
 5. Work within the user's scope and repository instructions. Append durable
    findings using `brief_append_line`: lowercase, one line, no full stop or markdown.
    Preserve exact code, paths and errors when case matters.
