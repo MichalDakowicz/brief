@@ -1,4 +1,5 @@
 import { projectAgentPrompt, type Project } from '@brief/core';
+import { ProjectTileIndicators } from '@brief/ui';
 import { useStore } from '../../data/Store';
 import { useNavigation } from '../../navigation/Navigation';
 import { useUI } from '../../ui/UI';
@@ -146,17 +147,12 @@ export function ProjectTile({ project: p, fresh = false }: { project: Project; f
       >
         <div className="project-art" style={{ background: p.color }}>
           {art ? <Artwork art={art} /> : <ProjectGlyph name={p.icon} />}
-          {p.pinned && (
-            <span className="project-pin">
-              <Icon name="pin" size={12} />
-            </span>
-          )}
-          {store.data.briefs.some((b) => b.project_id === p.id && b.kind === 'glitch' && !b.archived) && (
-            <span className="tile-badge">
-              <ProjectGlyph name="k-glitch" size={13} />
-              {store.data.briefs.filter((b) => b.project_id === p.id && b.kind === 'glitch' && !b.archived).length}
-            </span>
-          )}
+          <ProjectTileIndicators
+            pinned={p.pinned}
+            glitches={store.data.briefs.filter((b) => b.project_id === p.id && b.kind === 'glitch' && !b.archived).length}
+            renderPin={() => <span className="project-pin"><Icon name="pin" size={12} /></span>}
+            renderGlitches={(count) => <span className="tile-badge"><ProjectGlyph name="k-glitch" size={13} />{count}</span>}
+          />
         </div>
         <strong>{p.name}</strong>
         <small>{store.data.briefs.filter((b) => b.project_id === p.id && !b.archived).length} briefs</small>
