@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { InboxEmptyState } from '@brief/ui';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { useNavigation } from '../../navigation/Navigation';
@@ -144,16 +145,18 @@ export function Inbox() {
             </section>
           )}
         </div>
-        {!count && (
-          <div className="inbox-empty">
-            <PrototypeIcon source="inbox" name="check" size={36} />
-            <b>inbox clear</b>
-            <span>
-              every brief has a project · <kbd>n</kbd> when the next one lands
-            </span>
-          </div>
-        )}
+        <InboxEmptyState count={count} render={(copy) => <InboxClear {...copy} />} />
       </BriefSelection>
+    </div>
+  );
+}
+
+export function InboxClear({ title, detail }: { title: string; detail: string }) {
+  return (
+    <div className="inbox-empty">
+      <PrototypeIcon source="inbox" name="check" size={36} />
+      <b>{title}</b>
+      <span>{detail} · <kbd>n</kbd> when the next one lands</span>
     </div>
   );
 }

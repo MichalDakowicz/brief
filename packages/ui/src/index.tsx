@@ -1,5 +1,33 @@
-import type { ReactNode } from 'react';
-import { stateLabels, type State } from '@brief/core/model';
+import { Fragment, type ReactNode } from 'react';
+import { stateLabels, type Kind, type State } from '@brief/core/model';
+
+export function CaptureKindChoices({ order, selected, guessed = false, onChoose, render }: {
+  order: readonly Kind[];
+  selected?: Kind;
+  guessed?: boolean;
+  onChoose: (kind: Kind) => void;
+  render: (choice: { kind: Kind; selected: boolean; guessed: boolean; index: number; onPress: () => void }) => ReactNode;
+}) {
+  return order.map((kind, index) => (
+    <Fragment key={kind}>
+      {render({ kind, selected: kind === selected, guessed: kind === selected && guessed, index, onPress: () => onChoose(kind) })}
+    </Fragment>
+  ));
+}
+
+export function InboxEmptyState({ count, render }: {
+  count: number;
+  render: (copy: { title: string; detail: string }) => ReactNode;
+}) {
+  return count === 0 ? render({ title: 'inbox clear', detail: 'every brief has a project' }) : null;
+}
+
+export function ProjectDebriefAction({ available, render }: {
+  available: boolean;
+  render: (copy: { label: string; accessibleLabel: string }) => ReactNode;
+}) {
+  return available ? render({ label: 'debrief', accessibleLabel: 'read debrief' }) : null;
+}
 
 interface BriefStateBadgeProps {
   state: State | 'back';

@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import { lazy, Suspense } from 'react';
 import { colors } from '@brief/core';
 import { App } from './App';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -38,9 +39,12 @@ import './styles/chat-message-page.css';
 import './styles/chat-composer-page.css';
 import './styles/chat-scrollbars.css';
 for (const [key, value] of Object.entries(colors)) document.documentElement.style.setProperty('--' + key, value);
+const ComponentCatalog = lazy(() => import('./ComponentCatalog'));
 createRoot(document.getElementById('root')!).render(
   <ErrorBoundary>
-    <App />
+    {location.pathname === '/components'
+      ? <Suspense fallback={<main className="loading">Loading components…</main>}><ComponentCatalog /></Suspense>
+      : <App />}
   </ErrorBoundary>,
 );
 if ('serviceWorker' in navigator && !import.meta.env.DEV) void navigator.serviceWorker.register('/sw.js');
