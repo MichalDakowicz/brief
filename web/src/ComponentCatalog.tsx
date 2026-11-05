@@ -8,6 +8,8 @@ import { BriefStateButton } from './features/briefs/BriefProperties';
 import { BriefAnswerButton, ProjectDebriefButton } from './features/briefs/BriefRow';
 import { InboxClear, InboxSortButton } from './features/briefs/Inbox';
 import { ProjectCaptureButton } from './features/projects/ProjectCapture';
+import { ProjectOverview } from './features/projects/ProjectOverview';
+import { designFixture } from './data/fixture';
 import { WebProjectTileIndicators } from './features/projects/ProjectTile';
 import './styles/component-catalog.css';
 
@@ -25,6 +27,11 @@ export default function ComponentCatalog() {
   const [message, setMessage] = useState('Try a status or debrief button.');
   const [sort, setSort] = useState<(typeof inboxSorts)[number]>('newest first');
   const [sortOpen, setSortOpen] = useState(false);
+  const [overview] = useState(() => {
+    const data = designFixture();
+    const project = data.projects[0];
+    return { project, briefs: data.briefs.filter((brief) => brief.project_id === project.id) };
+  });
 
   return (
     <main className="component-catalog">
@@ -78,6 +85,8 @@ export default function ComponentCatalog() {
       </section>
       <section className="project-page">
         <h2>Project capture and answers</h2>
+        <ProjectOverview project={overview.project} shelfName="Sample shelf" briefs={overview.briefs}
+          openBrief={(brief) => setMessage('Brief activated: ' + brief.text)} />
         <ProjectCaptureButton name="Sample project" onPress={() => setMessage('Project capture activated.')} />
         <div className="chips">
           {[0, 1, 3].map((optionCount) => (

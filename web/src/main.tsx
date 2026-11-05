@@ -22,6 +22,7 @@ import './styles/capture-history-source.css';
 import './styles/project-source.css';
 import './styles/project-rows-source.css';
 import './styles/project-page.css';
+import './styles/project-overview.css';
 import './styles/project-page-motion.css';
 import './styles/inbox-page.css';
 import './styles/inbox-filing.css';

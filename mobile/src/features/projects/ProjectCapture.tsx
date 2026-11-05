@@ -16,13 +16,13 @@ import { IconButton } from '../../ui/IconButton';
 import { useUI } from '../../ui/UIProvider';
 import * as Clipboard from 'expo-clipboard';
 
-export function ProjectCapture({ name, text, setText, kind, setKind, picture, setPicture, busy, drop, kindOrder = kinds, onExpanded }: { name: string; text: string; setText: (text: string) => void; kind: Kind; setKind: (kind: Kind) => void; picture: DraftPhoto | null; setPicture: (picture: DraftPhoto | null) => void; busy: boolean; drop: () => Promise<boolean>; kindOrder?: readonly Kind[]; onExpanded: (expanded: boolean) => void }) {
+export function ProjectCapture({ name, text, setText, kind, setKind, picture, setPicture, busy, drop, kindOrder = kinds }: { name: string; text: string; setText: (text: string) => void; kind: Kind; setKind: (kind: Kind) => void; picture: DraftPhoto | null; setPicture: (picture: DraftPhoto | null) => void; busy: boolean; drop: () => Promise<boolean>; kindOrder?: readonly Kind[] }) {
   const [expanded, setExpanded] = useState(false); const reduced = useReducedMotion();
   const pick = usePicturePicker(); const ui = useUI();
   const [selection, setSelection] = useState({ start: 0, end: 0 });
   const container = useRef<ComponentRef<typeof View>>(null);
   const input = useRef<ComponentRef<typeof TextInput>>(null); const [grow] = useState(() => new Animated.Value(0));
-  useEffect(() => { onExpanded(expanded); Animated.timing(grow, { toValue: expanded ? 1 : 0, duration: reduced !== false ? 0 : 220, useNativeDriver: false }).start(); }, [expanded, grow, reduced, onExpanded]);
+  useEffect(() => { Animated.timing(grow, { toValue: expanded ? 1 : 0, duration: reduced !== false ? 0 : 220, useNativeDriver: false }).start(); }, [expanded, grow, reduced]);
   useEffect(() => { if (expanded) { input.current?.focus(); if (Platform.OS === 'web') (container.current as unknown as HTMLElement)?.querySelector<HTMLElement>('[contenteditable=true]')?.focus(); } }, [expanded]);
   const submit = async () => { try { if (await drop()) { setExpanded(false); Keyboard.dismiss(); } } catch { /* Keep the draft open when saving fails. */ } };
   return expanded ? <Animated.View ref={container} style={{ gap: 14, minHeight: grow.interpolate({ inputRange: [0, 1], outputRange: [50, 190] }) }}>

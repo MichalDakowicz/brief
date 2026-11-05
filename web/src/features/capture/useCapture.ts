@@ -150,8 +150,8 @@ export function useCapture({ projectId, initial = '', initialFiles = [], onDone 
           ids.length === 1 ? 'dropped' : 'dropped ' + ids.length + ' briefs',
           () => void undo().catch(ui.report),
         );
-        onDone?.();
-        input.current?.focus();
+        if (onDone) onDone();
+        else input.current?.focus();
       });
     } catch (e) {
       ui.report(e);

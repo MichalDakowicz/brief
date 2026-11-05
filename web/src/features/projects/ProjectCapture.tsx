@@ -9,13 +9,19 @@ export function ProjectCapture({ id, name }: { id: string; name: string }) {
     [draft] = useDraft<{ text?: string }>('brief-web:' + store.userId + ':draft:' + id, {}),
     [expanded, setExpanded] = useState(!!draft.text),
     root = useRef<HTMLDivElement>(null),
-    focusRequested = useRef(false);
+    focusRequested = useRef(false),
+    restoreFocus = useRef(false);
   useLayoutEffect(() => {
+    if (!expanded && restoreFocus.current) {
+      restoreFocus.current = false;
+      root.current?.querySelector<HTMLButtonElement>('.project-capture-prompt')?.focus({ preventScroll: true });
+      return;
+    }
     if (!expanded || !focusRequested.current) return;
     const field = root.current?.querySelector<HTMLElement>('[data-capture]');
     if (!field) return;
     focusRequested.current = false;
-    field.focus();
+    field.focus({ preventScroll: true });
     const range = document.createRange();
     range.selectNodeContents(field);
     range.collapse(false);
@@ -26,7 +32,10 @@ export function ProjectCapture({ id, name }: { id: string; name: string }) {
   return (
     <div ref={root} style={{ display: 'contents' }}>
       {expanded ? (
-        <Capture projectId={id} compact onDone={() => setExpanded(false)} />
+        <Capture projectId={id} compact onDone={() => {
+          restoreFocus.current = root.current?.contains(document.activeElement) ?? false;
+          setExpanded(false);
+        }} />
       ) : (
         <ProjectCaptureButton
           name={name}

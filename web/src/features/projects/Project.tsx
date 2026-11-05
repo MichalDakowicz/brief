@@ -8,6 +8,7 @@ import { Icon } from '../../ui/Icon';
 import { Button } from '../../ui/Button';
 import { ProjectCapture } from './ProjectCapture';
 import { ProjectHeader } from './ProjectHeader';
+import { ProjectOverview } from './ProjectOverview';
 import { BriefList } from '../briefs/BriefList';
 import { BriefSelection } from '../briefs/BriefSelection';
 import { ProjectGroup } from './ProjectGroup';
@@ -77,6 +78,13 @@ export function Project({ id }: { id: string }) {
             />
           )}
         </ProjectHeader>
+        <ProjectOverview
+          key={id}
+          project={project}
+          shelfName={store.data.shelves.find((shelf) => shelf.id === project.shelf_id)?.name}
+          briefs={briefs}
+          openBrief={(brief) => nav.open('/brief/' + brief.id, brief.text)}
+        />
         {view !== 'board' && chats.length > 0 && (
           <button
             className="live-line mono"
