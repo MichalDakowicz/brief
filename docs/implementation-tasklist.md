@@ -2,7 +2,7 @@
 
 Backlog review for project `p-08807b2a`, 5 November 2026. Based on the active Brief queue and the code on `origin/main` at `c27d3e2`. Code presence is not proof of deployment or device behavior. Brief statuses were left as recorded; the short IDs below trace work back to its original entries.
 
-Start with sections 1 and 2. Section 3 is the recommended order for subsequent mobile/web features; section 4 can start once section 2 passes. Entries awaiting clarification should stay out of implementation until their scope is confirmed.
+Start with sections 1 and 2. Section 3 is the recommended order for subsequent mobile/web features; section 4 can start once section 2 passes. The Claude-only mod is the final task.
 
 ## 1. Finish the monorepo by creating a shared app elements project
 
@@ -15,7 +15,7 @@ Start with sections 1 and 2. Section 3 is the recommended order for subsequent m
 - [ ] **Fix the project page jump** (`38b1f083`). Reproduce adding a brief while scrolled in each project view. Check capture focus, list identity and live sync reconciliation. Preserve viewport and focus on create, remote echo and failed save.
 - [ ] **Triage the Android crash** (`ba2e4f28`). The report points to a native text measurement offset outside the line. Record build/OS, reproduce with long and multiline content and selection, and map the native stack if possible. Verify any fix on the affected surface and Android build. The existing stale crash report fix covers a different symptom.
 - [ ] **Finish project visuals** (`e78d099d`, `c16ddabe`, `94729563`). Align the bottom-right folder fold on both renderers; add original/black/white SVG appearance controls to create and edit, with saved appearance and preview parity. Android already has an animated launch lockup and typing cursor; verify what remains for the sign-in page itself, including the persistent blinking caret and web parity. Honor reduced motion and keep sign-in usable during the animation.
-- [ ] **Add a shared project overview and grouping** (`da8fe0f7`, `262ab3e6`). Add the quick overview to both clients. Confirm which cross-project status view the grouping brief refers to, then group by project inside its Finished/Doing/Not started sections; preserve shelf order, filters and pinned behavior. Existing state sections and shelf grouping cover related cases only.
+- [ ] **Add a project overview with status sections** (`da8fe0f7`, `262ab3e6`). On both clients, add a new overview below the project header and above Drop Brief. Put About and the project's key details in that section, and group the current project's briefs into Finished, Doing and Not started within the overview. Verify that counts update after a state change and that blocked or parked items are never counted as finished.
 - [ ] **Gate desktop on a mobile/web release** (added). Verify sign-in, capture and editing, attachments, project views, inbox questions and live sync against the same account and seeded project. Cover restart, reconnect and failed saves. Release and smoke-test the live web build and an installable Android build; use an emulator where possible and verify the affected device when available. New product experiments below can follow without delaying this gate.
 
 ## 3. Build on the stable mobile and web foundation
@@ -27,14 +27,16 @@ Start with sections 1 and 2. Section 3 is the recommended order for subsequent m
 - [ ] **Export briefs and projects** (`74df0ed6`). Use a shared, versioned snapshot for JSON, plain text and Markdown. Define which notes, attachment references, history and memory are included; keep private runtime settings and credentials out. Use that snapshot to generate the Claude Design prompt from a user-supplied product description and selected briefs (`bd6c30aa`).
 - [ ] **Add MCP checkout coordination** (`35df92cb`). Existing claims and `brief_orient` expose activity. Add checkout-level occupancy with stale-session handling so a second agent can identify a collision and choose an isolated worktree. Exercise two agents claiming different briefs against the same checkout.
 - [ ] **Add deduplicated crash intake** (`c6c957ac`). Build on the existing local crash capture. Start with user-approved, redacted reports; fingerprint the failure by normalized stack/platform and group repeats with counts and build versions. Keep automatic reporting configurable. Treat the USB-only keep-awake toggle (`fbe73d60`) as optional Android developer tooling; unplugging must restore normal sleep.
+- [ ] **Add subapps to a parent app** (`fc040f10`). Represent distinct deliverables under one app: Brief is the parent, and mobile, web and desktop are its subapps. Keep a parent overview and allow work to be associated with the relevant subapp so each has a useful view. Start with the Brief example; preserve existing shelves, folders and project links.
+- [ ] **Add a per-project env vault** (`af8ea673`). In project settings, let the user save and recover environment keys on a new device. Store encrypted values in Supabase with encryption keys managed separately from the stored ciphertext. Require a fresh sign-in to unlock the vault; one unlock covers all projects the user can access in that session for five minutes, then the server requires reauthentication. Verify cross-device recovery, expiry, project access, and that plaintext stays out of ordinary sync, logs, exports and MCP.
 
 ## 4. Start the desktop client after the release gate
 
 - [ ] **Ship a desktop MVP** (added). Use `design/desktop` for window, tray, setup and capture. Reuse the web renderer and shared app elements where feasible. Ship install, sign-in, project/brief navigation, capture and updates first. Separate the installable client from Desk's host/executor so the client can be tested independently.
-- [ ] **Define device-local folder bindings** (`447f01bb`). Clarify whether this means checkout paths or shelf folders. If it means checkout paths, key bindings by project and device, with an explicit path picker and a missing-path state.
+- [ ] **Let each PC register its project work folder** (`447f01bb`). Name the PC and record a separate checkout path for each project on that PC. Let users set or update it on each machine and show the active PC and folder before running work. Keep paths on other PCs intact when one changes. Verify that two named PCs can use different paths for the same project, and show a setup prompt if the active PC has no valid path.
 - [ ] **Prove one local Desk host, then extend jobs** (`054bc407`, `2246c7b8`). Verify the existing paired-PC controls against a real executor and host acknowledgments. Then add phone-triggered release APK builds, progress, cancellation, signed artifact delivery and failure recovery. Keep the active claim untouched. Add SSH hosts only after the local flow works and the intended host is reachable, provisioned and explicitly paired. Backend self-hosting alone does not prove Desk host readiness.
 - [ ] **Improve agent chat once real runs work** (`b04dd177`, `cd7cfcbf`, `91f03810`). Build the reference info panel around outputs, created tasks and sources. Try structured rich responses with Markdown fallback; sandbox any HTML previews and restrict their capabilities. Add the Brief badge inside Brief chat first and treat external host chrome as an integration question.
-- [ ] **Scope the remaining experiments separately** (`fbcb24ed`, `ae58d46f`, `af8ea673`, `fc040f10`). Prove isolated credential profiles before routing two chats to different AI accounts. Define the Claude mod's value beyond current MCP/skill setup. Decide whether env storage is settings or a secret store before implementation. Define subapps through one concrete workflow and compare it with existing shelf/folder grouping before adding a new hierarchy.
+- [ ] **Try separate AI account profiles** (`fbcb24ed`). Prove isolated credential profiles before routing two chats to different AI accounts.
 
 ## What the backlog already covers
 
@@ -47,4 +49,8 @@ The non-archived queue contained 31 open items, one doing, no blocked, 89 done a
 | URL/path attachments and MCP document references; per-brief history | Uploaded files, capture-time attachment and editing; whole-project history and memory |
 | Local crash capture and stale report dismissal | Android crash reproduction and deduplicated report delivery |
 | Desk controls, an older remote-start item recorded done, and desktop design boards | An installable desktop Brief client and verified host support for new jobs |
-| Every Shelf grouping is recorded done and merged in `c27d3e2` | Keep the separate cross-project status grouping request in the plan pending scope clarification |
+| Every Shelf grouping is recorded done and merged in `c27d3e2` | Status grouping inside the current project's new overview |
+
+## Final task
+
+- [ ] **Build the Brief display mod for the Claude app** (`ae58d46f`) — **for Claude only**. Use Claude's mod interface to display Brief data in the Claude app, building on the existing MCP connection. Start with one useful view, such as a brief card with status and project context.
