@@ -49,7 +49,7 @@ All design lives in `design/`. Open the `.dc.html` files in a browser to view th
 
 ## Scope and order of work
 
-Go **one by one**. Finish and merge one unit before starting the next.
+Go **one by one**. Finish one unit and open its pull request before starting the next.
 
 1. Set up in order of the user's direction; default order: shared foundation (tokens, Supabase
    schema, auth) → mobile → web → desktop. Within an app, follow the index board
@@ -61,7 +61,7 @@ Go **one by one**. Finish and merge one unit before starting the next.
 
 Repo: private GitHub repo **`brief`** (owner: MichalDakowicz). Use `git` and `gh`.
 
-You do **not** need the user's confirmation to branch, commit, push, open PRs or merge.
+You do **not** need the user's confirmation to branch, commit, push or open PRs.
 
 - `main` is always working. Never commit feature work directly to `main`
   (the initial scaffolding commit is the only exception).
@@ -69,10 +69,14 @@ You do **not** need the user's confirmation to branch, commit, push, open PRs or
 - Use these normal branch names. Never create branches with a `codex/` prefix.
 - **Commit often** — small, logical commits, each leaving the tree buildable. Conventional
   Commits style (`feat(mobile): dump field`). Push regularly.
-- Finish a unit: push the branch, open a PR with `gh pr create`, then merge it yourself
-  (`gh pr merge --squash --delete-branch`) once lint, typecheck and tests pass. Pull `main`
-  before starting the next branch.
+- Once lint, typecheck and tests pass, push the branch and open a PR with `gh pr create`.
+  Leave it open for the user to review and merge. Start the next branch from current `main`.
 - Never force-push `main`. Never rewrite published history.
+
+### Brief tasks
+
+- Create a new branch before starting a Brief task. When the user sends multiple Brief tasks together, treat them as one unit and use one new branch for the whole batch.
+- Deploy all completed code changes for the task or batch immediately after verification so the user can test them. Use the existing release workflow for each affected component (`npm run deploy:web` for web). Do not wait for a separate deployment request. Verify the deployment and share the live URL or installable build. If deployment fails or no release path is configured, report what is blocking it.
 
 ### No self-credit — prohibited
 
