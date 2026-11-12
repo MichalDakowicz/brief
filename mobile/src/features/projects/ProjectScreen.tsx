@@ -23,7 +23,7 @@ import { ProjectControls } from './ProjectControls';
 import { ProjectBriefList } from './ProjectBriefList';
 import { ProjectFigures } from './ProjectFigures';
 import { useProjectSelection } from './useProjectSelection';
-import { emptyProjectFilters, filterProjectBriefs, projectBriefChat } from './projectView';
+import { emptyProjectFilters, filterProjectBriefs, projectBriefChat, projectOpeningView } from './projectView';
 import { CaptureAttempt } from '../capture/captureAttempt';
 import { captureDefaults, completeCapture, type CaptureDraft } from '../capture/captureDraft';
 
@@ -33,6 +33,8 @@ export function ProjectScreen({ id }: { id: string }) {
 function ProjectView({ id }: { id: string }) {
   const store = useData(); const nav = useNavigation(); const ui = useUI();
   const project = store.data.projects.find(p => p.id === id); const settings = store.data.user_settings[0];
+  const [savedView, setView] = useDraft(`project-view:${id}`, projectOpeningView(settings?.preferences.projectView, project?.view));
+  const view = projectOpeningView(savedView, project?.view);
   const defaultKind = settings?.default_kind ?? 'idea';
   const [stored, setDraft, draftReady] = useDraft<CaptureDraft>(`project-capture:${id}`, { text: '', projectIds: [id], kind: defaultKind, explicitKind: false, picture: null });
   const draft = captureDefaults(stored, defaultKind); const captureKind = draft.kind;
@@ -74,10 +76,10 @@ function ProjectView({ id }: { id: string }) {
   const header = (compact = false) => <ProjectHeader project={project} copy={copy} more={more} edit={() => setEdit('repo')} search={() => nav.go({ screen: 'search', projectId: id })} compact={compact} running={!!running.length} />;
   return <Page title={project.name} collapsible footer={selection.footer} customHeader={header()} compactHeader={header(true)} gap={12} scrollTarget={scrollTarget}>
     <ProjectOverview project={project} editOverview={() => setEdit('overview')} />
-    <ProjectLiveLine chats={running} pc={pc} jump={() => { setJump(value => value + 1); void store.mutate('projects', 'update', { id, view: 'state', folded_sections: project.folded_sections.filter(section => section !== 'on it') }); setScrollTarget({ y: Math.max(0, listY + onItY - 48), key: jump + 1 }); }} />
+    <ProjectLiveLine chats={running} pc={pc} jump={() => { setJump(value => value + 1); setView('state'); void store.mutate('projects', 'update', { id, folded_sections: project.folded_sections.filter(section => section !== 'on it') }); setScrollTarget({ y: Math.max(0, listY + onItY - 48), key: jump + 1 }); }} />
     <ProjectCapture name={project.name} text={draft.text} setText={text => setDraft({ ...draft, text })} picture={draft.picture} setPicture={picture => setDraft(current => ({ ...current, picture }))} kind={captureKind} setKind={kind => setDraft({ ...draft, kind, explicitKind: true })} kindOrder={settings?.kind_order} busy={busy || !draftReady} drop={drop} />
-    <ProjectControls view={project.view} setView={view => { void store.mutate('projects', 'update', { id, view }); }} filters={filters} setFilters={setFilters} count={briefs.length} />
-      {!briefs.length ? <View style={{ paddingVertical: 55, paddingHorizontal: 8, gap: 8, alignItems: 'center' }}><Text size={18} weight="medium">{allBriefs.length ? 'nothing matches' : `nothing in ${project.name} yet`}</Text><Text mono muted size={13} style={{ textAlign: 'center' }}>{allBriefs.length ? 'loosen a filter or clear it to see the rest' : 'drop the first one in the line above'}</Text>{!!allBriefs.length && <Button label="clear filter" onPress={() => setFilters(emptyProjectFilters)} style={{ alignSelf: 'flex-start', marginTop: 7 }} />}</View> : <View onLayout={event => setListY(event.nativeEvent.layout.y)}><ProjectBriefList held={selection.held} toggleHeld={selection.toggle} onItLayout={setOnItY} briefs={briefs} project={project} chatFor={chatFor} onFold={folded_sections => { void store.mutate('projects', 'update', { id, folded_sections }); }} /></View>}
+    <ProjectControls view={view} setView={setView} filters={filters} setFilters={setFilters} count={briefs.length} />
+      {!briefs.length ? <View style={{ paddingVertical: 55, paddingHorizontal: 8, gap: 8, alignItems: 'center' }}><Text size={18} weight="medium">{allBriefs.length ? 'nothing matches' : `nothing in ${project.name} yet`}</Text><Text mono muted size={13} style={{ textAlign: 'center' }}>{allBriefs.length ? 'loosen a filter or clear it to see the rest' : 'drop the first one in the line above'}</Text>{!!allBriefs.length && <Button label="clear filter" onPress={() => setFilters(emptyProjectFilters)} style={{ alignSelf: 'flex-start', marginTop: 7 }} />}</View> : <View onLayout={event => setListY(event.nativeEvent.layout.y)}><ProjectBriefList held={selection.held} toggleHeld={selection.toggle} onItLayout={setOnItY} briefs={briefs} project={{ ...project, view }} chatFor={chatFor} onFold={folded_sections => { void store.mutate('projects', 'update', { id, folded_sections }); }} /></View>}
     {edit && <ProjectEditor project={project} mode={edit} onClose={() => setEdit(undefined)} />}
     {selection.dialogs}
     {figures && <ProjectFigures name={project.name} briefs={allBriefs} chats={chats} chatFor={chatFor} close={() => setFigures(false)} />}

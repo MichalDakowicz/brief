@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 const source = fs.readFileSync(new URL('../mobile/src/features/projects/projectView.ts', import.meta.url), 'utf8').replaceAll("'../../lib/model'", JSON.stringify(new URL('../mobile/src/lib/model.ts', import.meta.url).href));
-const { projectGroups, projectBriefChat, filterProjectBriefs, newProjectPosition } = await import(`data:text/javascript,${encodeURIComponent(stripTypeScriptTypes(source))}`);
+const { projectGroups, projectBriefChat, filterProjectBriefs, newProjectPosition, projectOpeningView } = await import(`data:text/javascript,${encodeURIComponent(stripTypeScriptTypes(source))}`);
 const brief = (id, state, extra = {}) => ({ id, state, kind: 'glitch', agent: null, archived: false, position: 0, created_at: '2026-10-22T12:00:00Z', ...extra });
 const chats = [{ id: 'old', state: 'running', agent: 'claude', updated_at: '2026-10-21' }, { id: 'new', state: 'done', agent: 'codex', updated_at: '2026-10-22', debrief: 'finished', debrief_read_at: null }];
 const links = [{ brief_id: 'back', chat_id: 'old' }, { brief_id: 'back', chat_id: 'new' }];
@@ -70,4 +70,13 @@ test('finished-only filters remain reachable in kind and day views without enter
       assert.deepEqual(groups.at(-1).items.map(b => b.id), [state === 'archive' ? 'archived' : 'done']);
     }
   }
+});
+
+test('opening preference takes precedence and native views reject unsupported or malformed defaults', () => {
+  assert.equal(projectOpeningView('kind', 'days'), 'kind');
+  assert.equal(projectOpeningView('days', 'state'), 'days');
+  assert.equal(projectOpeningView(undefined, 'kind'), 'kind');
+  assert.equal(projectOpeningView('board', 'days'), 'days');
+  assert.equal(projectOpeningView({ view: 'kind' }, 'board'), 'state');
+  assert.equal(projectOpeningView(null), 'state');
 });
