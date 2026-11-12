@@ -21,6 +21,24 @@ module.exports = function withBriefBuild(config) {
     return mod;
   });
   return withAppBuildGradle(config, mod => {
+    const bundleMarker = '// Brief: track shared workspace inputs when bundling JavaScript.';
+    if (!mod.modResults.contents.includes(bundleMarker)) mod.modResults.contents += `
+${bundleMarker}
+tasks.withType(com.facebook.react.tasks.BundleHermesCTask).configureEach {
+  inputs.files(fileTree("\${rootProject.projectDir}/../../packages") {
+    exclude "**/node_modules/**", "**/build/**", "**/dist/**"
+  }).withPropertyName("briefSharedPackages")
+    .withPathSensitivity(PathSensitivity.RELATIVE)
+  inputs.files(
+    "\${rootProject.projectDir}/../../package.json",
+    "\${rootProject.projectDir}/../../package-lock.json",
+    "\${rootProject.projectDir}/../package.json",
+    "\${rootProject.projectDir}/../metro.config.cjs",
+    "\${rootProject.projectDir}/../app.json"
+  ).withPropertyName("briefBundleConfig")
+    .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+`;
     const marker = '// Brief: keep Windows CMake object paths within Ninja limits.';
     if (!mod.modResults.contents.includes(marker)) mod.modResults.contents += `\n${marker}\nandroid {\n  externalNativeBuild {\n    cmake {\n      version "3.31.6"\n      buildStagingDirectory file("\${rootProject.projectDir}/../../.cxx")\n    }\n  }\n  defaultConfig {\n    externalNativeBuild {\n      cmake { arguments "-DCMAKE_OBJECT_PATH_MAX=128" }\n    }\n  }\n}\n`;
     return mod;
