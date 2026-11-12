@@ -7,6 +7,7 @@ import { useDraft } from '../../lib/useDraft';
 import { useUI } from '../../ui/UI';
 import { useShelf } from '../projects/useShelf';
 import { readLocal } from '../../lib/storage';
+import { briefInsertion } from './briefInsertion';
 export type Draft = { text: string; raw: boolean; kind: Kind | null; projects: string[] };
 type Props = {
   projectId?: string;
@@ -86,8 +87,14 @@ export function useCapture({ projectId, initial = '', initialFiles = [], onDone 
           ids: string[] = [],
           now = new Date().toISOString();
         const thoughts = parsed.length ? parsed : [{ text: files[0].file.name, notes: [] }];
-        for (const target of draft.projects.length ? draft.projects : [null])
-          for (const thought of thoughts) {
+        for (const target of draft.projects.length ? draft.projects : [null]) {
+          changes.push(
+            ...briefInsertion(
+              store.data.briefs.filter((brief) => brief.project_id === target),
+              thoughts.length,
+            ).map((row): Change => ({ table: 'briefs', verb: 'update', row })),
+          );
+          for (const [position, thought] of thoughts.entries()) {
             const id = crypto.randomUUID();
             ids.push(id);
             changes.push({
@@ -101,7 +108,7 @@ export function useCapture({ projectId, initial = '', initialFiles = [], onDone 
                 state: 'open',
                 importance: 'normal',
                 archived: false,
-                position: 0,
+                position,
                 agent: null,
                 created_at: now,
                 updated_at: now,
@@ -123,6 +130,7 @@ export function useCapture({ projectId, initial = '', initialFiles = [], onDone 
               }),
             );
           }
+        }
         await store.saveWithFiles(
           changes,
           ids.flatMap((id) => files.map((entry) => ({ ...entry, parent: { brief_id: id } }))),
@@ -151,7 +159,7 @@ export function useCapture({ projectId, initial = '', initialFiles = [], onDone 
           () => void undo().catch(ui.report),
         );
         if (onDone) onDone();
-        else input.current?.focus();
+        else input.current?.focus({ preventScroll: true });
       });
     } catch (e) {
       ui.report(e);
