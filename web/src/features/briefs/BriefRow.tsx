@@ -204,7 +204,7 @@ export function BriefRow({
               {!projectContext && !inbox && <>{project?.name ?? 'to brief'} · </>}
               {!recent && (brief.agent ? brief.agent + ' · ' : brief.state === 'doing' ? 'you · ' : '')}
               {age(brief.created_at)}
-              {!recent && notes > 0 && ' · ' + notes + ' notes'}
+              {!recent && notes > 0 && ' · ' + notes + (notes === 1 ? ' note' : ' notes')}
             </>
           )}
         </div>

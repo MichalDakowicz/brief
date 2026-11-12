@@ -16,5 +16,4 @@ export function writePaneLocation(next: Pane[], paneId: string, replace = false)
     '',
     path.pathname + path.search + layoutHash(next),
   );
-  document.title = tab.label + ' · brief';
 }

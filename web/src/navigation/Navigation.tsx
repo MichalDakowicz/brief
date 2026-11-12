@@ -1,4 +1,6 @@
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useStore } from '../data/Store';
+import { briefTabLabels } from './briefTabLabels';
 import { readLocal, writeLocal } from '../lib/storage';
 import {
   cleanPath,
@@ -48,6 +50,7 @@ const makePane = (tab: Tab): Pane => ({
   active: tab.id,
 });
 export function Navigation({ children, userId }: { children: ReactNode; userId: string }) {
+  const { data } = useStore();
   const [initial] = useState(() => {
     const cached = validPanes(readLocal<unknown>('brief-web:' + userId + ':panes', []));
     const requested = panePaths(location.hash, innerWidth);
@@ -80,7 +83,7 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
             },
     );
   });
-  const [panes, setPanes] = useState(initial),
+  const [savedPanes, setPanes] = useState(initial),
     [focused, setFocused] = useState(
       () =>
         initial.find(
@@ -96,6 +99,7 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
       ),
     ),
     [follow, setFollow] = useState(() => readLocal('brief-web:follow', true));
+  const panes = useMemo(() => briefTabLabels(savedPanes, data.briefs), [savedPanes, data.briefs]);
   const closed = useRef<{ tab: Tab; paneId: string }[]>([]);
   const change = (next: Pane[], paneId = focused, replace = false) => {
     setPanes(next);
@@ -177,8 +181,6 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
         setPanes(saved);
         setFocused(saved.some((p) => p.id === event.state.focused) ? event.state.focused : saved[0].id);
         writeLocal('brief-web:' + userId + ':panes', saved);
-        const pane = saved.find((p) => p.id === event.state.focused) ?? saved[0];
-        document.title = pane.tabs.find((t) => t.id === pane.active)!.label + ' · brief';
         return;
       }
       const path = cleanPath(location.pathname + location.search);
@@ -191,13 +193,10 @@ export function Navigation({ children, userId }: { children: ReactNode; userId: 
     addEventListener('popstate', pop);
     return () => removeEventListener('popstate', pop);
   }, [focused, userId]);
-  const historyReady = useRef(false);
   useEffect(() => {
-    if (!historyReady.current) {
-      historyReady.current = true;
-      url(initial, focused, true);
-    }
-  }, [initial, focused]);
+    writeLocal('brief-web:' + userId + ':panes', panes);
+    url(panes, focused, true);
+  }, [panes, focused, userId]);
   return (
     <Context.Provider
       value={{
