@@ -150,9 +150,9 @@ confirm that fixes and features actually work, not just that lint, typecheck and
   UI is scrapped by user decision. Production work and review corrections are
   recorded in `design/web/IMPLEMENTATION-TASKS.md`; prototype completion is not
   production acceptance. Follow `design/PROTOTYPE-PROMPT.md` for later review.
-- Current small-fix batch: add the mobile opening-view preference, using the
-  selected default on first visit and remembering each project's later view.
-  Verification: `docs_dev/mobile-project-opening/verification.md`.
+- Current unit: export briefs and projects as JSON, text or Markdown with actual
+  attachments bundled into ZIP files, on web and Android. Verification:
+  `docs_dev/brief-project-export/verification.md`.
 
 - Current integration: merge committed mobile and web branches at the user's
   request. Keep documented mobile/web acceptance gaps open; integration is not

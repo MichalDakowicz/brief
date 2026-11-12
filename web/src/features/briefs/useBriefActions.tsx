@@ -6,7 +6,9 @@ import { FileDialog } from './FileDialog';
 import { AnswerDialog } from './AnswerDialog';
 import { briefCopyText } from './briefCopyText';
 import { acknowledgeBriefDebriefs } from './briefStateChanges';
+import { useExport } from './useExport';
 export function useBriefActions() {
+  const exportFiles = useExport();
   const store = useStore(),
     ui = useUI(),
     nav = useNavigation();
@@ -146,6 +148,7 @@ export function useBriefActions() {
         },
         { label: 'copy a prompt', icon: 'copy', action: () => copyPrompt(briefs) },
         { label: 'copy with notes', icon: 'copy', action: () => copy(briefs) },
+        { label: 'export…', icon: 'doc', action: () => exportFiles({ type: 'briefs', ids: briefs.map(brief => brief.id) }) },
         {
           label: 'copy a link',
           detail: 'ctrl shift c',

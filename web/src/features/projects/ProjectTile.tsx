@@ -10,7 +10,9 @@ import { Artwork } from './ProjectArtwork';
 import { useProjectArtwork } from './projectArtStorage';
 import { fileDraggedBriefs } from '../capture/fileDraggedBriefs';
 import { applyShelfMove, shelfStepTarget } from './shelfMove';
+import { useExport } from '../briefs/useExport';
 export function ProjectTile({ project: p, fresh = false }: { project: Project; fresh?: boolean }) {
+  const exportFiles = useExport();
   const store = useStore(),
     nav = useNavigation(),
     ui = useUI(),
@@ -63,6 +65,10 @@ export function ProjectTile({ project: p, fresh = false }: { project: Project; f
             await navigator.clipboard.writeText(projectAgentPrompt(p));
             ui.toast('prompt copied · paste it into an agent with Brief MCP');
           },
+        },
+        {
+          label: 'export…',
+          action: () => exportFiles({ type: 'project', id: p.id }),
         },
         {
           label: 'drop project',

@@ -26,11 +26,13 @@ import { useProjectSelection } from './useProjectSelection';
 import { emptyProjectFilters, filterProjectBriefs, projectBriefChat, projectOpeningView } from './projectView';
 import { CaptureAttempt } from '../capture/captureAttempt';
 import { captureDefaults, completeCapture, type CaptureDraft } from '../capture/captureDraft';
+import { useExport } from '../briefs/useExport';
 
 export function ProjectScreen({ id }: { id: string }) {
   return <ProjectView key={id} id={id} />;
 }
 function ProjectView({ id }: { id: string }) {
+  const exportFiles = useExport();
   const store = useData(); const nav = useNavigation(); const ui = useUI();
   const project = store.data.projects.find(p => p.id === id); const settings = store.data.user_settings[0];
   const [savedView, setView] = useDraft(`project-view:${id}`, projectOpeningView(settings?.preferences.projectView, project?.view));
@@ -64,6 +66,7 @@ function ProjectView({ id }: { id: string }) {
   };
   const copy = () => { void Clipboard.setStringAsync(projectAgentPrompt(project)).then(() => ui.toast({ text: 'prompt copied · paste it into an agent with Brief MCP', tone: 'done' })).catch(error => ui.toast({ text: String(error), tone: 'error' })); };
   const more = () => ui.menu(project.name, [
+    { label: 'export…', icon: 'doc', action: () => exportFiles({ type: 'project', id }) },
     { label: 'copy a prompt', icon: 'copy', action: copy },
     { label: 'figures', icon: 'list', action: () => setFigures(true) },
     { label: 'rename', icon: 'edit', action: () => setEdit('rename') },

@@ -5,8 +5,11 @@ import { useNavigation } from '../navigation/Navigation';
 import type { Brief, State } from '../../lib/model';
 import { stateLabels } from '../../lib/model';
 import { briefAgentPrompt } from '../../../../packages/core/src/agentPrompt';
+import { useExport } from './useExport';
 
 export function useBriefActions() {
+  const exportFiles = useExport();
+  const exportBriefs = (briefs: Brief[]) => exportFiles({ type: 'briefs', ids: briefs.map(brief => brief.id) });
   const store = useData(); const ui = useUI(); const nav = useNavigation();
   const copy = async (briefs: Brief[]) => {
     await Clipboard.setStringAsync(briefs.map(b => [b.text, ...store.data.brief_lines.filter(l => l.brief_id === b.id).map(l => `  ${l.text}`)].join('\n')).join('\n\n')); ui.toast({ text: 'copied' });
@@ -33,9 +36,10 @@ export function useBriefActions() {
     { label: 'send to agent', icon: 'send', action: () => nav.go({ screen: 'new-chat', briefIds: [brief.id] }) },
     { label: 'copy a prompt', icon: 'copy', action: () => { void copyPrompt([brief]); } },
     { label: 'copy with notes', icon: 'copy', action: () => { void copy([brief]); } },
+    { label: 'export…', icon: 'doc', action: () => exportBriefs([brief]) },
     { label: 'set state', icon: 'check', action: () => setState([brief]) },
     { label: brief.archived ? 'bring back' : 'archive', icon: 'archive', action: () => { void store.defer([{ table: 'briefs', verb: 'update', row: { id: brief.id, archived: !brief.archived } }], brief.archived ? 'brought back' : 'archived'); } },
     { label: 'drop', icon: 'drop', destructive: true, action: () => { void drop([brief]); } },
   ]);
-  return { copy, copyPrompt, drop, setState, menu };
+  return { copy, copyPrompt, drop, setState, menu, exportBriefs };
 }
