@@ -4,6 +4,10 @@ import { Workspace } from './Workspace';
 import { useAuth } from './auth/useAuth';
 import { Login } from './auth/Login';
 import { Mark } from './ui/Icon';
+import { lazy, Suspense } from 'react';
+const CaptureFixture = import.meta.env.DEV
+  ? lazy(() => import('./data/CaptureFixture').then(module => ({ default: module.CaptureFixture })))
+  : null;
 export function App() {
   const auth = useAuth(),
     preview = import.meta.env.DEV && new URLSearchParams(location.search).get('preview') === 'design';
@@ -28,11 +32,21 @@ export function App() {
           ? 'design-preview-brief'
           : new URLSearchParams(location.search).get('fixture') === 'chat'
             ? 'design-preview-chat'
-            : 'design-preview'
+            : new URLSearchParams(location.search).get('fixture') === 'capture'
+              ? 'design-preview-capture'
+              : 'design-preview'
     : auth.session!.user.id;
   return (
     <Store key={userId} userId={userId} preview={preview}>
-      <Workspace userId={userId} />
+      {CaptureFixture && preview && userId === 'design-preview-capture' ? (
+        <Suspense>
+          <CaptureFixture>
+            <Workspace userId={userId} />
+          </CaptureFixture>
+        </Suspense>
+      ) : (
+        <Workspace userId={userId} />
+      )}
     </Store>
   );
 }

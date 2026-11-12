@@ -8,7 +8,7 @@ import { fetchSnapshot } from './fetchSnapshot';
 import { syncAttachments } from './attachments';
 import { saveWithFiles, type FileWrite } from './saveWithFiles';
 import { createSyncRetry } from './syncRetry';
-const Context = createContext<StoreValue | null>(null);
+export const StoreContext = createContext<StoreValue | null>(null);
 export function Store({ userId, preview, children }: { userId: string; preview: boolean; children: ReactNode }) {
   const [base, setBase] = useState<Snapshot>(emptySnapshot),
     [queue, setQueue] = useState<Mutation[]>([]),
@@ -245,7 +245,7 @@ export function Store({ userId, preview, children }: { userId: string; preview: 
   }, [key, preview, userId]);
   const data = useMemo(() => overlay(base, queue), [base, queue]);
   return (
-    <Context.Provider
+    <StoreContext.Provider
       value={{
         data,
         userId,
@@ -266,11 +266,11 @@ export function Store({ userId, preview, children }: { userId: string; preview: 
       }}
     >
       {children}
-    </Context.Provider>
+    </StoreContext.Provider>
   );
 }
 export function useStore() {
-  const value = useContext(Context);
+  const value = useContext(StoreContext);
   if (!value) throw new Error('Store missing');
   return value;
 }
