@@ -22,8 +22,8 @@ const glyphs = {
   term: <><Rect x="3" y="4.5" width="18" height="15" rx="3.5" /><Path d="M7.5 10l2.5 2-2.5 2M12.5 15h4" /></>,
 };
 export const projectIcons = Object.keys(glyphs) as (keyof typeof glyphs)[];
-export function ProjectIcon({ name, size = 32, color = colors.ground }: { name: string; size?: number; color?: string }) {
-  const xml = useMemo(() => { if (!name.startsWith('svg:')) return; try { return normalizeProjectSVG(name.slice(4)).slice(4); } catch { return; } }, [name]);
+export function ProjectIcon({ name, size = 32, color = colors.ground, monochrome = true }: { name: string; size?: number; color?: string; monochrome?: boolean }) {
+  const xml = useMemo(() => { if (!name.startsWith('svg:')) return; try { return normalizeProjectSVG(name.slice(4), monochrome).slice(4); } catch { return; } }, [name, monochrome]);
   if (xml) return <SvgXml xml={xml} width={size} height={size} color={color} />;
   const key = name === 'terminal' ? 'term' : name.replace(/^p-/, '');
   return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>{glyphs[key as keyof typeof glyphs] ?? glyphs.term}</Svg>;

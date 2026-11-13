@@ -11,8 +11,9 @@ import { ProjectIconSheet } from './ProjectIconSheet';
 import { useProjectArtwork } from './useProjectArtwork';
 import { useData } from '../data/DataProvider';
 import type { Project } from '../../lib/model';
+import { Segmented } from '../../ui/Segmented';
 
-export function ProjectAppearance({ icon, color, picture, saved, setColor, setIcon, setPicture }: { icon: string; color: string; picture: DraftPhoto | null; saved: Pick<Project, 'art_kind' | 'art_path'> | null; setColor: (value: string) => void; setIcon: (value: string) => void; setPicture: (value: DraftPhoto) => void }) {
+export function ProjectAppearance({ icon, color, monochrome, setMonochrome, picture, saved, setColor, setIcon, setPicture }: { icon: string; color: string; monochrome: boolean; setMonochrome: (value: boolean) => void; picture: DraftPhoto | null; saved: Pick<Project, 'art_kind' | 'art_path'> | null; setColor: (value: string) => void; setIcon: (value: string) => void; setPicture: (value: DraftPhoto) => void }) {
   const pick = usePicturePicker(); const ui = useUI(); const [panel, setPanel] = useState<'colour' | 'icon'>();
   const store = useData(); const customColours = store.data.user_settings[0]?.project_colours ?? [];
   const addColour = (value: string) => {
@@ -33,7 +34,8 @@ export function ProjectAppearance({ icon, color, picture, saved, setColor, setIc
     } catch (error) { ui.toast({ text: String(error), tone: 'error' }); }
   };
   return <>
-    <View style={{ alignItems: 'center', gap: 10, paddingVertical: 10 }}><ProjectArt project={{ icon, color, ...saved }} size={88} radius={24} glyphSize={42} /><Text mono muted size={12}>{photo || saved?.art_kind === 'picture' ? 'picture' : icon.startsWith('svg:') || saved?.art_kind === 'svg' ? 'custom svg' : icon === 'terminal' ? 'term' : icon} · {color.toUpperCase()}</Text></View>
+    <View style={{ alignItems: 'center', gap: 10, paddingVertical: 10 }}><ProjectArt project={{ icon, color, ...saved, art_monochrome: monochrome }} size={88} radius={24} glyphSize={42} /><Text mono muted size={12}>{photo || saved?.art_kind === 'picture' ? 'picture' : icon.startsWith('svg:') || saved?.art_kind === 'svg' ? 'custom svg' : icon === 'terminal' ? 'term' : icon} · {color.toUpperCase()}</Text></View>
+    {(icon.startsWith('svg:') || saved?.art_kind === 'svg') && <View style={{ gap: 8 }}><Text mono muted size={12}>SVG colours</Text><Segmented options={['original colours', 'monochrome'] as const} value={monochrome ? 'monochrome' : 'original colours'} onChange={value => setMonochrome(value === 'monochrome')} /><Text muted size={12}>for older monochrome uploads, add the original SVG again</Text></View>}
     <ProjectOption label="colour" icon="design" onPress={() => setPanel('colour')} />
     <ProjectOption label="icon" icon="projects" onPress={() => setPanel('icon')} />
     <ProjectOption label="choose a picture" icon="picture" onPress={() => { void choosePicture(false); }} />

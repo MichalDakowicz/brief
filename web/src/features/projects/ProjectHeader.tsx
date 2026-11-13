@@ -47,7 +47,7 @@ export function ProjectHeader({
       <div ref={marker} className="project-heading-marker" aria-hidden="true" />
       <header className={'project-source-heading' + (board ? ' board-heading' : compact ? ' compact-heading' : '')}>
         <span className="project-head-icon" style={{ background: project.color }}>
-          {art ? <Artwork art={art} /> : <ProjectGlyph name={project.icon} size={28} />}
+          {art ? <Artwork art={art} monochrome={project.art_monochrome !== false} /> : <ProjectGlyph name={project.icon} size={28} />}
         </span>
         <div className="project-name-stack">
           <h1>{project.name}</h1>

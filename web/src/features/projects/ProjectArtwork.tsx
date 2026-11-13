@@ -1,12 +1,13 @@
 import type { CSSProperties } from 'react';
+import { normalizeProjectSVG } from '@brief/core';
 import { type ProjectArtwork } from './projectArtworkValue';
 export { type ProjectArtwork } from './projectArtworkValue';
-export function Artwork({ art }: { art: ProjectArtwork }) {
+export function Artwork({ art, monochrome = true }: { art: ProjectArtwork; monochrome?: boolean }) {
   if (!/^data:image\/(png|jpeg|webp|svg\+xml);base64,/.test(art.source)) return null;
-  return art.kind === 'svg' ? (
+  return art.kind === 'svg' && monochrome ? (
     <span className="project-custom-svg" style={{ '--custom-project-icon': `url("${art.source}")` } as CSSProperties} />
   ) : (
-    <img className="project-picture" src={art.source} alt="" />
+    <img className={art.kind === 'svg' ? 'project-custom-svg original-colours' : 'project-picture'} src={art.source} alt="" />
   );
 }
 export async function readProjectFile(file: File): Promise<string> {
@@ -21,46 +22,8 @@ export async function readProjectFile(file: File): Promise<string> {
   });
 }
 export async function svgArtwork(file: File, original: string): Promise<ProjectArtwork> {
-  const source = new DOMParser().parseFromString(await file.text(), 'image/svg+xml').documentElement;
-  if (source.tagName !== 'svg' || source.querySelector('parsererror')) throw new Error('This SVG could not be read.');
-  const allowed = new Set(['svg', 'g', 'path', 'circle', 'rect', 'ellipse', 'line', 'polyline', 'polygon']),
-    attrs = new Set([
-      'viewBox',
-      'd',
-      'cx',
-      'cy',
-      'r',
-      'rx',
-      'ry',
-      'x',
-      'y',
-      'x1',
-      'x2',
-      'y1',
-      'y2',
-      'width',
-      'height',
-      'points',
-      'transform',
-      'fill-rule',
-      'clip-rule',
-      'stroke-width',
-      'stroke-linecap',
-      'stroke-linejoin',
-      'fill',
-      'stroke',
-    ]);
-  for (const node of [source, ...source.querySelectorAll('*')]) {
-    if (!allowed.has(node.tagName)) {
-      node.remove();
-      continue;
-    }
-    for (const attr of [...node.attributes]) if (!attrs.has(attr.name)) node.removeAttribute(attr.name);
-    for (const attr of ['fill', 'stroke'])
-      if (node.hasAttribute(attr) && node.getAttribute(attr) !== 'none') node.setAttribute(attr, 'currentColor');
-  }
-  source.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-  const bytes = new TextEncoder().encode(new XMLSerializer().serializeToString(source));
+  const source = normalizeProjectSVG(await file.text(), false).slice(4);
+  const bytes = new TextEncoder().encode(source);
   return {
     kind: 'svg',
     source: 'data:image/svg+xml;base64,' + btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join('')),

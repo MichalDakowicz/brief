@@ -150,9 +150,9 @@ confirm that fixes and features actually work, not just that lint, typecheck and
   UI is scrapped by user decision. Production work and review corrections are
   recorded in `design/web/IMPLEMENTATION-TASKS.md`; prototype completion is not
   production acceptance. Follow `design/PROTOTYPE-PROMPT.md` for later review.
-- Current unit: prevent project rows from jumping during capture and data updates,
-  and verify scrolled capture, failed saves and peer updates. Verification:
-  `docs_dev/project-capture-scroll-stability/verification.md`.
+- Current unit: a two-brief batch for device-local USB keep-awake while Brief is
+  open, with an in-app off button, and original-colour versus monochrome SVG
+  project artwork. Verification: `docs_dev/svg-colour-and-usb-awake/verification.md`.
 
 - Current integration: merge committed mobile and web branches at the user's
   request. Keep documented mobile/web acceptance gaps open; integration is not

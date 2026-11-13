@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Project, Change } from '@brief/core';
 import { projectOverviewLimit } from '@brief/ui';
 import { useStore } from '../../data/Store';
@@ -8,11 +8,13 @@ import { ProjectGlyph } from './ProjectGlyph';
 import { ProjectColour } from './ProjectColour';
 import { projectInsertion } from './projectOrder';
 import { ProjectIconChoices } from './ProjectIconChoices';
-import { Artwork, readProjectFile, svgArtwork, type ProjectArtwork } from './ProjectArtwork';
+import { Artwork, readProjectFile, svgArtwork } from './ProjectArtwork';
 import { noArtColumns } from './projectArtworkValue';
-import { loadArtwork, uploadArtwork, useProjectArtworks } from './projectArtStorage';
+import { uploadArtwork } from './projectArtStorage';
 import { ProjectPictureCrop } from './ProjectPictureCrop';
 import { projectIconGallery } from './projectIconGallery';
+import { ProjectSvgMode } from './ProjectSvgMode';
+import { useProjectEditorArtwork } from './useProjectEditorArtwork';
 const palette = ['#A3E635', '#8B5CF6', '#3B82F6', '#10B981', '#22D3EE', '#F59E0B', '#F43F5E', '#F97316', '#64748B'];
 export function ProjectEditor({
   project,
@@ -29,6 +31,7 @@ export function ProjectEditor({
     [overview, setOverview] = useState(project?.overview ?? ''),
     [color, setColor] = useState(project?.color ?? '#22D3EE'),
     [icon, setIcon] = useState(project?.icon ?? 'spark'),
+    [monochrome, setMonochrome] = useState(project?.art_monochrome !== false),
     [pinned, setPinned] = useState(project?.pinned ?? false),
     [path, setPath] = useState(project?.repo_path ?? ''),
     [url, setUrl] = useState(project?.repo_url ?? ''),
@@ -37,28 +40,9 @@ export function ProjectEditor({
     [customColours, setCustomColours] = useState<string[]>(() =>
       (store.data.user_settings[0]?.project_colours ?? []).filter((value) => /^#[0-9a-f]{6}$/i.test(value)).slice(-3),
     ),
-    [art, setArt] = useState<ProjectArtwork | null>(null),
-    [baseArt, setBaseArt] = useState<ProjectArtwork | null>(null),
-    gallery = useProjectArtworks(store.data.projects.filter((p) => p.art_kind === 'svg')),
     upload = useRef<HTMLInputElement>(null),
     saving = useRef(false);
-  useEffect(() => {
-    if (!project?.art_path) return;
-    let active = true;
-    void loadArtwork(project, true).then(
-      (loaded) => {
-        if (active && loaded) {
-          setArt(loaded);
-          setBaseArt(loaded);
-        }
-      },
-      () => {},
-    );
-    return () => {
-      active = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [project?.id, project?.art_path]);
+  const { art, setArt, baseArt, gallery } = useProjectEditorArtwork(project, store.data.projects);
   const readFile = async (file?: File) => {
     if (!file) return;
     try {
@@ -94,6 +78,7 @@ export function ProjectEditor({
             ...(overview.trim() !== (project?.overview ?? '') ? { overview: overview.trim() || null } : {}),
             color,
             icon,
+            art_monochrome: monochrome,
             pinned,
             shelf_id: shelf,
             folder_id: destinationFolder,
@@ -160,7 +145,7 @@ export function ProjectEditor({
     >
       <div className="project-dialog-head">
         <span className="project-dialog-preview" style={{ background: color }}>
-          {art ? <Artwork art={art} /> : <ProjectGlyph name={icon} size={24} />}
+          {art ? <Artwork art={art} monochrome={monochrome} /> : <ProjectGlyph name={icon} size={24} />}
         </span>
         <div>
           <b>{project ? project.name : 'new project'}</b>
@@ -237,7 +222,7 @@ export function ProjectEditor({
           </div>
         </div>
         <div className="field-label project-icon-label">
-          icon <span>an svg is drawn in one colour like these · a png or jpg becomes a picture, cropped</span>
+          icon <span>an svg keeps its colours or uses one colour · a png or jpg becomes a picture, cropped</span>
         </div>
         <ProjectIconChoices
           icon={icon}
@@ -258,6 +243,7 @@ export function ProjectEditor({
               });
           }}
         />
+        {art?.kind === 'svg' && <ProjectSvgMode monochrome={monochrome} change={setMonochrome} />}
         <span className="field-label">repo &amp; path</span>
         <div className="project-two">
           <input
