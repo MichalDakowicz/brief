@@ -21,6 +21,7 @@ import { AccountScreen } from './AccountScreen';
 import { DeviceCode } from '../auth/DeviceCode';
 import { briefSystem } from '../../../modules/brief-system';
 import { projectOpeningView } from '../projects/projectView';
+import { UsbAwakeControls } from './UsbAwakeControls';
 
 export function SettingsScreen({ section }: { section?: string }) {
   const store = useData(); const nav = useNavigation(); const ui = useUI(); const settings = store.data.user_settings[0]; const prefs = settings?.preferences ?? {};
@@ -37,6 +38,7 @@ export function SettingsScreen({ section }: { section?: string }) {
   if (section === 'agents') return <Page title="agents" back noNav>
     <AgentAccess />
     {toggle('allow agents to test on my phone', 'agentPhoneTesting')}
+    <UsbAwakeControls />
     <Text mono muted size={12}>default agent and access</Text>
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 7 }}>{(['claude','codex','antigravity'] as const).map(agent => <Chip key={agent} label={agent} selected={(settings?.default_agent ?? 'claude') === agent} onPress={() => { void save({ default_agent: agent }); }} />)}</View>
     <View style={{ flexDirection: 'row', gap: 7 }}>{(['ask','edit','full'] as const).map(access => <Chip key={access} label={access} selected={(settings?.default_access ?? 'edit') === access} onPress={() => { void save({ default_access: access }); }} />)}</View>

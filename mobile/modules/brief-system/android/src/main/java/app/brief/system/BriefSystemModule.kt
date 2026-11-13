@@ -14,9 +14,16 @@ import org.json.JSONObject
 
 class BriefSystemModule : Module() {
   private val context: Context get() = requireNotNull(appContext.reactContext)
+  private var usbAwake: BriefUsbAwake? = null
 
   override fun definition() = ModuleDefinition {
     Name("BriefSystem")
+    Events("onUsbAwakeChanged")
+    AsyncFunction("getUsbAwakeState") { usbAwake?.state() }.runOnQueue(Queues.MAIN)
+    AsyncFunction("setUsbAwakeEnabled") { enabled: Boolean -> usbAwake?.setEnabled(enabled) }.runOnQueue(Queues.MAIN)
+    OnActivityEntersForeground { usbAwake?.setForeground(true) }
+    OnActivityEntersBackground { usbAwake?.setForeground(false) }
+    OnDestroy { usbAwake?.close(); usbAwake = null }
     Function("setLaunchInputActive") { active: Boolean -> BriefLaunchInput.active = active }
     View(BriefCaptureView::class) {
       Events("onEdit", "onSelection")
@@ -26,7 +33,10 @@ class BriefSystemModule : Module() {
       Prop("textScale") { view: BriefCaptureView, scale: Double -> view.setTextScale(scale.toFloat()) }
       AsyncFunction("focusEditor") { view: BriefCaptureView -> view.focusEditor() }.runOnQueue(Queues.MAIN)
     }
-    OnCreate { BriefCrashRecorder.install(context) }
+    OnCreate {
+      BriefCrashRecorder.install(context)
+      usbAwake = BriefUsbAwake(context, { appContext.currentActivity }) { sendEvent("onUsbAwakeChanged", it) }
+    }
     AsyncFunction("updateWidget") { snapshot: Map<String, Any?> ->
       context.getSharedPreferences("brief-system", Context.MODE_PRIVATE).edit()
         .putInt("unfiled", (snapshot["unfiled"] as? Number)?.toInt() ?: 0)

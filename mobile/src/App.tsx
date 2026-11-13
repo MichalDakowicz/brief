@@ -18,6 +18,7 @@ import { Navigation } from './features/navigation/Navigation';
 import { MobileShell } from './features/navigation/MobileShell';
 import { UIProvider } from './ui/UIProvider';
 import { colors } from './design/tokens';
+import { UsbAwakeNotice } from './features/settings/UsbAwakeNotice';
 import { Text } from './ui/Text';
 import { IncomingShares } from './features/capture/IncomingShares';
 import { CrashBoundary } from './features/capture/CrashBoundary';
@@ -39,5 +40,5 @@ export function App() {
   return <CrashBoundary><EntryProvider><SafeAreaProvider><StatusBar style="light" /><View style={{ flex: 1, backgroundColor: '#090A0C', alignItems: 'center' }}><View style={{ flex: 1, width: '100%', maxWidth: Platform.OS === 'web' ? 430 : undefined, backgroundColor: colors.ground }}><UIProvider key={auth.session?.user.id ?? 'signed-out'}><PictureProvider><IncomingShares>
     <AuthNotices error={auth.error} clear={auth.clearError} />
     {fontError ? <Text color={colors.rose}>{fontError.message}</Text> : !fonts ? <View style={{ flex: 1, backgroundColor: colors.ground }} /> : !launched || !auth.ready || auth.returning ? <LaunchGate done={finishLaunch} ready={auth.ready && short !== null} returning={auth.returning} signedIn={!!auth.session} short={short === true} /> : !auth.session || auth.reset ? <LoginScreen reset={auth.reset} onRecovered={() => auth.setReset(false)} /> : <DataProvider key={auth.session.user.id} userId={auth.session.user.id}><Navigation><MobileShell /></Navigation></DataProvider>}
-  </IncomingShares></PictureProvider></UIProvider></View></View></SafeAreaProvider></EntryProvider></CrashBoundary>;
+  </IncomingShares><UsbAwakeNotice /></PictureProvider></UIProvider></View></View></SafeAreaProvider></EntryProvider></CrashBoundary>;
 }
