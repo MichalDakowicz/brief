@@ -34,6 +34,7 @@ export function BriefScreen({ id, openAnswer = false }: { id: string; openAnswer
   const update = (patch: Record<string, unknown>) => { void store.mutate('briefs', 'update', { id, ...patch }); };
   const openRef = async (value: string) => { if (/^https?:\/\//i.test(value)) { await Linking.openURL(value); } else ui.toast({ text: value }); };
   const more = () => ui.menu(brief.text, [
+    { label: 'export…', icon: 'doc', action: () => actions.exportBriefs([brief]) },
     { label: 'copy a prompt', icon: 'copy', action: () => { void actions.copyPrompt([brief]); } },
     { label: 'edit thought', icon: 'edit', action: () => setEdit(brief.text) }, { label: 'copy with notes', icon: 'copy', action: () => { void actions.copy([brief]); } },
     { label: brief.archived ? 'bring back' : 'archive', icon: 'archive', action: () => { void store.defer([{ table: 'briefs', verb: 'update', row: { id, archived: !brief.archived } }], brief.archived ? 'brought back' : 'archived'); } },

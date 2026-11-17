@@ -8,6 +8,7 @@ import { Artwork } from './ProjectArtwork';
 import { useProjectArtwork } from './projectArtStorage';
 import { ProjectGlyph } from './ProjectGlyph';
 import { ProjectEditor } from './ProjectEditor';
+import { useExport } from '../briefs/useExport';
 export function ProjectHeader({
   project,
   figures,
@@ -36,6 +37,7 @@ export function ProjectHeader({
     nav = useNavigation(),
     art = useProjectArtwork(project),
     repo = safeExternal(project.repo_url ?? '');
+  const exportFiles = useExport();
   const copy = async () => {
     await navigator.clipboard.writeText(projectAgentPrompt(project));
     ui.toast('prompt copied · paste it into an agent with Brief MCP');
@@ -80,6 +82,7 @@ export function ProjectHeader({
                 },
                 { label: 'search this project', action: () => nav.open('/search?project=' + project.id, 'search') },
                 { label: 'copy a prompt', action: copy },
+                { label: 'export…', action: () => exportFiles({ type: 'project', id: project.id }) },
               ])
             }
           >
