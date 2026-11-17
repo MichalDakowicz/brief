@@ -1,5 +1,4 @@
 import { kinds, type Brief, type Snapshot } from '@brief/core';
-export const inboxSorts = ['newest first', 'oldest first', 'by type'] as const;
 export const pendingQuestion = (data: Snapshot, id: string) =>
   data.questions.some((q) => q.brief_id === id && !q.answered_at && !q.dismissed_at);
 const dayKey = (date: Date) => [date.getFullYear(), date.getMonth(), date.getDate()].join('-');

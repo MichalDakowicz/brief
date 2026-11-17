@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { InboxEmptyState } from '@brief/ui';
+import { InboxEmptyState, inboxSorts } from '@brief/ui';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { useNavigation } from '../../navigation/Navigation';
@@ -7,7 +7,7 @@ import { BriefList } from './BriefList';
 import { BriefSelection } from './BriefSelection';
 import { PrototypeIcon } from '../../ui/PrototypeIcon';
 import { useDraft } from '../../lib/useDraft';
-import { inboxGroups, inboxSorts } from './inboxGroups';
+import { inboxGroups } from './inboxGroups';
 import { useInboxActions } from './useInboxActions';
 import { useInboxDrag } from './useInboxDrag';
 import { useProjectMotion } from '../projects/useProjectMotion';
@@ -38,10 +38,9 @@ export function Inbox() {
       <header className="inbox-head">
         <h1>inbox</h1>
         <span className="inbox-count">{count}</span>
-        <button
-          aria-label={'sort to brief: ' + sort}
-          aria-haspopup="menu"
-          onClick={() =>
+        <InboxSortButton
+          sort={sort}
+          onPress={() =>
             ui.menu(
               'sort to brief · needs you stays on top',
               inboxSorts.map((value) => ({
@@ -51,9 +50,7 @@ export function Inbox() {
               })),
             )
           }
-        >
-          {sort}
-        </button>
+        />
       </header>
       {(store.pending > 0 || store.error) && (
         <p className="inbox-sync mono" role="status">
@@ -149,6 +146,10 @@ export function Inbox() {
       </BriefSelection>
     </div>
   );
+}
+
+export function InboxSortButton({ sort, onPress }: { sort: string; onPress: () => void }) {
+  return <button aria-label={'sort to brief: ' + sort} aria-haspopup="menu" onClick={onPress}>{sort}</button>;
 }
 
 export function InboxClear({ title, detail }: { title: string; detail: string }) {

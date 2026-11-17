@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { ProjectCapturePrompt } from '@brief/ui';
 import { useDraft } from '../../lib/useDraft';
 import { useStore } from '../../data/Store';
 import { Capture } from '../capture/Capture';
@@ -27,22 +28,24 @@ export function ProjectCapture({ id, name }: { id: string; name: string }) {
       {expanded ? (
         <Capture projectId={id} compact onDone={() => setExpanded(false)} />
       ) : (
-        <button
-          className="project-capture-prompt"
-          onClick={() => {
+        <ProjectCaptureButton
+          name={name}
+          onPress={() => {
             focusRequested.current = true;
             setExpanded(true);
           }}
-          aria-label={'drop into ' + name}
-        >
-          <span className="prompt-mark">›</span>
-          <span>drop into {name}…</span>
-          <span className="prompt-drop">
-            <PrototypeIcon name="dump" size={16} />
-            drop
-          </span>
-        </button>
+        />
       )}
     </div>
   );
+}
+
+export function ProjectCaptureButton({ name, onPress }: { name: string; onPress: () => void }) {
+  return <ProjectCapturePrompt name={name} onPress={onPress} render={({ label, accessibleLabel, onPress: press }) => (
+    <button className="project-capture-prompt" onClick={press} aria-label={accessibleLabel}>
+      <span className="prompt-mark">›</span>
+      <span>{label}</span>
+      <span className="prompt-drop"><PrototypeIcon name="dump" size={16} />drop</span>
+    </button>
+  )} />;
 }

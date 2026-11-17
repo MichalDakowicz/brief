@@ -1,6 +1,30 @@
 import { Fragment, type ReactNode } from 'react';
 import { stateLabels, type Kind, type State } from '@brief/core/model';
 
+export const inboxSorts = ['newest first', 'oldest first', 'by type'] as const;
+
+export function ProjectCapturePrompt({ name, draft, onPress, render }: {
+  name: string;
+  draft?: string;
+  onPress: () => void;
+  render: (props: { label: string; accessibleLabel: string; hasDraft: boolean; onPress: () => void }) => ReactNode;
+}) {
+  const accessibleLabel = 'drop into ' + name;
+  return render({ label: draft || accessibleLabel + '…', accessibleLabel, hasDraft: Boolean(draft), onPress });
+}
+
+export function BriefAnswerAction({ optionCount, questionCount = 1, onPress, render }: {
+  optionCount: number;
+  questionCount?: number;
+  onPress: () => void;
+  render: (props: { label: string; accessibleLabel: string; onPress: () => void }) => ReactNode;
+}) {
+  const label = questionCount > 1
+    ? questionCount + ' questions'
+    : optionCount === 0 ? 'write an answer' : optionCount + (optionCount === 1 ? ' choice' : ' choices');
+  return render({ label, accessibleLabel: optionCount === 0 && questionCount <= 1 ? label : 'answer, ' + label, onPress });
+}
+
 export function CaptureKindChoices({ order, selected, guessed = false, onChoose, render }: {
   order: readonly Kind[];
   selected?: Kind;

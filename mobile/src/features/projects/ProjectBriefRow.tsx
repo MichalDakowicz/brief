@@ -1,4 +1,4 @@
-import { ProjectDebriefAction } from '@brief/ui';
+import { BriefAnswerAction, ProjectDebriefAction } from '@brief/ui';
 import { useEffect, useState } from 'react';
 import { Animated, Image, Pressable, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
@@ -39,7 +39,7 @@ export function ProjectBriefRow({ brief, chat, question, questionCount = 0, view
         </View>
         {back ? <ProjectDebriefAction available render={({ label, accessibleLabel }) => <Pressable accessibilityRole="button" accessibilityLabel={accessibleLabel} onPress={event => { event.stopPropagation(); nav.go({ screen: 'chat', id: chat.id }); }} style={{ borderRadius: 99, backgroundColor: colors.live, paddingVertical: 4, paddingHorizontal: 10 }}><Text mono size={12} color={colors.ground}>{label}</Text></Pressable>} /> : pictureURL ? <Image source={{ uri: pictureURL }} accessibilityLabel={picture?.name} style={{ width: 40, height: 40, borderRadius: 9 }} /> : null}
       </Pressable>
-      {question && brief.state === 'blocked' && <Pressable accessibilityRole="button" accessibilityLabel={`answer, ${question.options.length} choices`} onPress={answer} style={{ alignSelf: 'flex-start', marginLeft: 34, marginTop: 10, minHeight: 32, paddingLeft: 12, paddingRight: 9, borderRadius: 99, borderWidth: 1, borderColor: '#FBBF2480', flexDirection: 'row', alignItems: 'center', gap: 6 }}><ProjectGlyph name="state" size={14} color={colors.amber} /><Text size={13.5} color={colors.amber}>{questionCount > 1 ? `${questionCount} questions` : `${question.options.length} choices`}</Text><Icon name="next" size={13} color={colors.amber} /></Pressable>}
+      {question && brief.state === 'blocked' && <BriefAnswerAction optionCount={question.options.length} questionCount={questionCount} onPress={answer} render={({ label, accessibleLabel, onPress }) => <Pressable accessibilityRole="button" accessibilityLabel={accessibleLabel} onPress={onPress} style={{ alignSelf: 'flex-start', marginLeft: 34, marginTop: 10, minHeight: 32, paddingLeft: 12, paddingRight: 9, borderRadius: 99, borderWidth: 1, borderColor: '#FBBF2480', flexDirection: 'row', alignItems: 'center', gap: 6 }}><ProjectGlyph name="state" size={14} color={colors.amber} /><Text size={13.5} color={colors.amber}>{label}</Text><Icon name="next" size={13} color={colors.amber} /></Pressable>} />}
       {doing && <ProjectRunProgress paused={paused} />}
       {(held || fresh) && <Svg pointerEvents="none" width={20} height={20} style={{ position: 'absolute', top: 0, right: 0 }}><Path d="M0 0H20V20Z" fill={colors.ground} /><Path d="M0 0V20H20Z" fill={colors.raised} /></Svg>}
     </View>
