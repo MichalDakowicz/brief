@@ -112,7 +112,7 @@ export function linkedChats(briefId: string, data: Snapshot) {
     )
     .sort((a, b) => (b.updated_at ?? "").localeCompare(a.updated_at ?? ""));
 }
-export function briefLane(brief: Brief, data: Snapshot): string {
+export function briefLane(brief: Brief, data: Snapshot): State | "back" {
   const latest = linkedChats(brief.id, data)[0];
   return !["blocked", "doing"].includes(brief.state) &&
     latest?.state === "done" &&
