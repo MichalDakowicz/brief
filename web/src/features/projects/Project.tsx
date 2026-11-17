@@ -80,7 +80,6 @@ export function Project({ id }: { id: string }) {
           )}
         </ProjectHeader>
         <ProjectOverview
-          key={id}
           project={project}
           editOverview={() => ui.dialog({ title: 'Edit project overview', wide: true, body: <ProjectEditor project={project} /> })}
         />
