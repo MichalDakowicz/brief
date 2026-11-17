@@ -147,7 +147,7 @@ export function ProjectTile({ project: p, fresh = false }: { project: Project; f
       >
         <div className="project-art" style={{ background: p.color }}>
           {art ? <Artwork art={art} /> : <ProjectGlyph name={p.icon} />}
-          <WebProjectTileIndicators pinned={p.pinned} glitches={store.data.briefs.filter((b) => b.project_id === p.id && b.kind === 'glitch' && !b.archived).length} />
+          <WebProjectTileIndicators pinned={p.pinned} glitches={store.data.briefs.filter((b) => b.project_id === p.id && b.kind === 'glitch' && !b.archived && ['open', 'doing', 'blocked'].includes(b.state)).length} />
         </div>
         <strong>{p.name}</strong>
         <small>{store.data.briefs.filter((b) => b.project_id === p.id && !b.archived).length} briefs</small>
