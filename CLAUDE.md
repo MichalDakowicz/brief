@@ -150,9 +150,10 @@ confirm that fixes and features actually work, not just that lint, typecheck and
   UI is scrapped by user decision. Production work and review corrections are
   recorded in `design/web/IMPLEMENTATION-TASKS.md`; prototype completion is not
   production acceptance. Follow `design/PROTOTYPE-PROMPT.md` for later review.
-- Current small-fix batch: announce archived mobile search rows correctly, align
-  mobile account totals with the settings index, and remove duplicate project keys
-  on web. Verification: `docs_dev/mobile-search-account-fixes/verification.md`.
+- Current small-fix batch: separate finished briefs from active kind/day groups on
+  mobile and verify the existing monorepo conversion. Opening-view preference
+  behavior is awaiting an answer in Brief. Verification:
+  `docs_dev/mobile-project-view-fixes/verification.md`.
 
 - Current integration: merge committed mobile and web branches at the user's
   request. Keep documented mobile/web acceptance gaps open; integration is not

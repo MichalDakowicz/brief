@@ -6,6 +6,11 @@ Start with sections 1 and 2. Section 3 is the recommended order for subsequent m
 
 ## 1. Finish the monorepo by creating a shared app elements project
 
+Monorepo conversion `cf7c5379` is complete as of 12 November 2026. The five linked
+npm workspaces (`mcp`, `mobile`, `web`, `packages/core`, `packages/ui`) pass workspace
+typecheck/lint and 264 root/web/MCP tests. Remaining shared UI migration stays open
+under the dedicated visual-alignment Brief `9cd45a8c` and the checklist below.
+
 - [x] **Baseline the existing workspace** (`cf7c5379`). **Added to roadmap.** Root npm workspaces already cover web, mobile, MCP and `packages/*`. Keep the existing layout and release commands initially. Record clean-install, typecheck, test, web build, extension build and Android build results; capture the same sample project, brief and inbox states on both clients. If the Android crash reproduces as a blocker in this baseline, fix it before migrating the affected surface.
   - **Baseline evidence (5 November 2026, app code at `c27d3e2`).** Clean install, workspace typecheck and lint, root tests, web tests (147), MCP tests (4), web production build, extension build and Expo web export passed. The root installer fixtures needed filesystem access outside the sandbox on this Windows host.
   - **Android build passed.** Ran `gradlew.bat :app:assembleDebug` with the installed SDK and a per-command JDK override because the local Gradle setting pointed to a missing Android Studio runtime. The APK is at `mobile/android/app/build/outputs/apk/debug/app-debug.apk`.

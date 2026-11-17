@@ -21,14 +21,17 @@ export function filterProjectBriefs(briefs: Brief[], filters: ProjectFilters, ch
 }
 export function projectGroups(briefs: Brief[], view: Project['view'], chatFor: (brief: Brief) => Chat | undefined, kindOrder: readonly Kind[] = kinds) {
   const sorted = [...briefs].sort((a, b) => a.position - b.position || b.created_at.localeCompare(a.created_at));
-  if (view === 'kind') return kindOrder.map(kind => ({ label: kind, items: sorted.filter(b => b.kind === kind) }));
-  if (view === 'days') return [...new Set(sorted.map(b => b.created_at.slice(0, 10)))].sort().reverse().map(day => ({ label: day, items: sorted.filter(b => b.created_at.startsWith(day)) }));
+  const finished = { label: 'finished', items: sorted.filter(b => b.archived || (b.state === 'done' || b.state === 'parked') && !isBack(chatFor(b))) };
+  const finishedIds = new Set(finished.items.map(b => b.id));
+  const active = sorted.filter(b => !finishedIds.has(b.id));
+  if (view === 'kind') return [...kindOrder.map(kind => ({ label: kind, items: active.filter(b => b.kind === kind) })), finished];
+  if (view === 'days') return [...[...new Set(active.map(b => b.created_at.slice(0, 10)))].sort().reverse().map(day => ({ label: day, items: active.filter(b => b.created_at.startsWith(day)) })), finished];
   return [
     { label: 'needs you', items: sorted.filter(b => !b.archived && b.state === 'blocked') },
     { label: 'on it', items: sorted.filter(b => !b.archived && b.state === 'doing') },
     { label: 'back', items: sorted.filter(b => !b.archived && b.state !== 'blocked' && b.state !== 'doing' && isBack(chatFor(b))) },
     { label: 'up next', items: sorted.filter(b => !b.archived && b.state === 'open' && !isBack(chatFor(b))) },
-    { label: 'finished', items: sorted.filter(b => b.archived || (b.state === 'done' || b.state === 'parked') && !isBack(chatFor(b))) },
+    finished,
   ];
 }
 export const projectStateOptions = [...(['blocked', 'doing'] as const).map(value => ({ value, label: stateLabels[value] })), { value: 'back', label: 'back' } as const, ...(['open', 'done', 'parked'] as const).map(value => ({ value, label: stateLabels[value] })), { value: 'archive', label: 'archive' } as const];

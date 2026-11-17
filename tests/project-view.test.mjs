@@ -48,3 +48,26 @@ test('new projects land after pinned tiles and before existing unpinned shelf pr
   assert.equal(newProjectPosition(projects, 'apps'), -4);
   assert.equal(newProjectPosition([], 'apps'), -1);
 });
+
+test('kind and day groups separate finished and archived rows while keeping unread debriefs active', () => {
+  const briefs = [brief('open', 'open'), brief('doing', 'doing'), brief('blocked', 'blocked'), brief('done', 'done'), brief('parked', 'parked'), brief('archived-open', 'open', { archived: true }), brief('back', 'done')];
+  for (const view of ['kind', 'days']) {
+    const groups = projectGroups(briefs, view, chatFor);
+    assert.deepEqual(groups.at(-1).items.map(b => b.id), ['done', 'parked', 'archived-open']);
+    assert.deepEqual(groups.slice(0, -1).flatMap(g => g.items).map(b => b.id), ['open', 'doing', 'blocked', 'back']);
+    assert.equal(new Set(groups.flatMap(g => g.items.map(b => b.id))).size, briefs.length);
+    assert.equal(groups.flatMap(g => g.items).length, briefs.length);
+  }
+});
+
+test('finished-only filters remain reachable in kind and day views without entering active groups', () => {
+  const rows = [brief('open', 'open'), brief('done', 'done'), brief('archived', 'done', { archived: true })];
+  for (const state of ['done', 'archive']) {
+    const filtered = filterProjectBriefs(rows, { kinds: [], states: [state], agents: [] }, () => undefined);
+    for (const view of ['kind', 'days']) {
+      const groups = projectGroups(filtered, view, () => undefined);
+      assert.equal(groups.slice(0, -1).flatMap(g => g.items).length, 0);
+      assert.deepEqual(groups.at(-1).items.map(b => b.id), [state === 'archive' ? 'archived' : 'done']);
+    }
+  }
+});
