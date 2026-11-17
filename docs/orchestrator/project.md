@@ -22,7 +22,7 @@ Rules and testing live in CLAUDE.md; the current goal lives in goal.md.
 
 ## Models
 
-Separate builder, tester and gap auditor GPT subagents, using the available inherited model; this override was approved 17 November 2026 because the delegation tool does not expose the skill's Claude models
+Builder and code auditor: GPT-6.2 Sol. Tester: GPT-6.1 Terra. Do not use Astra for any role. User requested these choices on 17 November 2026.
 
 ## Open questions
 

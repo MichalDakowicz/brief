@@ -1,6 +1,6 @@
 # Goal
 
-_Set 2026-11-17 · status: active_
+_Set 2026-11-17 · status: blocked_
 
 **Goal.** Mobile captures start syncing immediately without waiting for the notification, while preserving undo, draft recovery and offline behavior.
 
@@ -26,7 +26,7 @@ _Set 2026-11-17 · status: active_
 
 ## Blocked on
 
-- None
+- ADB lost the phone during the picture test. Reconnect and unlock it if needed to finish device acceptance and QA fixture cleanup. The gap audit and release follow that pass. See `handoff.md` for the exact test checkpoint.
 
 ## Changes
 
