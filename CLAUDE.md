@@ -153,6 +153,8 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 - Current unit: a two-brief batch for device-local USB keep-awake while Brief is
   open, with an in-app off button, and original-colour versus monochrome SVG
   project artwork. Verification: `docs_dev/svg-colour-and-usb-awake/verification.md`.
+  Brief now uses `brief-api.dakowicz.xyz` on `home-server` in `sb-brief-db`;
+  migrations use the server workflow in `docs/database.md`, without cloud login.
 
 - Current integration: merge committed mobile and web branches at the user's
   request. Keep documented mobile/web acceptance gaps open; integration is not

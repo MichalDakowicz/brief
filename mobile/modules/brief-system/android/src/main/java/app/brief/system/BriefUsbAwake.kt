@@ -5,7 +5,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.BatteryManager
 import android.os.Handler
 import android.os.Looper
 import android.view.WindowManager
@@ -16,6 +15,7 @@ internal class BriefUsbAwake(
   private val activity: () -> Activity?,
   private val changed: (Map<String, Boolean>) -> Unit
 ) {
+  private val usbStateAction = "android.hardware.usb.action.USB_STATE"
   private val prefs = context.getSharedPreferences("brief-system", Context.MODE_PRIVATE)
   private val main = Handler(Looper.getMainLooper())
   private var enabled = prefs.getBoolean("usbAwakeEnabled", false)
@@ -24,13 +24,16 @@ internal class BriefUsbAwake(
   private var closed = false
   private val receiver = object : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-      usb = (intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) and BatteryManager.BATTERY_PLUGGED_USB) != 0
+      usb = intent.getBooleanExtra("connected", false)
       update()
     }
   }
 
   init {
-    ContextCompat.registerReceiver(context, receiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED), ContextCompat.RECEIVER_NOT_EXPORTED)
+    // Charging classification can be AC even with a live USB data connection.
+    val sticky = ContextCompat.registerReceiver(context, receiver, IntentFilter(usbStateAction), ContextCompat.RECEIVER_NOT_EXPORTED)
+    usb = sticky?.getBooleanExtra("connected", false) ?: false
+    update()
   }
 
   fun state() = mapOf("enabled" to enabled, "usbConnected" to usb, "active" to (enabled && usb && foreground && !closed))

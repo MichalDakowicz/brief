@@ -15,7 +15,8 @@ export function useProjectArtwork(setIcon: (value: string) => void, setPicture: 
     if (busy.current) return;
     busy.current = true;
     try {
-      const result = await DocumentPicker.getDocumentAsync({ type: ['image/svg+xml', 'image/*'], multiple: false, copyToCacheDirectory: true, base64: true });
+      // Some providers exclude SVGs from their image-only collection.
+      const result = await DocumentPicker.getDocumentAsync({ type: '*/*', multiple: false, copyToCacheDirectory: true, base64: true });
       const asset = result.assets?.[0]; if (!asset) return;
       if (asset.mimeType === 'image/svg+xml' || /\.svg$/i.test(asset.name)) {
         if ((asset.size ?? 0) > 200000) throw new Error('choose an SVG smaller than 200 KB');
