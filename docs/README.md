@@ -9,5 +9,6 @@ Approved boards in `design/mobile/`, `design/web/` and `design/desktop/` define 
 - [Tool catalog and response rules](mcp/tools.md)
 - [Agent workflow and examples](mcp/agent-guide.md)
 - [Implementation and verification ledger](implementation.md)
+- [Prioritized implementation tasklist and backlog review](implementation-tasklist.md)
 
 The MCP documents are a specification, not a deployed implementation. The user requested a wording rewrite only. Do not point an agent at Cellar's endpoint or claim Brief's new MCP server already exists.
