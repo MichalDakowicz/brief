@@ -63,6 +63,11 @@
   background: currentColor;
   mask: var(--custom-project-icon) center / contain no-repeat;
 }
+.project-custom-svg.original-colours {
+  background: none;
+  mask: none;
+  object-fit: contain;
+}
 .project-dialog-preview .project-custom-svg {
   width: 70%;
   height: 70%;

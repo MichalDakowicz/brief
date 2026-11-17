@@ -40,6 +40,7 @@ export type Project = {
   view: "state" | "kind" | "days";
   folded_sections: string[];
   art_kind: "svg" | "picture" | null;
+  art_monochrome?: boolean;
   art_path: string | null;
   art_original_path: string | null;
   art_name: string | null;

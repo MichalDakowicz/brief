@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import type { Project } from '@brief/core';
 import { supabase, checked } from '../../lib/supabase';
 import type { ArtColumns, ProjectArtwork } from './projectArtworkValue';
+import { svgArtwork } from './ProjectArtwork';
+import { getRecord, putRecord } from '../../data/persistence';
 
 const bucket = () => supabase.storage.from('brief-files');
 const cache = new Map<string, Promise<string>>();
@@ -16,6 +18,7 @@ function toDataUrl(blob: Blob): Promise<string> {
 }
 
 function download(path: string): Promise<string> {
+  if (import.meta.env.DEV && path.startsWith('design-preview')) return getRecord<string>('preview-art:' + path).then(value => { if (!value) throw new Error('preview artwork missing'); return value; });
   let hit = cache.get(path);
   if (!hit) {
     hit = checked(bucket().download(path)).then((blob) => toDataUrl(blob as Blob));
@@ -27,7 +30,11 @@ function download(path: string): Promise<string> {
 
 export async function loadArtwork(project: Project, withOriginal = false): Promise<ProjectArtwork | null> {
   if (!project.art_kind || !project.art_path) return null;
-  const source = await download(project.art_path);
+  let source = await download(project.art_path);
+  if (project.art_kind === 'svg') {
+    const blob = await (await fetch(source)).blob();
+    source = (await svgArtwork(new File([blob], project.art_name ?? 'icon.svg', { type: 'image/svg+xml' }), source)).source;
+  }
   const original = withOriginal && project.art_original_path ? await download(project.art_original_path) : source;
   return {
     kind: project.art_kind,
@@ -69,6 +76,7 @@ export function useProjectArtwork(project: Project | undefined): ProjectArtwork 
 }
 
 async function put(path: string, dataUrl: string) {
+  if (import.meta.env.DEV && path.startsWith('design-preview')) { await putRecord('preview-art:' + path, dataUrl); return path; }
   const blob = await (await fetch(dataUrl)).blob();
   await checked(bucket().upload(path, blob, { contentType: blob.type, upsert: false }));
   return path;

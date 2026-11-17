@@ -2,11 +2,30 @@
 
 ## Identity and reset
 
-Only project `brcwbinkffupgsebwbpl` (`brief`, EU West) belongs to this repository. `eycnsuuvthpggufdifvx` is Ping and must never receive these migrations. Check `supabase/.temp/project-ref` and the env URL before any remote mutation.
+The current Brief backend is self-hosted at `brief-api.dakowicz.xyz`, in Docker
+container `sb-brief-db` on the SSH host `home-server`. Check the configured API host
+and verify project `08807b2a-8bac-41e2-a2ca-637e9409c10b` before any mutation.
+The old cloud reference `brcwbinkffupgsebwbpl` remains historical context, not the
+current migration target. Never apply Brief migrations to another app's container.
+
+Apply a reviewed, single-transaction migration with
+`./scripts/apply-server-migration.ps1 -Migration supabase/migrations/<file>.sql`.
+It uses the existing `supabase_admin` table-owner role in `sb-brief-db`, checks
+Brief's identity, and commits the change and exact SQL/version in a private
+`supabase_migrations.schema_migrations` ledger atomically. A duplicate version fails
+before schema changes. No Supabase cloud login is needed.
+
+The server cutover did not include the old cloud migration ledger. The local
+ledger starts with migration `20261113000000`; existing older schema is the
+cutover baseline. Do not run a CLI push that tries to replay all historical
+migrations, particularly the one-time legacy reset below.
 
 On 21 October 2026 the user explicitly requested a reset first. The verified Brief project still contained Drinking Buddy tables and five accounts. Migration `20261021154208_reset_legacy_brief.sql` removed the legacy public schema and those accounts. Storage was empty. Verification returned zero public tables and zero auth users before the new schema was applied. This reset is a one-time destructive operation, not a routine startup script.
 
-The CLI's direct database reset stalled during connection. It was stopped; the versioned SQL was applied using `supabase db query --linked --file ...` through the authenticated Management API instead. Future migrations should normally use `supabase db push`. When direct database access is unavailable, apply reviewed migration SQL transactionally through the Management API and record the exact version and SQL in `supabase_migrations.schema_migrations` in the same transaction. Never rerun the reset on a populated Brief installation.
+The original cloud database reset stalled during connection. It was stopped and
+the versioned SQL was applied through the authenticated Management API instead.
+This describes the October cloud setup only; use the server workflow above now.
+Never rerun the reset on a populated Brief installation.
 
 ## Model
 

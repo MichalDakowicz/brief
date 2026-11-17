@@ -21,7 +21,7 @@ export function FolderArt({ id, opened, projects }: { id: string; opened: boolea
             }}
           >
             {artwork[project.id] ? (
-              <Artwork art={artwork[project.id]!} />
+              <Artwork art={artwork[project.id]!} monochrome={project.art_monochrome !== false} />
             ) : (
               <ProjectGlyph name={project.icon} size={17} />
             )}

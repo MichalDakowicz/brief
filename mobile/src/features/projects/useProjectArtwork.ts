@@ -15,12 +15,13 @@ export function useProjectArtwork(setIcon: (value: string) => void, setPicture: 
     if (busy.current) return;
     busy.current = true;
     try {
-      const result = await DocumentPicker.getDocumentAsync({ type: ['image/svg+xml', 'image/*'], multiple: false, copyToCacheDirectory: true, base64: true });
+      // Some providers exclude SVGs from their image-only collection.
+      const result = await DocumentPicker.getDocumentAsync({ type: '*/*', multiple: false, copyToCacheDirectory: true, base64: true });
       const asset = result.assets?.[0]; if (!asset) return;
       if (asset.mimeType === 'image/svg+xml' || /\.svg$/i.test(asset.name)) {
         if ((asset.size ?? 0) > 200000) throw new Error('choose an SVG smaller than 200 KB');
         const xml = asset.file ? await asset.file.text() : await new File(asset.uri).text();
-        const icon = normalizeProjectSVG(xml); if (mounted.current) setIcon(icon); return;
+        const icon = normalizeProjectSVG(xml, false); if (mounted.current) setIcon(icon); return;
       }
       if (!asset.mimeType?.startsWith('image/')) throw new Error('choose an SVG, PNG or JPG');
       const base64 = asset.base64?.split(',').at(-1) ?? await new File(asset.uri).base64();
