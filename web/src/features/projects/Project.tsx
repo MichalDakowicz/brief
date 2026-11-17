@@ -82,8 +82,6 @@ export function Project({ id }: { id: string }) {
         <ProjectOverview
           key={id}
           project={project}
-          briefs={briefs}
-          openBrief={(brief) => nav.open('/brief/' + brief.id, brief.text)}
           editOverview={() => ui.dialog({ title: 'Edit project overview', wide: true, body: <ProjectEditor project={project} /> })}
         />
         {view !== 'board' && chats.length > 0 && (

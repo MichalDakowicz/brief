@@ -33,7 +33,7 @@ export default function ComponentCatalog() {
   const [overview] = useState(() => {
     const data = designFixture();
     const project = data.projects[0];
-    return { project, briefs: data.briefs.filter((brief) => brief.project_id === project.id) };
+    return { project };
   });
 
   return (
@@ -168,8 +168,6 @@ export default function ComponentCatalog() {
           <div className="project-main">
             <ProjectOverview
                 project={{ ...overview.project, overview: 'A workspace for capturing and organizing ideas, questions, and fixes.' }}
-              briefs={overview.briefs}
-              openBrief={(brief) => setMessage('Brief activated: ' + brief.text)}
                 editOverview={() => setMessage('Overview edit activated.')}
             />
             <ProjectCaptureButton name="Sample project" onPress={() => setMessage('Project capture activated.')} />

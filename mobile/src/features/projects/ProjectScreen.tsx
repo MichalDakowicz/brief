@@ -73,7 +73,7 @@ function ProjectView({ id }: { id: string }) {
   ], { subtitle: `${store.data.shelves.find(s => s.id === project.shelf_id)?.name ?? ''} · ${allBriefs.length} briefs`, icon: 'projects' });
   const header = (compact = false) => <ProjectHeader project={project} copy={copy} more={more} edit={() => setEdit('repo')} search={() => nav.go({ screen: 'search', projectId: id })} compact={compact} running={!!running.length} />;
   return <Page title={project.name} collapsible footer={selection.footer} customHeader={header()} compactHeader={header(true)} gap={12} scrollTarget={scrollTarget}>
-    <ProjectOverview project={project} briefs={allBriefs} openBrief={brief => nav.go({ screen: 'brief', id: brief.id })} editOverview={() => setEdit('overview')} />
+    <ProjectOverview project={project} editOverview={() => setEdit('overview')} />
     <ProjectLiveLine chats={running} pc={pc} jump={() => { setJump(value => value + 1); void store.mutate('projects', 'update', { id, view: 'state', folded_sections: project.folded_sections.filter(section => section !== 'on it') }); setScrollTarget({ y: Math.max(0, listY + onItY - 48), key: jump + 1 }); }} />
     <ProjectCapture name={project.name} text={draft.text} setText={text => setDraft({ ...draft, text })} picture={draft.picture} setPicture={picture => setDraft(current => ({ ...current, picture }))} kind={captureKind} setKind={kind => setDraft({ ...draft, kind, explicitKind: true })} kindOrder={settings?.kind_order} busy={busy || !draftReady} drop={drop} />
     <ProjectControls view={project.view} setView={view => { void store.mutate('projects', 'update', { id, view }); }} filters={filters} setFilters={setFilters} count={briefs.length} />
