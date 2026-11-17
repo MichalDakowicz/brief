@@ -18,5 +18,7 @@
 .project-overview ul { margin: 8px 0 0; padding: 0; list-style: none; max-height: 140px; overflow: auto; }
 .project-overview button { display: block; width: 100%; text-align: left; padding: 5px 2px; overflow-wrap: anywhere; }
 .project-overview small { display: block; color: var(--muted, #a9abb2); }
-.project-overview dl { max-height: 140px; overflow: auto; margin-bottom: 0; }
-.project-overview dd { margin: 0 0 6px; overflow-wrap: anywhere; }
+.project-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; flex-shrink: 0; }
+.board-page .project-summary { margin-right: 24px; }
+.project-summary p { margin: 0; color: var(--secondary); overflow-wrap: anywhere; white-space: pre-wrap; }
+.project-summary button { color: var(--muted); text-decoration: underline; }

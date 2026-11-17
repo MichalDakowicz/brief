@@ -12,6 +12,7 @@ import { ProjectOverview } from './features/projects/ProjectOverview';
 import { designFixture } from './data/fixture';
 import { WebProjectTileIndicators } from './features/projects/ProjectTile';
 import { ProjectGlyph } from './features/projects/ProjectGlyph';
+import { FolderArt } from './features/projects/FolderArt';
 import './styles/component-catalog.css';
 
 const states: (State | 'back')[] = ['open', 'doing', 'blocked', 'back', 'done', 'parked'];
@@ -28,6 +29,7 @@ export default function ComponentCatalog() {
   const [message, setMessage] = useState('Try a status or debrief button.');
   const [sort, setSort] = useState<(typeof inboxSorts)[number]>('newest first');
   const [sortOpen, setSortOpen] = useState(false);
+  const [folderOpen, setFolderOpen] = useState(false);
   const [overview] = useState(() => {
     const data = designFixture();
     const project = data.projects[0];
@@ -55,6 +57,19 @@ export default function ComponentCatalog() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+      <section className="catalog-card">
+        <h2>Folder corner</h2>
+        <div className="shelf-grid catalog-tiles">
+          <div className={'folder-group' + (folderOpen ? ' open' : '')}>
+            <div className="project-tile folder-tile">
+              <button className="tile-main" aria-expanded={folderOpen} onClick={() => setFolderOpen(!folderOpen)}>
+                <FolderArt id="sample-folder" opened={folderOpen} projects={[{ ...overview.project, folder_id: 'sample-folder' }]} />
+                <strong>Sample folder</strong>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
       <section className="catalog-card">
@@ -152,10 +167,10 @@ export default function ComponentCatalog() {
         <div className="project-page catalog-project">
           <div className="project-main">
             <ProjectOverview
-              project={overview.project}
-              shelfName="Sample shelf"
+                project={{ ...overview.project, overview: 'A workspace for capturing and organizing ideas, questions, and fixes.' }}
               briefs={overview.briefs}
               openBrief={(brief) => setMessage('Brief activated: ' + brief.text)}
+                editOverview={() => setMessage('Overview edit activated.')}
             />
             <ProjectCaptureButton name="Sample project" onPress={() => setMessage('Project capture activated.')} />
             <div className="project-groups">

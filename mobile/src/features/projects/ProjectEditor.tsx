@@ -1,3 +1,4 @@
+import { projectOverviewLimit } from '@brief/ui';
 import { useRef, useState, type ComponentRef } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
@@ -18,12 +19,13 @@ import { newProjectPosition } from './projectView';
 import { projectArtChange } from './projectArtChange';
 import type { Change } from '../data/DataProvider';
 
-export type ProjectEditMode = 'rename' | 'appearance' | 'repo';
+export type ProjectEditMode = 'rename' | 'appearance' | 'repo' | 'overview';
 export function ProjectEditor({ project, shelfId, mode = 'rename', onClose, onCreated }: { project?: Project; shelfId?: string; mode?: ProjectEditMode; onClose: () => void; onCreated?: (id: string) => void }) {
   const store = useData(); const ui = useUI();
   const input = useRef<ComponentRef<typeof TextInput>>(null);
   const [id] = useState(() => project?.id ?? Crypto.randomUUID());
   const [name, setName] = useState(project?.name ?? ''); const [path, setPath] = useState(project?.repo_path ?? ''); const [repo, setRepo] = useState(project?.repo_url ?? '');
+  const [overview, setOverview] = useState(project?.overview ?? '');
   const [shelf, setShelf] = useState(project?.shelf_id ?? shelfId ?? store.data.shelves[0]?.id ?? ''); const [color, setColor] = useState(project?.color ?? '#22D3EE');
   const [icon, setIcon] = useState(project?.icon ?? 'spark'); const [panel, setPanel] = useState<ProjectEditMode | 'new'>(project ? mode : 'new');
   const [crop, setCrop] = useDraft(`project-art:${id}`, { picture: null as DraftPhoto | null });
@@ -33,9 +35,9 @@ export function ProjectEditor({ project, shelfId, mode = 'rename', onClose, onCr
     if (busy || !name.trim() || !shelf) return;
     setBusy(true);
     try {
-      const fields = panel === 'rename' ? { name: name.trim() } : panel === 'repo' ? { repo_path: path.trim() || null, repo_url: repo.trim() || null } : { color };
-      const art = panel === 'rename' || panel === 'repo' ? undefined : projectArtChange({ userId: store.userId, id, icon, picture: crop.picture, keepArt, project });
-      const row = project ? { id, ...fields, ...art?.fields } : { id, name: name.trim(), repo_path: path.trim() || null, repo_url: repo.trim() || null, shelf_id: shelf, color, icon: 'spark', folder_id: null, position: newProjectPosition(store.data.projects, shelf), pinned: false, view: 'state', folded_sections: [], ...art?.fields };
+      const fields = panel === 'rename' ? { name: name.trim() } : panel === 'repo' ? { repo_path: path.trim() || null, repo_url: repo.trim() || null } : panel === 'overview' ? { overview: overview.trim() || null } : { color };
+      const art = panel === 'rename' || panel === 'repo' || panel === 'overview' ? undefined : projectArtChange({ userId: store.userId, id, icon, picture: crop.picture, keepArt, project });
+      const row = project ? { id, ...fields, ...art?.fields } : { id, name: name.trim(), ...(overview.trim() ? { overview: overview.trim() } : {}), repo_path: path.trim() || null, repo_url: repo.trim() || null, shelf_id: shelf, color, icon: 'spark', folder_id: null, position: newProjectPosition(store.data.projects, shelf), pinned: false, view: 'state', folded_sections: [], ...art?.fields };
       const changes: Change[] = [{ table: 'projects', verb: project ? 'update' : 'upsert', key: 'id', row, ...(art?.upload ? { upload: art.upload } : {}) }, ...(art?.extra ?? [])];
       await store.transact(changes);
       onClose(); onCreated?.(id); ui.toast({ text: project ? 'project saved' : `made ${name.trim()}` });
@@ -43,8 +45,9 @@ export function ProjectEditor({ project, shelfId, mode = 'rename', onClose, onCr
     finally { setBusy(false); }
   };
   const done = () => { if (!project && panel !== 'new') setPanel('new'); else void save(); };
-  return <Sheet title={project ? panel === 'rename' ? 'rename project' : project.name : panel === 'new' ? 'new project' : panel === 'repo' ? 'repo & path' : 'icon or picture'} onClose={onClose} initialFocus={panel === 'appearance' ? undefined : input}>
+  return <Sheet title={project ? panel === 'rename' ? 'rename project' : panel === 'overview' ? 'edit overview' : project.name : panel === 'new' ? 'new project' : panel === 'repo' ? 'repo & path' : 'icon or picture'} onClose={onClose} initialFocus={panel === 'appearance' ? undefined : input}>
     {(panel === 'new' || panel === 'rename') && <><Text mono muted size={12}>project name</Text><Field ref={input} accessibilityLabel="project name" placeholder="project name" value={name} onChangeText={setName} autoFocus /></>}
+    {(panel === 'new' || panel === 'overview') && <><Text mono muted size={12}>overview</Text><Field ref={panel === 'overview' ? input : undefined} accessibilityLabel="project overview" placeholder="a short summary of what this project is" multiline maxLength={projectOverviewLimit} value={overview} onChangeText={setOverview} /></>}
     {panel === 'new' && <>
       <Pressable accessibilityRole="button" accessibilityLabel="icon or picture" onPress={() => setPanel('appearance')} style={{ flexDirection: 'row', gap: 14, alignItems: 'center', minHeight: 52 }}><ProjectArt project={{ icon, color, ...(keepArt ? project : null) }} size={32} radius={10} glyphSize={20} /><Text size={17}>icon or picture</Text></Pressable>
       <ProjectOption label="+ repo & path" icon="code" onPress={() => setPanel('repo')} />

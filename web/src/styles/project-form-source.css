@@ -89,6 +89,7 @@
   margin: 0 0 -6px;
 }
 .project-editor input:not([type='color']),
+.project-editor textarea,
 .project-editor select {
   width: 100%;
   height: 44px;
@@ -100,12 +101,20 @@
   font-size: 15px;
   margin: 0;
 }
+.project-editor textarea {
+  height: auto;
+  min-height: 68px;
+  padding: 10px 14px;
+  resize: vertical;
+}
 .project-editor input:focus,
+.project-editor textarea:focus,
 .project-editor select:focus {
   border-color: #a3e63599;
   outline: none;
 }
-.project-editor input::placeholder {
+.project-editor input::placeholder,
+.project-editor textarea::placeholder {
   color: #6e737b;
 }
 .project-look {

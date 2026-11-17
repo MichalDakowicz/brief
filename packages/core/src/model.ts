@@ -26,6 +26,7 @@ export type Folder = {
   pinned: boolean;
 };
 export type Project = {
+  overview?: string | null;
   id: string;
   shelf_id: string;
   folder_id: string | null;

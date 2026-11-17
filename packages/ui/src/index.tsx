@@ -1,6 +1,14 @@
 import { Fragment, type ReactNode } from 'react';
 import { stateLabels, type Kind, type State } from '@brief/core/model';
 export { projectOverviewGroups } from './projectOverview';
+export const projectOverviewLimit = 280;
+
+export const folderCorner = {
+  size: 20,
+  cutout: 'M20 0V20H0Z',
+  flap: 'M0 20V4Q0 0 4 0H20Z',
+  flapColor: '#41464f',
+} as const;
 
 export const inboxSorts = ['newest first', 'oldest first', 'by type'] as const;
 
