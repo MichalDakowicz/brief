@@ -1,11 +1,19 @@
 import { age, briefLane, linkedChats, stateLabels, type State, type Brief } from '@brief/core';
+import { ProjectDebriefAction } from '@brief/ui';
+import type { MouseEvent, MouseEventHandler } from 'react';
 import { useStore } from '../../data/Store';
 import { useNavigation } from '../../navigation/Navigation';
 import { Icon, KindGlyph } from '../../ui/Icon';
 import { useBriefActions } from './useBriefActions';
-import type { MouseEvent } from 'react';
 import { useBriefArrival } from './useBriefArrival';
 import { PrototypeIcon } from '../../ui/PrototypeIcon';
+
+export function ProjectDebriefButton({ label, accessibleLabel, onClick }: {
+  label: string; accessibleLabel: string; onClick: MouseEventHandler<HTMLButtonElement>;
+}) {
+  return <button className="project-debrief" aria-label={accessibleLabel} onClick={onClick}>{label}</button>;
+}
+
 export function BriefRow({
   brief,
   picked = false,
@@ -158,16 +166,13 @@ export function BriefRow({
       </div>
       <div className="brief-copy">
         <span className="brief-title">{brief.text}</span>
-        {projectContext && !recent && chat?.state === 'done' && chat.debrief && !chat.debrief_read_at && (
-          <button
-            className="project-debrief"
-            onClick={(e) => {
-              e.stopPropagation();
+        {projectContext && !recent && chat?.state === 'done' && (
+          <ProjectDebriefAction available={Boolean(chat.debrief && !chat.debrief_read_at)} render={(copy) => (
+            <ProjectDebriefButton {...copy} onClick={(event) => {
+              event.stopPropagation();
               nav.open('/chats/' + chat.id, chat.title, { beside: true });
-            }}
-          >
-            debrief
-          </button>
+            }} />
+          )} />
         )}
         {question && !recent ? (
           <p className="question-preview">

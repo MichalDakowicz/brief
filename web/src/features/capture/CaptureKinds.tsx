@@ -1,4 +1,5 @@
 import { kinds } from '@brief/core';
+import { CaptureKindChoices } from '@brief/ui';
 import { KindGlyph } from '../../ui/KindGlyph';
 import type { useCapture } from './useCapture';
 import { ChipGroup } from './ChipGroup';
@@ -13,20 +14,26 @@ export function CaptureKinds({ capture }: { capture: ReturnType<typeof useCaptur
         aria-label="kind it"
         onKeyDown={(event) => filingKeys(event, capture.shelves.step, () => void capture.submit())}
       >
-        {kinds.map((value, index) => (
-          <button
-            key={value}
-            className={'chip ' + (kind === value && (draft.kind !== null || draft.text.trim()) ? 'picked' : '')}
-            aria-pressed={kind === value && !!(draft.kind !== null || draft.text.trim())}
-            tabIndex={index === 0 ? 0 : -1}
-            onClick={() => update({ kind: draft.kind === value ? null : value })}
-          >
-            <KindGlyph kind={value} />
-            {value}
-            {kind === value && draft.kind === null && draft.text.trim() && <span className="guessed">guessed</span>}
-          </button>
-        ))}
+        <CaptureKindChoices
+          order={kinds}
+          selected={draft.kind !== null || draft.text.trim() ? kind : undefined}
+          guessed={draft.kind === null}
+          onChoose={(value) => update({ kind: draft.kind === value ? null : value })}
+          render={(choice) => <CaptureKindButton {...choice} tabIndex={choice.index === 0 ? 0 : -1} />}
+        />
       </ChipGroup>
     </div>
+  );
+}
+
+export function CaptureKindButton({ kind, selected, guessed, onPress, tabIndex }: {
+  kind: (typeof kinds)[number]; selected: boolean; guessed: boolean; onPress: () => void; tabIndex?: number;
+}) {
+  return (
+    <button className={'chip ' + (selected ? 'picked' : '')} aria-pressed={selected} tabIndex={tabIndex} onClick={onPress}>
+      <KindGlyph kind={kind} />
+      {kind}
+      {guessed && <span className="guessed">guessed</span>}
+    </button>
   );
 }

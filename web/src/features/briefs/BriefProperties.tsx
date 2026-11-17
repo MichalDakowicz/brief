@@ -1,4 +1,4 @@
-import { briefLane, type Brief } from '@brief/core';
+import { briefLane, type State, type Brief } from '@brief/core';
 import { BriefStateBadge } from '@brief/ui';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
@@ -16,17 +16,7 @@ export function BriefProperties({ brief }: { brief: Brief }) {
     : briefLane(brief, store.data);
   return (
     <div className="chips properties">
-      <BriefStateBadge
-        state={lane}
-        onPress={() => actions.setState([brief])}
-        render={({ label, onPress }) => (
-          <button className={'chip ' + (brief.state === 'blocked' ? 'amber' : '')} onClick={onPress}>
-            <PrototypeIcon name={{ blocked: 'fail', doing: 'arcs', back: 'back', open: 'circ', done: 'check', parked: 'park' }[lane]} size={15} />
-            {label}
-            <Icon name="down" size={12} />
-          </button>
-        )}
-      />
+      <BriefStateButton state={lane} amber={brief.state === 'blocked'} onPress={() => actions.setState([brief])} />
       <button
         className="chip"
         onClick={() =>
@@ -61,5 +51,17 @@ export function BriefProperties({ brief }: { brief: Brief }) {
         <Icon name="down" size={12} />
       </button>
     </div>
+  );
+}
+
+export function BriefStateButton({ state, amber, onPress }: { state: State | 'back'; amber: boolean; onPress: () => void }) {
+  return (
+    <BriefStateBadge state={state} onPress={onPress} render={({ label, onPress: press }) => (
+      <button className={'chip ' + (amber ? 'amber' : '')} onClick={press}>
+        <PrototypeIcon name={{ blocked: 'fail', doing: 'arcs', back: 'back', open: 'circ', done: 'check', parked: 'park' }[state]} size={15} />
+        {label}
+        <Icon name="down" size={12} />
+      </button>
+    )} />
   );
 }

@@ -147,12 +147,7 @@ export function ProjectTile({ project: p, fresh = false }: { project: Project; f
       >
         <div className="project-art" style={{ background: p.color }}>
           {art ? <Artwork art={art} /> : <ProjectGlyph name={p.icon} />}
-          <ProjectTileIndicators
-            pinned={p.pinned}
-            glitches={store.data.briefs.filter((b) => b.project_id === p.id && b.kind === 'glitch' && !b.archived).length}
-            renderPin={() => <span className="project-pin"><Icon name="pin" size={12} /></span>}
-            renderGlitches={(count) => <span className="tile-badge"><ProjectGlyph name="k-glitch" size={13} />{count}</span>}
-          />
+          <WebProjectTileIndicators pinned={p.pinned} glitches={store.data.briefs.filter((b) => b.project_id === p.id && b.kind === 'glitch' && !b.archived).length} />
         </div>
         <strong>{p.name}</strong>
         <small>{store.data.briefs.filter((b) => b.project_id === p.id && !b.archived).length} briefs</small>
@@ -167,4 +162,13 @@ export function ProjectTile({ project: p, fresh = false }: { project: Project; f
       </button>
     </div>
   );
+}
+
+export function WebProjectTileIndicators({ pinned, glitches }: { pinned: boolean; glitches: number }) {
+  return <ProjectTileIndicators
+    pinned={pinned}
+    glitches={glitches}
+    renderPin={() => <span className="project-pin"><Icon name="pin" size={12} /></span>}
+    renderGlitches={(count) => <span className="tile-badge"><ProjectGlyph name="k-glitch" size={13} />{count}</span>}
+  />;
 }
