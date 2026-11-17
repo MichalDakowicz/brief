@@ -3,6 +3,10 @@ import { kinds, stateLabels } from '../../lib/model';
 
 export type ProjectFilters = { kinds: Kind[]; states: (State | 'back' | 'archive')[]; agents: string[] };
 export const emptyProjectFilters: ProjectFilters = { kinds: [], states: [], agents: [] };
+export function projectOpeningView(preference: unknown, fallback: unknown = 'state'): Project['view'] {
+  const supported = (value: unknown): value is Project['view'] => value === 'state' || value === 'kind' || value === 'days';
+  return supported(preference) ? preference : supported(fallback) ? fallback : 'state';
+}
 export function newProjectPosition(projects: Pick<Project, 'shelf_id' | 'folder_id' | 'pinned' | 'position'>[], shelfId: string) {
   return Math.min(0, ...projects.filter(project => project.shelf_id === shelfId && !project.folder_id && !project.pinned).map(project => project.position)) - 1;
 }
