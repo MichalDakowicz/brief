@@ -117,5 +117,81 @@ with an empty draft. Inline project capture reached the backend in 526 ms
 from tapping Drop with undo still visible. The Brief warning/error logs for
 both cases were empty. Evidence: `quick-reopen.xml`, `project-toast.png`,
 `project-toast.xml`, `project-pass.log` and `final-timing.txt` in
-`.tmp/mobile-drop-sync/`. The phone disconnected during the picture picker
-test. Remaining device cases, fixture cleanup and audit await reconnection.
+`.tmp/mobile-drop-sync/`. The phone reconnected after a USB disconnect and
+device testing resumed.
+
+## Test fix round 2
+
+Two raw entries and a subsequent rapid-tap capture stayed in `waiting to sync`
+for more than 30 seconds on the round 1 APK. Restarting Brief uploaded one row
+for each entry, with no duplicate from the double tap. App-only logs were empty.
+Evidence: `raw-after2.xml`, `raw-wait.xml`, `raw-restart.xml` and the associated
+log. The writer held its busy flag while awaiting a full refresh of 19 tables.
+The fix separates write scheduling from refresh. A controller test confirms
+that a second capture uploads while refresh promises remain pending. The app
+coalesces reads, bounds stalled refreshes, and serializes cache publication.
+Typecheck, lint, 136 root tests, mobile web export and Gradle assembleRelease
+pass. The rebuilt ARM64 APK installed successfully and its packaged bundle
+matches the generated bundle. APK SHA-256
+`B4CB11860D4DC400DCED6DB416B7D3FBA250961039A5DBCB9CD28AFBBA3C0FA9`.
+
+On that APK, a plain drop arrived in 427 ms and Undo removed it in 376 ms.
+Without restarting Brief, both raw lines arrived in the first bounded server
+polls (374 ms and 183 ms), and a rapid double tap produced one row in 419 ms.
+The app-only logs were empty. Evidence: `r2-plain-toast.xml`,
+`r2-raw-ready.xml`, `r2-rapid-ready.xml`, `final-timing.txt`, and the
+corresponding logs in `.tmp/mobile-drop-sync/`. The earlier APK also filed
+incoming text share in 437 ms with an empty app-only log.
+
+Quick capture reached the backend in 399 ms as one row and reopened empty.
+A synthetic picture selected from its dedicated Android album reached the
+backend in 1026 ms with exactly one attachment. Undo removed the brief and
+attachment rows within 380 ms. Brief-only warning/error logs were empty.
+Evidence: `r2-quick-reopen.xml`, `r2-picture-ready.xml`, `r2-pic-toast.xml`
+and `r2-picture.log`. This first picture sample did not record the object path
+before undo, so it verifies the rows rather than Storage object removal.
+
+The native two-project check selected two chips and displayed `file it 2`.
+One row reached each project in 511 ms with an empty Brief log. Evidence:
+`r2-multi-check.xml`, `r2-multi-ready.xml`, and `r2-multi.log`.
+
+## Audit fix round 1
+
+Review found that a definitively rejected capture or failed Storage cleanup
+could indefinitely delay later unrelated drops. It also found that a fresh
+explicit refresh could join an older read, yielding pre-mutation results in
+the existing Desk and Account flows. The next fix preserves rejected data and
+retryable cleanup while allowing independent captures to proceed, and requests
+a fresh read for explicit updates and realtime events.
+
+The revised drain retries failed work and lets independent ready writes pass.
+A committed brief deletion can cancel a rejected local capture after its
+original Undo closes. Sibling rows and shared picture uploads remain intact.
+An explicit refresh invalidates an older read and awaits a current snapshot.
+Four new controller cases exercise independent progress, cancellation without
+losing siblings, cleanup retry and shared upload preservation.
+
+All 300 tests pass (140 root, 156 web, four MCP), as do workspace typecheck and
+lint, the mobile web export and the standalone Gradle build. The installed APK
+has SHA-256 `8619046F02F21209EA7B922B9B67E4D936529D9E708A2DBFBA7B5E323765A84B`.
+The packaged bundle matches Gradle output at SHA-256
+`54F3FADD73E8C4D8A7EFC63F72F8AE993A3B5C56336C4F8FB21768E18603619F`.
+
+## Release verification
+
+On the final APK, a plain capture reached the server in 428 ms with Undo
+visible. Undo removed it in 397 ms. The next rapid double tap produced exactly
+one row in 202 ms without restarting. Brief-only logs were empty. The final
+dump screenshot and prior Undo and filing evidence retain the capture field,
+picture action, Drop control, filing chips and Undo treatment in R21/R22.
+Evidence is in the ignored `.tmp/mobile-drop-sync/` directory:
+`audit1-dump-visual.png`, `a1-normal-toast.xml`, `a1-rapid-ready.xml`,
+`final-timing.txt`, and `r2-multi-check.xml`.
+
+The re-audit passed with no blocker or major findings. Storage object cleanup
+was exercised by controller tests. Android testing verified removal of the
+brief and attachment rows. An Undo action can disappear if the device fails
+to persist it locally. Restarting Brief restores the open receipt.
+
+Release code: `fd25f89`. Installable ARM64 artifact:
+`artifacts/brief-mobile-drop-sync.apk`. Open review: [PR #40](https://github.com/MichalDakowicz/brief/pull/40).

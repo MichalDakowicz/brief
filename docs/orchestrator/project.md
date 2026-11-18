@@ -14,7 +14,7 @@ Rules and testing live in CLAUDE.md; the current goal lives in goal.md.
 ## Shipping
 
 - Autonomy: deploy, approved 17 November 2026
-- Branch: `fix/mobile-drop-sync`, base `main`, PR: not opened
+- Branch: `fix/mobile-drop-sync`, base `main`, [PR #40](https://github.com/MichalDakowicz/brief/pull/40)
 - Mobile release: build a standalone ARM64 release APK with the existing local Gradle workflow, install and verify over ADB, provide the installable artifact
 - Web release when affected: `npm run deploy:web`; smoke-test the hosting URL returned by the existing release workflow
 - Leave PRs open for the user to review and merge, per repository instructions
@@ -23,6 +23,8 @@ Rules and testing live in CLAUDE.md; the current goal lives in goal.md.
 ## Models
 
 Builder and code auditor: GPT-6.2 Sol. Tester: GPT-6.1 Terra. Do not use Astra for any role. User requested these choices on 17 November 2026.
+
+Prefer direct work and fewer agent handoffs. Delegate bounded tasks where independent review or device expertise adds value. Scale verification to the risk and reuse passing evidence when the tested code is unchanged. Keep the checks required by CLAUDE.md.
 
 ## Open questions
 

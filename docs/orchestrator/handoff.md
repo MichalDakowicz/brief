@@ -1,23 +1,23 @@
 # Orchestration: handoff
 
-_Updated 2026-11-17_
+_Updated 2026-11-18_
 
-**State.** Branch `fix/mobile-drop-sync`, setup commit `703e033`. Feature changes await acceptance before commit and push. Workspace typecheck and lint, 295 root/web/MCP tests, both web builds and standalone ARM64 Gradle release build pass. The round 1 APK is installed and its packaged JavaScript matches the generated bundle.
+**State.** The mobile capture sync goal met all five bars. Release code `fd25f89` is pushed on `fix/mobile-drop-sync` with [PR #40](https://github.com/MichalDakowicz/brief/pull/40) open against `main`. The ARM64 APK at `artifacts/brief-mobile-drop-sync.apk` is installed and verified. Brief `1d990f03-53cd-4c2e-a2e5-88adcad8fffc` is done, with the PR attached.
 
-**Goal.** Immediate mobile capture sync with durable undo and recovery. Partial evidence for all three native bars, 0/5 bars fully met. Blocked on USB reconnection.
+**Verification.** Workspace typecheck and lint, 300 root/web/MCP tests, both web builds, and the ARM64 release build pass. Final APK timings were 428 ms to save a plain drop and 397 ms to undo it. A rapid double tap created one row. Independent re-audit found no blockers or major findings. See the [verification report](../../docs_dev/mobile-drop-sync/verification.md) and [archived goal](goals/2026-11-18-mobile-capture-sync.md).
 
-**Done this session.** Approved setup and goal; delegated implementation; reviewed the diff and 19 controller regression cases; ran independent checks; built and installed the fresh APK. Capture uploads now start independently of the toast, with durable compensating undo and attachment cleanup.
+**Remaining housekeeping.** Automatic approval review declined permanent deletion of these nine temporary capture rows through Brief because their exact deletion needs user authorization. The records are fixtures created during device testing. Leave them alone until the user approves their removal. The synthetic image fixtures under `/sdcard/Pictures/` are associated with this test run.
 
-**Not verified.** Raw/multi-project/picture/share-in/rapid-submit/destructive-regression native flows, remaining native retest, final R21/R22 comparison and gap audit remain open on the rebuilt APK.
+| QA brief | ID |
+| --- | --- |
+| qa sync 20261117 notes | `2b66ef25-09ba-4d46-b836-3f4321947cb2` |
+| qa sync 20261117 quickqa sync 20261117 quick two | `8fe6eb95-d9fe-4c8b-b403-72f0a84328d8` |
+| a sync 20261117 fresh quick | `3fab5478-ea90-4211-806f-518fe7ff195b` |
+| qa sync 20261117 project inline | `9d3b5caf-01c9-49a6-91a5-eec850993882` |
+| qa sync 20261117 raw alpha | `58105129-315e-494a-aa18-511694cb35e7` |
+| qa sync 20261117 raw beta | `7ff87f7f-30f7-45d5-aaea-1e4017942ccd` |
+| qa sync 20261117 rapid | `0c3ff6bd-629f-4257-8dad-26b2b13c3fb2` |
+| qa sync 20261117 plain resumed | `6358eda2-3bdf-4011-a22d-d78757eeee7b` |
+| qa sync 20261117 audit1 rapid | `0b785469-a0e9-4008-9faa-04eb99d30d23` |
 
-**In flight.** Test fix round 1, audit rounds 0. Rejected or uncertain captures can be cancelled, quick capture persists draft completion, and project-page capture syncs immediately. The rebuilt APK passed quick draft completion and project capture timing. ADB disconnected at the picture picker. No radio changes in this round.
-
-**Parked.** No units parked in this run. Phone-sharing remains deferred until Desk mode under its original Brief note.
-
-**Claimed but unfinished.** `1d990f03-53cd-4c2e-a2e5-88adcad8fffc`.
-
-**Next.** Reconnect the phone and complete native testing and fixture cleanup, then run the gap audit, goal review, release acceptance and PR. For audit, lost-reply replay uses the existing cache overlay merge and can temporarily replace a newer cached remote edit until refresh. Server upsert remains insert-only.
-
-**Native progress.** The first APK synced in 475 ms with undo visible. Post-upload undo, notes and filing, draft and receipt restart, offline reconnect, undo before and after upload, and covered/backgrounded undo passed. On the rebuilt APK, quick capture saved one row and reopened empty. Project-page capture synced in 526 ms with undo visible. App-only logs were empty. Remaining QA fixtures for cleanup through Brief: rows `2b66ef25-09ba-4d46-b836-3f4321947cb2` and `8fe6eb95-d9fe-4c8b-b403-72f0a84328d8`, exact titles `a sync 20261117 fresh quick` and `qa sync 20261117 project inline`, and the synthetic device image `/sdcard/Pictures/qa-sync-image.png`.
-
-**Housekeeping.** Initial goal documentation committed; feature/verification/handoff changes to be committed after acceptance; PR not opened. Installable artifact: ignored `artifacts/brief-mobile-drop-sync.apk`.
+**Next.** Leave the PR open for the user. No other Brief items were claimed. Use fewer agents and avoid repeating verification that still applies.
