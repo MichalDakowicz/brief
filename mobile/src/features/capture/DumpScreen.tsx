@@ -36,7 +36,7 @@ export function DumpScreen({ raw, projectId, onRawChange }: { raw: boolean; proj
     if (!parsed.length || !ready || attempt.pending) return;
     setBusy(true);
     try {
-      const changes = await attempt.run(JSON.stringify({ draft, raw }), () => captureChanges(parsed, draft, store.userId, Crypto.randomUUID, new Date().toISOString()), changes => store.defer(changes, draft.projectIds.length === 1 ? `filed to ${store.data.projects.find(p => p.id === draft.projectIds[0])?.name ?? 'project'}` : 'dropped'));
+      const changes = await attempt.run(JSON.stringify({ draft, raw }), () => captureChanges(parsed, draft, store.userId, Crypto.randomUUID, new Date().toISOString()), changes => store.defer(changes, draft.projectIds.length === 1 ? `filed to ${store.data.projects.find(p => p.id === draft.projectIds[0])?.name ?? 'project'}` : 'dropped', true));
       if (changes) setDraft(current => completeCapture(current, draft, { defaultKind, keepProject: store.data.user_settings[0]?.preferences.keepProject === true, projectId }));
     } catch (err) { ui.toast({ text: String(err), tone: 'error' }); }
     finally { setBusy(false); }

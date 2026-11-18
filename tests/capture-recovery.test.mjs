@@ -37,6 +37,24 @@ test('draft write failure can retry without blocking other accounts or overwriti
   fail = false; await disk.retry('first', 'retry-me'); assert.equal(await disk.read('first'), 'retry-me');
 });
 
+test('quick completion persists before reopening and its retry cannot replace a later draft', async () => {
+  const key = 'account:quick';
+  const sent = { ...fresh(), text: 'submitted' };
+  let saved = JSON.stringify(sent); let fail = false;
+  const disk = new DraftStorage({ getItem: async () => saved, setItem: async (_, value) => { if (fail) throw new Error('disk full'); saved = value; } });
+  const complete = value => JSON.stringify(completeCapture(JSON.parse(value), sent, { defaultKind: 'idea', keepProject: false }));
+  await disk.update(key, complete);
+  assert.equal(JSON.parse(await disk.read(key)).text, '');
+  await disk.write(key, JSON.stringify(sent));
+  fail = true;
+  await assert.rejects(disk.update(key, complete), /disk full/);
+  fail = false;
+  const newer = { ...sent, projectIds: ['new selection'] };
+  await disk.write(key, JSON.stringify(newer));
+  await disk.update(key, complete, true);
+  assert.deepEqual(JSON.parse(await disk.read(key)), newer);
+});
+
 test('old drafts gain new fields; corrupt or wrong-shaped saved values cannot replace them', () => {
   assert.deepEqual(parseDraft(fresh(), '{"text":"kept"}'), { ...fresh(), text: 'kept' });
   for (const value of ['{broken', 'null', '4', '"text"', '[]']) assert.throws(() => parseDraft(fresh(), value));
