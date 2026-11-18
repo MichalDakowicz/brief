@@ -2,8 +2,12 @@ import type { Mutation } from './DataProvider';
 
 /** Undo a held capture together with later edits that depend on its new rows. */
 export function undoBatch(queue: Mutation[], batch: string) {
-  const created = new Set(queue.filter(item => item.batch === batch && item.verb === 'upsert').map(item => item.row.id));
-  const discarded = new Set(queue.filter(item => item.batch === batch).map(item => item.id));
+  return withoutChanges(queue, queue.filter(item => item.batch === batch));
+}
+
+export function withoutChanges(queue: Mutation[], removed: Mutation[]) {
+  const created = new Set(removed.filter(item => item.verb === 'upsert').map(item => item.row.id));
+  const discarded = new Set(removed.map(item => item.id));
   const references = ['id', 'shelf_id', 'folder_id', 'project_id', 'brief_id', 'chat_id'];
   let changed = true;
   while (changed) {

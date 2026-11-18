@@ -30,7 +30,7 @@ export function ShareSheet() {
         changes.push({ table: 'briefs', verb: 'upsert', row: { id, text: draft.text.trim() || 'picture', project_id, kind: draft.kind, state: 'open', importance: 'normal', archived: false, created_at: now, updated_at: now } });
         if (share.base64) { const path = `${store.userId}/${share.id}`; changes.push({ table: 'attachments', verb: 'upsert', row: { id, brief_id: id, chat_id: null, storage_path: path, name: 'shared picture', mime_type: share.mime, size_bytes: Math.ceil(share.base64.length * .75) }, upload: index ? undefined : { base64: share.base64, mime: share.mime!, path } }); }
       }
-      await store.defer(changes, `dropped to ${draft.projectIds.length === 1 ? store.data.projects.find(project => project.id === draft.projectIds[0])?.name ?? 'project' : draft.projectIds.length > 1 ? `${draft.projectIds.length} projects` : 'brief'}`); await shares.remove(share.id);
+      await store.defer(changes, `dropped to ${draft.projectIds.length === 1 ? store.data.projects.find(project => project.id === draft.projectIds[0])?.name ?? 'project' : draft.projectIds.length > 1 ? `${draft.projectIds.length} projects` : 'brief'}`, true); await shares.remove(share.id);
       if (draft.chat) nav.go({ screen: 'new-chat', briefIds: ids });
     } catch (err) { setUncertain(true); ui.toast({ text: String(err), tone: 'error' }); } finally { setBusy(false); }
   };

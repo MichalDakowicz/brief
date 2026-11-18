@@ -25,6 +25,7 @@ under the dedicated visual-alignment Brief `9cd45a8c` and the checklist below.
 
 ## 2. Stabilize and polish mobile and web
 
+- [x] **Sync mobile captures immediately** (`1d990f03`, `fd25f89`). The installed ARM64 build synced a plain drop in 428 ms with Undo still available. Device and controller checks cover Undo, offline and restart recovery, rapid drops, text, notes, pictures and project filing. See [verification](../docs_dev/mobile-drop-sync/verification.md) and [PR #40](https://github.com/MichalDakowicz/brief/pull/40).
 - [ ] **Fix the project page jump** (`38b1f083`). Reproduce adding a brief while scrolled in each project view. Check capture focus, list identity and live sync reconciliation. Preserve viewport and focus on create, remote echo and failed save.
   - Web restores focus to the collapsed capture button without scrolling. Android keeps the project list mounted while composing. Scrolled capture and live sync still need an end-to-end check.
 - [ ] **Triage the Android crash** (`ba2e4f28`). The report points to a native text measurement offset outside the line. Record build/OS, reproduce with long and multiline content and selection, and map the native stack if possible. Verify any fix on the affected surface and Android build. The existing stale crash report fix covers a different symptom.

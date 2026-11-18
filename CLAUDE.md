@@ -150,7 +150,9 @@ confirm that fixes and features actually work, not just that lint, typecheck and
   UI is scrapped by user decision. Production work and review corrections are
   recorded in `design/web/IMPLEMENTATION-TASKS.md`; prototype completion is not
   production acceptance. Follow `design/PROTOTYPE-PROMPT.md` for later review.
-- Current unit: a two-brief batch for device-local USB keep-awake while Brief is
+- Immediate mobile capture sync is verified on the installed ARM64 APK.
+  See `docs_dev/mobile-drop-sync/verification.md` and PR #40.
+- Previous unit: a two-brief batch for device-local USB keep-awake while Brief is
   open, with an in-app off button, and original-colour versus monochrome SVG
   project artwork. Verification: `docs_dev/svg-colour-and-usb-awake/verification.md`.
   Brief now uses `brief-api.dakowicz.xyz` on `home-server` in `sb-brief-db`;

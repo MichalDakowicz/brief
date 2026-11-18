@@ -57,7 +57,7 @@ function ProjectView({ id }: { id: string }) {
     if (!draftReady || (!draft.text.trim() && !draft.picture) || attempt.pending) return false;
     setBusy(true);
     try {
-      const changes = await attempt.run(JSON.stringify({ id, draft }), () => captureChanges(parseDump(draft.text || 'picture', false), { ...draft, projectIds: [id] }, store.userId, Crypto.randomUUID, new Date().toISOString()).map(change => change.table === 'briefs' ? { ...change, row: { ...change.row, position: Math.min(0, ...allBriefs.map(brief => brief.position)) - 1 } } : change), changes => store.defer(changes, `filed to ${project.name}`));
+      const changes = await attempt.run(JSON.stringify({ id, draft }), () => captureChanges(parseDump(draft.text || 'picture', false), { ...draft, projectIds: [id] }, store.userId, Crypto.randomUUID, new Date().toISOString()).map(change => change.table === 'briefs' ? { ...change, row: { ...change.row, position: Math.min(0, ...allBriefs.map(brief => brief.position)) - 1 } } : change), changes => store.defer(changes, `filed to ${project.name}`, true));
       if (!changes) return false;
       setDraft(current => completeCapture(current, draft, { defaultKind, keepProject: true, projectId: id }));
       return true;
