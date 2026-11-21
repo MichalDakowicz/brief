@@ -4,7 +4,7 @@ import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { Button } from '../../ui/Button';
 import { PrototypeIcon } from '../../ui/PrototypeIcon';
-import { Highlight } from '../../ui/Highlight';
+import { BriefText } from './BriefText';
 import { LinePicture } from './LinePicture';
 export function ThreadLine({
   line,
@@ -84,7 +84,7 @@ export function ThreadLine({
       ref={root}
       tabIndex={tabIndex}
       onContextMenu={(e) => {
-        if ((e.target as HTMLElement).closest('input,textarea,[contenteditable]')) return;
+        if ((e.target as HTMLElement).closest('a,input,textarea,[contenteditable]')) return;
         e.preventDefault();
         menu({ x: e.clientX, y: e.clientY });
       }}
@@ -156,7 +156,7 @@ export function ThreadLine({
           </form>
         ) : (
           <p>
-            <Highlight text={line.text} query={highlight} />
+            <BriefText text={line.text} query={highlight} />
           </p>
         )}
       </div>

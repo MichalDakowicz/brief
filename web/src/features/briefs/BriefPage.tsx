@@ -11,7 +11,7 @@ import { BriefAside } from './BriefAside';
 import { BriefActions } from './BriefActions';
 import { BriefProperties } from './BriefProperties';
 import { useBriefKeys } from './useBriefKeys';
-import { Highlight } from '../../ui/Highlight';
+import { BriefText } from './BriefText';
 import { wordingPlan } from './threadPlan';
 import { pictureNotes } from './pictureNotes';
 export function BriefPage({ id, highlight = '' }: { id: string; highlight?: string }) {
@@ -201,16 +201,18 @@ export function BriefPage({ id, highlight = '' }: { id: string; highlight?: stri
               <h1
                 className="thought"
                 tabIndex={0}
-                onClick={edit}
+                onClick={(event) => {
+                  if (!(event.target as HTMLElement).closest('a')) edit();
+                }}
                 onKeyDown={(e) => {
-                  if (e.ctrlKey || e.metaKey || e.altKey) return;
+                  if (e.target !== e.currentTarget || e.ctrlKey || e.metaKey || e.altKey) return;
                   if (e.key === 'e' || e.key === 'Enter') {
                     e.preventDefault();
                     edit();
                   }
                 }}
               >
-                <Highlight text={brief.text} query={highlight} />
+                <BriefText text={brief.text} query={highlight} />
               </h1>
             )}
             {editing && (

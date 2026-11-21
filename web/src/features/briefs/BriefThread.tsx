@@ -7,6 +7,7 @@ import { Icon } from '../../ui/Icon';
 import { Button } from '../../ui/Button';
 import { useBriefActions } from './useBriefActions';
 import { ThreadLine } from './ThreadLine';
+import { BriefText } from './BriefText';
 import { BriefQuestions } from './BriefQuestions';
 import { LineComposer } from './LineComposer';
 import { finishBriefPlan, removeLinePlan } from './threadPlan';
@@ -145,7 +146,7 @@ export function BriefThread({ brief, highlight = '' }: { brief: Brief; highlight
         <LineComposer key={id} id={id} />
       </section>
       {chats
-        .filter((chat) => chat.debrief)
+        .filter((chat): chat is typeof chat & { debrief: string } => !!chat.debrief)
         .map((chat) => (
           <section className="debrief" key={chat.id} aria-label={'debrief by ' + chat.agent}>
             <div className="row spread">
@@ -157,7 +158,9 @@ export function BriefThread({ brief, highlight = '' }: { brief: Brief; highlight
                 chat beside <Icon name="split" size={14} />
               </button>
             </div>
-            <p className="debrief-copy">{chat.debrief}</p>
+            <p className="debrief-copy">
+              <BriefText text={chat.debrief} />
+            </p>
             <div className="row">
               <Button
                 disabled={!!chat.debrief_read_at}
