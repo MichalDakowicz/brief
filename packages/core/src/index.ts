@@ -7,3 +7,4 @@ export * from "./agentPrompt.ts";
 export * from "./exportDocument.ts";
 export * from "./exportArchive.ts";
 export { normalizeProjectSVG } from './projectSVG.ts';
+export { textLinks } from './textLinks.ts';

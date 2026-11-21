@@ -1,6 +1,12 @@
 .brief-detail .line-body {
   min-width: 0;
 }
+.brief-detail .brief-text-link {
+  color: var(--live);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 .line-undo {
   display: flex;
   align-items: center;

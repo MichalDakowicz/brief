@@ -21,7 +21,7 @@ export function useBriefKeys(
         e.defaultPrevented ||
         !root.current?.closest('.pane.focused') ||
         document.querySelector('[aria-modal="true"],[role="menu"]') ||
-        (e.target instanceof HTMLElement && e.target.closest('input,textarea,select,[contenteditable="true"]'))
+        (e.target instanceof HTMLElement && e.target.closest('a,input,textarea,select,[contenteditable="true"]'))
       )
         return;
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
