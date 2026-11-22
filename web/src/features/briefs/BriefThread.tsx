@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { linkedChats, type Brief, type Change } from '@brief/core';
+import { briefPictures, linkedChats, orderedBriefLines, type Brief, type Change } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useNavigation } from '../../navigation/Navigation';
 import { useUI } from '../../ui/UI';
@@ -26,9 +26,8 @@ export function BriefThread({ brief, highlight = '' }: { brief: Brief; highlight
   useLayoutEffect(() => {
     latest.current = store;
   }, [store]);
-  const lines = store.data.brief_lines
-      .filter((line) => line.brief_id === id)
-      .sort((a, b) => a.position - b.position || a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id)),
+  const lines = orderedBriefLines(store.data.brief_lines, id),
+    { byLine } = briefPictures(store.data.attachments, lines, id),
     questions = store.data.questions.filter((q) => q.brief_id === id),
     chats = linkedChats(id, store.data);
   const removeLine = async (lineId: string, words: string) => {
@@ -133,7 +132,7 @@ export function BriefThread({ brief, highlight = '' }: { brief: Brief; highlight
               line={line}
               highlight={highlight}
               tabIndex={line.id === (lines.find((item) => item.id === focusId)?.id ?? lines[0]?.id) ? 0 : -1}
-              picture={store.data.attachments.find((file) => file.id === line.id && file.brief_id === id)}
+              picture={byLine.get(line.id)}
               remove={() => removeLine(line.id, line.text)}
             />
           ))}

@@ -1,13 +1,25 @@
-import { InboxEmptyState, inboxSorts } from '@brief/ui';
+import { InboxEmptyState, inboxSorts, visual } from '@brief/ui';
+import { inboxBriefs } from '@brief/core/briefPresentation';
+import { View } from 'react-native';
+import { Icon } from '../../ui/Icon';
+import { colors } from '../../design/tokens';
 import { Page } from '../../ui/Page';
 import { Text } from '../../ui/Text';
 import { BriefList } from './BriefList';
 import { useData } from '../data/DataProvider';
-import { kinds } from '../../lib/model';
 
 export function InboxScreen({ sort }: { sort: number }) {
   const { data } = useData();
-  const order = data.user_settings[0]?.kind_order ?? [...kinds];
-  const briefs = data.briefs.filter(b => !b.archived && (b.state === 'blocked' || !b.project_id)).sort((a, b) => sort === 2 ? order.indexOf(a.kind) - order.indexOf(b.kind) : sort === 1 ? a.created_at.localeCompare(b.created_at) : b.created_at.localeCompare(a.created_at));
-  return <Page title="inbox" count={briefs.length} action={<Text mono muted size={12}>{inboxSorts[sort]}</Text>}><BriefList briefs={briefs} filing filingSort={sort} /><InboxEmptyState count={briefs.length} render={({ title, detail }) => <Text mono muted size={13} style={{ paddingTop: 120, textAlign: 'center' }}>{title} · {detail}</Text>} /></Page>;
+  const groups = inboxBriefs(data.briefs, data.questions, inboxSorts[sort] ?? inboxSorts[0], data.user_settings[0]?.kind_order);
+  const count = groups.waiting.length + groups.unfiled.length;
+  return <Page title="inbox" count={count} action={<Text mono muted size={12}>{inboxSorts[sort]}</Text>}>
+    <BriefList {...groups} />
+    <InboxEmptyState count={count} render={({ title, detail }) => (
+      <View style={{ paddingTop: 104, gap: visual.emptyGap, alignItems: 'center' }}>
+        <Icon name="check" size={visual.emptyIcon} color={colors.quiet} />
+        <Text accessibilityRole="header" size={visual.emptyTitle} weight="medium" color={colors.secondary}>{title}</Text>
+        <Text mono muted size={visual.emptyDetail} style={{ textAlign: 'center' }}>{detail}</Text>
+      </View>
+    )} />
+  </Page>;
 }

@@ -1,5 +1,5 @@
-import { age, briefLane, linkedChats, stateLabels, type State, type Brief } from '@brief/core';
-import { BriefAnswerAction, ProjectDebriefAction } from '@brief/ui';
+import { age, briefLane, briefStateLabel, linkedChats, waitingBriefQuestions, type Brief } from '@brief/core';
+import { BriefAnswerAction, noteCountLabel, ProjectDebriefAction } from '@brief/ui';
 import type { MouseEvent, MouseEventHandler } from 'react';
 import { useStore } from '../../data/Store';
 import { useNavigation } from '../../navigation/Navigation';
@@ -14,8 +14,8 @@ export function ProjectDebriefButton({ label, accessibleLabel, onClick }: {
   return <button className="project-debrief" aria-label={accessibleLabel} onClick={onClick}>{label}</button>;
 }
 
-export function BriefAnswerButton({ optionCount, onPress }: { optionCount: number; onPress: () => void }) {
-  return <BriefAnswerAction optionCount={optionCount} onPress={onPress} render={({ label, accessibleLabel, onPress: press }) => (
+export function BriefAnswerButton({ optionCount, questionCount, onPress }: { optionCount: number; questionCount?: number; onPress: () => void }) {
+  return <BriefAnswerAction optionCount={optionCount} questionCount={questionCount} onPress={onPress} render={({ label, accessibleLabel, onPress: press }) => (
     <button className="text-button amber" aria-label={accessibleLabel} onClick={(event) => {
       event.stopPropagation();
       press();
@@ -60,7 +60,9 @@ export function BriefRow({
     actions = useBriefActions(),
     project = store.data.projects.find((p) => p.id === brief.project_id),
     notes = store.data.brief_lines.filter((l) => l.brief_id === brief.id).length,
-    question = store.data.questions.find((q) => q.brief_id === brief.id && !q.answered_at && !q.dismissed_at);
+    questions = waitingBriefQuestions(store.data.questions, brief.id),
+    question = questions[0];
+  const laneLabel = briefStateLabel(brief, briefLane(brief, store.data));
   const chat = linkedChats(brief.id, store.data)[0],
     targets = actionBriefs ?? [brief];
   const open = (beside = false, newTab = false) =>
@@ -82,7 +84,7 @@ export function BriefRow({
       data-brief-id={brief.id}
       role="option"
       aria-selected={picked}
-      aria-label={brief.text + ', ' + brief.state + ', ' + (project?.name ?? 'to brief')}
+      aria-label={brief.text + ', ' + brief.kind + ', ' + (project?.name ?? 'to brief') + ', ' + laneLabel}
       tabIndex={tabIndex}
       draggable={!(inbox && question)}
       data-needs-answer={(inbox && !!question) || undefined}
@@ -194,23 +196,20 @@ export function BriefRow({
             <>
               {showState && (
                 <span className="card-state">
-                  {briefLane(brief, store.data) === 'back'
-                    ? 'back'
-                    : stateLabels[briefLane(brief, store.data) as State]}{' '}
-                  ·{' '}
+                  {laneLabel} ·{' '}
                 </span>
               )}
-              {!recent && brief.importance === 'high' && <span className="amber">high · </span>}
+              {!recent && brief.importance !== 'normal' && <span className={brief.importance === 'high' ? 'amber' : undefined}>{brief.importance} · </span>}
               {!projectContext && !inbox && <>{project?.name ?? 'to brief'} · </>}
               {!recent && (brief.agent ? brief.agent + ' · ' : brief.state === 'doing' ? 'you · ' : '')}
               {age(brief.created_at)}
-              {!recent && notes > 0 && ' · ' + notes + (notes === 1 ? ' note' : ' notes')}
+              {!recent && notes > 0 && ' · ' + noteCountLabel(notes)}
             </>
           )}
         </div>
         {!recent && chat?.state === 'running' && chat.step && <div className="run-step">› {chat.step}</div>}
         {question && !recent && (
-          <BriefAnswerButton optionCount={question.options.length} onPress={() => actions.answer(brief)} />
+          <BriefAnswerButton optionCount={question.options.length} questionCount={questions.length} onPress={() => actions.answer(brief)} />
         )}
       </div>
       {!inbox && (

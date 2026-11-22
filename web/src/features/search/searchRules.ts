@@ -1,4 +1,4 @@
-import { kinds, briefLane, type Snapshot } from '@brief/core';
+import { kinds, briefCountLabel, briefLane, type Snapshot } from '@brief/core';
 export type Filters = { project: string[]; kind: string[]; state: string[]; time: string; from: string };
 export type SearchItem = {
   id: string;
@@ -161,7 +161,7 @@ export function search(data: Snapshot, query: string, filters: Filters): SearchI
           id: project.id,
           type: 'project',
           title: project.name,
-          detail: data.briefs.filter((b) => b.project_id === project.id && !b.archived).length + ' briefs',
+          detail: briefCountLabel(data.briefs.filter((b) => b.project_id === project.id && !b.archived).length),
           path: '/projects/' + project.id,
           projectId: project.id,
           archived: false,

@@ -1,4 +1,4 @@
-import type { Brief } from '@brief/core';
+import { briefPictures, type Brief } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { Button } from '../../ui/Button';
@@ -14,12 +14,7 @@ export function Media({ brief }: { brief: Brief }) {
       rawOrder && typeof rawOrder === 'object' && Array.isArray((rawOrder as Record<string, unknown>)[brief.id])
         ? (rawOrder as Record<string, string[]>)[brief.id]
         : [],
-    pictures = files
-      .filter(
-        (file) =>
-          file.mime_type.startsWith('image/') &&
-          !store.data.brief_lines.some((line) => line.id === file.id && line.brief_id === brief.id),
-      )
+    pictures = briefPictures(files, store.data.brief_lines, brief.id).cover
       .sort(
         (a, b) =>
           (order.includes(a.id) ? order.indexOf(a.id) : order.length) -

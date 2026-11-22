@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { InboxEmptyState, inboxSorts } from '@brief/ui';
+import { InboxEmptyState, inboxSorts, visual } from '@brief/ui';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { useNavigation } from '../../navigation/Navigation';
@@ -155,7 +155,7 @@ export function InboxSortButton({ sort, onPress }: { sort: string; onPress: () =
 export function InboxClear({ title, detail }: { title: string; detail: string }) {
   return (
     <div className="inbox-empty">
-      <PrototypeIcon source="inbox" name="check" size={36} />
+      <PrototypeIcon source="inbox" name="check" size={visual.emptyIcon} />
       <b>{title}</b>
       <span>{detail} · <kbd>n</kbd> when the next one lands</span>
     </div>

@@ -1,5 +1,5 @@
 import { kinds } from '@brief/core';
-import { CaptureKindChoices } from '@brief/ui';
+import { CaptureKindChoices, guessedKindLabel } from '@brief/ui';
 import { KindGlyph } from '../../ui/KindGlyph';
 import type { useCapture } from './useCapture';
 import { ChipGroup } from './ChipGroup';
@@ -33,7 +33,7 @@ export function CaptureKindButton({ kind, selected, guessed, onPress, tabIndex }
     <button className={'chip ' + (selected ? 'picked' : '')} aria-pressed={selected} tabIndex={tabIndex} onClick={onPress}>
       <KindGlyph kind={kind} />
       {kind}
-      {guessed && <span className="guessed">guessed</span>}
+      {guessed && <span className="guessed">{guessedKindLabel}</span>}
     </button>
   );
 }

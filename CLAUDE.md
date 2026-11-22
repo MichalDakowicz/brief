@@ -145,6 +145,10 @@ confirm that fixes and features actually work, not just that lint, typecheck and
 
 ## Current focus
 
+- Mobile and web visual alignment for Brief `9cd45a8c` covers the audited
+  Capture, Projects, brief detail, Inbox, Search, and Settings surfaces.
+  Release evidence: `docs_dev/mobile-web-visual-parity/verification.md`.
+
 - Web prototypes: all 36 active component boards are complete in
   `design/web/prototype/`, including W1201/W1202 shared menus. W1102's outside-capture
   UI is scrapped by user decision. Production work and review corrections are

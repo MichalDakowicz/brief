@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { accountBriefCounts } from '@brief/core';
+import { briefCountLabel } from '@brief/ui';
 import { useStore } from '../../data/Store';
 import { useUI } from '../../ui/UI';
 import { Button } from '../../ui/Button';
@@ -10,6 +12,7 @@ export function Account() {
     ui = useUI(),
     [email, setEmail] = useState(''),
     [password, setPassword] = useState('');
+  const counts = accountBriefCounts(store.data.briefs);
   const reset = async () => {
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
       redirectTo: location.origin + '/reset',
@@ -95,12 +98,11 @@ export function Account() {
       </details>
       <h2 className="section-label">your briefs</h2>
       <p>
-        {store.data.briefs.length} briefs · {store.data.briefs.filter((b) => !b.archived && b.state !== 'done').length}{' '}
-        open
+        {briefCountLabel(counts.total)} · {counts.open} open
       </p>
       <p className="mono muted">
         {store.data.projects.length} projects · {store.data.folders.length} folders ·{' '}
-        {store.data.briefs.filter((b) => b.archived).length} archived
+        {counts.archived} archived
       </p>
       <h2 className="section-label">export everything</h2>
       <p className="secondary">briefs, their lines and debriefs · one download</p>

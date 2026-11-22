@@ -24,7 +24,7 @@ export function QuickCaptureSheet({ onClose }: { onClose: () => void }) {
     setBusy(true);
     try {
       const changes = await attempt.run(JSON.stringify(draft), () => captureChanges(parseDump(draft.text, false), draft, store.userId, Crypto.randomUUID, new Date().toISOString()), changes => store.defer(changes, draft.projectIds.length > 1 ? `dropped to ${draft.projectIds.length} projects` : 'dropped'));
-      if (changes) { setDraft(current => completeCapture(current, draft, { defaultKind, keepProject: store.data.user_settings[0]?.preferences.keepProject === true })); onClose(); }
+      if (changes) { setDraft(current => completeCapture(current, draft, { defaultKind, keepProject: store.data.user_settings[0]?.preferences.keepProject !== false })); onClose(); }
     }
     catch (err) { ui.toast({ text: String(err), tone: 'error' }); } finally { setBusy(false); }
   };

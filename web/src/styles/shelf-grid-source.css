@@ -153,9 +153,9 @@
   position: absolute;
   left: 7px;
   top: 7px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
+  width: var(--brief-tileBadgeSize);
+  height: var(--brief-tileBadgeSize);
+  border-radius: var(--brief-pillRadius);
   background: #0e0f11;
   color: #f1f2f3;
   display: grid;
@@ -165,17 +165,18 @@
   position: absolute;
   top: 6px;
   right: 6px;
-  height: 22px;
+  min-width: var(--brief-tileBadgeSize);
+  height: var(--brief-tileBadgeSize);
   width: auto;
   display: flex;
   align-items: center;
   gap: 3px;
-  padding: 0 7px 0 5px;
-  border-radius: 999px;
+  padding: 0 5px;
+  border-radius: var(--brief-pillRadius);
   background: #0e0f11;
   color: #fb7185;
   font:
-    11px 'Geist Mono',
+    var(--brief-tileBadgeText) 'Geist Mono',
     monospace;
   clip-path: none;
 }

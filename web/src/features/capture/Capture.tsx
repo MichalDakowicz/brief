@@ -1,4 +1,5 @@
 import { CaptureEditor } from './CaptureEditor';
+import { captureDropLabel } from '@brief/ui';
 import { CropDialog } from './CropDialog';
 import { cropCaptureFile } from './captureFileState';
 import { Button } from '../../ui/Button';
@@ -160,11 +161,12 @@ export function Capture({ projectId, compact = false, quick = false, initial = '
           <Button
             tone={parsed.length || files.length ? 'live' : 'normal'}
             className="drop-button"
+            aria-busy={busy}
             disabled={busy || (!parsed.length && !files.length)}
             onClick={() => void submit()}
           >
             <PrototypeIcon source="capture" name="dump" size={18} />
-            {draft.raw && parsed.length > 1 ? 'drop ' + parsed.length : 'drop'}
+            {captureDropLabel(draft.raw ? parsed.length : 1, busy)}
           </Button>
         </div>
         <input

@@ -1,4 +1,4 @@
-import { linkedChats, type Change, type Snapshot } from '@brief/core';
+import { linkedChats, newBriefLine, type Change, type Snapshot } from '@brief/core';
 
 export function currentBrief(data: Snapshot, id: string) {
   const brief = data.briefs.find((brief) => brief.id === id);
@@ -20,16 +20,7 @@ export function linePlan(data: Snapshot, id: string, text: string, lineId: strin
     {
       table: 'brief_lines',
       verb: 'upsert',
-      row: {
-        id: lineId,
-        brief_id: id,
-        text: text.trim(),
-        source: 'user',
-        agent: null,
-        position:
-          Math.max(-1, ...data.brief_lines.filter((line) => line.brief_id === id).map((line) => line.position)) + 1,
-        created_at: now,
-      },
+      row: newBriefLine(data.brief_lines, id, text, lineId, now),
     },
   ];
 }

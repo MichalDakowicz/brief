@@ -34,5 +34,5 @@ export function FolderTile({ folder, projects, width, open, toggle, menu }: { fo
     </Animated.View>
     <View pointerEvents="none" style={{ position: 'absolute', left: 12, bottom: 10 }}><Text mono size={12} color={colors.secondary}>{projects.length}</Text></View>
     {open && <View style={{ position: 'absolute', right: 8, top: 12 }}><Icon name="close" size={16} /></View>}
-  </Pressable><Text size={scale > 1 ? 18 / scale : 14} weight="medium" onPress={toggle}>{folder.name}</Text><Text mono muted size={11} onPress={menu}>{open ? `close ${folder.name}` : `folder · ${projects.length}`}</Text></View>;
+  </Pressable><View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}><Icon name="projects" size={12} color={colors.secondary} /><Text size={scale > 1 ? 18 / scale : 14} weight="medium" style={{ flexShrink: 1 }} onPress={toggle}>{folder.name}</Text></View><Text mono muted size={11} onPress={menu}>{open ? `close ${folder.name}` : `folder · ${projects.length}`}</Text></View>;
 }

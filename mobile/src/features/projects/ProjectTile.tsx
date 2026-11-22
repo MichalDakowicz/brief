@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ProjectTileIndicators } from '@brief/ui';
+import { briefCountLabel, projectTileLabel, ProjectTileIndicators, visual } from '@brief/ui';
 import { Pressable, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import type { Project } from '../../lib/model';
@@ -17,17 +17,17 @@ export function ProjectTile({ project, width, count, glitches, hidden, fresh = f
   const corner = fresh && !expired;
   useEffect(() => { if (!fresh) return; const timer = setTimeout(() => setExpired(true), 1200); return () => clearTimeout(timer); }, [fresh]);
   return <View style={{ width, gap: 6 }}>
-    <Pressable disabled={hidden} accessibilityRole="button" accessibilityLabel={`${project.name}, ${count} briefs${glitches ? `, ${glitches} open glitches` : ''}${project.pinned ? ', pinned' : ''}`} onPress={open} onLongPress={menu} delayLongPress={400} style={{ width, height: width, borderRadius: 20, overflow: 'hidden' }}>
+    <Pressable disabled={hidden} accessibilityRole="button" accessibilityLabel={projectTileLabel(project.name, count, glitches, project.pinned)} onPress={open} onLongPress={menu} delayLongPress={400} style={{ width, height: width, borderRadius: 20, overflow: 'hidden' }}>
       <ProjectArt project={project} size={width} glyphSize={scale > 1 ? 46 : 32} />
       <ProjectTileIndicators
         pinned={project.pinned}
         glitches={glitches}
-        renderPin={() => <View style={{ position: 'absolute', top: 7, left: 7, width: 22, height: 22, borderRadius: 11, backgroundColor: colors.ground, alignItems: 'center', justifyContent: 'center' }}><Icon name="pin" size={12} color={colors.text} /></View>}
-        renderGlitches={(count) => <View style={{ position: 'absolute', top: 6, right: 6, minWidth: 22, height: 22, paddingHorizontal: 5, flexDirection: 'row', gap: 3, borderRadius: 11, backgroundColor: colors.ground, alignItems: 'center', justifyContent: 'center' }}><Icon name="glitch" size={12} color={colors.rose} /><Text mono size={11} color={colors.rose}>{count}</Text></View>}
+        renderPin={() => <View style={{ position: 'absolute', top: 7, left: 7, width: visual.tileBadgeSize, height: visual.tileBadgeSize, borderRadius: visual.pillRadius, backgroundColor: colors.ground, alignItems: 'center', justifyContent: 'center' }}><Icon name="pin" size={visual.tileBadgeIcon} color={colors.text} /></View>}
+        renderGlitches={(count) => <View style={{ position: 'absolute', top: 6, right: 6, minWidth: visual.tileBadgeSize, height: visual.tileBadgeSize, paddingHorizontal: 5, flexDirection: 'row', gap: 3, borderRadius: visual.pillRadius, backgroundColor: colors.ground, alignItems: 'center', justifyContent: 'center' }}><Icon name="glitch" size={visual.tileBadgeIcon} color={colors.rose} /><Text mono size={visual.tileBadgeText} color={colors.rose}>{count}</Text></View>}
       />
       {corner && <Svg pointerEvents="none" width={20} height={20} style={{ position: 'absolute', right: 0, top: 0 }}><Path d="M0 0H20V20Z" fill={colors.ground} /><Path d="M0 0V20H20Z" fill={colors.raised} /></Svg>}
     </Pressable>
     <View style={{ flexDirection: 'row', alignItems: 'center' }}><Text size={scale > 1 ? 18 / scale : 14} weight="medium" style={{ flex: 1 }}>{project.name}</Text><IconButton disabled={hidden} name="more" size={16} label={`options for ${project.name}`} onPress={menu} style={{ minWidth: 26, minHeight: 26 }} /></View>
-    <Text mono muted size={11}>{corner ? 'new' : `${count} briefs`}</Text>
+    <Text mono muted size={11}>{corner ? 'new' : briefCountLabel(count)}</Text>
   </View>;
 }
