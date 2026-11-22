@@ -1,4 +1,5 @@
 import type { Control } from './schema';
+import { dumpSettings } from '@brief/ui';
 export const appSettingsSchema: Record<string, { title: string; description: string; controls: Control[] }> = {
   language: {
     title: 'language',
@@ -22,26 +23,23 @@ export const appSettingsSchema: Record<string, { title: string; description: str
   },
   dump: {
     title: 'dump',
-    description: 'how a thought is caught, and where it lands',
+    description: dumpSettings.description,
     controls: [
       {
         key: 'raw',
-        label: 'raw dump by default',
-        help: 'dump opens in many-lines mode, one brief per line',
+        ...dumpSettings.raw,
         type: 'toggle',
         value: false,
       },
       {
         key: 'keepProject',
-        label: 'remember the last project',
-        help: 'the project you filed to stays picked for the next drop',
+        ...dumpSettings.keepProject,
         type: 'toggle',
         value: true,
       },
       {
         key: 'projectView',
-        label: 'how a project opens',
-        help: 'the view a project shows first',
+        ...dumpSettings.projectView,
         type: 'segment',
         options: ['state', 'kind', 'days', 'board'],
         value: 'state',

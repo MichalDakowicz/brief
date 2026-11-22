@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { stateLabels, type Kind, type State } from '@brief/core/model';
+export * from './visual';
 export const projectOverviewLimit = 280;
 
 export const folderCorner = {
@@ -62,13 +63,13 @@ export function ProjectDebriefAction({ available, render }: {
 }
 
 interface BriefStateBadgeProps {
-  state: State | 'back';
+  state: State | 'back' | 'archive';
   onPress: () => void;
   render: (props: { label: string; onPress: () => void }) => ReactNode;
 }
 
 export function BriefStateBadge({ state, onPress, render }: BriefStateBadgeProps) {
-  return render({ label: state === 'back' ? 'back' : stateLabels[state], onPress });
+  return render({ label: state === 'back' || state === 'archive' ? state : stateLabels[state], onPress });
 }
 
 interface ProjectTileIndicatorsProps {

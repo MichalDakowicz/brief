@@ -1,3 +1,4 @@
+import { searchEmptyCopy } from '@brief/ui';
 import { Highlight } from '../../ui/Highlight';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { stateLabels, kinds, type State } from '@brief/core';
@@ -25,6 +26,7 @@ export function Search({ params }: { params: URLSearchParams }) {
     [index, setIndex] = useState(0),
     [order, setOrder] = useState('by project'),
     resultList = useRef<HTMLDivElement>(null);
+  const empty = searchEmptyCopy(query.trim());
   const projectSearch = params.get('type') === 'projects';
   const results = useMemo(
     () => search(store.data, query, filters).filter((hit) => !projectSearch || hit.type === 'project'),
@@ -251,7 +253,8 @@ export function Search({ params }: { params: URLSearchParams }) {
       </div>
       {results.length === 0 && (
         <div className="empty-state">
-          <h2>nothing for “{query}”</h2>
+          <h2>{empty.title}</h2>
+          <p className="mono muted">{empty.detail}</p>
           <Button tone="live" onClick={() => nav.open('/capture?text=' + encodeURIComponent(query), 'new brief')}>
             drop as a new brief
           </Button>

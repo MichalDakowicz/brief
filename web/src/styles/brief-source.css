@@ -100,11 +100,10 @@
   gap: 6px;
 }
 .brief-detail .properties .chip {
-  height: 34px;
-  min-height: 34px;
-  padding: 0 8px 0 10px;
-  font-size: 14px;
-  gap: 6px;
+  min-height: var(--brief-chipHeight);
+  padding: 0 var(--brief-chipPadding);
+  font-size: var(--brief-chipText);
+  gap: var(--brief-chipGap);
 }
 .brief-actions-source {
   display: flex;

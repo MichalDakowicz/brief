@@ -1,3 +1,4 @@
+import { isActiveBrief } from '@brief/core/briefPresentation';
 import { projectDropConfirmation } from '../../ui/confirmationCopy';
 import { useState } from 'react';
 import * as Clipboard from 'expo-clipboard';
@@ -35,7 +36,6 @@ export function ProjectsScreen({ create, onCreateDone }: { create: boolean; onCr
   const shelf = store.data.shelves.find(s => s.id === shelfId) ?? store.data.shelves[0];
   const projects = store.data.projects.filter(p => p.shelf_id === shelf?.id).sort((a, b) => Number(b.pinned) - Number(a.pinned) || a.position - b.position);
   const folders = store.data.folders.filter(f => f.shelf_id === shelf?.id).sort((a, b) => Number(b.pinned) - Number(a.pinned) || a.position - b.position);
-  const count = store.data.briefs.filter(b => !b.archived && projects.some(p => p.id === b.project_id)).length;
   const textScale = useTextScale();
   const columns = textScale > 1 || dimensions.fontScale > 1.25 ? 2 : 3;
   const width = ((Platform.OS === 'web' ? Math.min(dimensions.width, 430) : dimensions.width) - 40 - 12 * (columns - 1)) / columns;
@@ -49,9 +49,9 @@ export function ProjectsScreen({ create, onCreateDone }: { create: boolean; onCr
     { label: 'repo & path', icon: 'code', detail: p.repo_path ?? undefined, action: () => setEdit({ project: p, mode: 'repo' }) },
     { label: 'drop project', icon: 'drop', destructive: true, action: () => { void ui.confirm(projectDropConfirmation(p.name, store.data.briefs.filter(brief => brief.project_id === p.id).length)).then(ok => { if (ok) void store.defer([{ table: 'projects', verb: 'delete', row: { id: p.id } }], 'project dropped'); }); } },
   ]);
-  const glitchCount = (p: Project) => store.data.briefs.filter(b => b.project_id === p.id && b.kind === 'glitch' && !b.archived && !['done', 'parked'].includes(b.state)).length;
+  const glitchCount = (p: Project) => store.data.briefs.filter(b => b.project_id === p.id && b.kind === 'glitch' && isActiveBrief(b)).length;
   const tile = (project: Project) => <ProjectTile key={project.id} project={project} width={width} count={store.data.briefs.filter(brief => brief.project_id === project.id && !brief.archived).length} glitches={glitchCount(project)} hidden={!!project.folder_id && !openFolders.includes(project.folder_id)} fresh={freshId === project.id} open={() => nav.go({ screen: 'project', id: project.id })} menu={() => menu(project)} />;
-  return <Page title={shelf?.name ?? 'projects'} count={count} onTitlePress={() => setPicker(true)} action={<><IconButton name="down" label="choose shelf" onPress={() => setPicker(true)} /><IconButton name="search" label="search everywhere" onPress={() => nav.go({ screen: 'search' })} /></>}>
+  return <Page title={shelf?.name ?? 'projects'} count={projects.length} onTitlePress={() => setPicker(true)} titleChevron action={<IconButton name="search" label="search everywhere" onPress={() => nav.go({ screen: 'search' })} />}>
     <View {...PanResponder.create({ onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 20 && Math.abs(g.dx) > Math.abs(g.dy) * 1.5, onPanResponderRelease: (_, g) => { if (Math.abs(g.dx) < 40 || store.data.shelves.length < 2) return; const shelves = [...store.data.shelves].sort((a,b) => a.position-b.position); const next = (shelves.findIndex(s => s.id === shelf?.id) + (g.dx < 0 ? 1 : -1) + shelves.length) % shelves.length; setShelfId(shelves[next]!.id); } }).panHandlers} style={{ width: '100%' }}>
       <ShelfGrid key={shelf?.id} width={width} columns={columns} open={openFolders} entries={[
         ...folders.flatMap(f => [

@@ -1,5 +1,5 @@
-import { projectAgentPrompt, type Project } from '@brief/core';
-import { ProjectTileIndicators } from '@brief/ui';
+import { isActiveBrief, projectAgentPrompt, type Project } from '@brief/core';
+import { briefCountLabel, projectTileLabel, ProjectTileIndicators, visual } from '@brief/ui';
 import { useStore } from '../../data/Store';
 import { useNavigation } from '../../navigation/Navigation';
 import { useUI } from '../../ui/UI';
@@ -17,6 +17,9 @@ export function ProjectTile({ project: p, fresh = false }: { project: Project; f
     nav = useNavigation(),
     ui = useUI(),
     art = useProjectArtwork(p);
+  const briefs = store.data.briefs.filter(brief => brief.project_id === p.id && !brief.archived);
+  const countLabel = briefCountLabel(briefs.length);
+  const glitches = briefs.filter(brief => brief.kind === 'glitch' && isActiveBrief(brief)).length;
   const edit = (project: Project) =>
     ui.dialog({ title: 'project', wide: true, body: <ProjectEditor project={project} /> });
   const changeProject = async (patch: Partial<Project>, label: string) => {
@@ -82,7 +85,7 @@ export function ProjectTile({ project: p, fresh = false }: { project: Project; f
         x,
         y,
         variant: 'shelf',
-        detail: `${store.data.shelves.find((s) => s.id === p.shelf_id)?.name ?? 'projects'} · ${store.data.briefs.filter((b) => b.project_id === p.id && !b.archived).length} briefs${p.pinned ? ' · pinned' : ''}`,
+        detail: `${store.data.shelves.find((s) => s.id === p.shelf_id)?.name ?? 'projects'} · ${countLabel}${p.pinned ? ' · pinned' : ''}`,
       },
     );
   return (
@@ -110,9 +113,7 @@ export function ProjectTile({ project: p, fresh = false }: { project: Project; f
     >
       <button
         className="tile-main"
-        aria-label={
-          p.name + ', ' + store.data.briefs.filter((b) => b.project_id === p.id && !b.archived).length + ' briefs'
-        }
+        aria-label={projectTileLabel(p.name, briefs.length, glitches, p.pinned)}
         onClick={(e) => nav.open('/projects/' + p.id, p.name, { beside: e.shiftKey, newTab: e.ctrlKey || e.metaKey })}
         onAuxClick={(e) => {
           if (e.button === 1) {
@@ -153,10 +154,10 @@ export function ProjectTile({ project: p, fresh = false }: { project: Project; f
       >
         <div className="project-art" style={{ background: p.color }}>
           {art ? <Artwork art={art} monochrome={p.art_monochrome !== false} /> : <ProjectGlyph name={p.icon} />}
-          <WebProjectTileIndicators pinned={p.pinned} glitches={store.data.briefs.filter((b) => b.project_id === p.id && b.kind === 'glitch' && !b.archived && ['open', 'doing', 'blocked'].includes(b.state)).length} />
+          <WebProjectTileIndicators pinned={p.pinned} glitches={glitches} />
         </div>
         <strong>{p.name}</strong>
-        <small>{store.data.briefs.filter((b) => b.project_id === p.id && !b.archived).length} briefs</small>
+        <small>{countLabel}</small>
       </button>
       <button
         className="tile-more"
@@ -174,7 +175,7 @@ export function WebProjectTileIndicators({ pinned, glitches }: { pinned: boolean
   return <ProjectTileIndicators
     pinned={pinned}
     glitches={glitches}
-    renderPin={() => <span className="project-pin"><Icon name="pin" size={12} /></span>}
-    renderGlitches={(count) => <span className="tile-badge"><ProjectGlyph name="k-glitch" size={13} />{count}</span>}
+    renderPin={() => <span className="project-pin"><Icon name="pin" size={visual.tileBadgeIcon} /></span>}
+    renderGlitches={(count) => <span className="tile-badge"><ProjectGlyph name="k-glitch" size={visual.tileBadgeIcon} />{count}</span>}
   />;
 }

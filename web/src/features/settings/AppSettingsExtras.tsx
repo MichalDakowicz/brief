@@ -1,3 +1,4 @@
+import { dumpSettings } from '@brief/ui';
 import { kinds, type Row } from '@brief/core';
 import { useStore } from '../../data/Store';
 import { useNavigation } from '../../navigation/Navigation';
@@ -27,7 +28,7 @@ export function AppSettingsExtras({ section, save }: { section: string; save: (p
       {' '}
       {section === 'dump' && (
         <>
-          <h2 className="section-label">default kind</h2>
+          <h2 className="section-label">{dumpSettings.defaultKind}</h2>
           <div className="chips">
             {kinds.map((kind) => (
               <button

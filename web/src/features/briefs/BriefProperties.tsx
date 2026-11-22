@@ -16,7 +16,7 @@ export function BriefProperties({ brief }: { brief: Brief }) {
     : briefLane(brief, store.data);
   return (
     <div className="chips properties">
-      <BriefStateButton state={lane} amber={brief.state === 'blocked'} onPress={() => actions.setState([brief])} />
+      <BriefStateButton state={brief.archived ? 'archive' : lane} amber={!brief.archived && lane === 'blocked'} onPress={() => actions.setState([brief])} />
       <button
         className="chip"
         onClick={() =>
@@ -54,11 +54,12 @@ export function BriefProperties({ brief }: { brief: Brief }) {
   );
 }
 
-export function BriefStateButton({ state, amber, onPress }: { state: State | 'back'; amber: boolean; onPress: () => void }) {
+export function BriefStateButton({ state, amber, onPress }: { state: State | 'back' | 'archive'; amber: boolean; onPress: () => void }) {
   return (
     <BriefStateBadge state={state} onPress={onPress} render={({ label, onPress: press }) => (
       <button className={'chip ' + (amber ? 'amber' : '')} onClick={press}>
-        <PrototypeIcon name={{ blocked: 'fail', doing: 'arcs', back: 'back', open: 'circ', done: 'check', parked: 'park' }[state]} size={15} />
+        {state === 'archive' ? <Icon name="archive" size={15} /> :
+          <PrototypeIcon name={{ blocked: 'fail', doing: 'arcs', back: 'back', open: 'circ', done: 'check', parked: 'park' }[state]} size={15} />}
         {label}
         <Icon name="down" size={12} />
       </button>

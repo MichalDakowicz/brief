@@ -53,11 +53,11 @@
   border: 1px solid #33373e;
 }
 .dump-layout:not(.compact) .drop-button {
-  height: 44px;
+  min-height: var(--brief-dropHeight);
   padding: 0 18px 0 14px;
   font-size: 16px;
   font-weight: 600;
-  gap: 8px;
+  gap: var(--brief-dropGap);
 }
 .dump-layout:not(.compact) .drop-button:disabled {
   opacity: 1;
@@ -76,25 +76,23 @@
   min-height: 18px;
 }
 .dump-layout:not(.compact) .filing-block .chip {
-  height: 32px;
-  min-height: 32px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid #33373e;
-  background: #1c1f23;
-  color: #c8cbd0;
-  font-size: 14px;
-  gap: 6px;
+  min-height: var(--brief-chipHeight);
+  padding: 0 var(--brief-chipPadding);
+  border-radius: var(--brief-pillRadius);
+  border: 1px solid var(--edge);
+  background: var(--plate);
+  color: var(--text);
+  font-size: var(--brief-chipText);
+  gap: var(--brief-chipGap);
 }
 .dump-layout:not(.compact) .filing-block .chip svg {
-  width: 16px;
-  height: 16px;
+  width: var(--brief-chipIcon);
+  height: var(--brief-chipIcon);
 }
 .dump-layout:not(.compact) .filing-block .chip[aria-pressed='true'] {
   background: #2e3238;
   color: #f1f2f3;
-  border-color: #33373e;
-  box-shadow: inset 0 0 0 1.5px #a3e63573;
+  border-color: var(--brief-selectedBorder);
 }
 .dump-layout:not(.compact) .filing-block .chip.to-brief {
   background: transparent;

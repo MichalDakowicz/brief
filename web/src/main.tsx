@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { lazy, Suspense } from 'react';
 import { colors } from '@brief/core';
+import { visual } from '@brief/ui';
 import { App } from './App';
 import { ErrorBoundary } from './ErrorBoundary';
 import './styles/base.css';
@@ -40,6 +41,9 @@ import './styles/chat-message-page.css';
 import './styles/chat-composer-page.css';
 import './styles/chat-scrollbars.css';
 for (const [key, value] of Object.entries(colors)) document.documentElement.style.setProperty('--' + key, value);
+for (const [key, value] of Object.entries(visual)) {
+  document.documentElement.style.setProperty('--brief-' + key, typeof value === 'number' ? value + 'px' : value);
+}
 const ComponentCatalog = lazy(() => import('./ComponentCatalog'));
 createRoot(document.getElementById('root')!).render(
   <ErrorBoundary>

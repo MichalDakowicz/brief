@@ -8,9 +8,11 @@ import { lazy, Suspense } from 'react';
 const CaptureFixture = import.meta.env.DEV
   ? lazy(() => import('./data/CaptureFixture').then(module => ({ default: module.CaptureFixture })))
   : null;
+const previewFixtures = new Set(['inbox', 'inbox-empty', 'brief', 'chat', 'capture', 'visual-parity', 'visual-parity-empty']);
 export function App() {
   const auth = useAuth(),
-    preview = import.meta.env.DEV && new URLSearchParams(location.search).get('preview') === 'design';
+    params = new URLSearchParams(location.search),
+    preview = import.meta.env.DEV && params.get('preview') === 'design';
   if (!auth.ready && !preview)
     return (
       <main className="loading">
@@ -23,19 +25,8 @@ export function App() {
         <Login />
       </UI>
     );
-  const userId = preview
-    ? new URLSearchParams(location.search).get('fixture') === 'inbox'
-      ? 'design-preview-inbox'
-      : new URLSearchParams(location.search).get('fixture') === 'inbox-empty'
-        ? 'design-preview-inbox-empty'
-        : new URLSearchParams(location.search).get('fixture') === 'brief'
-          ? 'design-preview-brief'
-          : new URLSearchParams(location.search).get('fixture') === 'chat'
-            ? 'design-preview-chat'
-            : new URLSearchParams(location.search).get('fixture') === 'capture'
-              ? 'design-preview-capture'
-              : 'design-preview'
-    : auth.session!.user.id;
+  const fixture = params.get('fixture') ?? '';
+  const userId = preview ? 'design-preview' + (previewFixtures.has(fixture) ? '-' + fixture : '') : auth.session!.user.id;
   return (
     <Store key={userId} userId={userId} preview={preview}>
       {CaptureFixture && preview && userId === 'design-preview-capture' ? (
