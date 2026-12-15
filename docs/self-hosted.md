@@ -1,5 +1,19 @@
 # Self-hosted Brief backend
 
+## Temporary web hosting
+
+While Firebase Hosting is unavailable, the web app is served at `https://brief.dakowicz.xyz` on `192.168.100.6`. It uses the same `https://brief-api.dakowicz.xyz` backend as the Firebase build. Users sign in again on the new domain.
+
+- The web server runs as the `brief-web` Docker Compose project in `~/sites/brief-web`, with the configuration from `deploy/brief-web/`. Nginx listens on `127.0.0.1:18109` and serves `releases/current`, a symlink to the active build.
+- The `brief-web-temporary` Cloudflare tunnel routes the hostname to the loopback port. Its config and credentials live in `~/sites/brief-web`. The `brief-web-tunnel.service` systemd user unit starts the connector on boot.
+- Brief Auth's `ADDITIONAL_REDIRECT_URLS` in `~/supabase-hosting/projects/brief/.env` includes `https://brief.dakowicz.xyz`, `https://brief.dakowicz.xyz/auth/callback`, and `https://brief.dakowicz.xyz/reset`. The Google and GitHub provider callback still goes to `https://brief-api.dakowicz.xyz/auth/v1/callback`.
+
+To release an update, run `npm run build:web` with the production Brief public URL and anon key in the build environment. Upload the contents of `web/dist` to a new directory under `~/sites/brief-web/releases`. The mounted `releases` directory and its release directories use mode `0755` so Nginx can read the public files. Replace the `current` symlink atomically from the server with `ln -s <release> current.next` and `mv -Tf current.next current` inside `releases`. Point `current` back to the previous release to roll back. After switching, verify the HTTPS homepage, `/auth/callback`, and a bundled asset.
+
+Once the Firebase site serves Brief and sign-in there is verified, remove the `brief.dakowicz.xyz` DNS record, disable `brief-web-tunnel.service` with `systemctl --user disable --now brief-web-tunnel.service`, and stop the web container with `docker compose -p brief-web stop` in `~/sites/brief-web`. Remove the three temporary redirect entries and recreate only the Brief `auth` service using the stack's existing Compose files.
+
+## Initial backend migration
+
 Brief can run on the home server instead of hosted project `brcwbinkffupgsebwbpl`. The hosted project was only read during the move and still holds its data. Cutover of the apps is a separate decision.
 
 ## Endpoints
